@@ -27,18 +27,18 @@ export function ChatMemoryStrip({
   return (
     <div
       aria-label="Datos confirmados en tu historial local"
-      className="border-b border-[#CBEAE4] bg-[#EDF8F5] px-4 py-1.5 sm:px-5 sm:py-2"
+      className="flex items-center gap-2 border-b border-[#CBEAE4] bg-[#EDF8F5] px-4 py-1.5"
     >
-      <p className="text-xs font-bold text-[#115E59]">
-        Lo que me compartiste (sincronizado con la web):
-      </p>
-      <div className="mt-1 flex max-h-[68px] flex-nowrap gap-1.5 overflow-x-auto pb-0.5 lg:flex-wrap lg:overflow-x-visible lg:overflow-y-auto">
+      <span className="shrink-0 text-xs font-bold text-[#115E59]">
+        En mente:
+      </span>
+      <div className="flex min-w-0 flex-1 flex-nowrap gap-1.5 overflow-x-auto py-0.5">
         {chips.map((chip) => (
           <span
             key={chip.key}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#99E2D8] bg-white px-2.5 py-0.5 text-xs font-bold text-[#0F5E59]"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#99E2D8] bg-white px-2.5 py-0.5 text-xs font-semibold text-[#0F5E59]"
           >
-            <span className="max-w-[165px] truncate">{chip.label}</span>
+            <span className="max-w-[150px] truncate">{chip.label}</span>
             <button
               type="button"
               aria-label={`Quitar ${chip.label} de tu historial`}

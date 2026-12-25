@@ -223,58 +223,45 @@ function AgentMessageBubble({
 
   return (
     <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-[#B7E4DC] bg-white px-3.5 py-2.5 text-[13.5px] text-[#0F172A] shadow-[0_1px_2px_rgba(15,118,110,0.05)]">
-      {(message.motor || hasTrace) && (
-        <div className="mb-1.5 flex items-center justify-between gap-2">
-          {message.motor ? (
-            <span
-              className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold tracking-wide ${getMotorBadgeClass(
-                message.motor
-              )}`}
-            >
-              {getMotorBadgeLabel(message.motor)}
-            </span>
-          ) : (
-            <span />
-          )}
-
-          {hasTrace && (
-            <button
-              type="button"
-              onClick={() => setTraceOpen((prev) => !prev)}
-              aria-expanded={traceOpen}
-              aria-label={`Ver fuentes y verificación (${sourcesCount})`}
-              title={`Ver fuentes y verificación (${sourcesCount})`}
-              className={`ml-auto inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0F766E] ${
-                traceOpen
-                  ? "border-[#16A34A] bg-[#DCFCE7] text-[#15803D]"
-                  : "border-[#CBD5E1] bg-[#F8FAFC] text-[#475569] hover:border-[#16A34A]/60 hover:bg-[#F0FDF4] hover:text-[#15803D]"
-              }`}
-            >
-              <ShieldCheck
-                className="h-3.5 w-3.5 text-[#16A34A]"
-                aria-hidden="true"
-              />
-              {sourcesCount > 0 && (
-                <span className="tabular-nums">{sourcesCount}</span>
-              )}
-            </button>
-          )}
-        </div>
-      )}
-
-      {traceOpen && message.trace && (
-        <div className="mb-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs">
-          <p className="mb-1.5 text-xs font-extrabold text-[#0B1B3A]">
-            Fuentes y verificación
-          </p>
-          <TraceDetails
-            steps={message.trace.steps}
-            sources={message.trace.sources}
-          />
+      {message.motor === "circuit_breaker" && (
+        <div className="mb-1.5">
+          <span
+            className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold tracking-wide ${getMotorBadgeClass(
+              message.motor
+            )}`}
+          >
+            {getMotorBadgeLabel(message.motor)}
+          </span>
         </div>
       )}
 
       <div className="space-y-1.5">{renderedBlocks}</div>
+
+      {hasTrace && sourcesCount > 0 && (
+        <div className="mt-2 border-t border-[#E2E8F0]/80 pt-1.5">
+          <button
+            type="button"
+            onClick={() => setTraceOpen((prev) => !prev)}
+            aria-expanded={traceOpen}
+            aria-label={`Ver fuentes y verificación (${sourcesCount})`}
+            className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#475569] transition-colors hover:text-[#0F5E59] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0F766E]"
+          >
+            <ShieldCheck className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden="true" />
+            <span>
+              {traceOpen ? "Ocultar fuentes" : `Fuentes (${sourcesCount})`}
+            </span>
+          </button>
+
+          {traceOpen && message.trace && (
+            <div className="mt-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs">
+              <TraceDetails
+                steps={message.trace.steps}
+                sources={message.trace.sources}
+              />
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

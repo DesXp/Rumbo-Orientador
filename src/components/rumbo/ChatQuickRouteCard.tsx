@@ -89,66 +89,63 @@ export function ChatQuickRouteCard({
 
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, ease: [0.19, 1, 0.22, 1] }}
-      className="rounded-2xl border border-[#16A34A]/35 bg-[#F0FDF4] p-3"
+      transition={{ duration: 0.18, ease: [0.19, 1, 0.22, 1] }}
+      className="rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] p-2"
     >
-      <div className="flex items-start gap-2">
-        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#16A34A] text-white">
-          <Compass className="h-4 w-4" aria-hidden="true" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-extrabold text-[#0B1B3A]">
-              Puedo cruzar lo que me contaste con las 40 carreras
-            </p>
-            {onUpdateContext && (
-              <button
-                type="button"
-                aria-expanded={editingContext}
-                onClick={() => setEditingContext((prev) => !prev)}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-[#16A34A]/35 bg-white px-2 py-0.5 text-xs font-bold text-[#15803D] transition-colors hover:bg-[#DCFCE7]"
-              >
-                <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
-                <span>{editingContext ? "Listo" : "Ajustar"}</span>
-              </button>
-            )}
-          </div>
-          <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-[#15803D]">
-            {summary.confirmedCiudad && (
-              <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3 w-3" aria-hidden="true" />
-                {summary.confirmedCiudad}
-              </span>
-            )}
-            {summary.confirmedBudget !== undefined && (
-              <span className="inline-flex items-center gap-1 tabular-nums">
-                <Wallet className="h-3 w-3" aria-hidden="true" />
-                {summary.confirmedBudget === 0
-                  ? "Pública S/ 0"
-                  : `Hasta S/ ${summary.confirmedBudget}/mes`}
-              </span>
-            )}
-            {hasMissing && !guideTriggered && (
-              <span className="text-[#475569]">
-                {!summary.confirmedCiudad && summary.confirmedBudget === undefined
-                  ? "Te pediré confirmar ciudad y presupuesto al generar."
-                  : !summary.confirmedCiudad
-                    ? "Falta elegir tu ciudad."
-                    : summary.confirmedBudget === undefined
-                      ? "Falta elegir presupuesto."
-                      : "Falta 1 tema de interés."}
-              </span>
-            )}
-          </div>
-        </div>
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={handleGenerateClick}
+          className="flex min-h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#F25C1F] px-3 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#D94A12] disabled:opacity-50"
+        >
+          <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">
+            {guideTriggered && !hasMissing
+              ? "Armar mis 3 rutas ahora"
+              : "Armar 3 rutas con lo conversado"}
+          </span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        </button>
+
+        {onUpdateContext && (
+          <button
+            type="button"
+            aria-expanded={editingContext}
+            onClick={() => setEditingContext((prev) => !prev)}
+            className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-[#16A34A]/35 bg-white px-2.5 py-1.5 text-xs font-bold text-[#15803D] transition-colors hover:bg-[#DCFCE7]"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{editingContext ? "Listo" : "Ajustar"}</span>
+          </button>
+        )}
       </div>
+
+      {(summary.confirmedCiudad || summary.confirmedBudget !== undefined) && !editingContext && (
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 px-1 text-xs font-semibold text-[#15803D]">
+          {summary.confirmedCiudad && (
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="h-3 w-3" aria-hidden="true" />
+              {summary.confirmedCiudad}
+            </span>
+          )}
+          {summary.confirmedBudget !== undefined && (
+            <span className="inline-flex items-center gap-1 tabular-nums">
+              <Wallet className="h-3 w-3" aria-hidden="true" />
+              {summary.confirmedBudget === 0
+                ? "Pública S/ 0"
+                : `Hasta S/ ${summary.confirmedBudget}/mes`}
+            </span>
+          )}
+        </div>
+      )}
 
       {guideTriggered && hasMissing && (
         <div
           role="status"
-          className="mt-2.5 flex items-start gap-2 rounded-xl border border-[#D97706]/35 bg-[#FFFBEB] px-2.5 py-2 text-xs font-semibold text-[#92400E]"
+          className="mt-2 flex items-start gap-2 rounded-lg border border-[#D97706]/35 bg-[#FFFBEB] px-2.5 py-1.5 text-xs font-semibold text-[#92400E]"
         >
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D97706]" aria-hidden="true" />
           <span>{formatMissingFieldsGuide(missing)}</span>
@@ -158,7 +155,7 @@ export function ChatQuickRouteCard({
       {guideTriggered && !hasMissing && (
         <div
           role="status"
-          className="mt-2.5 flex items-center gap-1.5 rounded-xl border border-[#16A34A]/35 bg-[#DCFCE7] px-2.5 py-1.5 text-xs font-bold text-[#15803D]"
+          className="mt-2 flex items-center gap-1.5 rounded-lg border border-[#16A34A]/35 bg-[#DCFCE7] px-2.5 py-1.5 text-xs font-bold text-[#15803D]"
         >
           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>¡Listo! Ya tengo lo necesario para armar tus 3 rutas.</span>
@@ -271,20 +268,6 @@ export function ChatQuickRouteCard({
           )}
         </div>
       )}
-
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={handleGenerateClick}
-        className="mt-2.5 flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border-b-[3px] border-[#B83B0B] bg-[#F25C1F] px-3 py-2 text-xs font-extrabold text-white transition-[background-color,transform] duration-150 hover:bg-[#D94A12] active:translate-y-[1px] disabled:opacity-50"
-      >
-        <span>
-          {guideTriggered && !hasMissing
-            ? "Armar mis 3 rutas ahora"
-            : "Armar mis 3 rutas con lo conversado"}
-        </span>
-        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-      </button>
     </motion.div>
   );
 }

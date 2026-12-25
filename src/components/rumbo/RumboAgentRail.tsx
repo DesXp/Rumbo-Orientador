@@ -444,19 +444,23 @@ export function RumboAgentRail({
 
               {!hidePrimaryCta && (!showSuggestions || messages.length > 0) && (
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={primaryCta.action}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0F766E]/45 bg-[#D4F0EA] px-3 py-1 text-xs font-bold text-[#0F5E59] transition-colors hover:border-[#0F766E] hover:bg-[#0F766E] hover:text-white"
-                  >
-                    <span>{primaryCta.label}</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  {!(onGenerateRoutes && messages.length > 0) ? (
+                    <button
+                      type="button"
+                      onClick={primaryCta.action}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0F766E]/45 bg-[#D4F0EA] px-3 py-1 text-xs font-bold text-[#0F5E59] transition-colors hover:border-[#0F766E] hover:bg-[#0F766E] hover:text-white"
+                    >
+                      <span>{primaryCta.label}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <span />
+                  )}
                   {!showSuggestions && (
                     <button
                       type="button"
                       onClick={() => setShowSuggestions(true)}
-                      className="cursor-pointer rounded-md px-2 py-1 text-xs font-semibold text-[#0F5E59] hover:bg-[#CCFBF1]/70"
+                      className="cursor-pointer rounded-md px-2 py-0.5 text-xs font-semibold text-[#0F5E59] hover:bg-[#CCFBF1]/70"
                     >
                       Ver ideas
                     </button>

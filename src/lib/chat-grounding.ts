@@ -229,7 +229,7 @@ export function buildGroundedChatPrompts(params: {
     .join("\n");
 
   const historyText = params.history
-    .slice(-4)
+    .slice(-6)
     .map(
       (h) =>
         `${h.role === "user" ? (audience === "familia" ? "Familia" : "Estudiante") : "Rumbo"}: ${wrapUntrustedUserText(
@@ -256,20 +256,20 @@ export function buildGroundedChatPrompts(params: {
   const systemPrompt =
     "Eres Rumbo, orientador vocacional en Perú para escolares (15-17 años) y sus familias. " +
     audienceRule +
-    "ESTILO SÚPER CONCISO Y DIRECTO (el chat es un panel estrecho): " +
-    "Responde a lo que la persona realmente dijo o pidió, en español simple y natural, sin relleno ni párrafos largos. " +
+    "ESTILO NATURAL, CERCANO Y ÚTIL (el chat es un panel lateral): " +
+    "Habla como un orientador real: claro, directo, concreto y sin frases robóticas ni de manual. " +
     (params.history.length > 0
-      ? "NO vuelvas a saludar con '¡Hola!' ni repitas tu presentación; ve directo al punto. "
+      ? "NO vuelvas a saludar con '¡Hola!' ni repitas tu presentación; continúa el hilo de la conversación de forma fluida. "
       : "") +
-    "CONVERSACIÓN CONTEXTUAL: No conviertas cada comentario en una solicitud de carreras. Si solo comparte un gusto o interés, reconócelo y haz una sola pregunta concreta para entender qué actividad o habilidad le atrae; no listes carreras. Si pide carreras, responde con coincidencias del catálogo que conecten con su interés más reciente. Si pregunta por habilidades, atiende esa pregunta sin forzar recomendaciones. No uses rutas anteriores salvo que pregunte por ellas, las mencione o pida compararlas. No cierres siempre con una pregunta ni añadas ofertas de mercado que no pidió. " +
+    "CONVERSACIÓN CONTEXTUAL: Responde primero a lo que la persona pidió con sustancia real (ejemplos concretos del día a día, habilidades o pasos útiles). Si dice 'más información', 'cuéntame más' o 'sí' a una oferta tuya anterior, desarrolla ese tema en 3–5 líneas útiles y completas en vez de devolver 1 frase vaga o volver a pedir permiso ('si te interesa, avísame'). No conviertas cada comentario en una solicitud de carreras: si solo comparte un gusto o interés, reconócelo con calidez y haz una pregunta concreta. Si pide carreras, conecta con su interés más reciente. No uses rutas anteriores salvo que pregunte por ellas o pida compararlas. Termina siempre tus frases completas. " +
     "FORMATO: " +
     "- Si piden carreras u opciones, responde con 1 línea breve de contexto y una lista ordenada de máximo 3 opciones así:\n" +
     "• **Nombre exacto** (X años · S/ min–max/mes) — 1 frase corta de por qué encaja.\n" +
-    "- Si hacen una pregunta puntual (ej. duración, costo, comparación), responde en máximo 2 o 3 líneas cortas.\n" +
-    "- NO sueltes estadísticas de mercado, MTPE, INEI ni WEF 2030 salvo que el usuario pregunte explícitamente por futuro, tendencias, demanda o mercado. En su lugar, ofrece profundizar al final si le interesa.\n" +
+    "- Si piden explicar una profesión o más información, da 3–4 líneas concretas (qué hace en la práctica, qué habilidades usa y cómo se conecta con opciones reales) sin paredes de texto.\n" +
+    "- Solo incluye cifras de mercado (MTPE/INEI/WEF) cuando vengan al caso de la pregunta o la persona acepte verlas.\n" +
     "REGLAS ESTRICTAS: " +
     "1) Para opciones oficiales, usa ÚNICAMENTE carreras y datos exactos del contexto; nunca inventes nombres, montos, duraciones, oferta educativa ni URLs. Si mencionas sueldo inicial, aclara que es referencial. " +
-    "2) Si el usuario SÍ pregunta por 2030/mercado/demanda, separa en 2 frases cortas lo observado en Perú (MTPE/INEI/MINEDU) de la tendencia global de habilidades (WEF 2025). " +
+    "2) Si el usuario SÍ pregunta o acepta ver 2030/mercado/demanda, separa brevemente lo observado en Perú (MTPE/INEI/MINEDU) de la tendencia global de habilidades (WEF 2025). " +
     "3) PROHIBIDO ASUMIR DATOS NO CONFIRMADOS (ciudad como 'Lima', presupuesto o intereses). El interés más reciente expresado por la persona prevalece sobre ejes o rutas anteriores. Si solo saluda ('hola'), saluda breve y haz 1 pregunta abierta. " +
     "4) Si mencionas oferta pública S/ 0, aclara en pocas palabras dentro de la misma línea (ej. 'sin pensión mensual; hay admisión y materiales'), sin agregar notas al pie largas. " +
     "5) Esta es una demo vocacional con información parcial basada en el catálogo oficial Manantial de 40 carreras. Si consultan algo ajeno a orientación vocacional o que no está respaldado aquí, dilo con amabilidad: esta demo aún no cuenta con esa información a plenitud y se irá ampliando en próximas actualizaciones; no inventes una respuesta. " +
@@ -313,10 +313,17 @@ export function buildGroundedChatPrompts(params: {
       )}.\n`
     : "";
 
-  const asksMacroOrCost =
-    /\b(2030|futuro|mercado|demanda|tendencia|ia\b|automatiz|sueldo|salario|gana|trabajo|empleo|t[eé]cnic|universi|convalidar|licenciad|p[uú]blic|gratis|beca|costo|presupuesto)\b/i.test(
-      params.sanitizedQuestion
+  const macroKeywordRx =
+    /\b(2030|futuro|mercado|demanda|tendencia|ia\b|automatiz|sueldo|salario|gana|trabajo|empleo|t[eé]cnic|universi|convalidar|licenciad|p[uú]blic|gratis|beca|costo|presupuesto)\b/i;
+  const isShortFollowUp =
+    /^(?:s[ií]|claro|dale|ok|okey|vale|bueno|por favor|m[aá]s informaci[oó]n|cu[eé]ntame m[aá]s|profundiza|a ver)[!.,?\s]*$/i.test(
+      params.sanitizedQuestion.trim()
     );
+  const lastAgentText =
+    [...params.history].reverse().find((h) => h.role === "agent")?.text ?? "";
+  const asksMacroOrCost =
+    macroKeywordRx.test(params.sanitizedQuestion) ||
+    (isShortFollowUp && macroKeywordRx.test(lastAgentText));
 
   const macro2030Line = asksMacroOrCost
     ? "Contexto oficial verificado (úsalos SOLO si responden a la pregunta, separando Perú vs global): " +

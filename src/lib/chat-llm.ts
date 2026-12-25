@@ -15,7 +15,7 @@ import {
   type ChatViewMode,
 } from "@/lib/chat-grounding";
 
-const LLM_PROVIDER_TIMEOUT_MS = 6500;
+const LLM_PROVIDER_TIMEOUT_MS = 9500;
 
 function isValidConfiguredKey(key: string | undefined): key is string {
   if (!key) return false;
@@ -167,6 +167,22 @@ export async function tryLlmGroundedChatReply(params: {
     return true;
   };
 
+  const isTruncatedReply = (text: string, finishReason?: string): boolean => {
+    if (finishReason === "MAX_TOKENS" || finishReason === "length") {
+      return true;
+    }
+    const trimmed = text.trim();
+    if (trimmed.length < 15) return false;
+    // Detecta corte abrupto a mitad de palabra/frase (sin puntuación terminal ni cierre)
+    if (!/[.!?…)"»\]*]$/.test(trimmed)) {
+      const lastWord = trimmed.split(/\s+/).pop() ?? "";
+      if (lastWord.length > 0 && /^[a-záéíóúñ]+$/i.test(lastWord)) {
+        return true;
+      }
+    }
+    return false;
+  };
+
   // 1. Proveedor primario: Google Gemini API
   if (isValidConfiguredKey(geminiKey)) {
     const models = resolveGeminiFreeModelCandidates(process.env.GEMINI_MODEL);
@@ -183,16 +199,24 @@ export async function tryLlmGroundedChatReply(params: {
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: systemPrompt }] },
               contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-              generationConfig: { temperature: 0.35, maxOutputTokens: 520 },
+              generationConfig: { temperature: 0.45, maxOutputTokens: 1400 },
             }),
             signal: AbortSignal.timeout(LLM_PROVIDER_TIMEOUT_MS),
           }
         );
         if (res.ok) {
           const data = (await res.json()) as {
-            candidates?: { content?: { parts?: { text?: string }[] } }[];
+            candidates?: {
+              finishReason?: string;
+              content?: { parts?: { text?: string; thought?: boolean }[] };
+            }[];
           };
-          const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          const candidate = data.candidates?.[0];
+          const text = candidate?.content?.parts
+            ?.filter((p) => !p.thought && typeof p.text === "string")
+            .map((p) => p.text ?? "")
+            .join("")
+            .trim();
           if (!text) {
             recordLlmFailure({
               provider: "gemini",
@@ -200,7 +224,10 @@ export async function tryLlmGroundedChatReply(params: {
               model,
               reason: "empty_response",
             });
-          } else if (!isGrounded(text)) {
+          } else if (
+            isTruncatedReply(text, candidate?.finishReason) ||
+            !isGrounded(text)
+          ) {
             recordLlmFailure({
               provider: "gemini",
               endpoint: "chat",
@@ -247,8 +274,8 @@ export async function tryLlmGroundedChatReply(params: {
           },
           body: JSON.stringify({
             model,
-            temperature: 0.35,
-            max_tokens: 520,
+            temperature: 0.45,
+            max_tokens: 900,
             messages: [
               { role: "system", content: systemPrompt },
               { role: "user", content: userPrompt },
@@ -258,9 +285,13 @@ export async function tryLlmGroundedChatReply(params: {
         });
         if (res.ok) {
           const data = (await res.json()) as {
-            choices?: { message?: { content?: string } }[];
+            choices?: {
+              finish_reason?: string;
+              message?: { content?: string };
+            }[];
           };
-          const text = data.choices?.[0]?.message?.content?.trim();
+          const choice = data.choices?.[0];
+          const text = choice?.message?.content?.trim();
           if (!text) {
             recordLlmFailure({
               provider: "openrouter",
@@ -268,7 +299,10 @@ export async function tryLlmGroundedChatReply(params: {
               model,
               reason: "empty_response",
             });
-          } else if (!isGrounded(text)) {
+          } else if (
+            isTruncatedReply(text, choice?.finish_reason) ||
+            !isGrounded(text)
+          ) {
             recordLlmFailure({
               provider: "openrouter",
               endpoint: "chat",
