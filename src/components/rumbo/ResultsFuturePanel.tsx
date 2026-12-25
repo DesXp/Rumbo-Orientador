@@ -29,29 +29,31 @@ export function ResultsFuturePanel({
   rutas,
   onOpenRoute,
 }: ResultsFuturePanelProps) {
+  const macroSources = Array.from(new Set(SOCIAL_FORCES_2030.map((f) => f.fuente))).join(" · ");
+  const signalSources = Array.from(
+    new Set(
+      rutas.flatMap((r) =>
+        getCareerMarketContext(r.datosOficialesCsv).senialesDemanda.map((s) => s.fuente)
+      )
+    )
+  ).join(" · ");
+
   return (
     <div className="space-y-6">
-      {/* Bloque 1: Estudio social — 3 fuerzas del Perú rumbo al 2030 */}
-      <section
-        aria-label="Fuerzas sociales y laborales rumbo al 2030"
-        className="rounded-2xl border border-[#E2E8F0] bg-[#0B1B3A] p-5 text-white shadow-xs sm:p-6"
-      >
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#86EFAC]">
-              <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Datos oficiales Perú + contexto global 2030</span>
-            </span>
-            <h2 className="mt-2.5 text-xl font-extrabold text-white sm:text-2xl">
-              Datos observados en Perú y contexto global de habilidades al 2030
-            </h2>
-            <p className="mt-1 text-sm leading-relaxed text-[#CBD5E1]">
-              Separamos las cifras nacionales verificadas (INEI, MTPE Mi Carrera y MINEDU) de las expectativas globales de grandes empleadores (WEF 2025, no predicción local).
-            </p>
-          </div>
-        </div>
+      {/* Bloque 1: Tendencias macro colapsadas por defecto */}
+      <details className="rounded-2xl border border-[#E2E8F0] bg-[#0B1B3A] p-5 text-white shadow-xs sm:p-6">
+        <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <span className="inline-flex items-center gap-2 text-base font-extrabold text-white sm:text-lg">
+            <Globe2 className="h-4 w-4 text-[#86EFAC]" aria-hidden="true" />
+            <span>Ver 3 tendencias macro Perú y habilidades globales 2030</span>
+          </span>
+        </summary>
 
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+        <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+          Separamos las cifras nacionales observadas (INEI, MTPE Mi Carrera y MINEDU) de las expectativas globales de grandes empleadores (WEF 2025, no predicción local).
+        </p>
+
+        <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-3">
           {SOCIAL_FORCES_2030.map((force) => (
             <article
               key={force.id}
@@ -86,13 +88,14 @@ export function ResultsFuturePanel({
                   </div>
                 </div>
               </div>
-              <p className="mt-2.5 text-xs font-bold text-[#94A3B8]">
-                Fuente: {force.fuente}
-              </p>
             </article>
           ))}
         </div>
-      </section>
+
+        <p className="mt-4 text-xs text-[#CBD5E1]">
+          Fuentes: {macroSources}.
+        </p>
+      </details>
 
       {/* Bloque 2: Señales de demanda + IA + alerta honesta por cada una de las 3 rutas */}
       <div className="space-y-4">
@@ -101,7 +104,7 @@ export function ResultsFuturePanel({
             Qué impulsa y qué cambia en tus 3 caminos al 2030
           </h2>
           <p className="mt-0.5 text-sm text-[#475569]">
-            Señales cualitativas con fuente verificada (sin porcentajes inventados) para evaluar empleabilidad real antes de elegir.
+            Señales cualitativas para evaluar empleabilidad real antes de elegir (sin porcentajes inventados).
           </p>
         </div>
 
@@ -153,23 +156,18 @@ export function ResultsFuturePanel({
                   </span>
                 </div>
 
-                {/* 3 señales de demanda con fuente */}
+                {/* 3 señales de demanda sin repetir fuentes por subtarjeta */}
                 <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
                   {market.senialesDemanda.map((sig) => (
                     <div
                       key={sig.eje}
-                      className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                      className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
                     >
-                      <div>
-                        <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
-                          {sig.eje}
-                        </p>
-                        <p className="mt-1 text-xs leading-relaxed text-[#334155]">
-                          {sig.resumen}
-                        </p>
-                      </div>
-                      <p className="mt-2 text-xs font-bold text-[#475569]">
-                        Fuente: {sig.fuente}
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+                        {sig.eje}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#334155]">
+                        {sig.resumen}
                       </p>
                     </div>
                   ))}
@@ -230,10 +228,10 @@ export function ResultsFuturePanel({
           })}
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs text-[#475569]">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
+        <div className="flex items-start gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs text-[#475569]">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
           <span>
-            Nota de transparencia: las 3 rutas provienen estrictamente del catálogo base de 40 carreras; las señales de demanda 2030 son contexto verificado para conversar mejor en casa.
+            Las 3 rutas provienen del catálogo base de 40 carreras. Fuentes de referencia de las señales 2030: {signalSources}.
           </span>
         </div>
       </div>

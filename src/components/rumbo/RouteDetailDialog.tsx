@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Briefcase,
   CheckCircle2,
@@ -57,17 +57,23 @@ export function RouteDetailDialog({
   onChallengeTried,
 }: RouteDetailDialogProps) {
   const challengeSectionRef = useRef<HTMLDivElement>(null);
+  const [openSections, setOpenSections] = useState<string[]>(["dia"]);
+  const rutaId = ruta?.carreraId ?? null;
 
   useEffect(() => {
-    if (!open || initialFocus !== "challenge" || !ruta) return;
-    const timer = window.setTimeout(() => {
-      challengeSectionRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    }, 180);
-    return () => window.clearTimeout(timer);
-  }, [open, initialFocus, ruta]);
+    if (!open || !rutaId) return;
+    if (initialFocus === "challenge") {
+      setOpenSections(["ia"]);
+      const timer = window.setTimeout(() => {
+        challengeSectionRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }, 240);
+      return () => window.clearTimeout(timer);
+    }
+    setOpenSections(["dia"]);
+  }, [open, initialFocus, rutaId]);
 
   if (!ruta) return null;
 
@@ -161,7 +167,12 @@ export function RouteDetailDialog({
         </div>
 
         {/* Secciones colapsables limpias */}
-        <Accordion type="multiple" defaultValue={["dia"]} className="space-y-3">
+        <Accordion
+          type="multiple"
+          value={openSections}
+          onValueChange={setOpenSections}
+          className="space-y-3"
+        >
           <AccordionItem value="dia">
             <AccordionTrigger>Un martes típico y salidas laborales</AccordionTrigger>
             <AccordionContent className="space-y-3">

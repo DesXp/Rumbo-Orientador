@@ -35,6 +35,10 @@ import {
 import { tryLlmGroundedChatReply } from "@/lib/chat-llm";
 import { isAffirmativeCatalogConfirmation } from "@/lib/chat-intent";
 import {
+  consumeChatTurnLimits,
+  MAX_TURNS_PER_SESSION,
+} from "@/lib/chat-turn-tracker";
+import {
   extractStudentSignalsFromText,
   interestIdToLabel,
 } from "@/lib/student-memory";
@@ -42,13 +46,15 @@ import {
 export type { ChatTraceStep };
 
 const MAX_BODY_BYTES = 16 * 1024;
-const MAX_TURNS_PER_SESSION = 15;
-const SERVER_TURN_WINDOW_MS = 30 * 60_000;
-const MAX_SERVER_TURN_ENTRIES = 2000;
-const serverTurnTracker = new Map<string, { count: number; resetAt: number }>();
 
 const ChatRequestSchema = z.object({
   message: z.string().min(1).max(260),
+  sessionId: z
+    .string()
+    .min(8)
+    .max(64)
+    .regex(/^[a-zA-Z0-9_-]+$/)
+    .optional(),
   viewMode: z.enum(["landing", "catalog", "focus", "results"]).optional().default("results"),
   audience: z.enum(["estudiante", "familia"]).optional().default("estudiante"),
   guidanceContext: z.string().max(400).optional().default(""),
@@ -84,36 +90,6 @@ const ChatRequestSchema = z.object({
     .optional()
     .default([]),
 });
-
-function pruneServerTurnTracker(now: number) {
-  for (const [k, item] of serverTurnTracker.entries()) {
-    if (now > item.resetAt) {
-      serverTurnTracker.delete(k);
-    }
-  }
-  while (serverTurnTracker.size >= MAX_SERVER_TURN_ENTRIES) {
-    const oldestKey = serverTurnTracker.keys().next().value;
-    if (!oldestKey) break;
-    serverTurnTracker.delete(oldestKey);
-  }
-}
-
-function consumeServerChatTurn(key: string): number {
-  const now = Date.now();
-  const entry = serverTurnTracker.get(key);
-  if (!entry || now > entry.resetAt) {
-    if (entry) serverTurnTracker.delete(key);
-    if (serverTurnTracker.size >= MAX_SERVER_TURN_ENTRIES) {
-      pruneServerTurnTracker(now);
-    }
-    serverTurnTracker.set(key, { count: 1, resetAt: now + SERVER_TURN_WINDOW_MS });
-    return 1;
-  }
-  serverTurnTracker.delete(key);
-  entry.count += 1;
-  serverTurnTracker.set(key, entry);
-  return entry.count;
-}
 
 function normalizeChatText(text: string): string {
   return text
@@ -224,6 +200,7 @@ export async function POST(req: NextRequest) {
 
     const {
       message,
+      sessionId,
       viewMode,
       audience,
       guidanceContext,
@@ -237,22 +214,30 @@ export async function POST(req: NextRequest) {
       routeReasons,
       history,
     } = parsed.data;
-    const serverTurn = consumeServerChatTurn(clientIp);
-    const effectiveTurn = Math.max(turnCount, serverTurn);
+    const limit = consumeChatTurnLimits({
+      clientIp,
+      sessionId,
+      clientTurnCount: turnCount,
+    });
 
-    if (effectiveTurn > MAX_TURNS_PER_SESSION) {
+    if (limit.blocked) {
       return jsonApiResponse(
         {
           estado: "ok",
           reply:
-            "Llegaste al límite de 15 consultas en esta sesión para cuidar tu enfoque. Puedes revisar el comparador, Modo Familia o iniciar una nueva exploración.",
+            limit.reason === "ip_window_limit"
+              ? "Esta red alcanzó temporalmente el límite compartido de consultas. Espera unos minutos o revisa tus rutas y el catálogo oficial."
+              : "Llegaste al límite de 15 consultas en esta sesión para cuidar tu enfoque. Puedes revisar el comparador, Modo Familia o iniciar una nueva exploración.",
           piiRedactado: false,
           motor: "determinista_csv",
           trace: {
             steps: [
               {
                 label: "Control de sesión en servidor",
-                detail: "Tope de 15 turnos aplicado (protección anti-abuso).",
+                detail:
+                  limit.reason === "ip_window_limit"
+                    ? "Tope compartido de ventana aplicado (protección anti-abuso)."
+                    : `Tope de ${MAX_TURNS_PER_SESSION} turnos por sesión aplicado.`,
                 status: "shield",
               },
             ],

@@ -92,7 +92,7 @@ export function FamilySimulator({
         miedoProtector:
           "Sentir que el presupuesto en casa limita las opciones de estudio.",
         respuestaConDatos:
-          "33 de las 40 carreras del catálogo existen en universidades o institutos públicos gratuitos (S/ 0 de pensión). Además, Beca 18 de PRONABEC cubre estudios y manutención mensual referencial (~S/ 1,260/mes).",
+          "33 de las 40 carreras del catálogo existen en universidades o institutos públicos gratuitos (S/ 0 de pensión). Además, Beca 18 de PRONABEC cubre estudios y manutención mensual según escala vigente (referencia estimada ~S/ 1,260/mes si migras).",
       },
     ],
     []
@@ -345,6 +345,15 @@ export function FamilySimulator({
               );
             })}
           </div>
+          {!options.usePublicOrBeca &&
+            !options.hasBeca18 &&
+            result.rutas.some(
+              (r) => r.datosOficialesCsv.pension_mensual_min_soles_ref === 0
+            ) && (
+              <p className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs leading-relaxed text-[#475569]">
+                <strong>Nota de transparencia:</strong> al desactivar la opción pública en carreras que sí la ofrecen, estimamos el 50% del tope privado del catálogo como escala intermedia orientativa. Confirma la pensión exacta en cada institución.
+              </p>
+            )}
         </CardContent>
       </Card>
 
@@ -478,8 +487,8 @@ export function FamilySimulator({
             </div>
           </div>
 
-          {/* Acordeones desplegados por defecto para lectura e impresión */}
-          <Accordion type="multiple" defaultValue={["dinamica", "dudas", "acuerdo"]} className="space-y-3">
+          {/* Acordeones colapsados por defecto para lectura sin saturación */}
+          <Accordion type="multiple" defaultValue={[]} className="space-y-3">
             <AccordionItem value="dinamica">
               <AccordionTrigger>
                 Dinámica de 15 minutos: Miedos vs. Sueños

@@ -148,7 +148,7 @@ export function getRouteDeepDive(ruta: RutaRecomendada): RouteDeepDive {
       tieneOfertaPublica,
       rutaPublica,
       beca18Tip:
-        "Beca 18 (PRONABEC) cubre pensión, matrícula y manutención referencial (~S/ 1,260/mes si migras) para estudiantes elegibles con alto rendimiento y vulnerabilidad o modalidades especiales. Revisa requisitos del año vigente.",
+        "Beca 18 (PRONABEC) cubre pensión, matrícula y manutención mensual según escala vigente de PRONABEC (referencia estimada ~S/ 1,260/mes si migras) para estudiantes elegibles con alto rendimiento y vulnerabilidad o modalidades especiales. Revisa requisitos del año vigente.",
       puenteModular,
       enlacesOficiales: [
         { label: "TUNI.PE (SUNEDU)", href: "https://www.tuni.pe/" },

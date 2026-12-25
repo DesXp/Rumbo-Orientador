@@ -18,11 +18,12 @@ import type { CatalogExplorerItem } from "./CareerExplorerPanel";
 import type { AudienceMode } from "./LandingHero";
 import { getDefaultFamilyBudgetOptions, type FamilyBudgetOptions } from "@/lib/family-budget";
 import { buildWhatsappShareUrl, downloadHtmlReport } from "@/lib/report-export";
-import { readLocalWithTtl, writeLocalWithTtl } from "@/lib/local-storage-ttl";
+import { readLocalWithTtl } from "@/lib/local-storage-ttl";
 import {
   createEmptyPassport,
   readExplorationPassport,
   recordSimulationInPassport,
+  summarizePassportProgress,
   writeExplorationPassport,
   type ExplorationPassport,
 } from "@/lib/exploration-passport";
@@ -58,13 +59,6 @@ interface ResultsViewProps {
 }
 
 type ResultSection = "caminos" | "futuro" | "comparar" | "familia" | "plan";
-const MISSIONS_STORAGE_KEY = "rumbo_misiones_v1";
-const WEEKLY_STEPS = [
-  { id: "rutas", label: "Revisar tus 3 rutas" },
-  { id: "detalle", label: "Abrir 1 ruta y su reto" },
-  { id: "familia", label: "Simular costos en familia" },
-  { id: "compartir", label: "Guardar o compartir la guía" },
-] as const;
 
 export function ResultsView({
   result,
@@ -82,7 +76,6 @@ export function ResultsView({
   const [selectedRoute, setSelectedRoute] = useState<RutaRecomendada | null>(null);
   const [detailFocus, setDetailFocus] = useState<"overview" | "challenge">("overview");
   const [methodologyOpen, setMethodologyOpen] = useState<boolean>(false);
-  const [completedSteps, setCompletedSteps] = useState<string[]>(["rutas"]);
   const [triedChallengeIds, setTriedChallengeIds] = useState<string[]>([]);
   const [passport, setPassport] = useState<ExplorationPassport>(() =>
     createEmptyPassport(result.rutas)
@@ -97,16 +90,9 @@ export function ResultsView({
       result.resumenPerfil.presupuestoConfirmado
     )
   );
-  const [celebrateMilestone, setCelebrateMilestone] = useState<boolean>(false);
-  const celebratedAllRef = React.useRef<boolean>(false);
 
   const isCalmMode = result.estado === "modo_calma";
   const calmMinimalActive = isCalmMode && !showFullToolsInCalm;
-
-  function triggerCelebration() {
-    setCelebrateMilestone(true);
-    window.setTimeout(() => setCelebrateMilestone(false), 1200);
-  }
 
   function updatePassport(next: ExplorationPassport) {
     setPassport(next);
@@ -117,7 +103,6 @@ export function ResultsView({
     if (onExportJson) {
       onExportJson();
       setSavedLocally(true);
-      markStepDone("compartir");
       return;
     }
     toast.error("No se pudo exportar tu avance en este momento.");
@@ -125,12 +110,10 @@ export function ResultsView({
 
   function handleShareWhatsapp() {
     window.open(buildWhatsappShareUrl(result), "_blank", "noopener,noreferrer");
-    markStepDone("compartir");
   }
 
   function handleDownloadHtml() {
     downloadHtmlReport(result, passport);
-    markStepDone("compartir");
     toast.success("Reporte HTML descargado (se abre sin internet en celular o PC).");
   }
 
@@ -145,15 +128,10 @@ export function ResultsView({
   useEffect(() => {
     if (familyJumpSignal > 0) {
       setActiveSection("familia");
-      markStepDone("familia");
     }
   }, [familyJumpSignal]);
 
   useEffect(() => {
-    const saved = readLocalWithTtl<string[]>(MISSIONS_STORAGE_KEY);
-    if (Array.isArray(saved)) {
-      setCompletedSteps(saved.filter((id): id is string => typeof id === "string"));
-    }
     const tried = readLocalWithTtl<string[]>("rumbo_tried_challenges_v1");
     if (Array.isArray(tried)) {
       setTriedChallengeIds(tried.filter((id): id is string => typeof id === "string"));
@@ -164,51 +142,17 @@ export function ResultsView({
     setPassport(readExplorationPassport(result.rutas));
   }, [result.rutas]);
 
-  function markStepDone(id: string) {
-    setCompletedSteps((prev) => {
-      const next = prev.includes(id) ? prev : [...prev, id];
-      writeLocalWithTtl(MISSIONS_STORAGE_KEY, next);
-      return next;
-    });
-  }
-
-  function toggleStep(id: string) {
-    setCompletedSteps((prev) => {
-      const next = prev.includes(id)
-        ? prev.filter((item) => item !== id)
-        : [...prev, id];
-      writeLocalWithTtl(MISSIONS_STORAGE_KEY, next);
-      return next;
-    });
-  }
-
   function handleOpenRoute(ruta: RutaRecomendada) {
     setDetailFocus("overview");
     setSelectedRoute(ruta);
-    markStepDone("detalle");
   }
 
   function handleTryRouteChallenge(ruta: RutaRecomendada) {
     setDetailFocus("challenge");
     setSelectedRoute(ruta);
-    markStepDone("detalle");
   }
 
-  const isCustomSimulation =
-    whatIfBudget !== "original" || whatIfPriority !== "equilibrado";
-
-  const passportDoneCount =
-    (triedChallengeIds.length > 0 ? 1 : 0) +
-    (completedSteps.includes("familia") || isCustomSimulation ? 1 : 0) +
-    (savedLocally || completedSteps.includes("compartir") ? 1 : 0);
-
-  useEffect(() => {
-    if (passportDoneCount === 3 && !celebratedAllRef.current) {
-      celebratedAllRef.current = true;
-      triggerCelebration();
-      toast.success("Completaste tu mapa de exploración: ya estás listo para conversar en casa.");
-    }
-  }, [passportDoneCount]);
+  const passportSummary = summarizePassportProgress(passport, result.rutas);
   const orderedRoutes = orderRoutesWithWhatIf(
     result.rutas,
     whatIfBudget,
@@ -218,7 +162,6 @@ export function ResultsView({
 
   function handleJumpToFamily() {
     setActiveSection("familia");
-    markStepDone("familia");
   }
 
   if (result.estado === "crisis_derivacion" && result.crisisCard) {
@@ -262,7 +205,7 @@ export function ResultsView({
       id: "plan",
       label: "Mi plan 7 días",
       icon: <CheckCircle2 className="h-4 w-4" aria-hidden="true" />,
-      badge: `${completedSteps.length}/4`,
+      badge: `${passportSummary.completedMilestones}/${passportSummary.totalMilestones}`,
     },
   ];
 
@@ -279,7 +222,7 @@ export function ResultsView({
         savedLocally={savedLocally}
         onShareWhatsapp={handleShareWhatsapp}
         onDownloadHtml={handleDownloadHtml}
-        onPrintPdf={() => { markStepDone("compartir"); window.print(); }}
+        onPrintPdf={() => window.print()}
         onSaveLocalProfile={handleSaveLocalProfile}
         onRestart={onRestart}
       />
@@ -291,7 +234,18 @@ export function ResultsView({
             <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
               {orderedRoutes.map(({ ruta, badge, isHighlighted }, idx) => (
                 <div key={ruta.carreraId} className="flex min-w-0">
-                  <RouteCard ruta={ruta} index={idx} whatIfBadge={badge} isHighlighted={isHighlighted} challengeCompleted={triedChallengeIds.includes(ruta.carreraId)} onViewRoute={handleOpenRoute} onTryChallenge={handleTryRouteChallenge} />
+                  <RouteCard
+                    ruta={ruta}
+                    index={idx}
+                    whatIfBadge={badge}
+                    isHighlighted={isHighlighted}
+                    challengeCompleted={
+                      Boolean(passport.routes[ruta.carreraId]?.milestones.simulador) ||
+                      triedChallengeIds.includes(ruta.carreraId)
+                    }
+                    onViewRoute={handleOpenRoute}
+                    onTryChallenge={handleTryRouteChallenge}
+                  />
                 </div>
               ))}
             </div>
@@ -317,10 +271,7 @@ export function ResultsView({
                     role="tab"
                     aria-selected={active}
                     aria-controls={`results-panel-${item.id}`}
-                    onClick={() => {
-                      setActiveSection(item.id);
-                      if (item.id === "familia") markStepDone("familia");
-                    }}
+                    onClick={() => setActiveSection(item.id)}
                     onKeyDown={(e) => {
                       let nextIdx = -1;
                       if (e.key === "ArrowRight" || e.key === "ArrowDown") nextIdx = (idx + 1) % navItems.length;
@@ -331,7 +282,6 @@ export function ResultsView({
                         e.preventDefault();
                         const nextItem = navItems[nextIdx];
                         setActiveSection(nextItem.id);
-                        if (nextItem.id === "familia") markStepDone("familia");
                         document.getElementById(`results-tab-${nextItem.id}`)?.focus();
                       }
                     }}
@@ -388,18 +338,9 @@ export function ResultsView({
                       originalBudget={result.resumenPerfil.presupuestoMensual}
                       budget={whatIfBudget}
                       priority={whatIfPriority}
-                      triedChallengesCount={triedChallengeIds.length}
-                      familyExplored={completedSteps.includes("familia")}
-                      sharedOrSaved={savedLocally || completedSteps.includes("compartir")}
-                      celebrateMilestone={celebrateMilestone}
                       onBudgetChange={setWhatIfBudget}
                       onPriorityChange={setWhatIfPriority}
-                      onStartFirstChallenge={() => {
-                        const first = orderedRoutes[0]?.ruta ?? result.rutas[0];
-                        if (first) handleTryRouteChallenge(first);
-                      }}
                       onJumpToFamily={handleJumpToFamily}
-                      onSaveOrShare={handleSaveLocalProfile}
                     />
 
                     <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -425,7 +366,10 @@ export function ResultsView({
                             index={idx}
                             whatIfBadge={badge}
                             isHighlighted={isHighlighted}
-                            challengeCompleted={triedChallengeIds.includes(ruta.carreraId)}
+                            challengeCompleted={
+                              Boolean(passport.routes[ruta.carreraId]?.milestones.simulador) ||
+                              triedChallengeIds.includes(ruta.carreraId)
+                            }
                             onViewRoute={handleOpenRoute}
                             onTryChallenge={handleTryRouteChallenge}
                           />
@@ -442,10 +386,17 @@ export function ResultsView({
                     )}
 
                     {result.resumenPerfil.ejesDominantes.length > 0 && (
-                      <RiasecRadarChart
-                        ejesDominantes={result.resumenPerfil.ejesDominantes}
-                        brechaExposicion={result.resumenPerfil.brechaExposicion}
-                      />
+                      <details className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+                        <summary className="cursor-pointer text-sm font-extrabold text-[#0B1B3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1B3A]">
+                          Ver perfil visual de tus intereses
+                        </summary>
+                        <div className="mt-4">
+                          <RiasecRadarChart
+                            ejesDominantes={result.resumenPerfil.ejesDominantes}
+                            brechaExposicion={result.resumenPerfil.brechaExposicion}
+                          />
+                        </div>
+                      </details>
                     )}
 
                     {result.resumenPerfil.senialVocacionPrestada && (
@@ -469,11 +420,16 @@ export function ResultsView({
 
                     {result.alternativasComplementarias &&
                       result.alternativasComplementarias.length > 0 && (
-                        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
-                          <ComplementaryCareersView
-                            items={result.alternativasComplementarias as never}
-                          />
-                        </div>
+                        <details className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+                          <summary className="cursor-pointer text-sm font-extrabold text-[#0B1B3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1B3A]">
+                            Ver carreras afines adicionales
+                          </summary>
+                          <div className="mt-4">
+                            <ComplementaryCareersView
+                              items={result.alternativasComplementarias as never}
+                            />
+                          </div>
+                        </details>
                       )}
                   </div>
                 )}
@@ -501,7 +457,6 @@ export function ResultsView({
                       catalogItems={catalogItems}
                       budgetOptions={familyBudgetOptions}
                       onChangeBudgetOptions={setFamilyBudgetOptions}
-                      onShareAction={() => markStepDone("compartir")}
                     />
 
                     <div className="no-print rounded-2xl border border-[#E2E8F0] bg-white p-5">
@@ -531,7 +486,6 @@ export function ResultsView({
                           <ExportableRoiSheet
                             rutas={result.rutas}
                             budgetOptions={familyBudgetOptions}
-                            onExported={() => markStepDone("compartir")}
                           />
                         </div>
                       )}
@@ -544,13 +498,9 @@ export function ResultsView({
                   <PostGuidanceHub
                     result={result}
                     passport={passport}
-                    weeklySteps={WEEKLY_STEPS}
-                    completedSteps={completedSteps}
-                    triedChallengesCount={triedChallengeIds.length}
                     onUpdatePassport={updatePassport}
                     onPlaySimulator={handleTryRouteChallenge}
-                    onToggleStep={toggleStep}
-                    onPrintForTutor={() => { markStepDone("compartir"); window.print(); }}
+                    onPrintForTutor={() => window.print()}
                     onDownloadSummaryHtml={handleDownloadHtml}
                   />
                 )}
@@ -588,14 +538,12 @@ export function ResultsView({
           if (!open) setSelectedRoute(null);
         }}
         onChallengeTried={(carreraId, outcome) => {
-          markStepDone("detalle");
           setTriedChallengeIds((prev) =>
             prev.includes(carreraId) ? prev : [...prev, carreraId]
           );
           if (outcome) {
             updatePassport(recordSimulationInPassport(passport, outcome));
           }
-          triggerCelebration();
           toast.success("¡Tarde simulada registrada en tu pasaporte de exploración!");
         }}
       />

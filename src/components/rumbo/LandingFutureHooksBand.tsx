@@ -1,13 +1,11 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, CheckCircle2, Globe2, ShieldCheck } from "lucide-react";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { SOCIAL_FORCES_2030 } from "@/lib/career-market-meta";
-import { Button } from "@/components/ui/button";
 
 interface LandingFutureHooksBandProps {
   audience: "estudiante" | "familia";
-  onStartExploration: () => void;
 }
 
 const DIFFERENTIATORS = [
@@ -29,122 +27,34 @@ const DIFFERENTIATORS = [
   {
     title: "Guía breve para conversar en casa",
     detail:
-      "Modo Familia ordena datos verificados y preguntas concretas para conversar con calma en alrededor de 15 minutos.",
+      "Modo Familia ordena datos y preguntas concretas para conversar con calma en alrededor de 15 minutos.",
   },
 ] as const;
 
 export function LandingFutureHooksBand({
   audience,
-  onStartExploration,
 }: LandingFutureHooksBandProps) {
   return (
     <section
-      aria-label="Elige con el Perú de 2030 a la vista"
-      className="w-full bg-white py-10 sm:py-12"
+      aria-label="Por qué Rumbo y contexto Perú 2030"
+      className="w-full bg-white py-8 sm:py-10"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Cabecera con gancho según audiencia */}
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#0B1B3A]/15 bg-[#EEF2F8] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
-            <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Datos oficiales Perú + contexto global 2030</span>
-          </span>
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1B3A] sm:text-3xl lg:text-4xl">
-            {audience === "familia"
-              ? "Datos oficiales del Perú y tendencias globales para orientar mejor a tu hijo o hija"
-              : "Elige con datos oficiales de Perú y tendencias globales a la vista"}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#475569] sm:text-lg">
-            {audience === "familia"
-              ? "Separamos los datos observados en Perú (INEI, MTPE y MINEDU) del contexto global de habilidades al 2030 (WEF) para conversar en casa con criterio."
-              : "Separamos lo observado en el mercado peruano (INEI, MTPE y MINEDU) de las tendencias globales de habilidades al 2030 (WEF) para que explores con claridad."}
-          </p>
-        </div>
-
-        <details className="group mt-8 rounded-[20px] border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-5">
-          <summary className="cursor-pointer text-sm font-extrabold text-[#0B1B3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1B3A]">
-            Ver las 3 tendencias con fuente (Perú 2030)
-          </summary>
-        {/* 3 fuerzas verificadas — segmentadas para lectura en 3 segundos */}
-        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {SOCIAL_FORCES_2030.map((force) => (
-            <article
-              key={force.id}
-              className="flex flex-col justify-between rounded-[20px] border border-[#E2E8F0] bg-[#F8FAFC] p-6 shadow-xs"
-            >
-              <div>
-                <span className="inline-block rounded-full border border-[#0F766E]/25 bg-[#F0FDFA] px-2.5 py-0.5 text-xs font-extrabold text-[#0F766E]">
-                  {force.etiquetaCorta}
-                </span>
-                <p className="mt-3 text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
-                  {force.cifra}
-                </p>
-                <h3 className="mt-1 text-base font-extrabold text-[#0B1B3A]">
-                  {force.titulo}
-                </h3>
-
-                <div className="mt-3 space-y-2.5">
-                  <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#475569]">
-                      Qué está pasando
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#334155]">
-                      {force.resumenCorto}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[#16A34A]/25 bg-[#F0FDF4] p-3">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#15803D]">
-                      Qué significa al elegir
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed font-semibold text-[#166534]">
-                      {force.impactoCarreras}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-          <p className="mt-4 text-xs text-[#475569]">
-            Fuentes: {Array.from(new Set(SOCIAL_FORCES_2030.map((f) => f.fuente))).join(" · ")}.
-          </p>
-        </details>
-
-        {/* Bloque "¿Por qué Rumbo y no otro portal?" */}
-        <div className="mt-6 rounded-[24px] border border-[#E2E8F0] bg-[#EEF2F8]/65 p-6 sm:p-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-xl">
-              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#15803D]">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>¿Por qué quedarte aquí y no en un test genérico?</span>
-              </p>
-              <h3 className="mt-1.5 text-xl font-extrabold text-[#0B1B3A] sm:text-2xl">
-                {audience === "familia"
-                  ? "Claridad financiera, rutas técnicas licenciadas y cero presión comercial"
-                  : "3 caminos reversibles en 4–5 min, sin registro y con datos reales"}
-              </h3>
-            </div>
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={onStartExploration}
-              className="w-full shrink-0 sm:w-auto"
-            >
-              <span>
-                {audience === "familia"
-                  ? "Probar recorrido en familia"
-                  : "Descubrir mis 3 caminos (4–5 min)"}
-              </span>
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Button>
+        <div className="rounded-[24px] border border-[#E2E8F0] bg-[#EEF2F8]/65 p-5 sm:p-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
+            <h2 className="text-base font-extrabold text-[#0B1B3A] sm:text-lg">
+              {audience === "familia"
+                ? "Claridad financiera en soles, rutas licenciadas y cero presión comercial"
+                : "3 caminos reversibles en 4–5 min, sin registro y con datos claros"}
+            </h2>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {DIFFERENTIATORS.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-[#E2E8F0] bg-white p-4"
+                className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5"
               >
                 <div className="flex items-start gap-2">
                   <CheckCircle2
@@ -155,13 +65,49 @@ export function LandingFutureHooksBand({
                     {item.title}
                   </p>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                   {item.detail}
                 </p>
               </div>
             ))}
           </div>
         </div>
+
+        <details className="group mt-4 rounded-[20px] border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+          <summary className="cursor-pointer text-sm font-extrabold text-[#0B1B3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1B3A]">
+            Ver 3 tendencias con fuente (Perú 2030)
+          </summary>
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {SOCIAL_FORCES_2030.map((force) => (
+              <article
+                key={force.id}
+                className="flex flex-col justify-between rounded-[18px] border border-[#E2E8F0] bg-white p-5 shadow-xs"
+              >
+                <div>
+                  <span className="inline-block rounded-full border border-[#0F766E]/25 bg-[#F0FDFA] px-2.5 py-0.5 text-xs font-extrabold text-[#0F766E]">
+                    {force.etiquetaCorta}
+                  </span>
+                  <p className="mt-2.5 text-xl font-extrabold tabular-nums text-[#0B1B3A]">
+                    {force.cifra}
+                  </p>
+                  <h3 className="mt-1 text-sm font-extrabold text-[#0B1B3A]">
+                    {force.titulo}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#334155]">
+                    {force.resumenCorto}
+                  </p>
+                  <p className="mt-2 text-xs font-semibold leading-relaxed text-[#166534]">
+                    {force.impactoCarreras}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-3 text-xs text-[#475569]">
+            Fuentes: {Array.from(new Set(SOCIAL_FORCES_2030.map((f) => f.fuente))).join(" · ")}.
+          </p>
+        </details>
       </div>
     </section>
   );

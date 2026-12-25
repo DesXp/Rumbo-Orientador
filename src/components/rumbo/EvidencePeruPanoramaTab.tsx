@@ -194,10 +194,7 @@ export function EvidencePeruPanoramaTab({
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">
-                  <span className="text-xs text-[#475569]">
-                    {summary.fuenteDemanda}
-                  </span>
+                <div className="mt-4 flex items-center justify-end border-t border-[#E2E8F0] pt-3">
                   <button
                     type="button"
                     onClick={() => onSelectArea(summary.area)}
@@ -214,6 +211,13 @@ export function EvidencePeruPanoramaTab({
             );
           })}
         </div>
+
+        {areaSummaries.length > 0 && (
+          <p className="mt-4 text-xs text-[#475569]">
+            Fuentes de referencia por área:{" "}
+            {Array.from(new Set(areaSummaries.map((s) => s.fuenteDemanda))).join(" · ")}.
+          </p>
+        )}
       </div>
     </div>
   );

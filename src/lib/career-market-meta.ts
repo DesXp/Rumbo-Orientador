@@ -25,15 +25,15 @@ export const SOCIAL_FORCES_2030: readonly SocialForce2030[] = [
   {
     id: "envejecimiento",
     etiquetaCorta: "Contexto demográfico · Perú",
-    cifra: "2040 · 24,1% al 2050",
+    cifra: "2040–2045 · 24,1% al 2050",
     titulo: "Perú envejece más rápido de lo que parece",
     resumenCorto:
-      "El INEI proyecta que en 2040 las personas de 60+ años superarán a menores de 15 y llegarán a 24,1% de la población en 2050.",
+      "El INEI y CEPLAN proyectan que hacia 2040–2045 las personas de 60+ años superarán a menores de 15 y llegarán a 24,1% de la población en 2050.",
     detalle:
       "Es una proyección demográfica oficial del INEI y CEPLAN para la población total del Perú (umbral 60+ años). No prueba por sí sola creación automática de empleo formal.",
     impactoCarreras:
       "Es contexto demográfico de largo plazo en Perú; a nivel global, grandes empleadores sí proyectan crecimiento en salud y cuidado (WEF 2025).",
-    fuente: "INEI (Lib1852) · CEPLAN Perú 2050",
+    fuente: "INEI (Lib1743 / Lib1852) · CEPLAN Perú 2050",
   },
   {
     id: "ia_habilidades",
@@ -56,7 +56,7 @@ export const SOCIAL_FORCES_2030: readonly SocialForce2030[] = [
     resumenCorto:
       "En 2025, empresas privadas formales (20+ trabajadores) proyectaron fuerte demanda técnica en Gestión, Mecánica, Marketing, Contabilidad y Sistemas; el MINEDU registra 51 institutos públicos licenciados (de 246 totales) frente a 343 IEST públicos.",
     detalle:
-      "Los 343 IEST públicos ofrecieron 48 000 vacantes sin pensión mensual en 2025-I (sujeto a admisión y gastos propios), y al 1 de julio de 2026 había 246 institutos licenciados por MINEDU (51 públicos y 195 privados).",
+      "Los 343 IEST públicos ofrecieron 48 000 vacantes sin pensión mensual en 2025 (sujeto a admisión y gastos propios), y al 1 de julio de 2026 había 246 institutos licenciados por MINEDU (51 públicos y 195 privados).",
     impactoCarreras:
       "Verificar el licenciamiento vigente (MINEDU / SUNEDU) y revisar la demanda formal en Mi Carrera protege tu tiempo y presupuesto familiar.",
     fuente: "MTPE Mi Carrera (EDO 2025) · MINEDU (2025–2026)",
@@ -207,7 +207,7 @@ const AREA_MARKET_MAP: Record<string, CareerMarketContext> = {
       {
         eje: "Fuerza social",
         resumen:
-          "Contexto demográfico nacional: el INEI proyecta que en 2040 los adultos de 60+ superarán a menores de 15 y llegarán a 24,1% de la población peruana en 2050.",
+          "Contexto demográfico nacional: el INEI y CEPLAN proyectan que hacia 2040–2045 los adultos de 60+ superarán a menores de 15 y llegarán a 24,1% de la población peruana en 2050.",
         fuente: "INEI (Lib1852) · CEPLAN",
       },
     ],

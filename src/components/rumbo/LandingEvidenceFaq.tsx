@@ -72,7 +72,7 @@ const FAQ_ITEMS = [
     tag: "Costos y sueldos",
     question: "¿Las pensiones y sueldos son iguales en todas partes?",
     answer:
-      "No. Son datos referenciales del catálogo y de portales públicos como Mi Carrera (MTPE), y pueden variar por institución, sede, año y experiencia laboral.",
+      "No. Las pensiones referenciales provienen del catálogo base del proyecto y los rangos de sueldo inicial son estimaciones referenciales para conversar, que conviene contrastar en Mi Carrera (MTPE) y con cada institución según sede, año y experiencia.",
   },
 ] as const;
 
@@ -109,14 +109,6 @@ export function LandingEvidenceFaq({
   );
   const modalityComparison = useMemo(
     () => buildModalityComparison(catalogItems),
-    [catalogItems]
-  );
-
-  const totalPublic = useMemo(
-    () =>
-      catalogItems.filter(
-        (item) => item.career.pension_mensual_min_soles_ref === 0
-      ).length,
     [catalogItems]
   );
 
@@ -226,10 +218,10 @@ export function LandingEvidenceFaq({
     <section
       id="evidencia"
       aria-labelledby="evidencia-title"
-      className="scroll-mt-24 bg-white py-16 sm:py-20"
+      className="scroll-mt-24 bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Cabecera de sección + indicadores en vivo */}
+        {/* Cabecera de sección */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0B1B3A]/15 bg-[#EEF2F8] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
@@ -258,45 +250,6 @@ export function LandingEvidenceFaq({
             <span>Metodología y fuentes</span>
           </button>
         </div>
-
-        {/* Banda rápida de pulso del catálogo */}
-        {catalogItems.length > 0 && (
-          <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-              <p className="text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
-                {catalogItems.length}
-              </p>
-              <p className="mt-0.5 text-xs font-bold text-[#475569]">
-                Carreras oficiales comparables en Perú
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4]/60 p-4">
-              <p className="text-2xl font-extrabold tabular-nums text-[#15803D]">
-                {totalPublic} con S/ 0
-              </p>
-              <p className="mt-0.5 text-xs font-bold text-[#475569]">
-                Opciones con modalidad pública gratuita
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-              <p className="text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
-                {modalityComparison.tecnica.count} téc. ·{" "}
-                {modalityComparison.universitaria.count} univ.
-              </p>
-              <p className="mt-0.5 text-xs font-bold text-[#475569]">
-                Paridad técnica (3 años) y universitaria
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[#F25C1F]/25 bg-[#FFF4EE]/70 p-4">
-              <p className="text-2xl font-extrabold tabular-nums text-[#B83B0B]">
-                {areaSummaries.length} áreas · 16 filtros
-              </p>
-              <p className="mt-0.5 text-xs font-bold text-[#475569]">
-                Cruza 8 intereses con 8 habilidades
-              </p>
-            </div>
-          </div>
-        )}
 
         {/* Barra interactiva cuando el estudiante ya compartió datos en el chat o pasos */}
         {hasSyncableMemory && memoryChips.length > 0 && (

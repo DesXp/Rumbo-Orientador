@@ -305,24 +305,13 @@ export function LandingHero({
       </section>
 
       {/* GANCHOS Y DIFERENCIALES: justo tras las cifras de la primera pantalla */}
-      <LandingFutureHooksBand
-        audience={audience}
-        onStartExploration={onStartExploration}
-      />
-
-      {audience === "familia" && (
-        <LandingFamilySection
-          publicCareersCount={publicCareersCount}
-          totalCareers={totalCareers}
-          onStartExploration={onStartExploration}
-        />
-      )}
+      <LandingFutureHooksBand audience={audience} />
 
       {/* CÓMO FUNCIONA EN 3 PASOS (COMPACTO, SIN RELLENO) */}
       <section
         id="como-funciona"
         aria-label="Cómo funciona Rumbo en 3 pasos"
-        className="w-full scroll-mt-24 bg-gradient-to-b from-[#F1F5F9] via-white to-[#F1F5F9] py-16 sm:py-20"
+        className="w-full scroll-mt-24 bg-gradient-to-b from-[#F1F5F9] via-white to-[#F1F5F9] py-12 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center">
@@ -377,13 +366,11 @@ export function LandingHero({
         </div>
       </section>
 
-      {audience !== "familia" && (
-        <LandingFamilySection
-          publicCareersCount={publicCareersCount}
-          totalCareers={totalCareers}
-          onStartExploration={onStartExploration}
-        />
-      )}
+      <LandingFamilySection
+        publicCareersCount={publicCareersCount}
+        totalCareers={totalCareers}
+        onStartExploration={onStartExploration}
+      />
 
       {/* EXPLORACIÓN RÁPIDA: CARRUSEL DE CARRERAS REALES */}
       <LandingCareerCarousel
@@ -402,7 +389,7 @@ export function LandingHero({
       {/* BANNER CTA DE CIERRE */}
       <section
         aria-label="Comenzar exploración vocacional"
-        className="w-full bg-gradient-to-b from-white via-[#F8FAFC] to-[#EEF2F8]/30 py-20 text-center"
+        className="w-full bg-gradient-to-b from-white via-[#F8FAFC] to-[#EEF2F8]/30 py-14 text-center"
       >
         <div className="mx-auto flex max-w-3xl flex-col items-center px-5 sm:px-8">
           <span className="mb-4 rounded-full border border-[#16A34A]/25 bg-[#F0FDF4] px-3.5 py-1 text-sm font-bold uppercase tracking-wider text-[#15803D]">

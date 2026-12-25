@@ -9,7 +9,11 @@ import {
   COMPARE_SERIES_STYLES,
   RMV_PERU_SOLES,
 } from "@/lib/compare-metrics";
-import { getCareerCostInfo, getCareerSalaryRange } from "@/lib/career-ui-meta";
+import {
+  getCareerCostInfo,
+  getCareerSalaryRange,
+  SALARY_REF_METADATA,
+} from "@/lib/career-ui-meta";
 import { Card, CardContent } from "@/components/ui/card";
 
 const HORIZON_YEARS = 8;
@@ -256,13 +260,13 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
         {/* PANEL 2 (7 cols): Sueldo vs Pensión + Línea de tiempo con números SIEMPRE visibles */}
         <Card className="border-[#E2E8F0] bg-white lg:col-span-7">
           <CardContent className="space-y-5 p-5">
-            {/* Subbloque A: Sueldo inicial (rango real) vs Pensión ref. */}
+            {/* Subbloque A: Ingreso inicial estimado vs Pensión ref. */}
             <div>
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0B1B3A]">
                     <Wallet className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
-                    <span>Dinero real al mes: Sueldo inicial* vs. Pensión</span>
+                    <span>Referencia mensual: Ingreso inicial estimado* vs. Pensión</span>
                   </h3>
                   <p className="mt-0.5 text-xs text-[#475569]">
                     Números visibles directo sin pasar el mouse · Línea gris = RMV Perú (S/{" "}
@@ -383,6 +387,9 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                 </span>
                 <span>S/ {maxMoneyScale.toLocaleString("es-PE")}/mes</span>
               </div>
+              <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                *{SALARY_REF_METADATA.notaCorta}
+              </p>
             </div>
 
             {/* Subbloque B: Línea de tiempo de 8 años con años escritos dentro */}

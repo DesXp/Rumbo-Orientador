@@ -46,11 +46,18 @@ interface RumboAgentRailProps {
 const MAX_TURNS = 15;
 const CHAT_STORAGE_KEY = "rumbo_chat_local_v1";
 
+function createChatSessionId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  }
+  return `s${Math.random().toString(36).slice(2, 10)}${Date.now().toString(36).slice(-6)}`;
+}
+
 function sanitizeSavedMessages(value: unknown): ChatMessage[] {
   if (!Array.isArray(value)) return [];
   const validMotors = ["gemini", "openrouter", "determinista_csv", "circuit_breaker"];
   return value
-    .slice(-20)
+    .slice(-30)
     .filter((i): i is ChatMessage => Boolean(i && typeof i === "object" && typeof (i as ChatMessage).id === "string" && ((i as ChatMessage).role === "user" || (i as ChatMessage).role === "agent") && typeof (i as ChatMessage).text === "string"))
     .map((i) => ({
       id: i.id.slice(0, 80),
@@ -98,8 +105,12 @@ export function RumboAgentRail({
   const guidanceSnapshot = useGuidanceContext();
   const { memory: studentMemory, patchMemory, ingestChatText, recordExploredCareer, removeChip, clearMemory } = useStudentMemory();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const sessionIdRef = useRef<string>("");
 
   useEffect(() => {
+    if (!sessionIdRef.current) {
+      sessionIdRef.current = createChatSessionId();
+    }
     const saved = readLocalWithTtl<unknown>(CHAT_STORAGE_KEY);
     if (saved) {
       const restored = sanitizeSavedMessages(saved);
@@ -110,6 +121,7 @@ export function RumboAgentRail({
     setChatReady(true);
 
     const clearChat = () => {
+      sessionIdRef.current = createChatSessionId();
       setMessages([]);
       setTurnCount(0);
       setShowSuggestions(true);
@@ -185,7 +197,7 @@ export function RumboAgentRail({
       role: "user",
       text: clean,
     };
-    setMessages((prev) => [...prev.slice(-10), userMsg]);
+    setMessages((prev) => [...prev.slice(-29), userMsg]);
 
     const recentHistory = messages
       .slice(-3)
@@ -217,11 +229,15 @@ export function RumboAgentRail({
           ...updatedMemory.carrerasExploradas.map((c) => c.id),
         ])
       ).slice(0, 6);
+      if (!sessionIdRef.current) {
+        sessionIdRef.current = createChatSessionId();
+      }
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: clean,
+          sessionId: sessionIdRef.current,
           viewMode,
           audience,
           guidanceContext: guidanceSnapshot?.summary ?? "",
@@ -250,6 +266,7 @@ export function RumboAgentRail({
           typeof data.error === "string"
             ? data.error
             : "No pude procesar tu consulta. Intenta nuevamente.";
+        setTurnCount((c) => Math.max(0, c - 1));
         setChatError(apiErr);
         toast.error(apiErr);
         return;
@@ -268,7 +285,7 @@ export function RumboAgentRail({
       const agentId = `a-${Date.now() + 1}`;
       setLatestLiveAgentId(agentId);
       setMessages((prev) => [
-        ...prev,
+        ...prev.slice(-29),
         {
           id: agentId,
           role: "agent",
@@ -280,12 +297,13 @@ export function RumboAgentRail({
     } catch {
       const connErr =
         "Hubo un problema momentáneo de conexión. Verifica tu red e inténtalo otra vez.";
+      setTurnCount((c) => Math.max(0, c - 1));
       setChatError(connErr);
       toast.error(connErr);
       const errId = `err-${Date.now()}`;
       setLatestLiveAgentId(errId);
       setMessages((prev) => [
-        ...prev,
+        ...prev.slice(-29),
         {
           id: errId,
           role: "agent",
@@ -374,35 +392,6 @@ export function RumboAgentRail({
             {/* Historial confirmado en vivo (solo muestra lo que el estudiante compartió) */}
             <ChatMemoryStrip memory={studentMemory} onRemoveChip={removeChip} />
 
-            {/* Pill de voz centrada solo antes de conversar o mientras dicta (libera altura al leer) */}
-            {(messages.length === 0 || listening) && (
-              <div className="flex justify-center px-4 pt-2.5 pb-1 lg:px-5 lg:pt-3">
-                <button
-                  type="button"
-                  onClick={toggleVoiceInput}
-                  aria-pressed={listening}
-                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all ${
-                    listening
-                      ? "border-[#0F766E] bg-[#CCFBF1] text-[#0F5E59] shadow-sm"
-                      : "border-[#99E2D8] bg-white text-[#115E59] shadow-xs hover:border-[#0F766E] hover:bg-[#E6F5F2]"
-                  }`}
-                >
-                  <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-full ${
-                      listening ? "bg-[#0F766E] text-white" : "bg-[#E6F5F2] text-[#0F766E]"
-                    }`}
-                  >
-                    {listening ? (
-                      <MicOff className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <Mic className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                  </span>
-                  <span>{listening ? "Escuchando tu consulta..." : "Hablar con Rumbo"}</span>
-                </button>
-              </div>
-            )}
-
             {/* Área de conversación limpia y diferenciada */}
             <ChatMessageList
               scrollRef={scrollRef}
@@ -411,48 +400,49 @@ export function RumboAgentRail({
               loading={loading}
               latestLiveAgentId={latestLiveAgentId}
               catalogCareers={catalogCareers}
-              showCatalogLink={viewMode !== "catalog"}
               onOpenCatalogCareer={onOpenCatalogCareer}
-              onOpenCatalog={() => onNavigate("catalog")}
+              starterSlot={
+                showSuggestions ? (
+                  <ChatStarterPrompts
+                    questions={suggestedQuestions}
+                    onDismiss={() => setShowSuggestions(false)}
+                    onSelect={(question) => {
+                      void sendQuestion(question);
+                      if (
+                        viewMode === "results" &&
+                        (question.toLowerCase().includes("papás") ||
+                          question.toLowerCase().includes("familia"))
+                      ) {
+                        onJumpToFamily();
+                      }
+                    }}
+                  />
+                ) : undefined
+              }
             />
 
-            {/* Bloque inferior con identidad Teal diferenciada del lienzo principal */}
-            <div className="space-y-2.5 border-t border-[#CBEAE4] bg-[#E8F6F3] px-4 pt-2.5 pb-3 lg:space-y-3 lg:px-5 lg:pt-3 lg:pb-4">
-              {showSuggestions && (
-                <ChatStarterPrompts
-                  questions={suggestedQuestions}
-                  onDismiss={() => setShowSuggestions(false)}
-                  onSelect={(question) => {
-                    void sendQuestion(question);
-                    if (
-                      viewMode === "results" &&
-                      (question.toLowerCase().includes("papás") ||
-                        question.toLowerCase().includes("familia"))
-                    ) {
-                      onJumpToFamily();
-                    }
-                  }}
-                />
-              )}
-
+            {/* Bloque inferior compacto con identidad Teal */}
+            <div className="space-y-2 border-t border-[#CBEAE4] bg-[#E8F6F3] px-4 pt-2.5 pb-3 lg:px-5">
               {onGenerateRoutes && (
-                <ChatQuickRouteCard
-                  userMessages={messages
-                    .filter((m) => m.role === "user")
-                    .map((m) => m.text)}
-                  memory={studentMemory}
-                  disabled={loading}
-                  onUpdateContext={(patch) => patchMemory(patch)}
-                  onGenerateRoutes={(payload) => {
-                    onGenerateRoutes(payload);
-                    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-                      onOpenChange(false);
-                    }
-                  }}
-                />
+                <div className="max-h-[38dvh] overflow-y-auto">
+                  <ChatQuickRouteCard
+                    userMessages={messages
+                      .filter((m) => m.role === "user")
+                      .map((m) => m.text)}
+                    memory={studentMemory}
+                    disabled={loading}
+                    onUpdateContext={(patch) => patchMemory(patch)}
+                    onGenerateRoutes={(payload) => {
+                      onGenerateRoutes(payload);
+                      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                        onOpenChange(false);
+                      }
+                    }}
+                  />
+                </div>
               )}
 
-              {!hidePrimaryCta && (
+              {!hidePrimaryCta && (!showSuggestions || messages.length > 0) && (
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <button
                     type="button"
@@ -490,6 +480,25 @@ export function RumboAgentRail({
                     className="cursor-pointer rounded p-0.5 text-[#B83B0B] hover:bg-[#F25C1F]/10"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+
+              {listening && (
+                <div
+                  role="status"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[#0F766E]/40 bg-[#CCFBF1] px-3 py-1.5 text-xs font-bold text-[#0F5E59]"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <MicOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Escuchando tu consulta...</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={toggleVoiceInput}
+                    className="cursor-pointer rounded-md px-2 py-0.5 text-xs font-extrabold text-[#0F5E59] underline underline-offset-2 hover:bg-white/60"
+                  >
+                    Detener
                   </button>
                 </div>
               )}

@@ -7,6 +7,7 @@ import {
   getCareerCostInfo,
   getCareerSalaryRange,
   getPlanTheme,
+  SALARY_REF_METADATA,
 } from "@/lib/career-ui-meta";
 import { RMV_PERU_SOLES } from "@/lib/compare-metrics";
 import { Card, CardContent } from "@/components/ui/card";
@@ -123,7 +124,7 @@ export function CostVsSalaryChart({ rutas }: { rutas: RutaRecomendada[] }) {
           <div>
             <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0B1B3A]">
               <Wallet className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
-              <span>Pensión referencial vs. Sueldo inicial* (S/ por mes)</span>
+              <span>Pensión referencial vs. Ingreso inicial estimado* (S/ por mes)</span>
             </h3>
             <p className="mt-0.5 text-xs text-[#475569]">
               Montos visibles directo sin pasar el mouse · Línea punteada = RMV Perú (S/{" "}
@@ -224,6 +225,9 @@ export function CostVsSalaryChart({ rutas }: { rutas: RutaRecomendada[] }) {
           <span>S/ {Math.round(maxScale / 2).toLocaleString("es-PE")}</span>
           <span>S/ {maxScale.toLocaleString("es-PE")}/mes</span>
         </div>
+        <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+          *{SALARY_REF_METADATA.notaCorta}
+        </p>
       </CardContent>
     </Card>
   );

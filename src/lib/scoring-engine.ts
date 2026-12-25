@@ -754,8 +754,8 @@ function buildAlivioPreocupacion(
       validacion:
         "Muchas familias temen que el arte sea solo un pasatiempo porque desconocen cómo el diseño, lo digital y la comunicación se integran hoy a casi todas las empresas.",
       datosVerificados:
-        "Según el cruce oficial SIRIES–PLAME de PRONABEC–MINEDU (2024), egresados formales de Arte y Humanidades promedian S/ 2,052/mes, muy cerca de Administración/Derecho (S/ 2,134) y Salud (S/ 2,109). La estrategia más rentable es la 'aleación vocacional': unir creatividad con diseño web, marketing digital o comunicación.",
-      fuente: "PRONABEC–MINEDU (Reporte N.º 004, 2024) · MTPE Mi Carrera",
+        "En el mercado formal peruano, combinar creatividad con herramientas digitales (diseño web, UX, marketing digital o comunicación) amplía salidas en empresas y agencias; puedes contrastar ingresos formales reales por carrera en Mi Carrera (MTPE). Esta estrategia de 'aleación vocacional' reduce el riesgo frente a rutas puramente artísticas.",
+      fuente: "MTPE Mi Carrera · Catálogo oficial Manantial",
       accionConcreta:
         "Presenta en casa el contraste entre una ruta creativa digital de 3 años (ej. Marketing Digital o Diseño Web) y una universitaria con portafolio demostrable.",
     };
@@ -768,8 +768,8 @@ function buildAlivioPreocupacion(
       validacion:
         "Preocuparte por el costo de mudarte es una señal de madurez financiera: muchas veces la pensión es S/ 0 pero vivir fuera rompe el presupuesto familiar.",
       datosVerificados:
-        "En Perú, el 45.6% de becarios de Beca 18 tuvo que migrar de departamento (PRONABEC 2026) y la manutención mínima de referencia con alojamiento bordea S/ 1,260/mes (111.5% de la RMV). Como Beca 18 cubre solo ~2.4% de la matrícula nacional, conviene tener siempre un Plan A local viable.",
-      fuente: "PRONABEC (2026) · BID (2025) · OCDE (2026)",
+        "Entre 2012 y 2025, el 45.6% acumulado de becarios de Beca 18 migró de departamento (PRONABEC), y vivir fuera implica una manutención referencial estimada cercana a S/ 1,260/mes (varía según ciudad y año). Como las becas estatales integrales tienen cupos limitados frente a la demanda nacional (OCDE, 2026), conviene tener siempre un Plan A local viable.",
+      fuente: "PRONABEC (Panorama 2012–2025) · OCDE (2026)",
       accionConcreta:
         "Verifica primero qué carreras de tus 3 rutas existen en universidades públicas o institutos licenciados MINEDU en tu ciudad (TUNI.PE) antes de comprometer gastos de mudanza.",
     };
@@ -781,7 +781,7 @@ function buildAlivioPreocupacion(
       categoria: "costos_pension",
       titulo: "Estudiar sin endeudarse: oferta pública S/ 0 y ruta escalonada",
       validacion:
-        "En Perú las familias financian el 61% de la educación superior (vs. 30% en la OCDE), así que cuidar el bolsillo desde el inicio es clave para no abandonar.",
+        "En Perú el 61% del gasto en educación superior proviene de fuentes privadas, principalmente hogares (OCDE, 2026), así que cuidar el presupuesto familiar desde el inicio es clave para no abandonar.",
       datosVerificados:
         `33 de las 40 opciones del catálogo oficial incluyen oferta pública con pensión referencial S/ 0 (y ${publicasCount} de tus 3 rutas la tienen). Además, un programa técnico licenciado de 3 años permite generar ingresos antes y evaluar luego convalidación (Ley 30512).`,
       fuente: "OCDE (2026) · Catálogo oficial Manantial · Ley N.º 30512",
@@ -885,7 +885,7 @@ function buildModoFamilia(
     `Proponemos comparar 3 rutas reversibles —incluyendo al menos una alternativa técnica corta de 3 años— antes de comprometer matrícula.`;
 
   const alertaCostosOcultos = isRegional
-    ? `Atención a costos ocultos desde ${student.ciudad}: además de la pensión (S/ 0 en públicas), migrar a otra ciudad implica manutención de referencia cercana a S/ 1,260/mes (PRONABEC) y preparación de admisión. Verifiquen primero oferta licenciada local en TUNI.PE y MINEDU.`
+    ? `Atención a costos ocultos desde ${student.ciudad}: además de la pensión (S/ 0 en públicas), migrar a otra ciudad implica manutención referencial estimada cercana a S/ 1,260/mes (varía según ciudad y año; revisa montos vigentes de PRONABEC) y preparación de admisión. Verifiquen primero oferta licenciada local en TUNI.PE y MINEDU.`
     : `Atención a costos ocultos: incluso con pensión S/ 0 en oferta pública, consideren preparación de admisión, movilidad, materiales/instrumental y tiempo real hasta titulación. Para institutos técnicos, verifiquen siempre que esté licenciado por MINEDU (al 1 de julio de 2026 el MINEDU registraba 51 institutos públicos licenciados de 246 totales, frente a 343 IEST públicos reportados en 2025).`;
 
   const dinamica15Min = [
@@ -926,7 +926,7 @@ function buildModoFamilia(
       fraseComun: "“Del arte o lo creativo no se vive.”",
       miedoProtector: "Preocupación por la informalidad en profesiones artísticas tradicionales.",
       respuestaConDatos:
-        "El cruce oficial PRONABEC–MINEDU muestra que egresados formales de Arte y Humanidades promedian S/ 2,052/mes. Hibridar creatividad con marketing digital, diseño web o comunicación reduce mucho el riesgo.",
+        "Hibridar creatividad con diseño web, marketing digital o comunicación amplía las salidas formales; contrasten ingresos y demanda oficial por carrera en Mi Carrera (MTPE).",
     },
   ];
 

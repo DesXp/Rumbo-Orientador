@@ -109,7 +109,7 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     await expect(page.getByRole("button", { name: "Dictar por voz" })).toBeVisible();
     await expect(page.getByLabel("Pregúntale a Rumbo")).toBeEnabled();
 
-    await page.getByRole("button", { name: "Hablar con Rumbo" }).click();
+    await page.getByRole("button", { name: "Dictar por voz" }).click();
     await expect(page.getByText("Escuchando tu consulta...")).toBeVisible();
     await page.evaluate(() => {
       const target = window as unknown as {
@@ -126,7 +126,7 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     await expect(page.getByLabel("Pregúntale a Rumbo")).toHaveValue(
       "Quiero explorar carreras de tecnología"
     );
-    await page.getByRole("button", { name: "Hablar con Rumbo" }).click();
+    await page.getByRole("button", { name: "Dictar por voz" }).click();
     await page.evaluate(() => {
       const target = window as unknown as {
         __rumboFakeRecognition?: { onerror?: (event: { error: string }) => void };
@@ -328,9 +328,24 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
       await assertNoHorizontalOverflow(page, `Resultados Plan 7 días ${vp.name}`);
     }
 
-    // Verificar que pulsar "Modo Familia" en el navbar desde Resultados abre la pestaña Modo Familia
+    // Regresión: en "Mi plan 7 días", "Portales oficiales para validar hoy" no se duplica entre acordeones
     await page.setViewportSize({ width: 1280, height: 800 });
+    await page.getByRole("button", { name: /Misión: entrevista de 15 min/i }).click();
+    await page.getByRole("button", { name: /Recursos en tu ciudad/i }).click();
+    await expect(page.getByText(/Portales oficiales para validar hoy/i)).toHaveCount(1);
+
+    // Regresión: "Probar una tarde (3 min)" abre el acordeón IA y muestra el simulador de inmediato
     await page.getByRole("tab", { name: /Tus 3 caminos/i }).click();
+    await page.getByRole("button", { name: /Probar una tarde \(3 min\)/i }).first().click();
+    const simDialog = page.getByRole("dialog");
+    await expect(simDialog).toBeVisible();
+    await expect(
+      simDialog.getByRole("button", { name: /Jugar: prueba una tarde \(3 min\)/i })
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(simDialog).toBeHidden();
+
+    // Verificar que pulsar "Modo Familia" en el navbar desde Resultados abre la pestaña Modo Familia
     await page.locator("header").getByRole("button", { name: /^Modo Familia$/i }).click();
     await expect(page.getByRole("tab", { name: /Modo Familia/i })).toHaveAttribute(
       "aria-selected",

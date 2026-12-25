@@ -7,7 +7,6 @@ import {
   Briefcase,
   CheckCircle2,
   ChevronDown,
-  ClipboardCheck,
   Clock,
   HelpCircle,
   Play,
@@ -133,7 +132,7 @@ export function RouteCard({
           </h3>
         </div>
 
-        {/* Datos oficiales exigidos visibles de inmediato: Duración, Costo, Sueldo, Requisitos y Salidas */}
+        {/* Datos clave visibles de inmediato: Duración, Costo, Sueldo y Salidas */}
         <dl className="space-y-2 rounded-xl bg-[#F8FAFC] p-3.5 text-xs">
           <div className="flex items-center justify-between gap-2">
             <dt className="flex items-center gap-1.5 font-medium text-[#475569]">
@@ -171,21 +170,11 @@ export function RouteCard({
 
           <div className="border-t border-[#E2E8F0] pt-2">
             <dt className="flex items-center gap-1.5 font-semibold text-[#0B1B3A]">
-              <ClipboardCheck className="h-3.5 w-3.5 shrink-0 text-[#0B1B3A]" aria-hidden="true" />
-              <span>Requisitos</span>
-            </dt>
-            <dd className="mt-0.5 leading-snug text-[#475569]">
-              {c.requisitos}
-            </dd>
-          </div>
-
-          <div className="border-t border-[#E2E8F0] pt-2">
-            <dt className="flex items-center gap-1.5 font-semibold text-[#0B1B3A]">
               <Briefcase className="h-3.5 w-3.5 shrink-0 text-[#15803D]" aria-hidden="true" />
               <span>Salidas laborales</span>
             </dt>
             <dd className="mt-0.5 leading-snug text-[#475569]">
-              {c.salidas_laborales.slice(0, 3).join(" · ")}
+              {c.salidas_laborales.slice(0, 2).join(" · ")}
             </dd>
           </div>
         </dl>

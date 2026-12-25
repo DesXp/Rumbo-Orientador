@@ -282,8 +282,8 @@ describe("student-memory (cero suposiciones + memoria compartida Zero-PII)", () 
       steps,
     });
     expect(reply2030).toContain("2030");
-    expect(reply2030).toContain("51 institutos públicos licenciados");
-    expect(reply2030).toContain("no predicción local de Perú");
+    expect(reply2030).toMatch(/licenciamiento en MINEDU o SUNEDU/i);
+    expect(reply2030).toContain("no predicción local");
     expect(Array.from(sources).join(" ")).toContain("WEF");
 
     const replyFamilyGreeting = buildDeterministicChatReply({

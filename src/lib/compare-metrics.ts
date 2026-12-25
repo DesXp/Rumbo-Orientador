@@ -51,7 +51,7 @@ export const COMPARE_SERIES_STYLES: readonly CompareSeriesStyle[] = [
 ] as const;
 
 export interface CareerScorecard {
-  /** Escala 1–5 derivada estrictamente de datos reales del CSV y capa de mercado */
+  /** Escala 1–5 derivada de datos oficiales del catálogo y capa referencial de mercado/ingresos */
   salidaRapida: number;
   costoAccesible: number;
   ingresoInicial: number;
@@ -213,7 +213,7 @@ export function buildRealityRadarData(
   }> = [
     { eje: "Salida rápida", ayuda: "Menos años para empezar a trabajar", pick: (s) => s.salidaRapida },
     { eje: "Costo accesible", ayuda: "Pública S/ 0 y pensión más manejable", pick: (s) => s.costoAccesible },
-    { eje: "Ingreso inicial", ayuda: "Rango salarial inicial referencial", pick: (s) => s.ingresoInicial },
+    { eje: "Ingreso inicial", ayuda: "Estimación orientativa inicial (contrastar en MTPE)", pick: (s) => s.ingresoInicial },
     { eje: "Demanda 2030", ayuda: "Fuerza de demanda con fuentes Perú/WEF", pick: (s) => s.demanda2030 },
     { eje: "Independencia", ayuda: "Opción de trabajar por cuenta propia", pick: (s) => s.independencia },
     { eje: "Exterior / remoto", ayuda: "Salida internacional o trabajo remoto", pick: (s) => s.exterior },

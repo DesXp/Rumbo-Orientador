@@ -13,6 +13,7 @@ import {
   getCareerCostInfo,
   getCareerSalaryRange,
   getPlanTheme,
+  SALARY_REF_METADATA,
 } from "@/lib/career-ui-meta";
 import { Button } from "@/components/ui/button";
 
@@ -193,9 +194,9 @@ export function ExportableRoiSheet({
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2 border-t border-[#E2E8F0] pt-2">
-                    <span className="text-[#475569]">Sueldo inicial ref.:</span>
-                    <span className="font-extrabold tabular-nums text-[#0B1B3A]">
-                      S/ {salary.min.toLocaleString("es-PE")}+/mes
+                    <span className="text-[#475569]">Ingreso inicial est.*:</span>
+                    <span className="text-right font-extrabold tabular-nums text-[#0B1B3A]">
+                      {salary.label}
                     </span>
                   </div>
                 </div>
@@ -268,6 +269,10 @@ export function ExportableRoiSheet({
           })}
         </div>
       </div>
+
+      <p className="border-t border-[#E2E8F0] pt-3 text-xs leading-relaxed text-[#475569]">
+        <strong>Cómo se estima el total:</strong> pensión (10 meses/año) más gastos locales (10 meses/año) o mudanza (12 meses/año). Si desactivas la opción pública en una carrera que la ofrece, se usa el 50% del tope privado del catálogo como escala intermedia referencial. *{SALARY_REF_METADATA.notaCorta}
+      </p>
     </div>
   );
 }

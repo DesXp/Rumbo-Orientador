@@ -374,4 +374,59 @@ describe("API /api/chat — Seguridad, CORS, rate-limit, validación y resilienc
     expect(data.motor).toBe("gemini");
     expect(data.reply).toContain("6 años");
   });
+
+  it("POST permite cupos independientes de 15 turnos para sesiones distintas en la misma IP (aula escolar)", async () => {
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.OPENROUTER_API_KEY;
+    const { resetChatTurnTrackersForTests } = await import("@/lib/chat-turn-tracker");
+    resetChatTurnTrackersForTests();
+
+    const sharedSchoolIp = "203.0.113.50";
+    // Usar 15 turnos con sesión A -> todos pasan dentro de cupo
+    for (let turn = 1; turn <= 15; turn += 1) {
+      const req = makeChatRequest({
+        ip: sharedSchoolIp,
+        body: {
+          message: `¿Cuánto dura Ingeniería de Sistemas? (${turn})`,
+          sessionId: "aula_sesion_A01",
+          careerIds: ["C01"],
+          turnCount: turn,
+        },
+      });
+      const res = await POST(req);
+      expect(res.status).toBe(200);
+      const data = await res.json();
+      expect(data.reply).not.toMatch(/límite de 15 consultas/i);
+    }
+
+    // Turno 16 en sesión A -> bloqueado por límite de sesión
+    const blockedReq = makeChatRequest({
+      ip: sharedSchoolIp,
+      body: {
+        message: "Una pregunta adicional en sesión A",
+        sessionId: "aula_sesion_A01",
+        careerIds: ["C01"],
+        turnCount: 16,
+      },
+    });
+    const blockedRes = await POST(blockedReq);
+    expect(blockedRes.status).toBe(200);
+    const blockedData = await blockedRes.json();
+    expect(blockedData.reply).toMatch(/límite de 15 consultas/i);
+
+    // Sesión B desde la misma IP escolar -> tiene su propio cupo disponible
+    const freshReq = makeChatRequest({
+      ip: sharedSchoolIp,
+      body: {
+        message: "¿Cuánto dura Diseño Gráfico?",
+        sessionId: "aula_sesion_B02",
+        careerIds: ["C26"],
+        turnCount: 1,
+      },
+    });
+    const freshRes = await POST(freshReq);
+    expect(freshRes.status).toBe(200);
+    const freshData = await freshRes.json();
+    expect(freshData.reply).not.toMatch(/límite de 15 consultas/i);
+  });
 });

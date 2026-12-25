@@ -57,6 +57,8 @@ export interface CareerFamilyBudgetBreakdown {
   hasPublic: boolean;
   monthlyTuition: number;
   tuitionLabel: string;
+  isMidpointAssumption: boolean;
+  tuitionFormulaNote: string;
   monthlyLiving: number;
   livingLabel: string;
   livingMonthsPerYear: number;
@@ -91,6 +93,8 @@ export function calculateCareerFamilyBudget(
 
   let monthlyTuition: number;
   let tuitionLabel: string;
+  let isMidpointAssumption = false;
+  let tuitionFormulaNote = "";
   if (options.hasBeca18) {
     monthlyTuition = 0;
     tuitionLabel = "Beca 18 (pensión cubierta ref.)";
@@ -99,7 +103,9 @@ export function calculateCareerFamilyBudget(
     tuitionLabel = "Pública (S/ 0 pensión)";
   } else if (hasPublic) {
     monthlyTuition = Math.round(career.pension_mensual_max_soles_ref * 0.5);
-    tuitionLabel = "Privada escala intermedia ref.";
+    tuitionLabel = "Privada est. (50% del tope)";
+    isMidpointAssumption = true;
+    tuitionFormulaNote = `Supuesto intermedio: 50% del tope privado del catálogo (hasta S/ ${career.pension_mensual_max_soles_ref.toLocaleString("es-PE")}/mes). Verifica la escala real en cada institución.`;
   } else {
     monthlyTuition = career.pension_mensual_min_soles_ref;
     tuitionLabel = "Privada mínima ref.";
@@ -132,6 +138,8 @@ export function calculateCareerFamilyBudget(
     hasPublic,
     monthlyTuition,
     tuitionLabel,
+    isMidpointAssumption,
+    tuitionFormulaNote,
     monthlyLiving,
     livingLabel,
     livingMonthsPerYear,

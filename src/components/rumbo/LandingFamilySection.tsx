@@ -89,7 +89,7 @@ const FAMILY_SCENARIOS: Record<
       },
       {
         label: "Alimentación, alojamiento y movilidad",
-        sub: "Referencia Beca 18 / migración regional (12m/año)",
+        sub: "Estimación referencial de mudanza (12m/año; varía por ciudad)",
         amount: "S/ 1,260 / mes",
       },
       {
@@ -231,7 +231,7 @@ export function LandingFamilySection({
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
                 <div>
                   <span className="mb-1 inline-block rounded-full bg-[#EEF2F8] px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-[#0B1B3A]">
-                    Simulador rápido interactivo
+                    Ejemplos ilustrativos en soles
                   </span>
                   <h3 className="text-lg font-extrabold text-[#0B1B3A]">
                     {current.title}
@@ -385,8 +385,11 @@ export function LandingFamilySection({
                   </span>
                 </div>
 
-                <p className="mb-5 text-xs leading-relaxed text-[#475569]">
+                <p className="mb-2 text-xs leading-relaxed text-[#475569]">
                   {current.note}
+                </p>
+                <p className="mb-5 text-xs leading-relaxed text-[#475569]">
+                  Escenarios ilustrativos de referencia; los rangos exactos por carrera están en el catálogo y en tus resultados.
                 </p>
               </div>
 

@@ -3,16 +3,11 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  Award,
-  CheckCircle2,
   Clock,
-  Compass,
   SlidersHorizontal,
-  Users,
   Wallet,
 } from "lucide-react";
 import type { RutaRecomendada } from "@/lib/schemas";
-import { MilestoneCelebration } from "@/components/rumbo/MilestoneCelebration";
 
 export type WhatIfBudget = "original" | 0 | 500 | 1200;
 export type WhatIfPriority = "equilibrado" | "rapida" | "universitaria";
@@ -145,15 +140,9 @@ interface ResultsWhatIfBarProps {
   originalBudget: number;
   budget: WhatIfBudget;
   priority: WhatIfPriority;
-  triedChallengesCount: number;
-  familyExplored: boolean;
-  sharedOrSaved: boolean;
-  celebrateMilestone: boolean;
   onBudgetChange: (next: WhatIfBudget) => void;
   onPriorityChange: (next: WhatIfPriority) => void;
-  onStartFirstChallenge: () => void;
   onJumpToFamily: () => void;
-  onSaveOrShare: () => void;
 }
 
 const BUDGET_OPTIONS: { id: WhatIfBudget; label: string }[] = [
@@ -174,15 +163,9 @@ export function ResultsWhatIfBar({
   originalBudget,
   budget,
   priority,
-  triedChallengesCount,
-  familyExplored,
-  sharedOrSaved,
-  celebrateMilestone,
   onBudgetChange,
   onPriorityChange,
-  onStartFirstChallenge,
   onJumpToFamily,
-  onSaveOrShare,
 }: ResultsWhatIfBarProps) {
   const reduceMotion = useReducedMotion();
 
@@ -198,33 +181,6 @@ export function ResultsWhatIfBar({
   );
   const isCustomSimulation = budget !== "original" || priority !== "equilibrado";
 
-  const milestones = [
-    {
-      id: "caso",
-      label: triedChallengesCount > 0 ? `Caso probado (${triedChallengesCount})` : "Probar 1 caso (60 s)",
-      done: triedChallengesCount > 0,
-      icon: Award,
-      onClick: onStartFirstChallenge,
-    },
-    {
-      id: "familia",
-      label: "Revisar costos en familia",
-      done: familyExplored || isCustomSimulation,
-      icon: Users,
-      onClick: onJumpToFamily,
-    },
-    {
-      id: "guia",
-      label: "Guardar o enviar guía",
-      done: sharedOrSaved,
-      icon: Compass,
-      onClick: onSaveOrShare,
-    },
-  ];
-  const doneCount = milestones.filter((m) => m.done).length;
-  const allDone = doneCount === milestones.length;
-  const progressPct = Math.round((doneCount / milestones.length) * 100);
-
   let liveInsight = `Con tu presupuesto actual (S/ ${originalBudget.toLocaleString("es-PE")}/mes), ${viableCount} de ${rutas.length} rutas encajan sin barrera de pensión.`;
   if (budget === 0) {
     liveInsight =
@@ -238,71 +194,8 @@ export function ResultsWhatIfBar({
   }
 
   return (
-    <div className="no-print relative space-y-4 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs sm:p-5">
-      <MilestoneCelebration active={celebrateMilestone} />
-
-      {/* Fila 1: Pasaporte de exploración gamificado con propósito */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2F8] px-2.5 py-0.5 text-xs font-extrabold text-[#0B1B3A]">
-              <Compass className="h-3.5 w-3.5 text-[#F25C1F]" aria-hidden="true" />
-              <span>Tu mapa de exploración</span>
-            </span>
-            <span className="text-xs font-extrabold tabular-nums text-[#15803D]">
-              {allDone
-                ? "3/3 · Listo para conversar en casa"
-                : `${doneCount}/${milestones.length} hitos completados`}
-            </span>
-          </div>
-          <div
-            role="progressbar"
-            aria-label="Progreso de exploración vocacional"
-            aria-valuenow={progressPct}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className="h-2 w-full max-w-md overflow-hidden rounded-full bg-[#E2E8F0]"
-          >
-            <motion.div
-              initial={false}
-              animate={{ width: `${Math.max(12, progressPct)}%` }}
-              transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : { type: "spring", stiffness: 260, damping: 26 }
-              }
-              className="h-full rounded-full bg-[#16A34A]"
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {milestones.map((m) => {
-            const Icon = m.icon;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={m.onClick}
-                className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold transition-all active:translate-y-[1px] ${
-                  m.done
-                    ? "border-[#16A34A]/35 bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7]"
-                    : "border-[#E2E8F0] bg-[#F8FAFC] text-[#0B1B3A] hover:border-[#0B1B3A]/35 hover:bg-[#EEF2F8]"
-                }`}
-              >
-                {m.done ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#16A34A]" aria-hidden="true" />
-                ) : (
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-[#F25C1F]" aria-hidden="true" />
-                )}
-                <span>{m.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Fila 2: Simulador interactivo "¿Y si cambia mi realidad?" */}
+    <div className="no-print relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs sm:p-5">
+      {/* Simulador interactivo "¿Y si cambia mi realidad?" */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0B1B3A]">

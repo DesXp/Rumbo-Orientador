@@ -4,6 +4,15 @@ import type { CareerId } from "./schemas";
  * Estimación referencial del equipo sobre ingresos iniciales en Perú.
  * Capa separada del CSV oficial; el usuario debe contrastar en Mi Carrera (MTPE).
  */
+export const SALARY_REF_METADATA = {
+  tipo: "estimacion_referencial_equipo",
+  contrasteOficial: "Mi Carrera (MTPE)",
+  urlContraste: "https://micarrera.trabajo.gob.pe/",
+  fechaRevision: "2026-12-25",
+  notaCorta:
+    "Estimación orientativa del equipo (capa separada del catálogo oficial); contrasta cifras oficiales en Mi Carrera (MTPE).",
+} as const;
+
 const SALARY_REF_PERU: Record<CareerId, { min: number; max: number }> = {
   C01: { min: 2800, max: 5200 },
   C02: { min: 3200, max: 6000 },

@@ -69,42 +69,42 @@ export function ResultsHeaderBanner({
             <span>Enviar por WhatsApp</span>
           </Button>
 
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onDownloadHtml}
-            className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white"
-          >
-            <FileCode2 className="h-4 w-4" aria-hidden="true" />
-            <span>Descargar HTML</span>
-          </Button>
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onPrintPdf}
-            className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white"
-          >
-            <Printer className="h-4 w-4" aria-hidden="true" />
-            <span>PDF</span>
-          </Button>
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onSaveLocalProfile}
-            className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white"
-          >
-            {savedLocally ? (
-              <BookmarkCheck
-                className="h-4 w-4 text-[#86EFAC]"
-                aria-hidden="true"
-              />
-            ) : (
-              <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
-            )}
-            <span>{savedLocally ? "Avance guardado" : "Guardar avance"}</span>
-          </Button>
+          <details className="group relative">
+            <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-1.5 text-sm font-bold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <FileCode2 className="h-4 w-4" aria-hidden="true" />
+              <span>Exportar / guardar</span>
+            </summary>
+            <div className="absolute right-0 z-30 mt-2 flex w-52 flex-col gap-1 rounded-2xl border border-[#E2E8F0] bg-white p-2 text-[#0B1B3A] shadow-xl">
+              <button
+                type="button"
+                onClick={onDownloadHtml}
+                className="flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold hover:bg-[#EEF2F8]"
+              >
+                <FileCode2 className="h-4 w-4 shrink-0 text-[#0B1B3A]" aria-hidden="true" />
+                <span>Descargar HTML</span>
+              </button>
+              <button
+                type="button"
+                onClick={onPrintPdf}
+                className="flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold hover:bg-[#EEF2F8]"
+              >
+                <Printer className="h-4 w-4 shrink-0 text-[#0B1B3A]" aria-hidden="true" />
+                <span>Imprimir / PDF</span>
+              </button>
+              <button
+                type="button"
+                onClick={onSaveLocalProfile}
+                className="flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold hover:bg-[#EEF2F8]"
+              >
+                {savedLocally ? (
+                  <BookmarkCheck className="h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
+                ) : (
+                  <BookmarkPlus className="h-4 w-4 shrink-0 text-[#0B1B3A]" aria-hidden="true" />
+                )}
+                <span>{savedLocally ? "Avance guardado" : "Guardar avance"}</span>
+              </button>
+            </div>
+          </details>
 
           <Button
             variant="outline"

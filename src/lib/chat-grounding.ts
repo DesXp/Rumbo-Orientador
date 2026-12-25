@@ -320,8 +320,8 @@ export function buildGroundedChatPrompts(params: {
 
   const macro2030Line = asksMacroOrCost
     ? "Contexto oficial verificado (úsalos SOLO si responden a la pregunta, separando Perú vs global): " +
-      "(1) Perú observado: en 2025 empresas privadas formales (20+ trabajadores) proyectaron mayor demanda técnica en Gestión/Admin, Mecánica/Metalúrgica, Marketing, Contabilidad y Sistemas, y universitaria en Sistemas, Gestión/Admin, Civil e Industrial (MTPE Mi Carrera); informalidad juvenil 84,0% (INEI II Trim. 2026); 51 institutos públicos licenciados de 246 totales (MINEDU 2026) frente a 343 IEST públicos con 48 000 vacantes sin pensión (MINEDU 2025); RMV ref. S/ 1,130 y mudanza regional ref. Beca 18 ~S/ 1,260/mes. " +
-      "(2) Demografía Perú (INEI/CEPLAN): en 2040 mayores de 60 superarán a menores de 15 y serán 24,1% en 2050. " +
+      "(1) Perú observado: en 2025 empresas privadas formales (20+ trabajadores) proyectaron mayor demanda técnica en Gestión/Admin, Mecánica/Metalúrgica, Marketing, Contabilidad y Sistemas, y universitaria en Sistemas, Gestión/Admin, Civil e Industrial (MTPE Mi Carrera); informalidad juvenil 84,0% (INEI II Trim. 2026); 51 institutos públicos licenciados de 246 totales (MINEDU 2026) frente a 343 IEST públicos con 48 000 vacantes sin pensión (MINEDU 2025); RMV ref. S/ 1,130 y manutención referencial estimada con mudanza (~S/ 1,260/mes; varía por ciudad). " +
+      "(2) Demografía Perú (INEI/CEPLAN): hacia 2040–2045 mayores de 60 superarán a menores de 15 y serán 24,1% en 2050. " +
       "(3) Global al 2030 (WEF 2025, NO predicción local): 39% de habilidades cambiarían; bajan tareas rutinarias y crecen datos, ciberseguridad, transición verde y cuidado.\n"
     : "";
 
@@ -461,7 +461,7 @@ export function buildDeterministicChatReply(params: {
       lead && market
         ? ` En ${lead.nombre} (${lead.duracion_anios} años), considera esto: ${market.alertaHonesta}`
         : "";
-    return `En Perú, las empresas privadas formales proyectaron fuerte demanda en Gestión, Mecánica, Marketing, Contabilidad, Sistemas e Ingenierías Civil/Industrial, y lo decisivo es elegir una institución licenciada (51 institutos públicos licenciados de 246 totales). Aparte, como tendencia global hacia 2030 (no predicción local de Perú), grandes empleadores esperan cambios en cerca de 4 de cada 10 habilidades, con menos tareas administrativas rutinarias y más peso en datos, ciberseguridad y criterio humano.${careerHighlight} ¿Quieres comparar 2 carreras específicas por duración y costos en soles?`;
+    return `En Perú, empresas formales proyectaron demanda en Gestión, Mecánica, Marketing, Contabilidad, Sistemas e Ingenierías Civil/Industrial; recuerda validar licenciamiento en MINEDU o SUNEDU. Como tendencia global al 2030 (no predicción local), se espera cambio en cerca de 4 de cada 10 habilidades, con más peso en datos, ciberseguridad y criterio humano.${careerHighlight} ¿Quieres comparar 2 carreras por duración y costos en soles?`;
   }
 
   if (
@@ -508,8 +508,8 @@ export function buildDeterministicChatReply(params: {
       status: "done",
     });
     return audience === "familia"
-      ? "Una carrera técnica de 3 años permite entrar antes al mercado laboral y luego evaluar convalidación hacia universidad (con convenio vigente); la universitaria (5 años) profundiza teoría y carreras colegiadas. Lo más importante es revisar el licenciamiento vigente en SUNEDU o MINEDU (el MINEDU registra 51 institutos públicos licenciados de 246 totales frente a 343 IEST públicos). ¿Qué área le interesa a tu hijo o hija para comparar ambas rutas en soles?"
-      : "Elegir una carrera técnica de 3 años te permite empezar a trabajar antes y luego convalidar créditos si eliges un instituto licenciado con convenio vigente. Revisa siempre el licenciamiento en MINEDU o SUNEDU (hay 51 institutos públicos licenciados de 246 totales). ¿En qué área quieres comparar una opción técnica de 3 años contra una universitaria?";
+      ? "Una técnica de 3 años permite entrar antes al mercado laboral y luego evaluar convalidación (con convenio vigente); la universitaria (5 años) profundiza teoría y carreras colegiadas. En ambos casos, verifiquen primero el licenciamiento vigente en MINEDU o SUNEDU. ¿Qué área le interesa a tu hijo o hija para comparar en soles?"
+      : "Una técnica de 3 años te permite trabajar antes y luego convalidar créditos si eliges un instituto licenciado con convenio vigente. Antes de postular, verifica siempre el licenciamiento en MINEDU o SUNEDU. ¿En qué área quieres comparar técnica vs. universitaria?";
   }
 
   if (params.selectedRoutes.length === 0) {
@@ -601,8 +601,8 @@ export function buildDeterministicChatReply(params: {
         .map((r) => r.nombre)
         .join(", ");
       const cityNote = params.ciudad
-        ? ` Desde ${params.ciudad}, considera también preparación y materiales; si requieres mudanza, Beca 18 referencia ~S/ 1,260/mes.`
-        : " Si además nos indicas desde qué ciudad estudiarías, podemos revisar si implica mudanza (~S/ 1,260/mes ref. Beca 18).";
+        ? ` Desde ${params.ciudad}, considera también preparación y materiales; si requieres mudanza, considera una manutención referencial estimada con mudanza (~S/ 1,260/mes; varía por ciudad).`
+        : " Si además nos indicas desde qué ciudad estudiarías, podemos revisar si implica una manutención referencial estimada con mudanza (~S/ 1,260/mes; varía por ciudad).";
       return `En el catálogo cuentan con modalidad pública sin pensión mensual (sujeto a vacantes, admisión y gastos propios): ${names}.${cityNote} ¿Te gustaría comparar costos en Modo Familia?`;
     }
     const cheapest = [...params.selectedRoutes].sort(

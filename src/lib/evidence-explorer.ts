@@ -211,7 +211,7 @@ export const PERU_EVIDENCE_METRICS: readonly PeruEvidenceMetric[] = [
     headline: "69,3% · 84,0%",
     label: "Informalidad laboral nacional y juvenil en Perú",
     detail:
-      "Entre julio de 2025 y junio de 2026, 69,3% de los trabajadores tuvo empleo informal (63,7% urbano y 84,0% rural), y subió a 84,0% en jóvenes de 14 a 24 años.",
+      "Entre julio de 2025 y junio de 2026, 69,3% de los trabajadores tuvo empleo informal (63,7% urbano y 94,3% rural), y subió a 84,0% en jóvenes de 14 a 24 años.",
     caveat:
       "Por eso conviene comparar opciones con demanda formal documentada antes de comprometer años y presupuesto.",
     source: "INEI · Boletín de Empleo Nacional (II Trim. 2026)",
@@ -233,7 +233,7 @@ export const PERU_EVIDENCE_METRICS: readonly PeruEvidenceMetric[] = [
     headline: "51 públicos · 48 000 vacantes",
     label: "Institutos licenciados MINEDU y demanda formal MTPE",
     detail:
-      "Al 1 de julio de 2026, el MINEDU registraba 246 institutos licenciados (51 públicos y 195 privados), frente a 343 IEST públicos con 48 000 vacantes sin pensión en 2025-I.",
+      "Al 1 de julio de 2026, el MINEDU registraba 246 institutos licenciados (51 públicos y 195 privados), frente a 343 IEST públicos con 48 000 vacantes sin pensión en 2025.",
     caveat:
       "En 2025, empresas privadas formales (20+ trabajadores) proyectaron mayor demanda técnica en Gestión, Mecánica/Metalúrgica, Marketing, Contabilidad y Sistemas (MTPE Mi Carrera).",
     source: "MINEDU (2025–2026) · MTPE Mi Carrera (EDO 2025)",
@@ -241,13 +241,13 @@ export const PERU_EVIDENCE_METRICS: readonly PeruEvidenceMetric[] = [
   },
   {
     id: "demografia-hogar",
-    headline: "2040 · 24,1% y 30%",
-    label: "Envejecimiento en Perú y peso del gasto familiar",
+    headline: "24,1% al 2050 · 61%",
+    label: "Envejecimiento en Perú y gasto privado en educación superior",
     detail:
-      "El INEI proyecta que en 2040 las personas de 60+ años superarán a menores de 15 y llegarán a 24,1% en 2050; a nivel mundial, las familias cubren en promedio 30% del gasto educativo.",
+      "El INEI y CEPLAN proyectan que hacia 2040–2045 las personas de 60+ años superarán a menores de 15 y llegarán a 24,1% en 2050; además, en Perú el 61% del gasto en educación superior proviene de fuentes privadas (principalmente hogares).",
     caveat:
       "El costo de estudiar y las responsabilidades del hogar influyen en la continuidad; revisar opciones públicas sin pensión y becas ayuda a decidir con calma.",
-    source: "INEI (Lib1852) · CEPLAN · UNESCO (2020/2022)",
+    source: "INEI (Lib1743) · CEPLAN · OCDE (2026)",
     tone: "orange",
   },
 ];

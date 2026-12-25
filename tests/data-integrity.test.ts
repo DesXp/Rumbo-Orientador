@@ -3,6 +3,13 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
 import { SOCIAL_FORCES_2030 } from "@/lib/career-market-meta";
+import {
+  getCareerSalaryRange,
+  SALARY_REF_METADATA,
+} from "@/lib/career-ui-meta";
+import { loadOfficialCareers } from "@/lib/data-loader";
+import { PERU_EVIDENCE_METRICS } from "@/lib/evidence-explorer";
+import { calculateCareerFamilyBudget } from "@/lib/family-budget";
 
 const ROOT = process.cwd();
 const sha = (rel: string) =>
@@ -44,5 +51,92 @@ describe("integridad de datos oficiales y capa complementaria", () => {
       expect(f.fuente.trim().length).toBeGreaterThan(5);
       expect(f.cifra.trim().length).toBeGreaterThan(0);
     }
+  });
+
+  it("los conteos de públicas, técnicas y universitarias coinciden con el CSV real", () => {
+    const careers = loadOfficialCareers();
+    expect(careers).toHaveLength(40);
+    expect(careers.filter((c) => c.pension_mensual_min_soles_ref === 0)).toHaveLength(33);
+    expect(careers.filter((c) => c.tipo === "Programa técnico")).toHaveLength(14);
+    expect(careers.filter((c) => c.tipo === "Carrera universitaria")).toHaveLength(26);
+  });
+
+  it("SALARY_REF_METADATA declara estimación referencial y las 40 carreras tienen rangos válidos", () => {
+    expect(SALARY_REF_METADATA.tipo).toBe("estimacion_referencial_equipo");
+    expect(SALARY_REF_METADATA.contrasteOficial.trim().length).toBeGreaterThan(0);
+    expect(SALARY_REF_METADATA.fechaRevision.trim().length).toBeGreaterThan(0);
+    expect(SALARY_REF_METADATA.notaCorta.trim().length).toBeGreaterThan(0);
+
+    for (const career of loadOfficialCareers()) {
+      const range = getCareerSalaryRange(career.id);
+      expect(range.min).toBeGreaterThan(0);
+      expect(range.max).toBeGreaterThan(range.min);
+    }
+  });
+
+  it("PERU_EVIDENCE_METRICS corrige informalidad rural (94,3%) y retira 30% atribuido a UNESCO", () => {
+    const serialized = JSON.stringify(PERU_EVIDENCE_METRICS);
+    expect(serialized).toContain("94,3% rural");
+    expect(serialized).not.toContain("84,0% rural");
+    for (const metric of PERU_EVIDENCE_METRICS) {
+      if (metric.source.includes("UNESCO")) {
+        expect(metric.headline).not.toContain("30%");
+        expect(metric.detail).not.toContain("30%");
+      }
+    }
+  });
+
+  it("calculateCareerFamilyBudget marca explícitamente el supuesto intermedio del 50%", () => {
+    const publicCareer = {
+      pension_mensual_min_soles_ref: 0,
+      pension_mensual_max_soles_ref: 2000,
+      duracion_anios: 5,
+    };
+    const midpoint = calculateCareerFamilyBudget(publicCareer, {
+      monthlyBudget: 1500,
+      usePublicOrBeca: false,
+      hasBeca18: false,
+      requiresRelocation: false,
+    });
+    expect(midpoint.isMidpointAssumption).toBe(true);
+    expect(midpoint.tuitionFormulaNote).toContain("50%");
+
+    const asPublic = calculateCareerFamilyBudget(publicCareer, {
+      monthlyBudget: 1500,
+      usePublicOrBeca: true,
+      hasBeca18: false,
+      requiresRelocation: false,
+    });
+    expect(asPublic.isMidpointAssumption).toBe(false);
+
+    const asBeca = calculateCareerFamilyBudget(publicCareer, {
+      monthlyBudget: 1500,
+      usePublicOrBeca: false,
+      hasBeca18: true,
+      requiresRelocation: false,
+    });
+    expect(asBeca.isMidpointAssumption).toBe(false);
+
+    const privateOnly = calculateCareerFamilyBudget(
+      {
+        pension_mensual_min_soles_ref: 900,
+        pension_mensual_max_soles_ref: 2400,
+        duracion_anios: 5,
+      },
+      {
+        monthlyBudget: 1500,
+        usePublicOrBeca: false,
+        hasBeca18: false,
+        requiresRelocation: false,
+      }
+    );
+    expect(privateOnly.isMidpointAssumption).toBe(false);
+  });
+
+  it("scoring-engine.ts no reintroduce citas retiradas o no verificables", () => {
+    const src = readFileSync(join(ROOT, "src/lib/scoring-engine.ts"), "utf8");
+    expect(src).not.toContain("Reporte N.º 004");
+    expect(src).not.toContain("S/ 2,052");
+    expect(src).not.toContain("Beca 18 cubre solo ~2.4%");
   });
 });

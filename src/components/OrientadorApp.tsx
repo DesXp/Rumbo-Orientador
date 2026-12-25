@@ -39,33 +39,8 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
   const [agentOpen, setAgentOpen] = useState(false);
   const [familyJumpSignal, setFamilyJumpSignal] = useState(0);
   const [pendingCatalogCareerId, setPendingCatalogCareerId] = useState<string | null>(null);
-  const userToggledAgentRef = useRef(false);
-  const autoOpenedForFocusRef = useRef(false);
-
-  // En escritorio amplio (>= 1280px), Rumbo acompaña automáticamente durante la orientación
-  // y respeta siempre si el estudiante decide cerrarlo o abrirlo manualmente.
-  useEffect(() => {
-    if (viewMode === "focus") {
-      if (
-        typeof window !== "undefined" &&
-        window.innerWidth >= 1280 &&
-        !userToggledAgentRef.current
-      ) {
-        autoOpenedForFocusRef.current = true;
-        setAgentOpen(true);
-      }
-      return;
-    }
-
-    if (autoOpenedForFocusRef.current && !userToggledAgentRef.current) {
-      autoOpenedForFocusRef.current = false;
-      setAgentOpen(false);
-    }
-  }, [viewMode]);
 
   function handleAgentOpenChange(next: boolean) {
-    userToggledAgentRef.current = true;
-    autoOpenedForFocusRef.current = false;
     setAgentOpen(next);
   }
 
