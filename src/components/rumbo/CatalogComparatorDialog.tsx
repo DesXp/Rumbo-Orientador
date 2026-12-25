@@ -14,6 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { CareerAreaIcon } from "@/components/rumbo/CareerAreaIcon";
+import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 
 interface CatalogComparatorDialogProps {
   items: CatalogExplorerItem[];
@@ -143,7 +144,10 @@ export function CatalogComparatorDialog({
 
               <tr>
                 <td className="px-4 py-3.5 font-bold text-[#475569]">
-                  Sueldo inicial ref.*
+                  <span className="inline-flex items-center gap-1">
+                    <span>Sueldo inicial ref.</span>
+                    <SalaryRefHint />
+                  </span>
                 </td>
                 {items.map((item) => {
                   const salary = getCareerSalaryRange(item.career.id);

@@ -16,6 +16,7 @@ import {
   SALARY_REF_METADATA,
 } from "@/lib/career-ui-meta";
 import { Button } from "@/components/ui/button";
+import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 
 interface ExportableRoiSheetProps {
   rutas: RutaRecomendada[];
@@ -194,7 +195,10 @@ export function ExportableRoiSheet({
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2 border-t border-[#E2E8F0] pt-2">
-                    <span className="text-[#475569]">Ingreso inicial est.*:</span>
+                    <span className="inline-flex items-center gap-1 text-[#475569]">
+                      <span>Ingreso inicial ref.</span>
+                      <SalaryRefHint />
+                    </span>
                     <span className="text-right font-extrabold tabular-nums text-[#0B1B3A]">
                       {salary.label}
                     </span>

@@ -10,6 +10,7 @@ import {
 } from "@/lib/family-budget";
 import { getCareerMarketContext } from "@/lib/career-market-meta";
 import { getCareerSalaryRange } from "@/lib/career-ui-meta";
+import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 
 interface FamilyCompareCareerBoxProps {
   rutas: RutaRecomendada[];
@@ -151,7 +152,10 @@ export function FamilyCompareCareerBox({
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-[#475569]">Ingreso inicial ref.:</dt>
+                <dt className="inline-flex items-center gap-1 text-[#475569]">
+                  <span>Ingreso inicial ref.</span>
+                  <SalaryRefHint />
+                </dt>
                 <dd className="font-semibold tabular-nums text-[#0F172A]">
                   {col.salary}
                 </dd>

@@ -10,6 +10,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { CostVsSalaryChart } from "@/components/rumbo/ResultsCharts";
+import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 
 interface ResultsComparePanelProps {
   rutas: RutaRecomendada[];
@@ -160,7 +161,10 @@ export function ResultsComparePanel({ rutas }: ResultsComparePanelProps) {
 
               <tr>
                 <td className="px-5 py-4 text-sm font-bold text-[#475569]">
-                  Sueldo ref. inicial*
+                  <span className="inline-flex items-center gap-1">
+                    <span>Sueldo ref. inicial</span>
+                    <SalaryRefHint />
+                  </span>
                 </td>
                 {rutas.map((r) => {
                   const salary = getCareerSalaryRange(r.carreraId);

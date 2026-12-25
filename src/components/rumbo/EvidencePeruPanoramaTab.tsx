@@ -9,6 +9,7 @@ import {
   type PeruEvidenceMetric,
 } from "@/lib/evidence-explorer";
 import { CareerAreaIcon } from "@/components/rumbo/CareerAreaIcon";
+import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 
 interface EvidencePeruPanoramaTabProps {
   areaSummaries: EvidenceAreaSummary[];
@@ -164,10 +165,11 @@ export function EvidencePeruPanoramaTab({
                   {/* Datos comparativos clave */}
                   <div className="mt-3.5 grid grid-cols-2 gap-2.5 rounded-xl bg-[#F8FAFC] p-3 text-xs">
                     <div>
-                      <span className="block font-semibold text-[#475569]">
-                        Ingreso inicial ref.*
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#475569]">
+                        <span>Ingreso inicial ref.</span>
+                        <SalaryRefHint />
                       </span>
-                      <span className="font-extrabold tabular-nums text-[#0B1B3A]">
+                      <span className="block font-extrabold tabular-nums text-[#0B1B3A]">
                         S/ {summary.salaryMin.toLocaleString("es-PE")} – S/{" "}
                         {summary.salaryMax.toLocaleString("es-PE")}
                       </span>

@@ -23,6 +23,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CareerAreaIcon } from "@/components/rumbo/CareerAreaIcon";
+import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 
 export function formatPension(min: number, max: number): string {
   return getCareerCostInfo(min, max).tableText;
@@ -161,7 +162,8 @@ export function RouteCard({
           <div className="flex items-center justify-between gap-2">
             <dt className="flex items-center gap-1.5 font-medium text-[#475569]">
               <TrendingUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Sueldo inicial*</span>
+              <span>Sueldo inicial</span>
+              <SalaryRefHint />
             </dt>
             <dd className="font-semibold tabular-nums text-[#0F172A]">
               {salary.label}

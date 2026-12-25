@@ -16,6 +16,7 @@ import {
   type ModalityComparisonData,
 } from "@/lib/evidence-explorer";
 import { Button } from "@/components/ui/button";
+import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 
 interface EvidenceCompareMethodTabProps {
   comparison: ModalityComparisonData;
@@ -77,7 +78,10 @@ export function EvidenceCompareMethodTab({
                   </dd>
                 </div>
                 <div className="flex items-center justify-between rounded-xl bg-white px-3.5 py-2.5">
-                  <dt className="font-semibold text-[#475569]">Ingreso inicial ref.*</dt>
+                  <dt className="inline-flex items-center gap-1 font-semibold text-[#475569]">
+                    <span>Ingreso inicial ref.</span>
+                    <SalaryRefHint />
+                  </dt>
                   <dd className="font-extrabold tabular-nums text-[#0B1B3A]">
                     S/ {tecnica.salaryMin.toLocaleString("es-PE")} – S/{" "}
                     {tecnica.salaryMax.toLocaleString("es-PE")}
@@ -137,7 +141,10 @@ export function EvidenceCompareMethodTab({
                   </dd>
                 </div>
                 <div className="flex items-center justify-between rounded-xl bg-white px-3.5 py-2.5">
-                  <dt className="font-semibold text-[#475569]">Ingreso inicial ref.*</dt>
+                  <dt className="inline-flex items-center gap-1 font-semibold text-[#475569]">
+                    <span>Ingreso inicial ref.</span>
+                    <SalaryRefHint />
+                  </dt>
                   <dd className="font-extrabold tabular-nums text-[#0B1B3A]">
                     S/ {universitaria.salaryMin.toLocaleString("es-PE")} – S/{" "}
                     {universitaria.salaryMax.toLocaleString("es-PE")}

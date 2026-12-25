@@ -10,7 +10,7 @@ export const SALARY_REF_METADATA = {
   urlContraste: "https://micarrera.trabajo.gob.pe/",
   fechaRevision: "2026-12-25",
   notaCorta:
-    "Estimación orientativa del equipo (capa separada del catálogo oficial); contrasta cifras oficiales en Mi Carrera (MTPE).",
+    "Rango referencial, no garantizado (varía por ciudad y experiencia). Contrasta en Mi Carrera (MTPE).",
 } as const;
 
 const SALARY_REF_PERU: Record<CareerId, { min: number; max: number }> = {

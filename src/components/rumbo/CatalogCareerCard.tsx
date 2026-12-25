@@ -14,6 +14,7 @@ import { getAreaVisualTheme } from "@/lib/career-area-theme";
 import { getCareerMarketContext } from "@/lib/career-market-meta";
 import { getCareerCostInfo, getCareerSalaryRange } from "@/lib/career-ui-meta";
 import { CareerAreaIcon } from "@/components/rumbo/CareerAreaIcon";
+import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 
 interface CatalogCareerCardProps {
   item: CatalogExplorerItem;
@@ -98,7 +99,10 @@ export function CatalogCareerCard({
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-[#475569]">Ingreso inicial*:</span>
+              <span className="inline-flex items-center gap-1 font-semibold text-[#475569]">
+                <span>Ingreso inicial</span>
+                <SalaryRefHint />
+              </span>
               <span className="font-extrabold tabular-nums text-[#0B1B3A]">
                 {salary.label}
               </span>

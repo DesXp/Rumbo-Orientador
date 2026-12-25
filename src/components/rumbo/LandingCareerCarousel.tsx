@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Hand, TrendingUp } from "lucide-react";
 import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
 import { CareerAreaIcon } from "@/components/rumbo/CareerAreaIcon";
+import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 import { getCareerMarketContext } from "@/lib/career-market-meta";
 import {
   cleanUiCopy,
@@ -200,14 +201,12 @@ export function LandingCareerCarousel({
                   </div>
 
                   <div className="my-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                    <span className="block text-xs font-bold uppercase tracking-wider text-[#475569]">
-                      Ingreso inicial referencial
+                    <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#475569]">
+                      <span>Ingreso inicial referencial</span>
+                      <SalaryRefHint />
                     </span>
                     <span className="mt-0.5 block text-xl font-extrabold tabular-nums text-[#0B1B3A]">
                       {salary.label}
-                    </span>
-                    <span className="block text-xs text-[#475569]">
-                      Estimación ref. · validar en Mi Carrera (MTPE)
                     </span>
                   </div>
 

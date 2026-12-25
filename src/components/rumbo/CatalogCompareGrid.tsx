@@ -32,6 +32,7 @@ import {
 } from "@/lib/compare-metrics";
 import { Button } from "@/components/ui/button";
 import { CatalogCompareCharts } from "@/components/rumbo/CatalogCompareCharts";
+import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 
 interface CatalogCompareGridProps {
   items: CatalogExplorerItem[];
@@ -191,7 +192,8 @@ export function CatalogCompareGrid({
                     <div className="flex items-center justify-between gap-2">
                       <dt className="flex items-center gap-1.5 font-semibold text-[#475569]">
                         <Clock className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
-                        <span>Sueldo inicial*</span>
+                        <span>Sueldo inicial</span>
+                        <SalaryRefHint />
                       </dt>
                       <dd className="font-extrabold tabular-nums text-[#0B1B3A]">
                         {salary.label}
