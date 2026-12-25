@@ -143,7 +143,7 @@ export function CatalogCareerDetail({
   return (
     <div
       aria-label={`Detalle completo de ${c.nombre}`}
-      className="overflow-hidden rounded-[20px] bg-white"
+      className="overflow-hidden rounded-t-[24px] bg-white sm:rounded-[20px]"
     >
       {/* Cabecera compacta coloreada edge-to-edge */}
       <div className={`${theme.headerBg} px-5 py-4 text-white sm:px-6`}>

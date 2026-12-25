@@ -517,7 +517,7 @@ export function CareerExplorerPanel({
           if (!open) setDetailItem(null);
         }}
       >
-        <DialogContent className="max-h-[94vh] w-[96vw] max-w-[1360px] overflow-y-auto p-0 sm:max-w-[96vw] sm:p-0 xl:max-w-[1360px]">
+        <DialogContent className="max-h-[94vh] w-[96vw] max-w-[1360px] overflow-y-auto border-0 bg-transparent p-0 sm:max-w-[96vw] sm:p-0 xl:max-w-[1360px]">
           <DialogTitle className="sr-only">
             {detailItem?.career.nombre ?? "Detalle de carrera"}
           </DialogTitle>
