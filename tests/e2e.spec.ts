@@ -137,12 +137,15 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
     await page.getByRole("button", { name: /Ver ficha/i }).first().click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    await expect(
-      dialog.getByText(/Competencias y salidas en Perú/i)
-    ).toBeVisible();
+    await expect(dialog.getByText(/Un día real/i)).toBeVisible();
+    await expect(dialog.getByText(/Ten en cuenta:/i)).toBeVisible();
+    await dialog.getByRole("tab", { name: /¿Es para mí\?/i }).click();
     await expect(dialog.getByText(/MINEDU \/ SUNEDU/i)).toBeVisible();
-    await expect(dialog.getByText(/Frente a la IA/i)).toBeVisible();
-    await expect(dialog.getByText(/Ventaja humana:/i)).toBeVisible();
+    await expect(dialog.getByText(/¿Y la inteligencia artificial\?/i)).toBeVisible();
+    await dialog.getByRole("tab", { name: /Compartir/i }).click();
+    await expect(
+      dialog.getByRole("link", { name: /WhatsApp/i })
+    ).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=/);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
 

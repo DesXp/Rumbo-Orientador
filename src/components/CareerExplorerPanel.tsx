@@ -64,6 +64,9 @@ export function CareerExplorerPanel({
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("todas");
   const [areaFilter, setAreaFilter] = useState<string>("todas");
+  const [page, setPage] = useState({ key: "", n: 9 });
+  const filterKey = `${query}|${typeFilter}|${areaFilter}`;
+  const visibleN = page.key === filterKey ? page.n : 9;
   const { memory: studentMemory, recordExploredCareer } = useStudentMemory();
   const {
     detailItem,
@@ -302,9 +305,7 @@ export function CareerExplorerPanel({
 
               <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
                 <span className="text-sm font-bold tabular-nums text-[#475569]">
-                  Mostrando{" "}
-                  <strong className="text-[#0B1B3A]">{filtered.length}</strong>{" "}
-                  de {items.length}
+                  {filtered.length} carreras
                 </span>
                 {hasActiveFilters && (
                   <button
@@ -330,7 +331,7 @@ export function CareerExplorerPanel({
                     { id: "todas", label: "Todas", count: typeCounts.todas, tone: "navy" },
                     { id: "tecnica", label: "Técnicas · 3 años", count: typeCounts.tecnica, tone: "navy" },
                     { id: "universitaria", label: "Universitarias", count: typeCounts.universitaria, tone: "navy" },
-                    { id: "publica", label: "Pública S/ 0", count: typeCounts.publica, tone: "green" },
+                    { id: "publica", label: "Pública sin pensión", count: typeCounts.publica, tone: "green" },
                   ] as const
                 ).map((f) => {
                   const active = typeFilter === f.id;
@@ -444,7 +445,7 @@ export function CareerExplorerPanel({
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((item) => {
+              {filtered.slice(0, visibleN).map((item) => {
                 const c = item.career;
                 return (
                   <CatalogCareerCard
@@ -457,6 +458,18 @@ export function CareerExplorerPanel({
                   />
                 );
               })}
+            </div>
+          )}
+          {filtered.length > visibleN && (
+            <div className="flex justify-center">
+              <Button
+                variant="outline"
+                onClick={() =>
+                  setPage({ key: filterKey, n: visibleN + 9 })
+                }
+              >
+                Ver más carreras (faltan {filtered.length - visibleN})
+              </Button>
             </div>
           )}
         </div>
@@ -517,7 +530,7 @@ export function CareerExplorerPanel({
           if (!open) setDetailItem(null);
         }}
       >
-        <DialogContent className="max-h-[94vh] w-[96vw] max-w-[1360px] overflow-y-auto border-0 bg-transparent p-0 sm:max-w-[96vw] sm:p-0 xl:max-w-[1360px]">
+        <DialogContent className="max-h-[94vh] w-[96vw] max-w-[860px] overflow-y-auto border-0 bg-transparent p-0 sm:max-w-[860px] sm:p-0">
           <DialogTitle className="sr-only">
             {detailItem?.career.nombre ?? "Detalle de carrera"}
           </DialogTitle>

@@ -208,7 +208,7 @@ export function ResultsFuturePanel({
                       aria-hidden="true"
                     />
                     <p>
-                      <strong className="text-[#92400E]">Alerta honesta:</strong>{" "}
+                      <strong className="text-[#92400E]">Ten en cuenta:</strong>{" "}
                       {market.alertaHonesta}
                     </p>
                   </div>

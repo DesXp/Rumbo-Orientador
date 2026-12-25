@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { toast } from "sonner";
 import type { OrientarResponse } from "@/lib/schemas";
@@ -59,7 +59,7 @@ function sanitizeSavedMessages(value: unknown): ChatMessage[] {
     }));
 }
 
-export function useRumboChat(params: {
+export function useRumboChatState(params: {
   viewMode: ViewMode;
   audience: AudienceMode;
   result: OrientarResponse | null;
@@ -332,4 +332,19 @@ export function useRumboChat(params: {
     suggestedQuestions,
     sendQuestion,
   };
+}
+
+export type RumboChatApi = ReturnType<typeof useRumboChatState>;
+
+/** Contexto único: el drawer lateral y la vista Conversar comparten la misma conversación. */
+export const RumboChatContext = createContext<RumboChatApi | null>(null);
+
+export function useRumboChat(_params?: {
+  viewMode: ViewMode;
+  audience: AudienceMode;
+  result: OrientarResponse | null;
+}): RumboChatApi {
+  const ctx = useContext(RumboChatContext);
+  if (!ctx) throw new Error("useRumboChat requiere <RumboChatProvider>.");
+  return ctx;
 }

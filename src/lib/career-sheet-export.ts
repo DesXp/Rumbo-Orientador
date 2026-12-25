@@ -47,30 +47,17 @@ export function buildCareerWhatsappText(item: CatalogExplorerItem): string {
     c.pension_mensual_max_soles_ref
   );
   const salary = getCareerSalaryRange(c.id);
-  const topSignal = market.senialesDemanda[0];
-
   const lines = [
-    `*Ficha de carrera — Rumbo Vocacional Perú*`,
-    ``,
-    `*${c.nombre}*`,
+    `*${c.nombre}* — Rumbo Vocacional Perú`,
     `${c.area} · ${c.tipo} · ${c.duracion_anios} años`,
     ``,
     `• *Costo ref.:* ${cost.chipText}`,
     `• *Ingreso inicial ref.:* ${salary.label}`,
-    `• *Señal 2030:* ${market.senialCorta2030}`,
-    `• *Independencia:* ${market.nivelIndependencia.nivel} | *Exterior:* ${market.proyeccionExterior.nivel.split(" ")[0]}`,
+    `• *Salidas:* ${c.salidas_laborales.slice(0, 3).join(", ")}`,
+    `• *Ten en cuenta:* ${market.alertaHonesta}`,
     ``,
-    `*Un día real:* ${cleanUiCopy(item.diaReal)}`,
-    ``,
-    `*Salidas en Perú:* ${c.salidas_laborales.join(", ")}.`,
-    `*Ventaja humana frente a la IA:* ${item.habilidadesHumanas.slice(0, 2).join(" · ")}.`,
-    topSignal
-      ? `*Tendencia 2030 (${topSignal.fuente}):* ${topSignal.resumen}`
-      : "",
-    `*Alerta honesta:* ${market.alertaHonesta}`,
-    ``,
-    `Verifica licenciamiento MINEDU/SUNEDU. Explora las 40 carreras en: ${APP_PUBLIC_URL}`,
-  ].filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""));
+    `Verifica licenciamiento MINEDU/SUNEDU. Más carreras: ${APP_PUBLIC_URL}`,
+  ];
 
   return lines.join("\n");
 }
@@ -322,7 +309,7 @@ export async function downloadCareerSheetPdf(
     true
   );
 
-  // 4. Alerta honesta destacada con paginación dinámica (sin superponer columnas)
+  // 4. Ten en cuenta destacada con paginación dinámica (sin superponer columnas)
   const alertLines = doc.splitTextToSize(
     pdfSafeText(market.alertaHonesta),
     contentW - 7
@@ -339,7 +326,7 @@ export async function downloadCareerSheetPdf(
   doc.setTextColor(146, 64, 14);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
-  doc.text("ALERTA HONESTA:", margin + 3.5, alertY + 6);
+  doc.text("TEN EN CUENTA:", margin + 3.5, alertY + 6);
   doc.setFont("helvetica", "normal");
   doc.setTextColor(120, 53, 15);
   doc.text(alertLines, margin + 3.5, alertY + 11);

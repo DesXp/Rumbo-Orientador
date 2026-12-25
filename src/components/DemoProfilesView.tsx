@@ -23,6 +23,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ResultsView } from "@/components/ResultsView";
 import { LoadingChecklist } from "@/components/LoadingChecklist";
 import { RumboAgentRail } from "@/components/rumbo/RumboAgentRail";
+import { RumboChatProvider } from "@/components/rumbo/RumboChatProvider";
 import { DemoProfileSummaryCard } from "@/components/rumbo/DemoProfileSummaryCard";
 import type { ViewMode } from "@/components/rumbo/SiteNavbar";
 import { useStudentMemory } from "@/hooks/useStudentMemory";
@@ -49,17 +50,20 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
         ciudad: selectedOfficial.ciudad,
         presupuestoMensual: selectedOfficial.presupuesto_mensual_soles,
         presionFamiliar: /presi[oó]n|famil|padres/i.test(
-          selectedOfficial.preocupacion
+          selectedOfficial.preocupacion,
         ),
       });
       ingestChatText(
-        `${selectedOfficial.intereses.join(", ")}. ${selectedOfficial.fortalezas.join(", ")}. ${selectedOfficial.preocupacion}`
+        `${selectedOfficial.intereses.join(", ")}. ${selectedOfficial.fortalezas.join(", ")}. ${selectedOfficial.preocupacion}`,
       );
     } else if (selectedSynthetic) {
       patchMemory({
         ciudad: selectedSynthetic.payload.contexto.ciudad,
-        presupuestoMensual: selectedSynthetic.payload.contexto.presupuestoMensual,
-        presionFamiliar: Boolean(selectedSynthetic.payload.contexto.presionFamiliar),
+        presupuestoMensual:
+          selectedSynthetic.payload.contexto.presupuestoMensual,
+        presionFamiliar: Boolean(
+          selectedSynthetic.payload.contexto.presionFamiliar,
+        ),
       });
     }
 
@@ -92,7 +96,9 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
 
       const data = (await res.json()) as OrientarResponse & { error?: string };
       if (!res.ok) {
-        throw new Error(data.error || "No se pudo cargar este caso de ejemplo.");
+        throw new Error(
+          data.error || "No se pudo cargar este caso de ejemplo.",
+        );
       }
       setResult(data);
       setTimeout(() => {
@@ -139,7 +145,9 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
     SYNTHETIC_STRESS_PROFILES.find((sp) => sp.id === selectedId) ?? null;
 
   return (
-    <div className={`min-h-screen bg-[#F8FAFC] transition-[padding] duration-300 ${agentOpen ? "lg:pr-[376px]" : ""}`}>
+    <div
+      className={`min-h-screen bg-[#F8FAFC] transition-[padding] duration-300 ${agentOpen ? "lg:pr-[376px]" : ""}`}
+    >
       <Toaster position="bottom-left" richColors closeButton />
 
       <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white">
@@ -178,7 +186,9 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
             Casos de ejemplo para evaluación
           </h1>
           <p className="mt-2 text-base text-[#475569]">
-            Selecciona cualquiera de los 10 perfiles ficticios oficiales del CSV de apoyo (sin exigir variables adicionales) o prueba nuestros 3 casos sintéticos propios de estrés y seguridad.
+            Selecciona cualquiera de los 10 perfiles ficticios oficiales del CSV
+            de apoyo (sin exigir variables adicionales) o prueba nuestros 3
+            casos sintéticos propios de estrés y seguridad.
           </p>
         </div>
 
@@ -186,7 +196,9 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
           <CardContent className="p-6">
             <div className="flex items-center gap-2 text-base font-bold text-[#0B1B3A]">
               <Users className="h-5 w-5" aria-hidden="true" />
-              <span>10 perfiles ficticios oficiales (CSV de apoyo · P01–P10)</span>
+              <span>
+                10 perfiles ficticios oficiales (CSV de apoyo · P01–P10)
+              </span>
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -242,7 +254,9 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-base font-bold text-[#0B1B3A]">
                 <FlaskConical className="h-5 w-5" aria-hidden="true" />
-                <span>Perfiles sintéticos propios (pruebas de estrés y casos borde)</span>
+                <span>
+                  Perfiles sintéticos propios (pruebas de estrés y casos borde)
+                </span>
               </div>
               <span className="rounded-full border border-[#D97706]/30 bg-[#FFFBEB] px-3 py-0.5 text-xs font-bold text-[#92400E]">
                 Sintéticos propios · Fuera del CSV oficial
@@ -267,7 +281,9 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-extrabold text-[#0B1B3A]">{sp.etiqueta}</p>
+                      <p className="text-sm font-extrabold text-[#0B1B3A]">
+                        {sp.etiqueta}
+                      </p>
                       {loadingThis && (
                         <Loader2
                           className="h-4 w-4 shrink-0 animate-spin text-[#0B1B3A]"
@@ -276,7 +292,9 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
                       )}
                     </div>
                     <p className="mt-0.5 text-xs font-bold text-[#1D4ED8]">
-                      {loadingThis ? "Ejecutando prueba de estrés…" : sp.escenario}
+                      {loadingThis
+                        ? "Ejecutando prueba de estrés…"
+                        : sp.escenario}
                     </p>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
                       {sp.descripcion}
@@ -337,15 +355,21 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
           </div>
         )}
       </main>
-      <RumboAgentRail
+      <RumboChatProvider
         viewMode={(result ? "results" : "landing") as ViewMode}
+        audience="estudiante"
         result={result}
-        isOpen={agentOpen}
-        hidePrimaryCta
-        onOpenChange={setAgentOpen}
-        onNavigate={() => setAgentOpen(false)}
-        onJumpToFamily={() => setAgentOpen(false)}
-      />
+      >
+        <RumboAgentRail
+          viewMode={(result ? "results" : "landing") as ViewMode}
+          result={result}
+          isOpen={agentOpen}
+          hidePrimaryCta
+          onOpenChange={setAgentOpen}
+          onNavigate={() => setAgentOpen(false)}
+          onJumpToFamily={() => setAgentOpen(false)}
+        />
+      </RumboChatProvider>
     </div>
   );
 }

@@ -90,8 +90,8 @@ export function getCareerCostInfo(min: number, max: number): CostDisplayInfo {
       hasPublic: true,
       publicBadge: "Opción pública gratuita disponible",
       privateDetail: `En privada: hasta S/ ${maxStr}/mes`,
-      chipText: `Pública S/ 0 · Priv. hasta S/ ${maxStr}`,
-      tableText: `Opción pública gratuita (S/ 0) · Privada hasta S/ ${maxStr}/mes`,
+      chipText: `Pública sin pensión · Privada hasta S/ ${maxStr}/mes`,
+      tableText: `Pública sin pensión · Privada hasta S/ ${maxStr}/mes`,
     };
   }
 
@@ -99,7 +99,7 @@ export function getCareerCostInfo(min: number, max: number): CostDisplayInfo {
     hasPublic: false,
     publicBadge: "Sin opción pública",
     privateDetail: `Pensión: S/ ${minStr} – S/ ${maxStr}/mes`,
-    chipText: `Sin pública · S/ ${minStr} – S/ ${maxStr}`,
+    chipText: `Solo privada · S/ ${minStr} – S/ ${maxStr}/mes`,
     tableText: `Sin opción pública · S/ ${minStr} – S/ ${maxStr}/mes`,
   };
 }

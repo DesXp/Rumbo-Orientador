@@ -13,6 +13,7 @@ import {
 import { SiteFooter } from "./rumbo/SiteFooter";
 import { RecoverSessionDialog } from "./rumbo/RecoverSessionDialog";
 import { RumboAgentRail } from "./rumbo/RumboAgentRail";
+import { RumboChatProvider } from "./rumbo/RumboChatProvider";
 import { GuidanceCoordinator } from "./GuidanceCoordinator";
 
 interface OrientadorAppProps {
@@ -38,7 +39,9 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
   const [recoverOpen, setRecoverOpen] = useState(false);
   const [agentOpen, setAgentOpen] = useState(false);
   const [familyJumpSignal, setFamilyJumpSignal] = useState(0);
-  const [pendingCatalogCareerId, setPendingCatalogCareerId] = useState<string | null>(null);
+  const [pendingCatalogCareerId, setPendingCatalogCareerId] = useState<
+    string | null
+  >(null);
 
   function handleAgentOpenChange(next: boolean) {
     setAgentOpen(next);
@@ -55,7 +58,9 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
         const el = document.getElementById(id);
         return el ? { id, top: el.getBoundingClientRect().top } : null;
       })
-        .filter((item): item is { id: TrackedLandingSection; top: number } => Boolean(item))
+        .filter((item): item is { id: TrackedLandingSection; top: number } =>
+          Boolean(item),
+        )
         .sort((a, b) => a.top - b.top);
 
       let current: TrackedLandingSection = measured[0]?.id ?? "inicio";
@@ -99,7 +104,7 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
 
   const totalOfficialCareers = catalogItems.length;
   const publicCareersCount = catalogItems.filter(
-    (i) => i.career.pension_mensual_min_soles_ref === 0
+    (i) => i.career.pension_mensual_min_soles_ref === 0,
   ).length;
 
   function handleNavigate(mode: ViewMode) {
@@ -123,7 +128,8 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
       return;
     }
 
-    const switchingToFamily = sectionId === "para-familias" && audience !== "familia";
+    const switchingToFamily =
+      sectionId === "para-familias" && audience !== "familia";
     if (switchingToFamily) {
       setAudience("familia");
     }
@@ -175,106 +181,108 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
   }
 
   return (
-    <div
-      className={`flex min-h-screen flex-col bg-[#F8FAFC] transition-[padding] duration-300 ${
-        agentOpen ? "xl:pr-[360px]" : ""
-      }`}
-    >
-      <Toaster position="bottom-left" richColors closeButton />
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="application/json"
-        onChange={handleImportChange}
-        aria-label="Importar archivo de avance guardado"
-        className="hidden"
-      />
+    <RumboChatProvider viewMode={viewMode} audience={audience} result={result}>
+      <div
+        className={`flex min-h-screen flex-col bg-[#F8FAFC] transition-[padding] duration-300 ${
+          agentOpen ? "xl:pr-[360px]" : ""
+        }`}
+      >
+        <Toaster position="bottom-left" richColors closeButton />
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="application/json"
+          onChange={handleImportChange}
+          aria-label="Importar archivo de avance guardado"
+          className="hidden"
+        />
 
-      <SiteNavbar
-        viewMode={viewMode}
-        activeSection={activeSection}
-        totalCareers={totalOfficialCareers}
-        hasResult={Boolean(result)}
-        compact={agentOpen}
-        onNavigate={handleNavigate}
-        onJumpToSection={handleJumpToSection}
-        onOpenRecoverCode={() => setRecoverOpen(true)}
-        onExportJson={exportSessionJson}
-        onTriggerImport={() => fileInputRef.current?.click()}
-        onClearSession={handleClearSession}
-      />
+        <SiteNavbar
+          viewMode={viewMode}
+          activeSection={activeSection}
+          totalCareers={totalOfficialCareers}
+          hasResult={Boolean(result)}
+          compact={agentOpen}
+          onNavigate={handleNavigate}
+          onJumpToSection={handleJumpToSection}
+          onOpenRecoverCode={() => setRecoverOpen(true)}
+          onExportJson={exportSessionJson}
+          onTriggerImport={() => fileInputRef.current?.click()}
+          onClearSession={handleClearSession}
+        />
 
-      <RecoverSessionDialog
-        open={recoverOpen}
-        onOpenChange={setRecoverOpen}
-        onRecovered={(recovered) => {
-          restoreSessionResult(recovered);
-          handleNavigate("results");
-        }}
-      />
+        <RecoverSessionDialog
+          open={recoverOpen}
+          onOpenChange={setRecoverOpen}
+          onRecovered={(recovered) => {
+            restoreSessionResult(recovered);
+            handleNavigate("results");
+          }}
+        />
 
-      <GuidanceCoordinator
-        viewMode={viewMode}
-        audience={audience}
-        familyJumpSignal={familyJumpSignal}
-        isAgentOpen={agentOpen}
-        onAudienceChange={setAudience}
-        catalogItems={catalogItems}
-        initialCatalogCareerId={pendingCatalogCareerId}
-        onClearInitialCatalogCareer={() => setPendingCatalogCareerId(null)}
-        totalCareers={totalOfficialCareers}
-        publicCareersCount={publicCareersCount}
-        result={result}
-        isLoading={isLoading}
-        errorMsg={errorMsg}
-        onClearError={clearError}
-        onNavigate={handleNavigate}
-        onOpenCatalogCareer={(careerId) => {
-          setPendingCatalogCareerId(careerId);
-          handleNavigate("catalog");
-        }}
-        onExportJson={exportSessionJson}
-        onSubmitGuidance={(payload) =>
-          requestGuidance(payload, {
-            onSuccess: () => handleNavigate("results"),
-          })
-        }
-      />
+        <GuidanceCoordinator
+          viewMode={viewMode}
+          audience={audience}
+          familyJumpSignal={familyJumpSignal}
+          isAgentOpen={agentOpen}
+          onAudienceChange={setAudience}
+          catalogItems={catalogItems}
+          initialCatalogCareerId={pendingCatalogCareerId}
+          onClearInitialCatalogCareer={() => setPendingCatalogCareerId(null)}
+          totalCareers={totalOfficialCareers}
+          publicCareersCount={publicCareersCount}
+          result={result}
+          isLoading={isLoading}
+          errorMsg={errorMsg}
+          onClearError={clearError}
+          onNavigate={handleNavigate}
+          onOpenCatalogCareer={(careerId) => {
+            setPendingCatalogCareerId(careerId);
+            handleNavigate("catalog");
+          }}
+          onExportJson={exportSessionJson}
+          onSubmitGuidance={(payload) =>
+            requestGuidance(payload, {
+              onSuccess: () => handleNavigate("results"),
+            })
+          }
+        />
 
-      <SiteFooter
-        totalCareers={totalOfficialCareers}
-        onNavigate={handleNavigate}
-        onJumpToFamily={handleJumpToFamily}
-        onClearSession={handleClearSession}
-      />
+        <SiteFooter
+          totalCareers={totalOfficialCareers}
+          onNavigate={handleNavigate}
+          onJumpToFamily={handleJumpToFamily}
+          onClearSession={handleClearSession}
+        />
 
-      <RumboAgentRail
-        viewMode={viewMode}
-        audience={audience}
-        onAudienceChange={setAudience}
-        result={result}
-        isOpen={agentOpen}
-        catalogCareers={catalogItems.map((i) => ({
-          id: i.career.id,
-          nombre: i.career.nombre,
-          tipo: i.career.tipo,
-          duracionAnios: i.career.duracion_anios,
-          pensionMinSolesRef: i.career.pension_mensual_min_soles_ref,
-          pensionMaxSolesRef: i.career.pension_mensual_max_soles_ref,
-        }))}
-        onOpenChange={handleAgentOpenChange}
-        onNavigate={handleNavigate}
-        onOpenCatalogCareer={(careerId) => {
-          setPendingCatalogCareerId(careerId);
-          handleNavigate("catalog");
-        }}
-        onJumpToFamily={handleJumpToFamily}
-        onGenerateRoutes={(payload) =>
-          requestGuidance(payload, {
-            onSuccess: () => handleNavigate("results"),
-          })
-        }
-      />
-    </div>
+        <RumboAgentRail
+          viewMode={viewMode}
+          audience={audience}
+          onAudienceChange={setAudience}
+          result={result}
+          isOpen={agentOpen}
+          catalogCareers={catalogItems.map((i) => ({
+            id: i.career.id,
+            nombre: i.career.nombre,
+            tipo: i.career.tipo,
+            duracionAnios: i.career.duracion_anios,
+            pensionMinSolesRef: i.career.pension_mensual_min_soles_ref,
+            pensionMaxSolesRef: i.career.pension_mensual_max_soles_ref,
+          }))}
+          onOpenChange={handleAgentOpenChange}
+          onNavigate={handleNavigate}
+          onOpenCatalogCareer={(careerId) => {
+            setPendingCatalogCareerId(careerId);
+            handleNavigate("catalog");
+          }}
+          onJumpToFamily={handleJumpToFamily}
+          onGenerateRoutes={(payload) =>
+            requestGuidance(payload, {
+              onSuccess: () => handleNavigate("results"),
+            })
+          }
+        />
+      </div>
+    </RumboChatProvider>
   );
 }

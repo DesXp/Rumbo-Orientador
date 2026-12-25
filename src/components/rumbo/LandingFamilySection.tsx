@@ -219,7 +219,7 @@ export function LandingFamilySection({
               <div className="flex items-start gap-2.5 rounded-xl border border-white/15 bg-white/5 p-3">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
                 <span className="text-xs leading-relaxed font-medium text-[#E2E8F0] sm:text-sm">
-                  <strong>Alerta honesta de licenciamiento:</strong> te decimos qué verificar en TUNI.PE y MINEDU antes de pagar matrícula.
+                  <strong>Ten en cuenta el licenciamiento:</strong> te decimos qué verificar en TUNI.PE y MINEDU antes de pagar matrícula.
                 </span>
               </div>
             </div>

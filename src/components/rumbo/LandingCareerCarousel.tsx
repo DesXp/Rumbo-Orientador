@@ -129,7 +129,7 @@ export function LandingCareerCarousel({
               { id: "all", label: "Destacadas (6)" },
               { id: "tecnica", label: "Técnicas 3 años" },
               { id: "universitaria", label: "Universitarias 5–7 años" },
-              { id: "publica", label: "Opción pública S/ 0" },
+              { id: "publica", label: "Pública sin pensión" },
             ] as const
           ).map((pill) => {
             const active = filter === pill.id;

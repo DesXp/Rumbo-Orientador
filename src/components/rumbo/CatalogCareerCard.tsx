@@ -1,17 +1,9 @@
 "use client";
 
 import React from "react";
-import {
-  Briefcase,
-  Check,
-  Eye,
-  Globe2,
-  Plus,
-  TrendingUp,
-} from "lucide-react";
+import { Check, Eye, Plus } from "lucide-react";
 import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
 import { getAreaVisualTheme } from "@/lib/career-area-theme";
-import { getCareerMarketContext } from "@/lib/career-market-meta";
 import { getCareerCostInfo, getCareerSalaryRange } from "@/lib/career-ui-meta";
 import { CareerAreaIcon } from "@/components/rumbo/CareerAreaIcon";
 import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
@@ -34,7 +26,6 @@ export function CatalogCareerCard({
   const c = item.career;
   const isTech = c.tipo === "Programa técnico";
   const theme = getAreaVisualTheme(c.area);
-  const market = getCareerMarketContext(c);
   const cost = getCareerCostInfo(
     c.pension_mensual_min_soles_ref,
     c.pension_mensual_max_soles_ref
@@ -86,58 +77,18 @@ export function CatalogCareerCard({
             {c.nombre}
           </h3>
 
-          {/* Bloque financiero + señal de demanda */}
-          <div className="mt-3 space-y-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-[#475569]">Costo ref.:</span>
-              <span
-                className={`text-right font-extrabold tabular-nums ${
-                  cost.hasPublic ? "text-[#15803D]" : "text-[#0F172A]"
-                }`}
-              >
-                {cost.chipText}
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 font-semibold text-[#475569]">
-                <span>Ingreso inicial</span>
-                <SalaryRefHint />
-              </span>
-              <span className="font-extrabold tabular-nums text-[#0B1B3A]">
-                {salary.label}
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2 border-t border-[#E2E8F0] pt-1.5">
-              <span className="inline-flex items-center gap-1 font-semibold text-[#475569]">
-                <TrendingUp className="h-3.5 w-3.5 text-[#15803D]" aria-hidden="true" />
-                <span>Demanda 2030:</span>
-              </span>
-              <span className="text-right font-extrabold text-[#15803D]">
-                {market.senialCorta2030}
-              </span>
-            </div>
-          </div>
+          <p className="mt-2 line-clamp-2 text-sm leading-snug text-[#475569]">
+            {c.salidas_laborales.slice(0, 3).join(" · ")}
+          </p>
 
-          {/* 2 indicadores clave de carrera: Independencia + Exterior */}
-          <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
-            <div className="rounded-xl border border-[#E2E8F0] bg-white px-2.5 py-2">
-              <span className="flex items-center gap-1 font-semibold text-[#475569]">
-                <Briefcase className="h-3.5 w-3.5 text-[#0B1B3A]" aria-hidden="true" />
-                <span>Independencia</span>
-              </span>
-              <p className="mt-0.5 font-extrabold text-[#0B1B3A]">
-                {market.nivelIndependencia.nivel}
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#E2E8F0] bg-white px-2.5 py-2">
-              <span className="flex items-center gap-1 font-semibold text-[#475569]">
-                <Globe2 className="h-3.5 w-3.5 text-[#0B1B3A]" aria-hidden="true" />
-                <span>Exterior / remoto</span>
-              </span>
-              <p className="mt-0.5 truncate font-extrabold text-[#0B1B3A]">
-                {market.proyeccionExterior.nivel.split(" ")[0]}
-              </p>
-            </div>
+          <div className="mt-3 space-y-1.5 text-sm">
+            <p className={`font-extrabold ${cost.hasPublic ? "text-[#15803D]" : "text-[#0F172A]"}`}>
+              {cost.chipText}
+            </p>
+            <p className="inline-flex items-center gap-1 font-semibold text-[#475569]">
+              <span>Ingreso inicial {salary.label}</span>
+              <SalaryRefHint />
+            </p>
           </div>
         </div>
 

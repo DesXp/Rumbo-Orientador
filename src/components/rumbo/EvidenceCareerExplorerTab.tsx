@@ -271,7 +271,7 @@ export function EvidenceCareerExplorerTab({
 
           {(
             [
-              { id: "publica", label: "Pública S/ 0" },
+              { id: "publica", label: "Pública sin pensión" },
               { id: "accesible", label: "Hasta S/ 800/mes" },
             ] as const satisfies ReadonlyArray<{ id: Exclude<EvidenceCostFilter, "todas">; label: string }>
           ).map((costOpt) => {
