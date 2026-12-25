@@ -161,7 +161,7 @@ export function RouteDetailDialog({
         </div>
 
         {/* Secciones colapsables limpias */}
-        <Accordion type="multiple" defaultValue={["dia", "ia", "profundo"]} className="space-y-3">
+        <Accordion type="multiple" defaultValue={["dia"]} className="space-y-3">
           <AccordionItem value="dia">
             <AccordionTrigger>Un martes típico y salidas laborales</AccordionTrigger>
             <AccordionContent className="space-y-3">

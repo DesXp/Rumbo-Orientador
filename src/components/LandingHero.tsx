@@ -304,7 +304,7 @@ export function LandingHero({
         </div>
       </section>
 
-      {/* ORDEN ESTRATÉGICO SEGÚN AUDIENCIA: primero cambios del mercado 2030; en familia seguido de planificación en soles */}
+      {/* GANCHOS Y DIFERENCIALES: justo tras las cifras de la primera pantalla */}
       <LandingFutureHooksBand
         audience={audience}
         onStartExploration={onStartExploration}

@@ -9,6 +9,12 @@ import { CareerActionResources } from "./CareerActionResources";
 import { PuenteHumanoCard } from "./ResultsGuidanceBlocks";
 import { RecoveryCodeCard } from "./RecoveryCodeCard";
 import { ProgressStepper } from "./ProgressStepper";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 interface WeeklyStep {
   id: string;
@@ -49,6 +55,16 @@ export function PostGuidanceHub({
         onPlaySimulator={onPlaySimulator}
       />
 
+      <PuenteHumanoCard
+        puente={result.puenteHumano}
+        onPrintForTutor={onPrintForTutor}
+        onDownloadSummaryHtml={onDownloadSummaryHtml}
+      />
+
+      <Accordion type="multiple" className="space-y-3">
+        <AccordionItem value="mision">
+          <AccordionTrigger>Misión: entrevista de 15 min</AccordionTrigger>
+          <AccordionContent className="space-y-4">
       <InterviewMissionCard
         rutas={result.rutas}
         passport={passport}
@@ -59,21 +75,35 @@ export function PostGuidanceHub({
         rutas={result.rutas}
         ciudad={result.resumenPerfil.ciudad}
       />
-
-      <PuenteHumanoCard
-        puente={result.puenteHumano}
-        onPrintForTutor={onPrintForTutor}
-        onDownloadSummaryHtml={onDownloadSummaryHtml}
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="recursos">
+          <AccordionTrigger>Recursos en tu ciudad</AccordionTrigger>
+          <AccordionContent className="space-y-4">
+      <CareerActionResources
+        rutas={result.rutas}
+        ciudad={result.resumenPerfil.ciudad}
       />
-
-      <RecoveryCodeCard result={result} />
-
-      <ProgressStepper
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="checklist">
+          <AccordionTrigger>Mi checklist de 7 días</AccordionTrigger>
+          <AccordionContent className="space-y-4">
+<ProgressStepper
         steps={weeklySteps}
         completedIds={completedSteps}
         triedChallengesCount={triedChallengesCount}
         onToggleStep={onToggleStep}
       />
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="guardar">
+          <AccordionTrigger>Guardar o recuperar mi avance</AccordionTrigger>
+          <AccordionContent className="space-y-4">
+<RecoveryCodeCard result={result} />
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </div>
   );
 }

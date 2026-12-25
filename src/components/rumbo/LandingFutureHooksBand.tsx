@@ -40,7 +40,7 @@ export function LandingFutureHooksBand({
   return (
     <section
       aria-label="Elige con el Perú de 2030 a la vista"
-      className="w-full bg-white py-16 sm:py-20"
+      className="w-full bg-white py-10 sm:py-12"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Cabecera con gancho según audiencia */}
@@ -61,8 +61,12 @@ export function LandingFutureHooksBand({
           </p>
         </div>
 
+        <details className="group mt-8 rounded-[20px] border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-5">
+          <summary className="cursor-pointer text-sm font-extrabold text-[#0B1B3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1B3A]">
+            Ver las 3 tendencias con fuente (Perú 2030)
+          </summary>
         {/* 3 fuerzas verificadas — segmentadas para lectura en 3 segundos */}
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
           {SOCIAL_FORCES_2030.map((force) => (
             <article
               key={force.id}
@@ -98,15 +102,17 @@ export function LandingFutureHooksBand({
                   </div>
                 </div>
               </div>
-              <p className="mt-3.5 text-xs font-bold text-[#475569]">
-                Fuente: {force.fuente}
-              </p>
             </article>
           ))}
         </div>
 
+          <p className="mt-4 text-xs text-[#475569]">
+            Fuentes: {Array.from(new Set(SOCIAL_FORCES_2030.map((f) => f.fuente))).join(" · ")}.
+          </p>
+        </details>
+
         {/* Bloque "¿Por qué Rumbo y no otro portal?" */}
-        <div className="mt-10 rounded-[24px] border border-[#E2E8F0] bg-[#EEF2F8]/65 p-6 sm:p-8">
+        <div className="mt-6 rounded-[24px] border border-[#E2E8F0] bg-[#EEF2F8]/65 p-6 sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
               <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#15803D]">

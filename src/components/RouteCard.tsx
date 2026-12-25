@@ -51,7 +51,7 @@ export function RouteCard({
   onViewRoute,
   onTryChallenge,
 }: RouteCardProps) {
-  const [showWhy, setShowWhy] = useState(index === 0);
+  const [showWhy, setShowWhy] = useState(false);
   const reduceMotion = useReducedMotion();
   const c = ruta.datosOficialesCsv;
   const theme = getPlanTheme(ruta.rol);

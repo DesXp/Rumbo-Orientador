@@ -42,6 +42,10 @@ const FORBIDDEN_PATTERNS = [
     regex: /tu carrera ideal es|debes estudiar\b|tienes que estudiar\b/i,
   },
   {
+    name: "Veracidad: promesa absoluta no verificable ('empleo garantizado', '100% seguro', 'éxito asegurado')",
+    regex: /(?:empleo|trabajo|éxito|sueldo|ingreso)s? (?:garantizad|asegurad)[oa]s?|100\s?% seguro|éxito (?:total|infalible)/i,
+  },
+  {
     name: "Cliché AI Slop: emoji decorativo mágico (✨)",
     regex: /✨/,
   },
