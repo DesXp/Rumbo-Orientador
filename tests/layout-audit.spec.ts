@@ -195,7 +195,7 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     await page.getByRole("button", { name: /Abrir menú de navegación/i }).click();
-    await expect(page.getByRole("button", { name: /Borrar sesión/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Salir y borrar de esta PC/i })).toBeVisible();
     await expect(page.getByRole("button", { name: /Recuperar con código/i })).toBeVisible();
     await page.getByRole("button", { name: /^Preguntas frecuentes$/i }).click();
     await expect(page).toHaveURL(/#preguntas-frecuentes$/);
@@ -412,7 +412,7 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
 
     // Pestaña Panorama Perú y salto desde un área a sus carreras
     await evidencia.getByRole("tab", { name: /Panorama Perú y áreas/i }).click();
-    await expect(evidencia.getByText("91% vs. 40% / 19%")).toBeVisible();
+    await expect(evidencia.getByText("69,3% · 84,0%")).toBeVisible();
     await assertNoHorizontalOverflow(page, "#evidencia panorama desktop-1280");
     await evidencia.getByRole("button", { name: /^Ver \d+ carreras$/i }).first().click();
     await expect(

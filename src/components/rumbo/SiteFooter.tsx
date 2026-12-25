@@ -39,8 +39,7 @@ export function SiteFooter({
               secundaria y sus familias en todo el Perú. Sin registro ni barreras.
             </p>
             <p className="max-w-lg text-xs leading-relaxed text-[#CBD5E1]">
-              Información basada en fuentes oficiales abiertas del Ministerio de
-              Educación (MINEDU), SUNEDU y MTPE.
+              Catálogo referencial de 40 carreras y contexto laboral de fuentes públicas abiertas (MINEDU, SUNEDU, MTPE y PRONABEC).
             </p>
           </div>
 
@@ -106,11 +105,11 @@ export function SiteFooter({
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#CBD5E1]">
           <p>
-            © Rumbo Perú · Orientación vocacional basada en evidencia (RIASEC + SCCT).
+            © Rumbo Perú · Orientación vocacional basada en evidencia.
           </p>
           <p className="inline-flex items-center gap-1.5 font-semibold text-[#CBD5E1]">
             <span className="h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
-            Datos oficiales Perú (MINEDU / SUNEDU / MTPE)
+            Fuentes públicas Perú (MINEDU / SUNEDU / MTPE)
           </p>
         </div>
       </div>

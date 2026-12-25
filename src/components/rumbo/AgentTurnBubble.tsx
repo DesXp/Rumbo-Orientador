@@ -2,8 +2,6 @@
 
 import React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { RiasecKey } from "@/lib/schemas";
-import { RIASEC_LABELS } from "@/lib/sjt-content";
 
 export interface AgentDiscovery {
   notoSrc: string;
@@ -132,98 +130,5 @@ export function TurnDots({
         );
       })}
     </div>
-  );
-}
-
-const HEX_ORDER: RiasecKey[] = ["R", "I", "A", "S", "E", "C"];
-
-/**
- * Brújula RIASEC viva: se anima conforme el estudiante elige cartas y muestra los ejes encendidos.
- */
-export function LiveCompassMini({
-  activePoles,
-}: {
-  activePoles: RiasecKey[];
-}) {
-  const reduceMotion = useReducedMotion();
-  const cx = 20;
-  const cy = 20;
-  const maxR = 14.5;
-
-  const basePoints = HEX_ORDER.map((_, idx) => {
-    const angle = (Math.PI / 3) * idx - Math.PI / 2;
-    return `${cx + maxR * Math.cos(angle)},${cy + maxR * Math.sin(angle)}`;
-  }).join(" ");
-
-  const vertexCoords = HEX_ORDER.map((pole, idx) => {
-    const angle = (Math.PI / 3) * idx - Math.PI / 2;
-    const active = activePoles.includes(pole);
-    const r = active ? maxR : 5.5;
-    return {
-      pole,
-      active,
-      x: cx + r * Math.cos(angle),
-      y: cy + r * Math.sin(angle),
-    };
-  });
-
-  const activePoints = vertexCoords.map((v) => `${v.x},${v.y}`).join(" ");
-  const activeLabels = activePoles
-    .slice(0, 2)
-    .map((p) => RIASEC_LABELS[p].nombre.split("/")[0].trim());
-
-  return (
-    <motion.span
-      key={activePoles.join("-")}
-      initial={reduceMotion ? false : { scale: 0.95 }}
-      animate={{ scale: 1 }}
-      transition={{ type: "spring", stiffness: 420, damping: 24 }}
-      title={
-        activeLabels.length > 0
-          ? `Brújula activa: ${activeLabels.join(" + ")}`
-          : "Tu brújula vocacional se enciende con tus respuestas"
-      }
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-extrabold transition-colors ${
-        activePoles.length > 0
-          ? "border-[#16A34A]/35 bg-[#F0FDF4] text-[#15803D]"
-          : "border-[#E2E8F0] bg-white text-[#0B1B3A]"
-      }`}
-    >
-      <svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true">
-        <polygon
-          points={basePoints}
-          fill="#F8FAFC"
-          stroke="#CBD5E1"
-          strokeWidth="2"
-        />
-        <motion.polygon
-          animate={{ points: activePoints }}
-          transition={
-            reduceMotion
-              ? { duration: 0 }
-              : { type: "spring", stiffness: 260, damping: 22 }
-          }
-          points={activePoints}
-          fill="rgba(22, 163, 74, 0.25)"
-          stroke="#16A34A"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-        {vertexCoords.map((v) =>
-          v.active ? (
-            <circle
-              key={v.pole}
-              cx={v.x}
-              cy={v.y}
-              r="2.6"
-              fill="#F25C1F"
-            />
-          ) : null
-        )}
-      </svg>
-      <span className="hidden max-w-[140px] truncate sm:inline">
-        {activeLabels.length > 0 ? activeLabels.join(" · ") : "Brújula"}
-      </span>
-    </motion.span>
   );
 }

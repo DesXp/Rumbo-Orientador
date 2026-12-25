@@ -1,15 +1,6 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import {
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  ResponsiveContainer,
-  Tooltip,
-} from "recharts";
 import { Clock, Compass, TrendingUp, Wallet } from "lucide-react";
 import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
 import {
@@ -146,7 +137,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
 
       {/* Dos paneles visuales principales lado a lado */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* PANEL 1 (5 cols): Gráfico Araña / Radar de 6 ejes */}
+        {/* PANEL 1 (5 cols): Comparativa en 6 ejes (barras horizontales claras) */}
         <Card className="border-[#E2E8F0] bg-white lg:col-span-5">
           <CardContent className="flex h-full flex-col justify-between p-5">
             <div>
@@ -154,20 +145,20 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                 <div>
                   <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0B1B3A]">
                     <Compass className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
-                    <span>Mapa radar comparativo</span>
+                    <span>Comparativa en 6 ejes (escala 1 a 5)</span>
                   </h3>
                   <p className="mt-0.5 text-xs text-[#475569]">
                     {radarMode === "realidad"
                       ? "Compara 6 factores clave de futuro laboral (escala 1 a 5)."
-                      : "Compara qué habilidades exige más cada carrera (escala 1 a 5)."}
+                      : "Compara qué habilidades exige más cada carrera según el perfil del catálogo (escala 1 a 5)."}
                   </p>
                 </div>
               </div>
 
-              {/* Selector de modo del Radar */}
+              {/* Selector de modo comparativo */}
               <div
                 role="tablist"
-                aria-label="Tipo de mapa radar"
+                aria-label="Tipo de comparativa en 6 ejes"
                 className="mt-3 inline-flex w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1"
               >
                 <button
@@ -199,50 +190,40 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
               </div>
             </div>
 
-            <div className="my-2 h-[330px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="70%">
-                  <PolarGrid stroke="#CBD5E1" />
-                  <PolarAngleAxis
-                    dataKey="eje"
-                    tick={{ fill: "#0F172A", fontSize: 12, fontWeight: 700 }}
-                  />
-                  <PolarRadiusAxis
-                    angle={90}
-                    domain={[0, 5]}
-                    tickCount={6}
-                    tick={false}
-                    axisLine={false}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      borderRadius: "12px",
-                      border: "1px solid #CBD5E1",
-                      fontSize: "12px",
-                      fontWeight: 600,
-                    }}
-                    formatter={(value, name) => [
-                      value !== undefined ? `${value} / 5` : "—",
-                      String(name ?? ""),
-                    ]}
-                  />
-                  {items.map((item, idx) => {
-                    const style = COMPARE_SERIES_STYLES[idx] ?? COMPARE_SERIES_STYLES[0];
-                    return (
-                      <Radar
-                        key={item.career.id}
-                        name={item.career.nombre}
-                        dataKey={`c${idx}`}
-                        stroke={style.hex}
-                        fill={style.hex}
-                        fillOpacity={0.16}
-                        strokeWidth={2.5}
-                        dot={{ r: 3.5, fill: style.hex }}
-                      />
-                    );
-                  })}
-                </RadarChart>
-              </ResponsiveContainer>
+            <div className="my-4 space-y-3.5">
+              {radarData.map((row) => (
+                <div key={row.eje} className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-xs font-extrabold text-[#0B1B3A]">
+                      {row.eje}
+                    </span>
+                    <span className="text-xs text-[#475569]">{row.ayuda}</span>
+                  </div>
+                  <div className="space-y-1">
+                    {items.map((item, idx) => {
+                      const style = COMPARE_SERIES_STYLES[idx] ?? COMPARE_SERIES_STYLES[0];
+                      const value = Number(row[`c${idx}`] ?? 0);
+                      const pct = Math.max(8, Math.min(100, Math.round((value / 5) * 100)));
+                      return (
+                        <div key={item.career.id} className="flex items-center gap-2">
+                          <div className="h-3 flex-1 overflow-hidden rounded-full bg-[#E2E8F0]">
+                            <div
+                              style={{ width: `${pct}%`, backgroundColor: style.hex }}
+                              className="h-full rounded-full transition-[width] duration-300"
+                            />
+                          </div>
+                          <span
+                            className="w-9 shrink-0 text-right text-xs font-extrabold tabular-nums"
+                            style={{ color: style.hex }}
+                          >
+                            {value}/5
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
 
             {/* Leyenda completa sin nombres cortados */}
@@ -266,7 +247,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                 })}
               </div>
               <p className="text-xs text-[#475569]">
-                <strong>Cómo leerlo:</strong> cuanto más afuera llega el borde de color, más destaca esa carrera en ese eje (1 bajo · 5 muy alto).
+                <strong>Cómo leerlo:</strong> barras más largas indican mayor peso de ese eje en la carrera (1 bajo · 5 muy alto).
               </p>
             </div>
           </CardContent>

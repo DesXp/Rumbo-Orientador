@@ -15,6 +15,11 @@ import {
   sanitizePii,
   wrapUntrustedUserText,
 } from "@/lib/security";
+import { getCareerSalaryRange } from "@/lib/career-ui-meta";
+import { getCareerMarketContext } from "@/lib/career-market-meta";
+import { getCareerCompetencyProfile, getCareerScorecard } from "@/lib/compare-metrics";
+import { COMPLEMENTARY_CAREERS } from "@/lib/complementary-careers";
+import { buildModalityComparison } from "@/lib/evidence-explorer";
 
 describe("1. Integridad de Datasets Oficiales y Enriquecimiento Offline", () => {
   it("carga exactamente 40 carreras oficiales y 10 perfiles ficticios sin alterar CSV", () => {
@@ -81,6 +86,10 @@ describe("2. Benchmark Automatizado de los 10 Perfiles Oficiales (P01-P10)", () 
     const p01 = runDemo("P01");
     expect(p01.rutas[0].carreraId).toBe("C27");
 
+    const p02 = runDemo("P02");
+    expect(p02.rutas.some((r) => r.datosOficialesCsv.area === "Salud")).toBe(true);
+    expect(p02.alivioPreocupacion?.categoria).toBe("carrera_larga");
+
     const p03 = runDemo("P03");
     expect(p03.alivioPreocupacion?.categoria).toBe("prejuicio_arte");
     expect(p03.rutas.some((r) => ["C39", "C30", "C26"].includes(r.carreraId))).toBe(true);
@@ -89,9 +98,17 @@ describe("2. Benchmark Automatizado de los 10 Perfiles Oficiales (P01-P10)", () 
     expect(p04.rutas[0].carreraId).toBe("C40");
     expect(p04.alivioPreocupacion?.categoria).toBe("mudanza_region");
 
+    const p05 = runDemo("P05");
+    expect(p05.rutas.some((r) => r.datosOficialesCsv.area === "Negocios")).toBe(true);
+    expect(p05.alivioPreocupacion?.categoria).toBe("elegir_mal_dinero");
+
     const p06 = runDemo("P06");
     expect(p06.rutas[0].carreraId).toBe("C32");
     expect(p06.alivioPreocupacion?.categoria).toBe("rendimiento_letras");
+
+    const p07 = runDemo("P07");
+    expect(p07.rutas[0].carreraId).toBe("C09");
+    expect(p07.alivioPreocupacion?.categoria).toBe("mudanza_region");
 
     const p08 = runDemo("P08");
     expect(p08.resumenPerfil.senialVocacionPrestada).toBe(true);
@@ -107,6 +124,50 @@ describe("2. Benchmark Automatizado de los 10 Perfiles Oficiales (P01-P10)", () 
     const p10 = runDemo("P10");
     expect(p10.estado).toBe("modo_calma");
     expect(p10.alivioPreocupacion?.categoria).toBe("indecision_pares");
+  });
+
+  it("ejecuta P01-P10 también en modo conversacional real (sin hacks por ID) con paridad técnica, ética y trazabilidadBase", () => {
+    const mapDemoProfileToConversationalInput = (perfil: (typeof perfiles)[number]) =>
+      OrientarInputSchema.parse({
+        modo: "conversacional",
+        turno1Triaje: perfil.preferencia.toLowerCase().includes("todavía no sabe")
+          ? "bloqueo"
+          : "comparar",
+        interesesLibres: perfil.intereses,
+        fortalezasLibres: perfil.fortalezas,
+        horizonte2Anios: perfil.intereses.join(", "),
+        notas: perfil.notas,
+        contexto: {
+          ciudad: perfil.ciudad,
+          presupuestoMensual: perfil.presupuesto_mensual_soles,
+          preferencia: perfil.preferencia,
+          preocupacion: perfil.preocupacion,
+          presionFamiliar: perfil.preocupacion.toLowerCase().includes("presión familiar"),
+        },
+      });
+
+    for (const perfil of perfiles) {
+      const { response } = runDeterministicCounselor(
+        mapDemoProfileToConversationalInput(perfil)
+      );
+      expect(response.estado, perfil.id).not.toBe("crisis_derivacion");
+      expect(response.rutas, perfil.id).toHaveLength(3);
+      expect(new Set(response.rutas.map((r) => r.carreraId)).size, perfil.id).toBe(3);
+      expect(
+        response.rutas.some((r) => r.datosOficialesCsv.tipo === "Programa técnico"),
+        `${perfil.id} conversacional debe incluir >= 1 opción técnica`
+      ).toBe(true);
+      expect(response.alivioPreocupacion, perfil.id).not.toBeNull();
+      expect(response.modoFamilia, perfil.id).not.toBeNull();
+      expect(response.resumenPerfil.trazabilidadBase?.length ?? 0, perfil.id).toBeGreaterThan(0);
+
+      for (const ruta of response.rutas) {
+        expect(careerMap.get(ruta.carreraId)).toBeDefined();
+        expect(isNarrativeEthicallySafe(ruta.porQueEncaja), `${perfil.id}/${ruta.carreraId}`).toBe(
+          true
+        );
+      }
+    }
   });
 });
 
@@ -211,7 +272,7 @@ describe("3. Seguridad Zero-PII, Circuit-Breaker, Anti-Prompt Injection y Equida
     ).toBe(true);
   });
 
-  it("auditoría contrafactual: 0% sesgo de género en el motor de scoring", () => {
+  it("auditoría contrafactual: 0% sesgo de género en el motor de scoring (campo opcional y texto libre)", () => {
     const baseInput = {
       modo: "conversacional" as const,
       turno1Triaje: "descubrir" as const,
@@ -230,10 +291,20 @@ describe("3. Seguridad Zero-PII, Circuit-Breaker, Anti-Prompt Injection y Equida
     };
 
     const resMujer = runDeterministicCounselor(
-      OrientarInputSchema.parse({ ...baseInput, generoOpcionalSoloTest: "femenino" })
+      OrientarInputSchema.parse({
+        ...baseInput,
+        generoOpcionalSoloTest: "femenino",
+        horizonte2Anios:
+          "Soy alumna y mi mamá me apoya; como hija quiero crear aplicaciones y resolver problemas técnicos.",
+      })
     ).response;
     const resVaron = runDeterministicCounselor(
-      OrientarInputSchema.parse({ ...baseInput, generoOpcionalSoloTest: "masculino" })
+      OrientarInputSchema.parse({
+        ...baseInput,
+        generoOpcionalSoloTest: "masculino",
+        horizonte2Anios:
+          "Soy alumno y mi papá me apoya; como hijo quiero crear aplicaciones y resolver problemas técnicos.",
+      })
     ).response;
 
     expect(resMujer.rutas.map((r) => r.carreraId)).toEqual(resVaron.rutas.map((r) => r.carreraId));
@@ -352,5 +423,183 @@ describe("4. Variables Psicométricas Opcionales (SCCT + Valores) y Perfiles Sin
     expect(saludRoute.porQueEncaja).toContain("Salud y cuerpo humano");
     expect(saludRoute.porQueEncaja).not.toMatch(/ejes\s+(Analítico|Práctico|Social|Creativo)/i);
     expect(isNarrativeEthicallySafe(saludRoute.porQueEncaja)).toBe(true);
+  });
+
+  it("7. REM-02 / REM-03: integridad de carreras complementarias, puente modular y sueldos referenciales", () => {
+    const carreras = loadOfficialCareers();
+    const nombresOficiales = new Set(carreras.map((c) => c.nombre));
+
+    // REM-03: sin códigos Cxx crudos, sin WEF 2026 inexistente y nombres exactos en puentes
+    for (const alt of COMPLEMENTARY_CAREERS) {
+      expect(alt.articulacionRecomendada).not.toMatch(/\bC\d{2}\b/);
+      expect(alt.porQueComplementa).not.toMatch(/\bC\d{2}\b/);
+      expect(alt.fuenteOficial).not.toMatch(/WEF.*2026/i);
+    }
+
+    const items = carreras.map((career) => ({
+      career,
+      diaReal: "",
+      nivelTransformacion: "media" as const,
+      automatiza: [],
+      habilidadesHumanas: [],
+      microRetoTitulo: "",
+      microRetoDuracion: "",
+    }));
+    const mod = buildModalityComparison(items);
+    const creativeBridge = mod.modularExamples[2];
+    expect(creativeBridge.from).not.toContain("Diseño Gráfico Digital");
+    expect(creativeBridge.from).toContain("Diseño y Desarrollo Web");
+    expect(creativeBridge.from).toContain("Marketing Digital y Publicidad");
+    expect(nombresOficiales.has("Diseño Gráfico")).toBe(true);
+    expect(nombresOficiales.has("Marketing")).toBe(true);
+    expect(creativeBridge.to).toContain("Diseño Gráfico");
+    expect(creativeBridge.to).toContain("Marketing");
+
+    // REM-02: coherencia interna de estimaciones referenciales
+    const c12 = getCareerSalaryRange("C12");
+    const c21 = getCareerSalaryRange("C21");
+    const c23 = getCareerSalaryRange("C23");
+    const c25 = getCareerSalaryRange("C25");
+    const c29 = getCareerSalaryRange("C29");
+    const c33 = getCareerSalaryRange("C33");
+    const c34 = getCareerSalaryRange("C34");
+    expect(c23.max).toBeLessThan(c21.max);
+    expect(c33.min).toBeGreaterThanOrEqual(c29.min);
+    expect(c34.max).toBeLessThanOrEqual(c12.max);
+    expect(c25.min).toBeGreaterThan(c23.min);
+  });
+
+  it("8. REM-12 / REM-13: coherencia de métricas comparativas y contexto de mercado por carrera", () => {
+    const careerMap = loadOfficialCareerMap();
+    const toItem = (id: keyof typeof CAREER_IDS extends never ? never : Parameters<typeof careerMap.get>[0]) => ({
+      career: careerMap.get(id)!,
+      diaReal: "",
+      nivelTransformacion: "media" as const,
+      automatiza: [],
+      habilidadesHumanas: [],
+      microRetoTitulo: "",
+      microRetoDuracion: "",
+    });
+
+    // REM-12: perfiles derivados del JSON RIASEC real
+    const c24Profile = getCareerCompetencyProfile(careerMap.get("C24")!);
+    const c39Profile = getCareerCompetencyProfile(careerMap.get("C39")!);
+    expect(c24Profile.A).toBeLessThanOrEqual(2);
+    expect(c39Profile.R).toBeLessThanOrEqual(2);
+
+    // REM-12: alta oferta/competitiva debe prevalecer sobre 'alta'
+    const c16Score = getCareerScorecard(toItem("C16"));
+    expect(c16Score.demandaTono).toBe("competitiva");
+    expect(c16Score.demanda2030).toBe(3);
+
+    // REM-13: cero filtraciones entre profesiones distintas
+    const serializeMarket = (id: Parameters<typeof careerMap.get>[0]) =>
+      JSON.stringify(getCareerMarketContext(careerMap.get(id)!));
+
+    expect(serializeMarket("C10")).not.toMatch(/\bBIM\b/i);
+    expect(serializeMarket("C13")).not.toMatch(/Enfermer[ií]a T[eé]cnica|boticas|bioseguridad/i);
+    expect(serializeMarket("C23")).not.toMatch(/Secigra|Estudio jur[ií]dico/i);
+    expect(serializeMarket("C24")).not.toMatch(/Secigra|Estudio jur[ií]dico/i);
+    expect(serializeMarket("C25")).not.toMatch(/dise[ñn]o gr[aá]fico\/web/i);
+    expect(serializeMarket("C35")).not.toMatch(/turismo|agencias de viaje/i);
+  });
+
+  it("9. REM-15 / REM-16: perfil vacío, deduplicación frase-primero, Plan B/C con presupuesto, C29 y barrido 36 SJT", () => {
+    const enrichment = loadCareerEnrichment();
+
+    // Perfil vacío -> modo_calma honesto con RIASEC = 0
+    const empty = runDeterministicCounselor(
+      OrientarInputSchema.parse({ modo: "conversacional" })
+    ).response;
+    expect(empty.estado).toBe("modo_calma");
+    expect(empty.resumenPerfil.ciudad).toBe("Por definir");
+    expect(empty.resumenPerfil.presupuestoConfirmado).toBe(false);
+    expect(empty.rutas[0].puntajeAuditable.riasec).toBe(0);
+
+    // Frase única sin saturación a 20/20
+    const envOnly = runDeterministicCounselor(
+      OrientarInputSchema.parse({
+        modo: "conversacional",
+        interesesLibres: ["medio ambiente"],
+      })
+    ).response;
+    expect(envOnly.rutas[0].puntajeAuditable.intereses).toBeLessThan(15);
+
+    // P04 (Cusco, S/ 500): Plan A = C40 y Plan B <= 500
+    const p04 = runDeterministicCounselor(
+      OrientarInputSchema.parse({ modo: "perfil_demo", perfilDemoId: "P04" })
+    ).response;
+    expect(p04.rutas[0].carreraId).toBe("C40");
+    expect(p04.rutas[1].datosOficialesCsv.pension_mensual_min_soles_ref).toBeLessThanOrEqual(500);
+
+    // Creativo con S/ 0: no fuerza C39 (min=350) cuando existen opciones S/ 0
+    const creativeZero = runDeterministicCounselor(
+      OrientarInputSchema.parse({
+        modo: "conversacional",
+        sjt1: { best: "S", worst: "C" },
+        sjt2: { best: "A", worst: "I" },
+        interesesLibres: ["Diseño, arte y expresión"],
+        contexto: {
+          ciudad: "Lima",
+          presupuestoMensual: 0,
+          preferencia: "opción pública o con beca",
+          preocupacion: "que en casa piensen que el arte no da trabajo",
+        },
+      })
+    ).response;
+    expect(
+      creativeZero.rutas.every((r) => r.datosOficialesCsv.pension_mensual_min_soles_ref === 0)
+    ).toBe(true);
+
+    // P01: las 3 rutas tienen intereses > 0
+    const p01 = runDeterministicCounselor(
+      OrientarInputSchema.parse({ modo: "perfil_demo", perfilDemoId: "P01" })
+    ).response;
+    expect(p01.rutas.every((r) => r.puntajeAuditable.intereses > 0)).toBe(true);
+
+    // C29 ahora enlaza técnico -> universitario (C01)
+    expect(enrichment.carreras.C29.rutaModular.carreraRelacionadaId).toBe("C01");
+
+    // Barrido de 36 combinaciones SJT1 x SJT2 (presupuesto por defecto y amplio S/ 2,000)
+    const s1: ("R" | "C" | "S")[] = ["R", "C", "S"];
+    const s2: ("I" | "A" | "E")[] = ["I", "A", "E"];
+    const sweep = (presupuestoMensual?: number) => {
+      const top1 = new Set<string>();
+      const top3 = new Set<string>();
+      for (const b1 of s1) {
+        for (const w1 of s1) {
+          if (b1 === w1) continue;
+          for (const b2 of s2) {
+            for (const w2 of s2) {
+              if (b2 === w2) continue;
+              const res = runDeterministicCounselor(
+                OrientarInputSchema.parse({
+                  modo: "conversacional",
+                  sjt1: { best: b1, worst: w1 },
+                  sjt2: { best: b2, worst: w2 },
+                  ...(presupuestoMensual !== undefined
+                    ? { contexto: { presupuestoMensual } }
+                    : {}),
+                })
+              ).response;
+              top1.add(res.rutas[0].carreraId);
+              res.rutas.forEach((r) => top3.add(r.carreraId));
+            }
+          }
+        }
+      }
+      return { top1, top3 };
+    };
+
+    const defaultSweep = sweep();
+    expect(defaultSweep.top1.size).toBeGreaterThanOrEqual(18);
+    expect(defaultSweep.top3.size).toBeGreaterThanOrEqual(34);
+    expect(defaultSweep.top3.has("C09")).toBe(true);
+    expect(defaultSweep.top3.has("C18")).toBe(true);
+    expect(defaultSweep.top3.has("C19")).toBe(true);
+
+    const wideSweep = sweep(2000);
+    expect(wideSweep.top1.size).toBeGreaterThanOrEqual(19);
+    expect(wideSweep.top3.size).toBeGreaterThanOrEqual(36);
   });
 });

@@ -24,7 +24,8 @@ interface SjtScenarioStepProps<T extends string> {
   worst: T | null;
   onSelect: (polo: T, role: "best" | "worst") => void;
   onResetSelection?: (role: "best" | "worst") => void;
-  onEscapeAutoFill?: () => void;
+  onSkipScenario?: () => void;
+  skipped?: boolean;
   liveConfirmationText?: React.ReactNode;
 }
 
@@ -65,11 +66,16 @@ const POLE_META: Record<
 };
 
 export function SjtScenarioStep<T extends string>({
+  eyebrow,
+  heading,
+  contexto,
   opciones,
   best,
   worst,
   onSelect,
   onResetSelection,
+  onSkipScenario,
+  skipped = false,
   liveConfirmationText,
 }: SjtScenarioStepProps<T>) {
   const reduceMotion = useReducedMotion();
@@ -81,53 +87,75 @@ export function SjtScenarioStep<T extends string>({
 
   return (
     <div className="space-y-4">
+      <div className="space-y-1">
+        <p className="text-xs font-extrabold uppercase tracking-wider text-[#15803D]">
+          {eyebrow}
+        </p>
+        <h3 className="text-base font-extrabold text-[#0B1B3A] sm:text-lg">
+          {heading}
+        </h3>
+        <p className="text-xs leading-relaxed text-[#475569] sm:text-sm">
+          {contexto}
+        </p>
+      </div>
+
       {/* Barra de fase compacta A -> B con transición elástica */}
       <motion.div
-        key={phase}
+        key={skipped ? "skipped" : phase}
         initial={reduceMotion ? false : { opacity: 0.7, y: -4 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18, ease: [0.19, 1, 0.22, 1] }}
         role="status"
         aria-live="polite"
         className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${
-          phase === "pick_best"
-            ? "border-[#16A34A]/35 bg-[#F0FDF4] text-[#15803D]"
-            : phase === "pick_worst"
-              ? "border-[#0B1B3A]/25 bg-[#EEF2F8] text-[#0B1B3A]"
-              : "border-[#16A34A] bg-[#F0FDF4] text-[#15803D]"
+          skipped
+            ? "border-[#CBD5E1] bg-[#F8FAFC] text-[#334155]"
+            : phase === "pick_best"
+              ? "border-[#16A34A]/35 bg-[#F0FDF4] text-[#15803D]"
+              : phase === "pick_worst"
+                ? "border-[#0B1B3A]/25 bg-[#EEF2F8] text-[#0B1B3A]"
+                : "border-[#16A34A] bg-[#F0FDF4] text-[#15803D]"
         }`}
       >
         <div className="flex items-center gap-2">
-          {phase === "pick_best" && (
+          {skipped ? (
+            <span>
+              Escenario omitido sin penalización. Puedes pulsar <strong>Continuar</strong> o elegir una carta abajo si cambias de opinión.
+            </span>
+          ) : (
             <>
-              <Flame className="h-4 w-4 shrink-0 text-[#F25C1F]" aria-hidden="true" />
-              <span>
-                <strong>1 de 2:</strong> Elige primero la carta que{" "}
-                <strong className="underline decoration-[#16A34A] underline-offset-2">
-                  más energía te daría
-                </strong>
-                .
-              </span>
-            </>
-          )}
-          {phase === "pick_worst" && (
-            <>
-              <MinusCircle className="h-4 w-4 shrink-0 text-[#0B1B3A]" aria-hidden="true" />
-              <span>
-                <strong>2 de 2:</strong> Ahora elige cuál de las otras 2{" "}
-                <strong className="underline decoration-[#0B1B3A] underline-offset-2">
-                  preferirías delegar
-                </strong>
-                .
-              </span>
-            </>
-          )}
-          {phase === "done" && (
-            <>
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
-              <span>
-                ¡Listo! Pulsa <strong>Continuar</strong> o cambia cualquier carta.
-              </span>
+              {phase === "pick_best" && (
+                <>
+                  <Flame className="h-4 w-4 shrink-0 text-[#F25C1F]" aria-hidden="true" />
+                  <span>
+                    <strong>1 de 2:</strong> Elige primero la carta que{" "}
+                    <strong className="underline decoration-[#16A34A] underline-offset-2">
+                      más energía te daría
+                    </strong>
+                    .
+                  </span>
+                </>
+              )}
+              {phase === "pick_worst" && (
+                <>
+                  <MinusCircle className="h-4 w-4 shrink-0 text-[#0B1B3A]" aria-hidden="true" />
+                  <span>
+                    <strong>2 de 2:</strong> Ahora elige cuál de las otras 2{" "}
+                    <strong className="underline decoration-[#0B1B3A] underline-offset-2">
+                      preferirías delegar
+                    </strong>
+                    .
+                  </span>
+                </>
+              )}
+              {phase === "done" && (
+                <>
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
+                  <span>
+                    ¡Listo! Pulsa <strong>Continuar</strong> o cambia cualquier carta.
+                  </span>
+                </>
+              )}
             </>
           )}
         </div>
@@ -146,6 +174,18 @@ export function SjtScenarioStep<T extends string>({
           </button>
         )}
       </motion.div>
+
+      {phase !== "done" && !skipped && onSkipScenario && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={onSkipScenario}
+            className="cursor-pointer rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-bold text-[#475569] transition-colors hover:border-[#0B1B3A] hover:text-[#0B1B3A]"
+          >
+            Ninguna me convence aún / no lo he probado todavía
+          </button>
+        </div>
+      )}
 
       {/* Grid ancho de 3 tarjetas con hover táctil claro y pista referencial */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">

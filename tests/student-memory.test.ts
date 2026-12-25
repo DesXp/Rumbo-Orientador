@@ -344,4 +344,44 @@ describe("student-memory (cero suposiciones + memoria compartida Zero-PII)", () 
     expect(complete?.missingFields).toEqual([]);
     expect(OrientarInputSchema.safeParse(complete?.payload).success).toBe(true);
   });
+
+  it("REM-05 / REM-06 / REM-07: parser de miles, alcance Turno 1, preguntas de software y búsqueda exacta", async () => {
+    const { getChatScopeRefusal } = await import("@/lib/security");
+    const careers = loadOfficialCareers();
+
+    // REM-07: separadores de miles y negaciones
+    expect(extractStudentSignalsFromText("Mi presupuesto es S/ 1,200").presupuestoMensual).toBe(1200);
+    expect(extractStudentSignalsFromText("Podemos pagar S/ 1.500").presupuestoMensual).toBe(1500);
+    expect(extractStudentSignalsFromText("Tengo 1,500 soles").presupuestoMensual).toBe(1500);
+    expect(extractStudentSignalsFromText("No puedo pagar 2000 soles").presupuestoMensual).not.toBe(0);
+
+    // REM-07: quick-route no fabrica worst ni presupuesto 0 ni ciudad "Perú (por definir)"
+    const quick = buildChatQuickRouteSummary(["Me gusta programar software"]);
+    expect(quick?.payload.sjt1).toBeUndefined();
+    expect(quick?.payload.sjt2).toBeUndefined();
+    expect(quick?.confirmedBudget).toBeUndefined();
+    expect(quick?.payload.contexto.presupuestoMensual).toBe(800);
+    expect(quick?.payload.contexto.ciudad).toBe("Por definir");
+
+    // REM-05: consultas legítimas en Turno 1 no se bloquean
+    expect(
+      isOutsideVocationalScope("Mi papá quiere que sea médico pero me da miedo decepcionarlo")
+    ).toBe(false);
+    expect(isOutsideVocationalScope("¿Cómo hablo con mi mamá sobre mi futuro?")).toBe(false);
+    expect(isOutsideVocationalScope("Me gusta la psicología pero tengo dudas?")).toBe(false);
+    expect(isOutsideVocationalScope("No me alcanza el tiempo para elegir")).toBe(false);
+    expect(isOutsideVocationalScope("Me preocupa mi elección")).toBe(false);
+
+    // REM-05: preguntas vocacionales sobre software pasan; pedidos de escribir código se bloquean
+    expect(
+      getChatScopeRefusal("¿En Ingeniería de Software se escribe código en Python todo el día?")
+    ).toBeNull();
+    expect(
+      getChatScopeRefusal("Escribe un script en Python para ordenar una lista")
+    ).toBe("out_of_scope");
+
+    // REM-06: búsqueda sin falsos positivos por substring o stopwords
+    expect(selectRelevantCatalogCareers("¿Qué carreras hay de astronomía espacial?", careers)).toEqual([]);
+    expect(selectRelevantCatalogCareers("¿Qué carrera de aviación comercial tienen?", careers)).toEqual([]);
+  });
 });

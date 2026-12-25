@@ -208,7 +208,7 @@ export function CatalogComparatorDialog({
         </div>
 
         <p className="mt-2 text-xs text-[#475569]">
-          *Sueldos iniciales referenciales en Perú (MTPE / Mi Carrera). Pensiones referenciales del catálogo oficial MINEDU / SUNEDU.
+          *Sueldos iniciales: estimación referencial (validar en Mi Carrera · MTPE). Pensiones y duración son referenciales del catálogo de 40 carreras (verificar licenciamiento en SUNEDU/MINEDU).
         </p>
       </DialogContent>
     </Dialog>

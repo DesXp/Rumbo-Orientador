@@ -71,7 +71,7 @@ export function RecoverSessionDialog({
               Recuperar con código anónimo
             </DialogTitle>
             <DialogDescription className="mt-1 text-xs text-[#475569]">
-              Pega el código anónimo de 128 bits generado en esta sesión demo para reabrir tus 3 caminos (no guarda mensajes del chat).
+              Pega el código temporal generado en esta sesión piloto para reabrir tus 3 caminos (no guarda mensajes del chat). Si el servidor se reinició, usa «Importar avance» con tu respaldo local.
             </DialogDescription>
           </div>
         </div>

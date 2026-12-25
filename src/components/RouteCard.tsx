@@ -300,12 +300,12 @@ export function RouteCard({
             {challengeCompleted ? (
               <>
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden="true" />
-                <span>Caso real probado · Repetir</span>
+                <span>Tarde probada · Repetir</span>
               </>
             ) : (
               <>
                 <Play className="h-3.5 w-3.5 text-[#F25C1F]" aria-hidden="true" />
-                <span>Probar caso real (60 s)</span>
+                <span>Probar una tarde (3 min)</span>
               </>
             )}
           </button>

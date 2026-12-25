@@ -37,7 +37,7 @@ export function ResultsHeaderBanner({
       : "Catálogo oficial Perú";
 
   return (
-    <div className="rounded-[24px] bg-[#0B1B3A] p-6 text-white shadow-md sm:p-8">
+    <div className="print-header-clean rounded-[24px] bg-[#0B1B3A] p-6 text-white shadow-md sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl space-y-2.5">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#86EFAC]">
@@ -103,7 +103,7 @@ export function ResultsHeaderBanner({
             ) : (
               <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
             )}
-            <span>{savedLocally ? "Guardado" : "Guardar perfil"}</span>
+            <span>{savedLocally ? "Avance guardado" : "Guardar avance"}</span>
           </Button>
 
           <Button

@@ -82,7 +82,7 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
     expect(apiResponse.status()).toBe(200);
 
     const json = (await apiResponse.json()) as OrientarResponse;
-    expect(["ok", "ok_llm", "ok_fallback_local"]).toContain(json.estado);
+    expect(["ok", "modo_calma"]).toContain(json.estado);
     expect(Array.isArray(json.rutas)).toBe(true);
     expect(json.rutas).toHaveLength(3);
     for (const r of json.rutas) {

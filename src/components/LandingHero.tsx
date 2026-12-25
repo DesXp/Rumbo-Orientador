@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -37,6 +37,7 @@ interface LandingHeroProps {
   catalogItems: CatalogExplorerItem[];
   onStartExploration: () => void;
   onOpenExplorer: () => void;
+  onOpenCatalogCareer?: (careerId: string) => void;
 }
 
 const HOW_IT_WORKS_STEPS = [
@@ -84,6 +85,7 @@ export function LandingHero({
   catalogItems,
   onStartExploration,
   onOpenExplorer,
+  onOpenCatalogCareer,
 }: LandingHeroProps) {
   const reduceMotion = useReducedMotion();
 
@@ -171,7 +173,7 @@ export function LandingHero({
                 <h1 className="mt-7 max-w-2xl text-[38px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-[50px] lg:text-[56px]">
                   {audience === "estudiante"
                     ? "Explora 3 caminos reales para empezar, con información clara."
-                    : "Acompaña el futuro de tu hijo entendiendo el mercado actual."}
+                    : "Acompaña el futuro de tu hijo o hija entendiendo el mercado actual."}
                 </h1>
 
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#E2E8F0]">
@@ -215,7 +217,7 @@ export function LandingHero({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
-                Datos oficiales MINEDU &amp; SUNEDU
+                Catálogo 40 carreras · fuentes públicas Perú
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
@@ -387,6 +389,7 @@ export function LandingHero({
       <LandingCareerCarousel
         items={catalogItems}
         onOpenExplorer={onOpenExplorer}
+        onOpenCatalogCareer={onOpenCatalogCareer}
       />
 
       {/* BANDA 5: EVIDENCIA, TRANSPARENCIA Y PREGUNTAS FRECUENTES */}

@@ -1,14 +1,6 @@
 "use client";
 
 import React from "react";
-import {
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  ResponsiveContainer,
-} from "recharts";
 import { Clock, Compass, Wallet } from "lucide-react";
 import type { RiasecKey, RutaRecomendada } from "@/lib/schemas";
 import {
@@ -41,26 +33,22 @@ export function RiasecRadarChart({
     let tier: "principal" | "complementario" | "explorar" | "base" = "base";
     let tag = "Base";
     let tagClass = "bg-[#F1F5F9] text-[#475569]";
-    let nivel = 1;
 
     if (rank === 0) {
       tier = "principal";
       tag = "Señal principal";
       tagClass = "bg-[#DCFCE7] text-[#15803D]";
-      nivel = 4;
     } else if (rank === 1 || rank === 2) {
       tier = "complementario";
       tag = "Complementaria";
       tagClass = "bg-[#EEF2F8] text-[#0B1B3A]";
-      nivel = 3;
     } else if (isGap) {
       tier = "explorar";
       tag = "Por explorar";
       tagClass = "bg-[#FFFBEB] text-[#92400E]";
-      nivel = 2;
     }
 
-    return { ...axis, rank, tier, tag, tagClass, nivel };
+    return { ...axis, rank, tier, tag, tagClass };
   });
 
   const ordered = [...scored].sort((a, b) => {
@@ -69,11 +57,6 @@ export function RiasecRadarChart({
     return (a.rank === -1 ? 99 : a.rank) - (b.rank === -1 ? 99 : b.rank);
   });
 
-  const radarData = scored.map((item) => ({
-    eje: item.label,
-    perfil: item.nivel,
-  }));
-
   return (
     <Card className="border-[#E2E8F0] bg-white">
       <CardContent className="p-5 sm:p-6">
@@ -81,10 +64,10 @@ export function RiasecRadarChart({
           <div>
             <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0B1B3A]">
               <Compass className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
-              <span>Mapa radar de lo que más destacó en tus respuestas</span>
+              <span>Señales que más destacaron en tus respuestas</span>
             </h3>
             <p className="mt-0.5 text-xs text-[#475569]">
-              Traducimos tus intereses, fortalezas y escenarios a 6 señales cotidianas (mapa cualitativo sin porcentajes inventados).
+              Traducimos tus intereses, fortalezas y escenarios a 6 señales cotidianas (lectura cualitativa sin porcentajes inventados).
             </p>
           </div>
           <span className="rounded-full bg-[#DCFCE7] px-2.5 py-1 text-xs font-extrabold text-[#15803D]">
@@ -92,60 +75,29 @@ export function RiasecRadarChart({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-12">
-          {/* Gráfico Araña / Radar */}
-          <div className="h-[240px] w-full md:col-span-5">
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="74%">
-                <PolarGrid stroke="#CBD5E1" />
-                <PolarAngleAxis
-                  dataKey="eje"
-                  tick={{ fill: "#0F172A", fontSize: 12, fontWeight: 700 }}
-                />
-                <PolarRadiusAxis
-                  angle={90}
-                  domain={[0, 4]}
-                  tick={false}
-                  axisLine={false}
-                />
-                <Radar
-                  name="Tu perfil"
-                  dataKey="perfil"
-                  stroke="#0B1B3A"
-                  fill="#0F766E"
-                  fillOpacity={0.25}
-                  strokeWidth={2.5}
-                  dot={{ r: 4, fill: "#0B1B3A" }}
-                />
-              </RadarChart>
-            </ResponsiveContainer>
-          </div>
-
-          {/* Lista clara de lectura rápida */}
-          <ul
-            className="space-y-2.5 md:col-span-7"
-            aria-label="Señales cualitativas de intereses"
-          >
-            {ordered.map((item) => (
-              <li
-                key={item.key}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs"
+        <ul
+          className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+          aria-label="Señales cualitativas de intereses"
+        >
+          {ordered.map((item) => (
+            <li
+              key={item.key}
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs"
+            >
+              <div>
+                <span className="font-extrabold text-[#0B1B3A]">
+                  {item.label}:
+                </span>{" "}
+                <span className="text-[#475569]">{item.plain}</span>
+              </div>
+              <span
+                className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-extrabold ${item.tagClass}`}
               >
-                <div>
-                  <span className="font-extrabold text-[#0B1B3A]">
-                    {item.label}:
-                  </span>{" "}
-                  <span className="text-[#475569]">{item.plain}</span>
-                </div>
-                <span
-                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-extrabold ${item.tagClass}`}
-                >
-                  {item.tag}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+                {item.tag}
+              </span>
+            </li>
+          ))}
+        </ul>
       </CardContent>
     </Card>
   );

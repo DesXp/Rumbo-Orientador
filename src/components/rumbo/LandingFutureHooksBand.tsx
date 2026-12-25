@@ -51,7 +51,7 @@ export function LandingFutureHooksBand({
           </span>
           <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1B3A] sm:text-3xl lg:text-4xl">
             {audience === "familia"
-              ? "Datos oficiales del Perú y tendencias globales para orientar mejor a tu hijo"
+              ? "Datos oficiales del Perú y tendencias globales para orientar mejor a tu hijo o hija"
               : "Elige con datos oficiales de Perú y tendencias globales a la vista"}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#475569] sm:text-lg">

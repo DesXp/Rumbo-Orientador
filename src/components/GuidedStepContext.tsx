@@ -275,7 +275,7 @@ export function GuidedStep5({
 interface Step6Props {
   ciudad: string;
   onChangeCiudad: (v: string) => void;
-  presupuestoMensual: number;
+  presupuestoMensual: number | null;
   onChangePresupuesto: (v: number) => void;
   preferencia: string;
   onChangePreferencia: (v: string) => void;
@@ -297,7 +297,7 @@ export function GuidedStep6({
   presionFamiliar,
   onChangePresionFamiliar,
 }: Step6Props) {
-  const isOutsideLima = ciudad !== "Lima";
+  const isOutsideLima = Boolean(ciudad) && ciudad !== "Lima" && ciudad !== "Por definir";
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -309,7 +309,9 @@ export function GuidedStep6({
               Presupuesto mensual aproximado
             </span>
             <span className="rounded-full bg-[#F0FDF4] px-3 py-0.5 text-sm font-extrabold tabular-nums text-[#15803D]">
-              S/ {presupuestoMensual.toLocaleString("es-PE")}/mes
+              {presupuestoMensual === null
+                ? "Por definir"
+                : `S/ ${presupuestoMensual.toLocaleString("es-PE")}/mes`}
             </span>
           </div>
 
@@ -344,10 +346,15 @@ export function GuidedStep6({
             min={0}
             max={2500}
             step={100}
-            value={presupuestoMensual}
+            value={presupuestoMensual ?? 800}
             onChange={(e) => onChangePresupuesto(Number(e.target.value))}
             className="mt-3 w-full accent-[#16A34A]"
           />
+          {presupuestoMensual === null && (
+            <p className="mt-1 text-xs text-[#475569]">
+              Opcional: elige un rango o mueve la barra; si lo dejas por definir priorizaremos oferta pública S/ 0.
+            </p>
+          )}
         </div>
 
         <div>
@@ -363,6 +370,7 @@ export function GuidedStep6({
             onChange={(e) => onChangeCiudad(e.target.value)}
             className="mt-1.5 min-h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-semibold text-[#0F172A] focus:border-[#0B1B3A] focus:outline-none"
           >
+            <option value="">Por definir (comparar sin asumir Lima)</option>
             {CIUDADES_PERU.map((c) => (
               <option key={c} value={c}>
                 {c}
@@ -393,6 +401,7 @@ export function GuidedStep6({
             onChange={(e) => onChangePreocupacion(e.target.value)}
             className="mt-1.5 min-h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-semibold text-[#0F172A] focus:border-[#0B1B3A] focus:outline-none"
           >
+            <option value="">Sin especificar / prefiero explorar primero</option>
             {PREOCUPACIONES_CHIPS.map((p) => (
               <option key={p} value={p}>
                 {p}

@@ -65,8 +65,10 @@ export function ChatPrivacyDialog({
               No escribas tu nombre, DNI, colegio ni datos de otras personas. Si
               hay un proveedor de IA habilitado, tu pregunta puede enviarse para
               generar la respuesta; antes intentamos quitar datos personales
-              evidentes. El historial se guarda solo en este dispositivo y el
-              código de recuperación conserva tus rutas, no la conversación.
+              evidentes. El historial se guarda solo en este dispositivo durante
+              24 horas (si usas una PC compartida, pulsa «Salir y borrar de esta
+              PC» al terminar). El código temporal solo recupera tus rutas, no
+              la conversación.
             </p>
           </div>
 

@@ -12,8 +12,7 @@ interface RecoveryCodeCardProps {
 }
 
 /**
- * Continuidad anónima sin login ni datos personales (Zero-PII).
- * Genera un código Crockford Base32 (RUMBO-XXXX-XXXX) válido por 7 días.
+ * Continuidad anónima temporal en memoria del servidor (modo piloto, sin cuenta).
  */
 export function RecoveryCodeCard({ result }: RecoveryCodeCardProps) {
   const [code, setCode] = useState<string | null>(null);
@@ -34,7 +33,7 @@ export function RecoveryCodeCard({ result }: RecoveryCodeCardProps) {
         return;
       }
       setCode(data.code);
-      toast.success("Código anónimo creado (válido por 7 días).");
+      toast.success("Código temporal creado en esta sesión piloto.");
     } catch {
       toast.error("Error de conexión al generar el código.");
     } finally {
@@ -66,10 +65,10 @@ export function RecoveryCodeCard({ result }: RecoveryCodeCardProps) {
             </span>
             <div>
               <h3 className="text-base font-extrabold text-[#0B1B3A]">
-                Código anónimo de demostración (sin cuenta)
+                Código anónimo temporal (sin cuenta)
               </h3>
               <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                Genera un código de 128 bits para reabrir solo tus 3 rutas estructuradas (no guarda el historial del chat). En esta demo vive en memoria temporal del servidor; la persistencia multi-instancia se habilita en la fase AWS DynamoDB.
+                Genera un código temporal para reabrir tus 3 rutas (no guarda el historial del chat). En este piloto vive en memoria temporal del servidor y puede reiniciarse; para conservarlo siempre, descarga tu respaldo local o reporte HTML.
               </p>
             </div>
           </div>
@@ -112,7 +111,7 @@ export function RecoveryCodeCard({ result }: RecoveryCodeCardProps) {
 
         <p className="flex items-center gap-1.5 text-xs font-semibold text-[#15803D]">
           <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>Hash HMAC-SHA256 de 128 bits sin datos personales (modo piloto en memoria; exporta tu reporte HTML/JSON para respaldo permanente).</span>
+          <span>Sin datos personales (código temporal en memoria del servidor, hasta 24 h sin reinicios; guarda tu respaldo local para conservarlo siempre).</span>
         </p>
       </CardContent>
     </Card>

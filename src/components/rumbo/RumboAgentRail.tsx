@@ -8,6 +8,7 @@ import type { OrientarInput, OrientarResponse } from "@/lib/schemas";
 import type { AudienceMode } from "@/components/LandingHero";
 import type { ViewMode } from "@/components/rumbo/SiteNavbar";
 import { sanitizePii } from "@/lib/security";
+import { readLocalWithTtl, writeLocalWithTtl } from "@/lib/local-storage-ttl";
 import { buildStudentMemorySummary, interestIdToLabel } from "@/lib/student-memory";
 import { useGuidanceContext } from "@/hooks/useGuidanceContext";
 import { useStudentMemory } from "@/hooks/useStudentMemory";
@@ -99,19 +100,14 @@ export function RumboAgentRail({
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(CHAT_STORAGE_KEY);
-      if (saved) {
-        const restored = sanitizeSavedMessages(JSON.parse(saved));
-        setMessages(restored);
-        setTurnCount(restored.filter((message) => message.role === "user").length);
-        if (restored.length > 0) setShowSuggestions(false);
-      }
-    } catch {
-      // La conversación sigue disponible durante esta visita si el almacenamiento falla.
-    } finally {
-      setChatReady(true);
+    const saved = readLocalWithTtl<unknown>(CHAT_STORAGE_KEY);
+    if (saved) {
+      const restored = sanitizeSavedMessages(saved);
+      setMessages(restored);
+      setTurnCount(restored.filter((message) => message.role === "user").length);
+      if (restored.length > 0) setShowSuggestions(false);
     }
+    setChatReady(true);
 
     const clearChat = () => {
       setMessages([]);
@@ -130,19 +126,33 @@ export function RumboAgentRail({
 
   useEffect(() => {
     if (!chatReady) return;
-    try {
-      if (messages.length === 0) {
+    if (messages.length === 0) {
+      try {
         window.localStorage.removeItem(CHAT_STORAGE_KEY);
-      } else {
-        window.localStorage.setItem(
-          CHAT_STORAGE_KEY,
-          JSON.stringify(sanitizeSavedMessages(messages))
-        );
+      } catch {
+        // Sin almacenamiento disponible.
       }
-    } catch {
-      // Sin almacenamiento disponible, el chat permanece solo en memoria.
+    } else {
+      writeLocalWithTtl(CHAT_STORAGE_KEY, sanitizeSavedMessages(messages));
     }
   }, [chatReady, messages]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const focusTimer = window.setTimeout(() => {
+      document.getElementById("rumbo-agent-input")?.focus();
+    }, 60);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !privacyOpen) {
+        onOpenChange(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen, privacyOpen, onOpenChange]);
 
   const greetingText = useMemo(
     () => getProactiveGreeting(viewMode, result, guidanceSnapshot, audience),
@@ -514,7 +524,7 @@ export function RumboAgentRail({
                   onClick={toggleVoiceInput}
                   disabled={loading}
                   aria-label={listening ? "Detener dictado" : "Dictar por voz"}
-                  className={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors disabled:opacity-40 ${
+                  className={`flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors disabled:opacity-40 ${
                     listening
                       ? "bg-[#CCFBF1] text-[#0F5E59]"
                       : "text-[#0F766E] hover:bg-[#E6F5F2] hover:text-[#115E59]"
@@ -527,7 +537,7 @@ export function RumboAgentRail({
                   aria-label={loading ? "Enviando pregunta" : "Enviar pregunta"}
                   aria-busy={loading}
                   disabled={!input.trim() || loading || turnCount >= MAX_TURNS}
-                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0F766E] text-white transition-colors hover:bg-[#115E59] disabled:bg-[#E2E8F0] disabled:text-[#475569]"
+                  className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0F766E] text-white transition-colors hover:bg-[#115E59] disabled:bg-[#E2E8F0] disabled:text-[#475569]"
                 >
                   {loading ? (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -571,7 +581,9 @@ export function RumboAgentRail({
             transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
             onClick={() => onOpenChange(true)}
             aria-label="Abrir Agente IA Rumbo"
-            className="no-print fixed right-4 bottom-4 z-40 flex cursor-pointer items-center gap-2 rounded-full border border-[#0D4F4B] bg-[#0F766E] px-3.5 py-2.5 text-xs font-bold text-white shadow-xl ring-2 ring-white/80 transition-transform hover:scale-[1.03] hover:bg-[#115E59] sm:right-5 sm:bottom-5 sm:gap-2.5 sm:px-4 sm:py-3 sm:text-sm"
+            className={`no-print fixed right-4 z-40 flex cursor-pointer items-center gap-2 rounded-full border border-[#0D4F4B] bg-[#0F766E] px-3.5 py-2.5 text-xs font-bold text-white shadow-xl ring-2 ring-white/80 transition-transform hover:scale-[1.03] hover:bg-[#115E59] sm:right-5 sm:bottom-5 sm:gap-2.5 sm:px-4 sm:py-3 sm:text-sm ${
+              viewMode === "catalog" ? "bottom-20" : "bottom-4"
+            }`}
           >
             <MessageCircle className="h-4 w-4 text-[#99F6E4]" aria-hidden="true" />
             <span>Pregúntale a Rumbo</span>

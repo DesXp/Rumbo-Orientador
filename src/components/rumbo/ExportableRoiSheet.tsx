@@ -5,6 +5,11 @@ import { toast } from "sonner";
 import { CheckCircle2, Copy, Printer, TrendingUp } from "lucide-react";
 import type { RutaRecomendada } from "@/lib/schemas";
 import {
+  calculateCareerFamilyBudget,
+  getDefaultFamilyBudgetOptions,
+  type FamilyBudgetOptions,
+} from "@/lib/family-budget";
+import {
   getCareerCostInfo,
   getCareerSalaryRange,
   getPlanTheme,
@@ -13,13 +18,17 @@ import { Button } from "@/components/ui/button";
 
 interface ExportableRoiSheetProps {
   rutas: RutaRecomendada[];
+  budgetOptions?: FamilyBudgetOptions;
   onExported?: () => void;
 }
 
 export function ExportableRoiSheet({
   rutas,
+  budgetOptions,
   onExported,
 }: ExportableRoiSheetProps) {
+  const effectiveBudgetOptions =
+    budgetOptions ?? getDefaultFamilyBudgetOptions("Lima", 800);
   const techRoute = rutas.find(
     (r) => r.datosOficialesCsv.tipo === "Programa técnico"
   );
@@ -48,7 +57,7 @@ export function ExportableRoiSheet({
         return `• ${plan}: ${csv.nombre} (${csv.duracion_anios} años)\n  Costo: ${cost.chipText}\n  Ingreso inicial ref.: ${salary.label}`;
       }),
       "",
-      "Basado en catálogo oficial MINEDU / SUNEDU y sueldos referenciales MTPE.",
+      "Basado en el catálogo referencial de 40 carreras (Manantial). Contrasta licenciamiento en SUNEDU/MINEDU e ingresos en Mi Carrera (MTPE).",
       "Explora las 40 carreras en: https://rumbo-vocacional.vercel.app",
     ];
     try {
@@ -128,8 +137,7 @@ export function ExportableRoiSheet({
           );
           const salary = getCareerSalaryRange(ruta.carreraId);
           const isTech = csv.tipo === "Programa técnico";
-          const totalPrivateEst =
-            csv.pension_mensual_max_soles_ref * 10 * csv.duracion_anios;
+          const budget = calculateCareerFamilyBudget(csv, effectiveBudgetOptions);
 
           return (
             <div
@@ -179,9 +187,9 @@ export function ExportableRoiSheet({
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[#475569]">Privada ref. total:</span>
+                    <span className="text-[#475569]">Total estimado:</span>
                     <span className="font-bold tabular-nums text-[#0F172A]">
-                      ~S/ {totalPrivateEst.toLocaleString("es-PE")}
+                      S/ {budget.totalCareerEstimate.toLocaleString("es-PE")}
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2 border-t border-[#E2E8F0] pt-2">

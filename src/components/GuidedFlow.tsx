@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Compass, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Compass, X } from "lucide-react";
 import type {
   AutoeficaciaScct,
   MineduCourse,
@@ -13,8 +13,6 @@ import type {
 } from "@/lib/schemas";
 import type { AudienceMode } from "./LandingHero";
 import {
-  PREFERENCIAS_CHIPS,
-  PREOCUPACIONES_CHIPS,
   RIASEC_LABELS,
   SJT_1,
   SJT_2,
@@ -22,6 +20,7 @@ import {
   TURNO1_OPCIONES,
 } from "@/lib/sjt-content";
 import { SjtScenarioStep } from "./SjtScenarioStep";
+import { GuidedStepTriaje } from "./GuidedStepTriaje";
 import { GuidedStepStrengths } from "./GuidedStepStrengths";
 import { GuidedStep5, GuidedStep6 } from "./GuidedStepContext";
 import { FamilyJourneyLabel, FamilyJourneyNote } from "./FamilyJourneyLabel";
@@ -47,12 +46,6 @@ interface GuidedFlowProps {
   isAgentOpen?: boolean;
 }
 
-const TRIAJE_NOTO: Record<"descubrir" | "comparar" | "bloqueo", { src: string; alt: string }> = {
-  descubrir: { src: "/images/noto/globe.webp", alt: "Explorar caminos" },
-  comparar: { src: "/images/noto/thinking.webp", alt: "Comparar ideas" },
-  bloqueo: { src: "/images/noto/relieved.webp", alt: "Ir con calma" },
-};
-
 export function GuidedFlow({
   audience,
   onSubmit,
@@ -68,10 +61,13 @@ export function GuidedFlow({
   );
   const [sjt1Best, setSjt1Best] = useState<"R" | "C" | "S" | null>(null);
   const [sjt1Worst, setSjt1Worst] = useState<"R" | "C" | "S" | null>(null);
+  const [sjt1Skipped, setSjt1Skipped] = useState<boolean>(false);
   const [sjt2Best, setSjt2Best] = useState<"I" | "A" | "E" | null>(null);
   const [sjt2Worst, setSjt2Worst] = useState<"I" | "A" | "E" | null>(null);
-  const [sondaMotivo, setSondaMotivo] = useState<"no_gusto" | "falta_exposicion" | "dificultad">(
-    "falta_exposicion"
+  const [sjt2Skipped, setSjt2Skipped] = useState<boolean>(false);
+  const [selectedSondaPole, setSelectedSondaPole] = useState<RiasecKey | null>(null);
+  const [sondaMotivo, setSondaMotivo] = useState<"no_gusto" | "falta_exposicion" | "dificultad" | null>(
+    null
   );
   const [autoeficaciaScct, setAutoeficaciaScct] = useState<AutoeficaciaScct>({});
   const [valorOcupacional, setValorOcupacional] = useState<ValorOcupacional | undefined>(
@@ -81,10 +77,10 @@ export function GuidedFlow({
   const [interesesSeleccionados, setInteresesSeleccionados] = useState<string[]>([]);
   const [horizonte2Anios, setHorizonte2Anios] = useState<string>("");
   const [notas, setNotas] = useState<Partial<Record<MineduCourse, MineduGrade>>>({});
-  const [ciudad, setCiudad] = useState<string>("Lima");
-  const [presupuestoMensual, setPresupuestoMensual] = useState<number>(800);
-  const [preferencia, setPreferencia] = useState<string>(PREFERENCIAS_CHIPS[6]);
-  const [preocupacion, setPreocupacion] = useState<string>(PREOCUPACIONES_CHIPS[0]);
+  const [ciudad, setCiudad] = useState<string>("");
+  const [presupuestoMensual, setPresupuestoMensual] = useState<number | null>(null);
+  const [preferencia, setPreferencia] = useState<string>("");
+  const [preocupacion, setPreocupacion] = useState<string>("");
   const [presionFamiliar, setPresionFamiliar] = useState<boolean>(false);
   const [triajeConfirmed, setTriajeConfirmed] = useState<boolean>(false);
   const [sondaConfirmed, setSondaConfirmed] = useState<boolean>(false);
@@ -143,16 +139,23 @@ export function GuidedFlow({
     lastStepChangeRef.current = Date.now();
   }, []);
 
-  const delegatedPole: RiasecKey = useMemo(
-    () => sjt1Worst ?? sjt2Worst ?? "C",
+  const delegatedCandidates = useMemo(
+    () => [sjt1Worst, sjt2Worst].filter((x): x is RiasecKey => Boolean(x)),
     [sjt1Worst, sjt2Worst]
   );
 
+  const activeSondaPole: RiasecKey | null = useMemo(() => {
+    if (selectedSondaPole && delegatedCandidates.includes(selectedSondaPole)) {
+      return selectedSondaPole;
+    }
+    return delegatedCandidates[0] ?? null;
+  }, [selectedSondaPole, delegatedCandidates]);
+
   const canAdvance = useMemo(() => {
-    if (step === 2) return Boolean(sjt1Best && sjt1Worst && sjt1Best !== sjt1Worst);
-    if (step === 3) return Boolean(sjt2Best && sjt2Worst && sjt2Best !== sjt2Worst);
+    if (step === 2) return Boolean((sjt1Best && sjt1Worst && sjt1Best !== sjt1Worst) || sjt1Skipped);
+    if (step === 3) return Boolean((sjt2Best && sjt2Worst && sjt2Best !== sjt2Worst) || sjt2Skipped);
     return true;
-  }, [step, sjt1Best, sjt1Worst, sjt2Best, sjt2Worst]);
+  }, [step, sjt1Best, sjt1Worst, sjt1Skipped, sjt2Best, sjt2Worst, sjt2Skipped]);
 
   // Atajos de teclado [1]-[3] en pasos de opción única (patrón CareerExplorer)
   useEffect(() => {
@@ -186,7 +189,7 @@ export function GuidedFlow({
     );
     lastStepChangeRef.current = now;
     if (step === 1) setTriajeConfirmed(true);
-    if (step === 4) setSondaConfirmed(true);
+    if (step === 4 && sondaMotivo) setSondaConfirmed(true);
     setDirection(1);
     setStep((s) => Math.min(6, s + 1));
   }
@@ -197,6 +200,7 @@ export function GuidedFlow({
   }
 
   function handleSelectSjt1(polo: "R" | "C" | "S", role: "best" | "worst") {
+    setSjt1Skipped(false);
     if (role === "best") {
       setSjt1Best(polo);
       if (sjt1Worst === polo) setSjt1Worst(null);
@@ -207,6 +211,7 @@ export function GuidedFlow({
   }
 
   function handleSelectSjt2(polo: "I" | "A" | "E", role: "best" | "worst") {
+    setSjt2Skipped(false);
     if (role === "best") {
       setSjt2Best(polo);
       if (sjt2Worst === polo) setSjt2Worst(null);
@@ -240,7 +245,7 @@ export function GuidedFlow({
       turno1Triaje,
       sjt1: sjt1Best && sjt1Worst ? { best: sjt1Best, worst: sjt1Worst } : undefined,
       sjt2: sjt2Best && sjt2Worst ? { best: sjt2Best, worst: sjt2Worst } : undefined,
-      sondaScct: { polo: delegatedPole, motivo: sondaMotivo },
+      sondaScct: activeSondaPole && sondaMotivo ? { polo: activeSondaPole, motivo: sondaMotivo } : undefined,
       autoeficaciaScct: hasAutoeficacia ? autoeficaciaScct : undefined,
       valorOcupacional,
       horizonte2Anios: horizonte2Anios.trim().slice(0, 300),
@@ -248,20 +253,29 @@ export function GuidedFlow({
       fortalezasLibres: fortalezasSeleccionadas.map((item) => item.slice(0, 60)).slice(0, 10),
       notas,
       contexto: {
-        ciudad: ciudad.slice(0, 60),
-        presupuestoMensual: Math.min(10000, Math.max(0, Math.round(presupuestoMensual))),
-        preferencia: preferencia.slice(0, 120),
-        preocupacion: preocupacion.slice(0, 220),
+        ciudad: ciudadConfirmed && ciudad ? ciudad.slice(0, 60) : "Por definir",
+        presupuestoMensual:
+          presupuestoConfirmed && presupuestoMensual !== null
+            ? Math.min(10000, Math.max(0, Math.round(presupuestoMensual)))
+            : undefined,
+        preferencia: preferenciaConfirmed && preferencia ? preferencia.slice(0, 120) : "comparar opciones",
+        preocupacion: preocupacionConfirmed ? preocupacion.slice(0, 220) : "",
         presionFamiliar,
       },
     });
   }
 
+  const delegatedShortLabel = activeSondaPole
+    ? RIASEC_LABELS[activeSondaPole].nombre.split("/")[0].trim()
+    : "";
+
   const agentMessage: Record<number, React.ReactNode> = {
     1: "Hola, soy tu guía. ¿Cómo te sientes hoy con elegir qué estudiar?",
     2: "Imagina la feria de tu colegio. Faltan manos: ¿qué agarras tú y qué le pasas a otro?",
     3: "Ahora un reto de agua en tu barrio. ¿Qué rol tomas y cuál delegas?",
-    4: `Pasaste de ${RIASEC_LABELS[delegatedPole].nombre.split("/")[0].trim()}. Cuéntame por qué y qué fortalezas sientes que ya tienes.`,
+    4: delegatedShortLabel
+      ? `Pasaste de ${delegatedShortLabel}. Cuéntame si te interesa poco o aún no lo probaste, y elige tus fortalezas.`
+      : "Cuéntame en qué habilidades sientes que destacas más hoy (siempre se pueden entrenar).",
     5: "¿Qué temas te despiertan más curiosidad y cómo te imaginas en 2 años?",
     6: "Última: ¿desde dónde estudiarías y cuánto pueden pagar al mes en casa?",
   };
@@ -278,23 +292,27 @@ export function GuidedFlow({
       triaje: triajeConfirmed ? turno1Triaje : undefined,
       energyPoles,
       delegatePoles,
-      delegatedLabel: RIASEC_LABELS[delegatedPole].nombre.split("/")[0].trim(),
-      sondaMotivo: sondaConfirmed ? sondaMotivo : undefined,
-      sondaMotivoLabel: sondaConfirmed
-        ? SONDA_SCCT_OPCIONES.find((o) => o.id === sondaMotivo)?.etiqueta
-        : undefined,
+      delegatedLabel: delegatedShortLabel,
+      sondaMotivo: sondaConfirmed && sondaMotivo ? sondaMotivo : undefined,
+      sondaMotivoLabel:
+        sondaConfirmed && sondaMotivo
+          ? SONDA_SCCT_OPCIONES.find((o) => o.id === sondaMotivo)?.etiqueta
+          : undefined,
       fortalezasSeleccionadas,
       interesesSeleccionados,
       valorOcupacional,
       horizonte2Anios,
-      ciudad: ciudadConfirmed ? ciudad : undefined,
-      presupuestoMensual: presupuestoConfirmed ? presupuestoMensual : undefined,
-      preferencia: preferenciaConfirmed ? preferencia : undefined,
-      preocupacion: preocupacionConfirmed ? preocupacion : undefined,
+      ciudad: ciudadConfirmed && ciudad ? ciudad : undefined,
+      presupuestoMensual:
+        presupuestoConfirmed && presupuestoMensual !== null
+          ? presupuestoMensual
+          : undefined,
+      preferencia: preferenciaConfirmed && preferencia ? preferencia : undefined,
+      preocupacion: preocupacionConfirmed && preocupacion ? preocupacion : undefined,
       presionFamiliar,
     });
     window.dispatchEvent(new CustomEvent("rumbo:guidance-context", { detail: snapshot }));
-  }, [step, turno1Triaje, triajeConfirmed, sjt1Best, sjt1Worst, sjt2Best, sjt2Worst, delegatedPole, sondaMotivo, sondaConfirmed, fortalezasSeleccionadas, interesesSeleccionados, valorOcupacional, horizonte2Anios, ciudad, ciudadConfirmed, presupuestoMensual, presupuestoConfirmed, preferencia, preferenciaConfirmed, preocupacion, preocupacionConfirmed, presionFamiliar]);
+  }, [step, turno1Triaje, triajeConfirmed, sjt1Best, sjt1Worst, sjt2Best, sjt2Worst, delegatedShortLabel, sondaMotivo, sondaConfirmed, fortalezasSeleccionadas, interesesSeleccionados, valorOcupacional, horizonte2Anios, ciudad, ciudadConfirmed, presupuestoMensual, presupuestoConfirmed, preferencia, preferenciaConfirmed, preocupacion, preocupacionConfirmed, presionFamiliar]);
 
   useEffect(() => {
     return () => {
@@ -364,7 +382,13 @@ export function GuidedFlow({
             sideBubbleAsideLayout ? "lg:col-span-8" : ""
           }`}
         >
-        <AgentTurnBubble turnKey={step} message={agentMessage[step]} />
+        {isAgentOpen ? (
+          <h2 className="mb-4 text-base font-extrabold text-[#0B1B3A] sm:text-lg">
+            {agentMessage[step]}
+          </h2>
+        ) : (
+          <AgentTurnBubble turnKey={step} message={agentMessage[step]} />
+        )}
 
         {step === 1 && <FamilyJourneyNote audience={audience} />}
 
@@ -383,66 +407,14 @@ export function GuidedFlow({
             transition={{ duration: 0.18, ease: [0.19, 1, 0.22, 1] }}
           >
             {step === 1 && (
-              <div className="space-y-4">
-                <p className="text-sm text-[#475569]">
-                  No tienes que decidir tu vida hoy. Armaremos <strong>3 caminos reversibles</strong> con datos reales de Perú.
-                </p>
-
-                <div
-                  className="space-y-3"
-                  role="radiogroup"
-                  aria-label="Estado inicial frente a la elección"
-                >
-                  {TURNO1_OPCIONES.map((op) => {
-                    const selected = turno1Triaje === op.id;
-                    const noto = TRIAJE_NOTO[op.id];
-                    return (
-                      <button
-                        key={op.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={selected}
-                        onClick={() => {
-                          setTurno1Triaje(op.id);
-                          setTriajeConfirmed(true);
-                          patchMemory({ triaje: op.id });
-                        }}
-                        className={`card-tactile flex w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left sm:p-5 ${
-                          selected
-                            ? "border-[#16A34A] bg-[#F0FDF4]/70"
-                            : "border-[#E2E8F0] bg-white hover:border-[#0B1B3A]/50"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3.5">
-                          <img
-                            src={noto.src}
-                            alt={noto.alt}
-                            className="h-10 w-10 shrink-0 object-contain"
-                          />
-                          <div>
-                            <p className="text-sm font-extrabold text-[#0F172A] sm:text-base">
-                              {op.titulo}
-                            </p>
-                            <p className="mt-0.5 text-xs leading-relaxed text-[#475569] sm:text-sm">
-                              {op.subtitulo}
-                            </p>
-                          </div>
-                        </div>
-
-                        <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
-                            selected
-                              ? "border-[#16A34A] bg-[#16A34A] text-white"
-                              : "border-[#CBD5E1] bg-white"
-                          }`}
-                        >
-                          {selected && <CheckCircle2 className="h-4 w-4" />}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <GuidedStepTriaje
+                turno1Triaje={turno1Triaje}
+                onSelectTriaje={(id) => {
+                  setTurno1Triaje(id);
+                  setTriajeConfirmed(true);
+                  patchMemory({ triaje: id });
+                }}
+              />
             )}
 
             {step === 2 && (
@@ -453,14 +425,16 @@ export function GuidedFlow({
                 opciones={SJT_1.opciones}
                 best={sjt1Best}
                 worst={sjt1Worst}
+                skipped={sjt1Skipped}
                 onSelect={handleSelectSjt1}
                 onResetSelection={(role) => {
                   if (role === "best") setSjt1Best(null);
                   else setSjt1Worst(null);
                 }}
-                onEscapeAutoFill={() => {
-                  setSjt1Best("R");
-                  setSjt1Worst("C");
+                onSkipScenario={() => {
+                  setSjt1Best(null);
+                  setSjt1Worst(null);
+                  setSjt1Skipped(true);
                 }}
               />
             )}
@@ -473,14 +447,16 @@ export function GuidedFlow({
                 opciones={SJT_2.opciones}
                 best={sjt2Best}
                 worst={sjt2Worst}
+                skipped={sjt2Skipped}
                 onSelect={handleSelectSjt2}
                 onResetSelection={(role) => {
                   if (role === "best") setSjt2Best(null);
                   else setSjt2Worst(null);
                 }}
-                onEscapeAutoFill={() => {
-                  setSjt2Best("I");
-                  setSjt2Worst("E");
+                onSkipScenario={() => {
+                  setSjt2Best(null);
+                  setSjt2Worst(null);
+                  setSjt2Skipped(true);
                 }}
                 liveConfirmationText={
                   sjt1Best && sjt2Best ? (
@@ -496,6 +472,12 @@ export function GuidedFlow({
 
             {step === 4 && (
               <GuidedStepStrengths
+                delegatedCandidates={delegatedCandidates}
+                selectedSondaPole={activeSondaPole}
+                onSelectSondaPole={(pole) => {
+                  setSelectedSondaPole(pole);
+                  if (sondaMotivo) setSondaConfirmed(true);
+                }}
                 sondaMotivo={sondaMotivo}
                 onChangeSondaMotivo={(m) => { setSondaMotivo(m); setSondaConfirmed(true); }}
                 fortalezasSeleccionadas={fortalezasSeleccionadas}
@@ -533,13 +515,17 @@ export function GuidedFlow({
             {step === 6 && (
               <GuidedStep6
                 ciudad={ciudad}
-                onChangeCiudad={(c) => { setCiudad(c); setCiudadConfirmed(true); patchMemory({ ciudad: c }); }}
+                onChangeCiudad={(c) => {
+                  setCiudad(c);
+                  setCiudadConfirmed(Boolean(c));
+                  if (c) patchMemory({ ciudad: c });
+                }}
                 presupuestoMensual={presupuestoMensual}
                 onChangePresupuesto={(p) => { setPresupuestoMensual(p); setPresupuestoConfirmed(true); patchMemory({ presupuestoMensual: p }); }}
                 preferencia={preferencia}
-                onChangePreferencia={(pref) => { setPreferencia(pref); setPreferenciaConfirmed(true); }}
+                onChangePreferencia={(pref) => { setPreferencia(pref); setPreferenciaConfirmed(Boolean(pref)); }}
                 preocupacion={preocupacion}
-                onChangePreocupacion={(worry) => { setPreocupacion(worry); setPreocupacionConfirmed(true); }}
+                onChangePreocupacion={(worry) => { setPreocupacion(worry); setPreocupacionConfirmed(Boolean(worry)); }}
                 presionFamiliar={presionFamiliar}
                 onChangePresionFamiliar={(pf) => { setPresionFamiliar(pf); patchMemory({ presionFamiliar: pf || undefined }); }}
               />

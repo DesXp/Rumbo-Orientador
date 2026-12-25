@@ -98,7 +98,7 @@ export function SessionManagementPanel({
               className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
             >
               <Download className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
-              <span>Exportar avance (.json)</span>
+              <span>Guardar respaldo local</span>
             </button>
           )}
 
@@ -124,9 +124,13 @@ export function SessionManagementPanel({
             }}
             className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#B83B0B] hover:bg-[#FFF4EE]"
           >
-            <Trash2 className="h-4 w-4" aria-hidden="true" />
-            <span>Borrar sesión</span>
+            <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Salir y borrar de esta PC</span>
           </button>
+
+          <p className="mt-1 border-t border-[#E2E8F0] px-3 pt-2 pb-1 text-xs leading-snug text-[#475569]">
+            En PC compartida, pulsa salir al terminar. Tu avance local expira solo en 24 h.
+          </p>
         </div>
       )}
     </div>

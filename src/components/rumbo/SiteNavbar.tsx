@@ -375,13 +375,13 @@ export function SiteNavbar({
             {viewMode === "focus" ? (
               <>
                 <Compass className="h-4 w-4 text-[#F25C1F]" aria-hidden="true" />
-                <span className="hidden sm:inline">Test en curso</span>
-                <span className="sm:hidden">En curso</span>
+                <span className="hidden 2xl:inline">Test en curso</span>
+                <span className="2xl:hidden">En curso</span>
               </>
             ) : (
               <>
-                <span className="hidden sm:inline">Empezar (4–5 min)</span>
-                <span className="sm:hidden">Empezar</span>
+                <span className="hidden 2xl:inline">Empezar (4–5 min)</span>
+                <span className="2xl:hidden">Empezar</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
                   aria-hidden="true"
@@ -390,7 +390,17 @@ export function SiteNavbar({
             )}
           </Button>
 
-          <div className="hidden lg:flex">
+          <div className="hidden items-center gap-1.5 lg:flex">
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="Salir y borrar de esta PC"
+              title="Salir y borrar de esta PC"
+              onClick={onClearSession}
+              className="text-[#B83B0B] hover:border-[#B83B0B] hover:bg-[#FFF4EE]"
+            >
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+            </Button>
             <SessionManagementPanel
               hasResult={hasResult}
               totalCareers={totalCareers}
@@ -550,7 +560,7 @@ export function SiteNavbar({
                       className={`${MOBILE_ACTION_BASE} text-[#0F172A] hover:bg-[#F8FAFC]`}
                     >
                       <Download className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
-                      <span>Exportar avance (.json)</span>
+                      <span>Guardar respaldo local</span>
                     </button>
                   )}
                   <button
@@ -572,9 +582,12 @@ export function SiteNavbar({
                     }}
                     className={`${MOBILE_ACTION_BASE} text-[#B83B0B] hover:bg-[#FFF4EE]`}
                   >
-                    <Trash2 className="h-4 w-4" aria-hidden="true" />
-                    <span>Borrar sesión</span>
+                    <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Salir y borrar de esta PC</span>
                   </button>
+                  <p className="px-3.5 pt-1 text-xs text-[#475569]">
+                    En PC compartida, pulsa salir al terminar. Tu avance local caduca en 24 h.
+                  </p>
                 </div>
               </div>
             </SheetContent>

@@ -2,15 +2,19 @@
 
 import React from "react";
 import { CheckCircle2 } from "lucide-react";
-import type { AutoeficaciaScct } from "@/lib/schemas";
+import type { AutoeficaciaScct, RiasecKey } from "@/lib/schemas";
 import {
+  RIASEC_LABELS,
   SCCT_APPLIED_STRENGTHS,
   SONDA_SCCT_OPCIONES,
 } from "@/lib/sjt-content";
 import { ScctSelfEfficacyMini } from "@/components/rumbo/ScctSelfEfficacyMini";
 
 interface GuidedStepStrengthsProps {
-  sondaMotivo: "no_gusto" | "falta_exposicion" | "dificultad";
+  delegatedCandidates: RiasecKey[];
+  selectedSondaPole: RiasecKey | null;
+  onSelectSondaPole: (pole: RiasecKey) => void;
+  sondaMotivo: "no_gusto" | "falta_exposicion" | "dificultad" | null;
   onChangeSondaMotivo: (motivo: "no_gusto" | "falta_exposicion" | "dificultad") => void;
   fortalezasSeleccionadas: string[];
   onToggleFortaleza: (fortaleza: string) => void;
@@ -19,6 +23,9 @@ interface GuidedStepStrengthsProps {
 }
 
 export function GuidedStepStrengths({
+  delegatedCandidates,
+  selectedSondaPole,
+  onSelectSondaPole,
   sondaMotivo,
   onChangeSondaMotivo,
   fortalezasSeleccionadas,
@@ -91,59 +98,89 @@ export function GuidedStepStrengths({
       </div>
 
       {/* 2. Sonda anti-descarte por falta de exposición */}
-      <div className="space-y-2.5">
-        <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
-          Sobre el rol que delegaste en los escenarios anteriores
-        </p>
-        <div className="space-y-2.5" role="radiogroup" aria-label="Motivo de descarte">
-          {SONDA_SCCT_OPCIONES.map((op) => {
-            const selected = sondaMotivo === op.id;
-            return (
-              <button
-                key={op.id}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                onClick={() => onChangeSondaMotivo(op.id)}
-                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 p-3.5 text-left transition-all ${
-                  selected
-                    ? "border-[#0B1B3A] bg-[#EEF2F8]/75"
-                    : "border-[#E2E8F0] bg-white hover:border-[#94A3B8]"
-                }`}
-              >
-                <div>
-                  <p className="text-sm font-extrabold text-[#0B1B3A] sm:text-base">
-                    {op.etiqueta}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#475569] sm:text-sm">{op.efecto}</p>
-                </div>
-                <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+      {delegatedCandidates.length === 0 ? (
+        <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs leading-relaxed text-[#475569] sm:text-sm">
+          Omitiste los escenarios anteriores, así que no descartaremos ningún área por defecto: tus fortalezas e intereses del siguiente paso guiarán tus 3 rutas.
+        </div>
+      ) : (
+        <div className="space-y-2.5">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+            Sobre el rol que delegaste en los escenarios anteriores (opcional)
+          </p>
+
+          {delegatedCandidates.length === 2 && (
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Elegir rol delegado a revisar">
+              {delegatedCandidates.map((pole) => {
+                const active = selectedSondaPole === pole;
+                return (
+                  <button
+                    key={pole}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onSelectSondaPole(pole)}
+                    className={`cursor-pointer rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition-colors ${
+                      active
+                        ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
+                        : "border-[#CBD5E1] bg-white text-[#0B1B3A] hover:border-[#0B1B3A]"
+                    }`}
+                  >
+                    {RIASEC_LABELS[pole].nombre}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="space-y-2.5" role="radiogroup" aria-label="Motivo de descarte">
+            {SONDA_SCCT_OPCIONES.map((op) => {
+              const selected = sondaMotivo === op.id;
+              return (
+                <button
+                  key={op.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => onChangeSondaMotivo(op.id)}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 p-3.5 text-left transition-all ${
                     selected
-                      ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                      : "border-[#CBD5E1] bg-white"
+                      ? "border-[#0B1B3A] bg-[#EEF2F8]/75"
+                      : "border-[#E2E8F0] bg-white hover:border-[#94A3B8]"
                   }`}
                 >
-                  {selected && <CheckCircle2 className="h-4 w-4" />}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {sondaMotivo === "falta_exposicion" && (
-          <div className="flex items-center gap-3 rounded-2xl border border-[#16A34A]/30 bg-[#F0FDF4] px-4 py-3 text-sm font-bold text-[#15803D]">
-            <img
-              src="/images/noto/plant.webp"
-              alt="Opción abierta"
-              className="h-8 w-8 shrink-0 object-contain"
-            />
-            <span>
-              ¡Genial! No descartaremos esta área; la dejaremos abierta como opción exploratoria.
-            </span>
+                  <div>
+                    <p className="text-sm font-extrabold text-[#0B1B3A] sm:text-base">
+                      {op.etiqueta}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#475569] sm:text-sm">{op.efecto}</p>
+                  </div>
+                  <span
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                      selected
+                        ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
+                        : "border-[#CBD5E1] bg-white"
+                    }`}
+                  >
+                    {selected && <CheckCircle2 className="h-4 w-4" />}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        )}
-      </div>
+
+          {sondaMotivo === "falta_exposicion" && (
+            <div className="flex items-center gap-3 rounded-2xl border border-[#16A34A]/30 bg-[#F0FDF4] px-4 py-3 text-sm font-bold text-[#15803D]">
+              <img
+                src="/images/noto/plant.webp"
+                alt="Opción abierta"
+                className="h-8 w-8 shrink-0 object-contain"
+              />
+              <span>
+                ¡Genial! No descartaremos esta área; la dejaremos abierta como opción exploratoria.
+              </span>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 3. Ajuste opcional de confianza para aprender */}
       <details className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">

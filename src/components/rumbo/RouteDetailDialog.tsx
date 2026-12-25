@@ -6,11 +6,15 @@ import {
   CheckCircle2,
   Clock,
   Cpu,
+  ExternalLink,
+  Layers,
   MessageCircle,
   ShieldCheck,
   Wallet,
 } from "lucide-react";
 import type { RutaRecomendada } from "@/lib/schemas";
+import type { SimulationOutcome } from "@/lib/career-simulator";
+import { getRouteDeepDive } from "@/lib/route-deep-dive";
 import {
   cleanUiCopy,
   getCareerCostInfo,
@@ -42,7 +46,7 @@ interface RouteDetailDialogProps {
   open: boolean;
   initialFocus?: "overview" | "challenge";
   onOpenChange: (open: boolean) => void;
-  onChallengeTried?: (carreraId: string) => void;
+  onChallengeTried?: (carreraId: string, outcome?: SimulationOutcome) => void;
 }
 
 export function RouteDetailDialog({
@@ -75,6 +79,7 @@ export function RouteDetailDialog({
   );
   const salary = getCareerSalaryRange(ruta.carreraId);
   const isTech = c.tipo === "Programa técnico";
+  const deepDive = getRouteDeepDive(ruta);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -156,7 +161,7 @@ export function RouteDetailDialog({
         </div>
 
         {/* Secciones colapsables limpias */}
-        <Accordion type="multiple" defaultValue={["dia", "ia"]} className="space-y-3">
+        <Accordion type="multiple" defaultValue={["dia", "ia", "profundo"]} className="space-y-3">
           <AccordionItem value="dia">
             <AccordionTrigger>Un martes típico y salidas laborales</AccordionTrigger>
             <AccordionContent className="space-y-3">
@@ -173,8 +178,82 @@ export function RouteDetailDialog({
               </p>
               <p className="leading-relaxed">
                 <strong className="text-[#0F172A]">Para tener en cuenta:</strong>{" "}
-                {ruta.alertaRealidad}
+                {cleanUiCopy(ruta.alertaRealidad)}
               </p>
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="profundo">
+            <AccordionTrigger>
+              <span className="inline-flex items-center gap-2">
+                <Layers className="h-5 w-5 text-[#15803D]" aria-hidden="true" />
+                Sin filtro: primeros 2 ciclos, financiamiento y entrada laboral
+              </span>
+            </AccordionTrigger>
+            <AccordionContent className="space-y-4">
+              <div className="space-y-2 rounded-xl bg-[#F8FAFC] p-4">
+                <p className="text-sm font-extrabold text-[#0B1B3A]">
+                  Primeros 2 ciclos (qué se lleva y qué frustra)
+                </p>
+                <ul className="list-disc space-y-1 pl-5 text-sm text-[#0F172A]">
+                  {deepDive.primerosDosCiclos.cursosBase.map((curso) => (
+                    <li key={curso}>{curso}</li>
+                  ))}
+                </ul>
+                <p className="text-xs text-[#475569]">
+                  <strong>Base del colegio que ayuda:</strong>{" "}
+                  {deepDive.primerosDosCiclos.cursosMineduRelacionados.join(", ")}.
+                </p>
+                <p className="text-sm leading-relaxed text-[#334155]">
+                  <strong>Choque típico al inicio:</strong>{" "}
+                  {deepDive.primerosDosCiclos.queFrustraAlInicio}
+                </p>
+              </div>
+
+              <div className="space-y-2 rounded-xl bg-[#F0FDF4] p-4">
+                <p className="text-sm font-extrabold text-[#15803D]">
+                  Financiamiento real y puentes en Perú
+                </p>
+                <p className="text-sm leading-relaxed text-[#0F172A]">
+                  {deepDive.financiamientoPeru.rutaPublica}
+                </p>
+                <p className="text-xs leading-relaxed text-[#334155]">
+                  <strong>Beca 18:</strong> {deepDive.financiamientoPeru.beca18Tip}
+                </p>
+                <p className="text-xs leading-relaxed text-[#334155]">
+                  <strong>Puente modular:</strong> {deepDive.financiamientoPeru.puenteModular}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {deepDive.financiamientoPeru.enlacesOficiales.map((lnk) => (
+                    <a
+                      key={lnk.href}
+                      href={lnk.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[#16A34A]/30 bg-white px-2.5 py-1 text-xs font-bold text-[#0B1B3A] hover:border-[#0B1B3A]"
+                    >
+                      <span>{lnk.label}</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1.5 rounded-xl bg-[#EEF2F8] p-4 text-sm text-[#0F172A]">
+                <p className="font-extrabold text-[#0B1B3A]">Realidad laboral al egresar</p>
+                <p>{deepDive.realidadLaboral.primerRolTipico}</p>
+                <p className="text-xs text-[#334155]">
+                  <strong>Mientras estudias:</strong> {deepDive.realidadLaboral.mientrasEstudias}
+                </p>
+                <p className="text-xs text-[#334155]">
+                  {deepDive.realidadLaboral.independenciaYRemoto}
+                </p>
+                <p className="text-xs text-[#0B1B3A]">
+                  <strong>IA vs. criterio humano:</strong> La IA apoya con{" "}
+                  {deepDive.realidadLaboral.iaVsHumano.automatiza.toLowerCase()}; tu ventaja humana
+                  está en {deepDive.realidadLaboral.iaVsHumano.ventajaHumana.toLowerCase()}.
+                </p>
+              </div>
             </AccordionContent>
           </AccordionItem>
 
@@ -182,7 +261,7 @@ export function RouteDetailDialog({
             <AccordionTrigger>
               <span className="inline-flex items-center gap-2">
                 <Cpu className="h-5 w-5 text-[#0B1B3A]" aria-hidden="true" />
-                Cómo cambia con la IA y reto gratis de 7 días
+                Cómo cambia con la IA y tarde simulada (3 min)
               </span>
             </AccordionTrigger>
             <AccordionContent className="space-y-4">
@@ -229,6 +308,10 @@ export function RouteDetailDialog({
                   titulo={ruta.radarIa.microReto7Dias.titulo}
                   duracionHoras={ruta.radarIa.microReto7Dias.duracionHoras}
                   pasos={ruta.radarIa.microReto7Dias.pasos}
+                  pruebaCriterioIa={ruta.radarIa.microReto7Dias.pruebaCriterioIa}
+                  senalDeAjuste={ruta.radarIa.microReto7Dias.senalDeAjuste}
+                  habilidadHumana={ruta.radarIa.habilidadesHumanas[0]}
+                  automatizaEjemplo={ruta.radarIa.automatiza[0]}
                   onChallengeTried={onChallengeTried}
                 />
               </div>
@@ -256,7 +339,7 @@ export function RouteDetailDialog({
                 </p>
               )}
               <p className="text-sm text-[#475569]">
-                Antes de matricularte, verifica siempre el licenciamiento vigente de la universidad o instituto en SUNEDU o MINEDU. Los sueldos son rangos referenciales iniciales en Perú (MTPE / Mi Carrera).
+                Antes de matricularte, verifica siempre el licenciamiento vigente de la universidad o instituto en SUNEDU o MINEDU. Los sueldos mostrados son una estimación referencial inicial (contrastar en Mi Carrera · MTPE).
               </p>
             </AccordionContent>
           </AccordionItem>

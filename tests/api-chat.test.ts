@@ -341,4 +341,37 @@ describe("API /api/chat — Seguridad, CORS, rate-limit, validación y resilienc
     expect(typeof data.reply).toBe("string");
     expect(data.reply.length).toBeGreaterThan(20);
   });
+
+  it("POST acepta respuesta válida de Gemini con sustantivos comunes ('educación', 'economía') y 6 años para Derecho", async () => {
+    process.env.GEMINI_API_KEY = "AIzaSyFakeKeyForTestOnly123456";
+    delete process.env.OPENROUTER_API_KEY;
+
+    const validReply =
+      "Derecho dura 6 años y es importante pensar en la educación superior y en la economía familiar antes de elegir una institución.";
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () =>
+      new Response(
+        JSON.stringify({
+          candidates: [
+            { content: { parts: [{ text: validReply }] } },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      )
+    );
+
+    const req = makeChatRequest({
+      ip: "198.51.100.9",
+      body: {
+        message: "¿Cuánto dura la carrera de Derecho?",
+        careerIds: ["C21"],
+      },
+    });
+    const res = await POST(req);
+    expect(res.status).toBe(200);
+
+    const data = await res.json();
+    expect(data.estado).toBe("ok");
+    expect(data.motor).toBe("gemini");
+    expect(data.reply).toContain("6 años");
+  });
 });

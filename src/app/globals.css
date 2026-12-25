@@ -109,6 +109,49 @@
   }
 }
 
+.btn-tactile-coral {
+  background-color: #c8400d;
+  color: #ffffff;
+  border-bottom: 4px solid #8c2a06;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, transform 120ms ease-out;
+}
+.btn-tactile-coral:hover:not(:disabled) {
+  background-color: #a83308;
+}
+.btn-tactile-coral:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 0;
+}
+
+.btn-tactile-surface {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-bottom: 4px solid #94a3b8;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 120ms ease-out;
+}
+.btn-tactile-surface:hover:not(:disabled) {
+  background-color: #f8fafc;
+  border-color: #0b1b3a;
+}
+.btn-tactile-surface:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.card-tactile {
+  cursor: pointer;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out, transform 120ms ease-out;
+}
+.card-tactile:hover {
+  box-shadow: var(--shadow-card);
+}
+.card-tactile:active {
+  transform: translateY(1px);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -121,6 +164,13 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .btn-tactile-coral,
+  .btn-tactile-surface,
+  .card-tactile {
+    transition: none !important;
+    transform: none !important;
   }
 
   .animate-spin,
@@ -146,5 +196,26 @@
     box-shadow: none !important;
     border: 1px solid #cbd5e1 !important;
     break-inside: avoid;
+  }
+
+  .print-header-clean {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .print-header-clean h1,
+  .print-header-clean h2,
+  .print-header-clean p,
+  .print-header-clean span {
+    color: #0f172a !important;
+    background: transparent !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .print-only-clean [data-state="closed"] {
+    display: block !important;
+    height: auto !important;
   }
 }

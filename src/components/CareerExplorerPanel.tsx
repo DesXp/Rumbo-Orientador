@@ -252,10 +252,18 @@ export function CareerExplorerPanel({
           className="inline-flex gap-1 rounded-2xl border border-[#CBD5E1] bg-white p-1 shadow-xs"
         >
           <button
+            id="catalog-tab-explorar"
             type="button"
             role="tab"
             aria-selected={tab === "explorar"}
+            aria-controls="catalog-panel-explorar"
             onClick={() => setTab("explorar")}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                e.preventDefault();
+                setTab("comparar");
+              }
+            }}
             className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold transition-all ${
               tab === "explorar"
                 ? "border-[#0B1B3A] bg-[#0B1B3A] text-white shadow-xs"
@@ -266,10 +274,18 @@ export function CareerExplorerPanel({
             <span>Explorar ({filtered.length})</span>
           </button>
           <button
+            id="catalog-tab-comparar"
             type="button"
             role="tab"
             aria-selected={tab === "comparar"}
+            aria-controls="catalog-panel-comparar"
             onClick={() => setTab("comparar")}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                e.preventDefault();
+                setTab("explorar");
+              }
+            }}
             className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold transition-all ${
               tab === "comparar"
                 ? "border-[#B83B0B] bg-[#F25C1F] text-white shadow-xs"
@@ -284,7 +300,7 @@ export function CareerExplorerPanel({
 
       {/* VISTA 1: EXPLORAR EN GRID ANCHO DE 3 CARDS AL MISMO NIVEL */}
       {tab === "explorar" && (
-        <>
+        <div id="catalog-panel-explorar" role="tabpanel" aria-labelledby="catalog-tab-explorar" className="space-y-6">
           <div className="space-y-4 rounded-[20px] border border-[#E2E8F0] bg-white p-5 shadow-[0_6px_24px_-8px_rgba(11,27,58,0.08)]">
             {/* Bloque 1: Buscador + contador + limpiar filtros */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -482,17 +498,19 @@ export function CareerExplorerPanel({
               })}
             </div>
           )}
-        </>
+        </div>
       )}
 
       {/* VISTA 2: COMPARADOR LADO A LADO — 3 CARDS AL MISMO NIVEL */}
       {tab === "comparar" && (
-        <CatalogCompareGrid
-          items={compareItems}
-          onRemove={toggleCompare}
-          onOpenDetail={setDetailItem}
-          onBackToExplore={() => setTab("explorar")}
-        />
+        <div id="catalog-panel-comparar" role="tabpanel" aria-labelledby="catalog-tab-comparar">
+          <CatalogCompareGrid
+            items={compareItems}
+            onRemove={toggleCompare}
+            onOpenDetail={setDetailItem}
+            onBackToExplore={() => setTab("explorar")}
+          />
+        </div>
       )}
 
       {/* Barra flotante cuando estás explorando y ya marcaste carreras */}

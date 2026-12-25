@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { BookOpenCheck, CheckCircle2, Circle, ExternalLink, Share2 } from "lucide-react";
 import type { RutaRecomendada } from "@/lib/schemas";
+import { readLocalWithTtl, writeLocalWithTtl } from "@/lib/local-storage-ttl";
 import { Card, CardContent } from "@/components/ui/card";
 import { LottieVisual } from "@/components/rumbo/LottieVisual";
 
@@ -45,7 +46,7 @@ const OFFICIAL_PERU_LINKS = [
   {
     name: "Institutos licenciados (MINEDU)",
     desc: "Consulta IEST/EEST licenciados y convalidación (Ley 30512).",
-    href: "https://www.gob.pe/institucion/minedu/informes-publicaciones/4718331-lista-de-105-institutos-superiores-tecnologicos-licenciados-por-el-minedu",
+    href: "https://www.gob.pe/7775-licenciamiento-para-instituto-y-escuela-de-educacion-superior-del-minedu",
   },
   {
     name: "Mi Carrera (MTPE)",
@@ -67,29 +68,18 @@ export function CareerActionResources({
   const [completed, setCompleted] = useState<string[]>([]);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(storageKey);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          setCompleted(parsed.filter((item): item is string => typeof item === "string"));
-          return;
-        }
-      }
-      setCompleted([]);
-    } catch {
-      setCompleted([]);
+    const parsed = readLocalWithTtl<string[]>(storageKey);
+    if (Array.isArray(parsed)) {
+      setCompleted(parsed.filter((item): item is string => typeof item === "string"));
+      return;
     }
+    setCompleted([]);
   }, [storageKey]);
 
   function toggleStep(id: string) {
     setCompleted((prev) => {
       const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
-      try {
-        window.localStorage.setItem(storageKey, JSON.stringify(next));
-      } catch {
-        // Ignorar errores de cuota de almacenamiento local
-      }
+      writeLocalWithTtl(storageKey, next);
       return next;
     });
   }

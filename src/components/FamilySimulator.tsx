@@ -6,13 +6,23 @@ import { toast } from "sonner";
 import {
   Check,
   Copy,
+  ExternalLink,
   ImageDown,
   Printer,
   Search,
   SlidersHorizontal,
 } from "lucide-react";
+import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
 import type { OrientarResponse } from "@/lib/schemas";
+import {
+  RELOCATION_MONTHLY_REF,
+  calculateCareerFamilyBudget,
+  cityHasPublicRegionalUniversity,
+  getDefaultFamilyBudgetOptions,
+  type FamilyBudgetOptions,
+} from "@/lib/family-budget";
 import { getCareerCostInfo, getPlanTheme } from "@/lib/career-ui-meta";
+import { FamilyCompareCareerBox } from "@/components/rumbo/FamilyCompareCareerBox";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -25,25 +35,45 @@ import {
 
 interface FamilySimulatorProps {
   result: OrientarResponse;
+  catalogItems?: CatalogExplorerItem[];
+  budgetOptions?: FamilyBudgetOptions;
+  onChangeBudgetOptions?: (next: FamilyBudgetOptions) => void;
   onShareAction?: () => void;
 }
 
-const MUDANZA_REF_SOLES = 1260;
-
 const QUICK_PARENT_CHIPS = ["técnica", "SUNEDU", "Beca 18", "cambiar", "dinero"];
 
-export function FamilySimulator({ result, onShareAction }: FamilySimulatorProps) {
+export function FamilySimulator({
+  result,
+  catalogItems,
+  budgetOptions: controlledOptions,
+  onChangeBudgetOptions,
+  onShareAction,
+}: FamilySimulatorProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
-  const [simBudget, setSimBudget] = useState<number>(
-    result.resumenPerfil.presupuestoMensual
+  const [internalOptions, setInternalOptions] = useState<FamilyBudgetOptions>(() =>
+    getDefaultFamilyBudgetOptions(
+      result.resumenPerfil.ciudad,
+      result.resumenPerfil.presupuestoMensual,
+      result.resumenPerfil.presupuestoConfirmado
+    )
   );
-  const [requiresRelocation, setRequiresRelocation] = useState<boolean>(
-    result.resumenPerfil.ciudad !== "Lima"
-  );
-  const [usePublicOrBeca, setUsePublicOrBeca] = useState<boolean>(false);
+  const options = controlledOptions ?? internalOptions;
+  function updateOptions(patch: Partial<FamilyBudgetOptions>) {
+    const next: FamilyBudgetOptions = { ...options, ...patch };
+    if (next.hasBeca18) {
+      next.requiresRelocation = false;
+    }
+    if (onChangeBudgetOptions) onChangeBudgetOptions(next);
+    else setInternalOptions(next);
+  }
   const [faqQuery, setFaqQuery] = useState<string>("");
   const [copiedWa, setCopiedWa] = useState<boolean>(false);
   const [exportingPng, setExportingPng] = useState<boolean>(false);
+
+  const hasLocalPublicUni = cityHasPublicRegionalUniversity(result.resumenPerfil.ciudad);
+  const isOutsideLimaWithUni =
+    hasLocalPublicUni && result.resumenPerfil.ciudad.toLowerCase() !== "lima";
 
   const modoFamilia = result.modoFamilia;
 
@@ -131,7 +161,7 @@ export function FamilySimulator({ result, onShareAction }: FamilySimulatorProps)
                 <span>Simulador de presupuesto en casa</span>
               </h3>
               <p className="mt-1 text-base text-[#475569]">
-                Mueve los controles para ver cuánto costaría cada opción al mes y en total.
+                Mueve los controles para ver pensión (10 meses/año), gastos locales o mudanza (12 meses/año) y el total estimado.
               </p>
             </div>
           </div>
@@ -144,7 +174,7 @@ export function FamilySimulator({ result, onShareAction }: FamilySimulatorProps)
               >
                 <span>Presupuesto mensual</span>
                 <span className="tabular-nums text-[#15803D]">
-                  S/ {simBudget.toLocaleString("es-PE")}/mes
+                  S/ {options.monthlyBudget.toLocaleString("es-PE")}/mes
                 </span>
               </label>
               <input
@@ -153,8 +183,8 @@ export function FamilySimulator({ result, onShareAction }: FamilySimulatorProps)
                 min={0}
                 max={2800}
                 step={100}
-                value={simBudget}
-                onChange={(e) => setSimBudget(Number(e.target.value))}
+                value={options.monthlyBudget}
+                onChange={(e) => updateOptions({ monthlyBudget: Number(e.target.value) })}
                 className="mt-3 h-2 w-full cursor-pointer accent-[#16A34A]"
               />
               <div className="mt-1.5 flex justify-between text-sm tabular-nums text-[#475569]">
@@ -164,42 +194,73 @@ export function FamilySimulator({ result, onShareAction }: FamilySimulatorProps)
               </div>
             </div>
 
-            <div className="flex flex-col justify-center gap-3.5 md:col-span-7 md:border-l md:border-[#E2E8F0] md:pl-5">
+            <div className="flex flex-col justify-center gap-2.5 md:col-span-7 md:border-l md:border-[#E2E8F0] md:pl-5">
               <label
                 htmlFor="sim-public-beca"
-                className="flex min-h-11 cursor-pointer items-center gap-3 text-base text-[#0F172A]"
+                className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-[#0F172A] sm:text-base"
               >
                 <input
                   id="sim-public-beca"
                   type="checkbox"
-                  checked={usePublicOrBeca}
-                  onChange={(e) => setUsePublicOrBeca(e.target.checked)}
+                  checked={options.usePublicOrBeca}
+                  disabled={options.hasBeca18}
+                  onChange={(e) => updateOptions({ usePublicOrBeca: e.target.checked })}
                   className="h-5 w-5 shrink-0 rounded accent-[#16A34A]"
                 />
                 <span>
-                  Priorizar <strong>opción pública gratuita (S/ 0)</strong> o Beca 18 cuando exista.
+                  Priorizar <strong>opción pública gratuita (S/ 0 pensión)</strong> cuando exista.
+                </span>
+              </label>
+
+              <label
+                htmlFor="sim-beca18"
+                className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-[#0F172A] sm:text-base"
+              >
+                <input
+                  id="sim-beca18"
+                  type="checkbox"
+                  checked={options.hasBeca18}
+                  onChange={(e) => updateOptions({ hasBeca18: e.target.checked })}
+                  className="h-5 w-5 shrink-0 rounded accent-[#0F766E]"
+                />
+                <span>
+                  Evaluar escenario con <strong>Beca 18 PRONABEC</strong> (cubre pensión y manutención ref.).
                 </span>
               </label>
 
               <label
                 htmlFor="sim-relocation"
-                className="flex min-h-11 cursor-pointer items-center gap-3 text-base text-[#0F172A]"
+                className={`flex min-h-11 items-center gap-3 text-sm text-[#0F172A] sm:text-base ${
+                  options.hasBeca18 ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+                }`}
               >
                 <input
                   id="sim-relocation"
                   type="checkbox"
-                  checked={requiresRelocation}
-                  onChange={(e) => setRequiresRelocation(e.target.checked)}
+                  checked={options.requiresRelocation}
+                  disabled={options.hasBeca18}
+                  onChange={(e) => updateOptions({ requiresRelocation: e.target.checked })}
                   className="h-5 w-5 shrink-0 rounded accent-[#F25C1F]"
                 />
                 <span>
                   Incluir <strong>mudanza a otra ciudad</strong> (
                   <span className="font-bold tabular-nums">
-                    +S/ {MUDANZA_REF_SOLES.toLocaleString("es-PE")}/mes
+                    +S/ {RELOCATION_MONTHLY_REF.toLocaleString("es-PE")}/mes × 12 meses
                   </span>
                   ).
                 </span>
               </label>
+
+              {options.hasBeca18 && (
+                <p className="text-xs font-semibold text-[#0F766E]">
+                  Con Beca 18 no se duplica costo de mudanza porque incluye manutención referencial.
+                </p>
+              )}
+              {isOutsideLimaWithUni && !options.hasBeca18 && (
+                <p className="text-xs text-[#475569]">
+                  <strong>{result.resumenPerfil.ciudad}</strong> cuenta con universidad pública local; activa mudanza solo si planean trasladarse.
+                </p>
+              )}
             </div>
           </div>
 
@@ -207,62 +268,77 @@ export function FamilySimulator({ result, onShareAction }: FamilySimulatorProps)
             {result.rutas.map((r) => {
               const c = r.datosOficialesCsv;
               const theme = getPlanTheme(r.rol);
-              const hasPublic = c.pension_mensual_min_soles_ref === 0;
-              const monthlyTuition =
-                usePublicOrBeca && hasPublic
-                  ? 0
-                  : hasPublic
-                    ? Math.round(c.pension_mensual_max_soles_ref * 0.45)
-                    : c.pension_mensual_min_soles_ref;
-              const totalMonthly =
-                monthlyTuition + (requiresRelocation ? MUDANZA_REF_SOLES : 0);
-              const totalCareerEstimate = totalMonthly * 10 * c.duracion_anios;
-              const fitsBudget = totalMonthly <= simBudget;
+              const budget = calculateCareerFamilyBudget(c, options);
 
               return (
                 <div
                   key={r.carreraId}
-                  className="rounded-2xl bg-[#F8FAFC] p-5"
+                  className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge
-                      variant={
-                        theme.key === "A"
-                          ? "solidBrand"
-                          : theme.key === "B"
-                            ? "solidSuccess"
-                            : "solidAccent"
-                      }
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge
+                        variant={
+                          theme.key === "A"
+                            ? "solidBrand"
+                            : theme.key === "B"
+                              ? "solidSuccess"
+                              : "solidAccent"
+                        }
+                      >
+                        {theme.shortTitle}
+                      </Badge>
+                      <span className="text-sm font-semibold tabular-nums text-[#475569]">
+                        {c.duracion_anios} años
+                      </span>
+                    </div>
+
+                    <p className="mt-3 text-base font-extrabold text-[#0F172A]">
+                      {c.nombre}
+                    </p>
+
+                    <p className="mt-2 text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
+                      S/ {budget.totalMonthly.toLocaleString("es-PE")}/mes
+                    </p>
+
+                    <p
+                      className={`mt-1 text-sm font-bold ${
+                        budget.fitsBudget ? "text-[#15803D]" : "text-[#B83B0B]"
+                      }`}
                     >
-                      {theme.shortTitle}
-                    </Badge>
-                    <span className="text-sm font-semibold tabular-nums text-[#475569]">
-                      {c.duracion_anios} años
-                    </span>
+                      {options.hasBeca18
+                        ? "Cubierto referencialmente por Beca 18"
+                        : budget.fitsBudget
+                          ? "Calza con tu presupuesto"
+                          : "Conviene evaluar beca o opción pública"}
+                    </p>
+
+                    <dl className="mt-3 space-y-1 border-t border-[#E2E8F0] pt-2.5 text-xs text-[#475569]">
+                      <div className="flex justify-between gap-2">
+                        <dt>Pensión ({budget.tuitionLabel}):</dt>
+                        <dd className="font-bold tabular-nums text-[#0F172A]">
+                          S/ {budget.monthlyTuition.toLocaleString("es-PE")}
+                        </dd>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <dt>
+                          {options.requiresRelocation && !options.hasBeca18
+                            ? "Mudanza (12m/año):"
+                            : options.hasBeca18
+                              ? "Manutención Beca 18:"
+                              : "Gastos locales (10m/año):"}
+                        </dt>
+                        <dd className="font-bold tabular-nums text-[#0F172A]">
+                          S/ {budget.monthlyLiving.toLocaleString("es-PE")}
+                        </dd>
+                      </div>
+                    </dl>
                   </div>
 
-                  <p className="mt-3 text-base font-extrabold text-[#0F172A]">
-                    {c.nombre}
-                  </p>
-
-                  <p className="mt-2 text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
-                    S/ {totalMonthly.toLocaleString("es-PE")}/mes
-                  </p>
-
-                  <p
-                    className={`mt-1 text-sm font-bold ${
-                      fitsBudget ? "text-[#15803D]" : "text-[#B83B0B]"
-                    }`}
-                  >
-                    {fitsBudget
-                      ? "Calza con tu presupuesto"
-                      : "Conviene evaluar beca o opción pública"}
-                  </p>
-
-                  <p className="mt-2 text-sm tabular-nums text-[#475569]">
+                  <p className="mt-3 border-t border-[#E2E8F0] pt-2.5 text-sm tabular-nums text-[#475569]">
                     Total estimado ({c.duracion_anios} años):{" "}
                     <strong className="text-[#0F172A]">
-                      S/ {totalCareerEstimate.toLocaleString("es-PE")}
+                      S/ {budget.totalCareerEstimate.toLocaleString("es-PE")}
                     </strong>
                   </p>
                 </div>
@@ -271,6 +347,15 @@ export function FamilySimulator({ result, onShareAction }: FamilySimulatorProps)
           </div>
         </CardContent>
       </Card>
+
+      {catalogItems && catalogItems.length > 0 && (
+        <FamilyCompareCareerBox
+          rutas={result.rutas}
+          catalogItems={catalogItems}
+          budgetOptions={options}
+          ejesDominantes={result.resumenPerfil.ejesDominantes}
+        />
+      )}
 
       {/* Hoja exportable / imprimible para conversar en casa */}
       <Card ref={sheetRef} className="print-only-clean">
@@ -353,8 +438,48 @@ export function FamilySimulator({ result, onShareAction }: FamilySimulatorProps)
             <strong>Gastos reales a considerar:</strong> {modoFamilia.alertaCostosOcultos}
           </div>
 
-          {/* Acordeones limpios para padres (dinámica + dudas frecuentes + acuerdo) */}
-          <Accordion type="multiple" defaultValue={["dudas"]} className="space-y-3">
+          <div className="rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4] p-5 space-y-2.5">
+            <p className="text-sm font-extrabold uppercase tracking-wider text-[#15803D]">
+              Guía rápida: Beca 18 y verificación oficial
+            </p>
+            <ul className="space-y-1 text-sm text-[#0F172A]">
+              <li>• <strong>Clasificación SISFOH:</strong> pobreza o pobreza extrema (o modalidad priorizada PRONABEC).</li>
+              <li>• <strong>Alto rendimiento:</strong> acreditar tercio superior en secundaria según convocatoria vigente.</li>
+              <li>• <strong>Examen Nacional:</strong> rendir y aprobar la etapa de preselección de PRONABEC.</li>
+            </ul>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <a
+                href="https://www.pronabec.gob.pe/beca-18/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#16A34A]/35 bg-white px-3 py-1.5 text-xs font-bold text-[#15803D] hover:bg-[#DCFCE7]"
+              >
+                <span>Beca 18 (PRONABEC)</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.tuni.pe/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-bold text-[#0B1B3A] hover:bg-[#EEF2F8]"
+              >
+                <span>TUNI.PE (SUNEDU)</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.gob.pe/7775-licenciamiento-para-instituto-y-escuela-de-educacion-superior-del-minedu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-bold text-[#0B1B3A] hover:bg-[#EEF2F8]"
+              >
+                <span>Institutos licenciados (MINEDU)</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Acordeones desplegados por defecto para lectura e impresión */}
+          <Accordion type="multiple" defaultValue={["dinamica", "dudas", "acuerdo"]} className="space-y-3">
             <AccordionItem value="dinamica">
               <AccordionTrigger>
                 Dinámica de 15 minutos: Miedos vs. Sueños

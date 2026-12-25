@@ -3,6 +3,7 @@
 import React from "react";
 import type { OrientarInput } from "@/lib/schemas";
 import type { AudienceMode } from "./LandingHero";
+import { Button } from "@/components/ui/button";
 import { GuidedFlow } from "./GuidedFlow";
 import { LoadingChecklist } from "./LoadingChecklist";
 
@@ -11,6 +12,8 @@ interface GuidanceFlowContainerProps {
   totalCareers: number;
   isLoading: boolean;
   isAgentOpen?: boolean;
+  errorMsg?: string | null;
+  onClearError?: () => void;
   onSubmit: (payload: OrientarInput) => void;
   onExitFocus: () => void;
 }
@@ -20,20 +23,35 @@ export function GuidanceFlowContainer({
   totalCareers,
   isLoading,
   isAgentOpen = false,
+  errorMsg,
+  onClearError,
   onSubmit,
   onExitFocus,
 }: GuidanceFlowContainerProps) {
-  if (isLoading) {
-    return <LoadingChecklist totalCareers={totalCareers} />;
-  }
-
   return (
-    <GuidedFlow
-      audience={audience}
-      onSubmit={onSubmit}
-      onExitFocus={onExitFocus}
-      isLoading={isLoading}
-      isAgentOpen={isAgentOpen}
-    />
+    <>
+      {isLoading && <LoadingChecklist totalCareers={totalCareers} />}
+      <div className={isLoading ? "hidden" : undefined}>
+        {!isLoading && errorMsg && (
+          <div role="alert" className="mx-auto mb-6 max-w-3xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F25C1F]/30 bg-[#FFF4EE] px-5 py-4 text-base font-medium text-[#B83B0B]">
+              <span>{errorMsg}</span>
+              {onClearError && (
+                <Button variant="outline" size="sm" onClick={onClearError}>
+                  Cerrar
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+        <GuidedFlow
+          audience={audience}
+          onSubmit={onSubmit}
+          onExitFocus={onExitFocus}
+          isLoading={isLoading}
+          isAgentOpen={isAgentOpen}
+        />
+      </div>
+    </>
   );
 }

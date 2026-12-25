@@ -16,11 +16,13 @@ type CarouselFilter = "all" | "tecnica" | "universitaria" | "publica";
 interface LandingCareerCarouselProps {
   items: CatalogExplorerItem[];
   onOpenExplorer: () => void;
+  onOpenCatalogCareer?: (careerId: string) => void;
 }
 
 export function LandingCareerCarousel({
   items,
   onOpenExplorer,
+  onOpenCatalogCareer,
 }: LandingCareerCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<CarouselFilter>("all");
@@ -90,8 +92,7 @@ export function LandingCareerCarousel({
               Carreras reales con costos y sueldos en soles
             </h2>
             <p className="mt-2 max-w-2xl text-base text-[#475569] sm:text-lg">
-              Datos verificados de duración, mensualidades en Lima y regiones y
-              sueldos iniciales referenciales (MINEDU / MTPE).
+              Duración, rangos referenciales de pensión en soles y sueldos iniciales estimados (contrastar en Mi Carrera · MTPE).
             </p>
           </div>
 
@@ -206,7 +207,7 @@ export function LandingCareerCarousel({
                       {salary.label}
                     </span>
                     <span className="block text-xs text-[#475569]">
-                      Ref. MTPE / Mi Carrera Perú
+                      Estimación ref. · validar en Mi Carrera (MTPE)
                     </span>
                   </div>
 
@@ -217,7 +218,11 @@ export function LandingCareerCarousel({
 
                 <button
                   type="button"
-                  onClick={onOpenExplorer}
+                  onClick={() =>
+                    onOpenCatalogCareer
+                      ? onOpenCatalogCareer(career.id)
+                      : onOpenExplorer()
+                  }
                   className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 border-t border-[#E2E8F0] pt-3 text-sm font-bold text-[#0B1B3A] transition-colors hover:text-[#F25C1F]"
                 >
                   <span>Ver detalle en el catálogo</span>

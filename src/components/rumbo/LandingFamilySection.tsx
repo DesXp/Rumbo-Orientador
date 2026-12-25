@@ -11,6 +11,9 @@ import {
   Utensils,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  calculateCareerFamilyBudget,
+} from "@/lib/family-budget";
 
 interface LandingFamilySectionProps {
   publicCareersCount: number;
@@ -19,6 +22,12 @@ interface LandingFamilySectionProps {
 }
 
 type FamilyScenarioId = "publica_local" | "mudanza_lima" | "tecnica_licenciada";
+const SCENARIO_ORDER: FamilyScenarioId[] = [
+  "publica_local",
+  "mudanza_lima",
+  "tecnica_licenciada",
+];
+const LANDING_BUDGET_PRESETS = [0, 600, 1200, 2000] as const;
 
 const FAMILY_SCENARIOS: Record<
   FamilyScenarioId,
@@ -28,8 +37,14 @@ const FAMILY_SCENARIOS: Record<
     badge: string;
     rows: { label: string; sub: string; amount: string; highlight?: boolean }[];
     totalLabel: string;
-    totalAmount: string;
     note: string;
+    careerSample: {
+      pension_mensual_min_soles_ref: number;
+      pension_mensual_max_soles_ref: number;
+    };
+    defaultYears: 3 | 5;
+    usePublicOrBeca: boolean;
+    requiresRelocation: boolean;
   }
 > = {
   publica_local: {
@@ -45,7 +60,7 @@ const FAMILY_SCENARIOS: Record<
       },
       {
         label: "Pasajes, copias y materiales",
-        sub: "Gasto mensual referencial viviendo en casa",
+        sub: "Gasto mensual referencial viviendo en casa (10m/año)",
         amount: "S/ 250 – 380 / mes",
       },
       {
@@ -55,8 +70,11 @@ const FAMILY_SCENARIOS: Record<
       },
     ],
     totalLabel: "Gasto mensual estimado en casa",
-    totalAmount: "S/ 250 – 380",
     note: "Ideal si el presupuesto familiar es ajustado y buscan menor riesgo financiero.",
+    careerSample: { pension_mensual_min_soles_ref: 0, pension_mensual_max_soles_ref: 1200 },
+    defaultYears: 5,
+    usePublicOrBeca: true,
+    requiresRelocation: false,
   },
   mudanza_lima: {
     tabLabel: "Mudanza regional",
@@ -70,19 +88,22 @@ const FAMILY_SCENARIOS: Record<
         highlight: true,
       },
       {
-        label: "Alimentación y materiales",
-        sub: "Referencia mensual estudiante",
-        amount: "S/ 550 / mes",
+        label: "Alimentación, alojamiento y movilidad",
+        sub: "Referencia Beca 18 / migración regional (12m/año)",
+        amount: "S/ 1,260 / mes",
       },
       {
-        label: "Alojamiento y transporte",
-        sub: "Referencia Beca 18 / migración regional",
-        amount: "S/ 710 / mes",
+        label: "Alternativa para reducir riesgo",
+        sub: "Revisar oferta pública local o postular a Beca 18",
+        amount: "Prioritaria",
       },
     ],
     totalLabel: "Manutención referencial total",
-    totalAmount: "S/ 1,260",
-    note: "Aunque la pensión sea S/ 0, mudarse implica manutención mensual. Rumbo te avisa antes.",
+    note: "Aunque la pensión sea S/ 0, mudarse implica manutención mensual los 12 meses del año.",
+    careerSample: { pension_mensual_min_soles_ref: 0, pension_mensual_max_soles_ref: 1200 },
+    defaultYears: 5,
+    usePublicOrBeca: true,
+    requiresRelocation: true,
   },
   tecnica_licenciada: {
     tabLabel: "Técnica 3 años",
@@ -95,10 +116,9 @@ const FAMILY_SCENARIOS: Record<
         amount: "S/ 450 – 800 / mes",
       },
       {
-        label: "Duración para empezar a trabajar",
-        sub: "2 años menos de gastos frente a una carrera de 5 años",
-        amount: "3 años",
-        highlight: true,
+        label: "Pasajes y materiales locales",
+        sub: "Estimación mensual viviendo en casa",
+        amount: "S/ 250 – 380 / mes",
       },
       {
         label: "Requisito crítico de calidad",
@@ -107,8 +127,11 @@ const FAMILY_SCENARIOS: Record<
       },
     ],
     totalLabel: "Inversión mensual referencial",
-    totalAmount: "S/ 450 – 800",
     note: "Especialidades técnicas licenciadas tienen alta demanda y permiten luego convalidar.",
+    careerSample: { pension_mensual_min_soles_ref: 450, pension_mensual_max_soles_ref: 800 },
+    defaultYears: 3,
+    usePublicOrBeca: false,
+    requiresRelocation: false,
   },
 };
 
@@ -118,7 +141,23 @@ export function LandingFamilySection({
   onStartExploration,
 }: LandingFamilySectionProps) {
   const [scenario, setScenario] = useState<FamilyScenarioId>("publica_local");
+  const [sampleBudget, setSampleBudget] = useState<number>(600);
+  const [sampleYears, setSampleYears] = useState<3 | 5>(5);
   const current = FAMILY_SCENARIOS[scenario];
+  const liveCalc = calculateCareerFamilyBudget(
+    { ...current.careerSample, duracion_anios: sampleYears },
+    {
+      monthlyBudget: sampleBudget,
+      usePublicOrBeca: current.usePublicOrBeca,
+      hasBeca18: false,
+      requiresRelocation: current.requiresRelocation,
+    }
+  );
+
+  function handleSelectScenario(id: FamilyScenarioId) {
+    setScenario(id);
+    setSampleYears(FAMILY_SCENARIOS[id].defaultYears);
+  }
 
   return (
     <section
@@ -137,10 +176,10 @@ export function LandingFamilySection({
             Para madres, padres y tutores · Modo Familia
           </span>
           <h2 className="mb-3 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
-            Cómo orientarlo y planificar los costos en casa con claridad.
+            Cómo acompañarlo/a y planificar los costos en casa con claridad.
           </h2>
           <p className="text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
-            Apoyar el futuro de tu hijo es más sencillo cuando tienen números claros. Compara 3 escenarios referenciales en soles aquí mismo y lleva a casa una guía de 1 página para conversar en alrededor de 15 minutos.
+            Apoyar el futuro de tu hijo o hija es más sencillo cuando tienen números claros. Compara 3 escenarios referenciales en soles aquí mismo y lleva a casa una guía de 1 página para conversar en alrededor de 15 minutos.
           </p>
         </div>
 
@@ -207,17 +246,30 @@ export function LandingFamilySection({
               <div
                 role="tablist"
                 aria-label="Escenarios de presupuesto familiar"
-                className="mb-5 grid grid-cols-1 gap-2 sm:grid-cols-3"
+                className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3"
               >
-                {(Object.keys(FAMILY_SCENARIOS) as FamilyScenarioId[]).map((id) => {
+                {SCENARIO_ORDER.map((id, idx) => {
                   const active = scenario === id;
                   return (
                     <button
                       key={id}
+                      id={`family-scenario-tab-${id}`}
                       type="button"
                       role="tab"
                       aria-selected={active}
-                      onClick={() => setScenario(id)}
+                      aria-controls={`family-scenario-panel-${id}`}
+                      onClick={() => handleSelectScenario(id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "ArrowRight") {
+                          e.preventDefault();
+                          handleSelectScenario(SCENARIO_ORDER[(idx + 1) % SCENARIO_ORDER.length]);
+                        } else if (e.key === "ArrowLeft") {
+                          e.preventDefault();
+                          handleSelectScenario(
+                            SCENARIO_ORDER[(idx - 1 + SCENARIO_ORDER.length) % SCENARIO_ORDER.length]
+                          );
+                        }
+                      }}
                       className={`min-h-11 cursor-pointer rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition-all ${
                         active
                           ? "border-[#0B1B3A] bg-[#0B1B3A] text-white shadow-xs"
@@ -230,58 +282,113 @@ export function LandingFamilySection({
                 })}
               </div>
 
-              <div className="mb-4 space-y-2.5">
-                {current.rows.map((row, idx) => (
-                  <div
-                    key={row.label}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#0B1B3A] border border-[#E2E8F0]">
-                        {idx === 0 ? (
-                          <GraduationCap className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
-                        ) : idx === 1 ? (
-                          <Utensils className="h-4 w-4 text-[#475569]" aria-hidden="true" />
-                        ) : (
-                          <Building2 className="h-4 w-4 text-[#475569]" aria-hidden="true" />
-                        )}
-                      </span>
-                      <div>
-                        <p className="text-sm font-bold text-[#0F172A]">{row.label}</p>
-                        <p className="text-xs text-[#475569]">{row.sub}</p>
-                      </div>
-                    </div>
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold tabular-nums sm:text-sm ${
-                        row.highlight
-                          ? "border border-[#16A34A]/25 bg-[#F0FDF4] text-[#15803D]"
-                          : "text-[#0B1B3A]"
+              {/* Controles rápidos de presupuesto y duración */}
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 text-xs font-bold text-[#475569]">Presupuesto:</span>
+                  {LANDING_BUDGET_PRESETS.map((amount) => (
+                    <button
+                      key={amount}
+                      type="button"
+                      aria-pressed={sampleBudget === amount}
+                      onClick={() => setSampleBudget(amount)}
+                      className={`min-h-9 cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums transition-colors ${
+                        sampleBudget === amount
+                          ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
+                          : "border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#0B1B3A]"
                       }`}
                     >
-                      {row.amount}
+                      S/ {amount.toLocaleString("es-PE")}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="mr-1 text-xs font-bold text-[#475569]">Duración:</span>
+                  {([3, 5] as const).map((yrs) => (
+                    <button
+                      key={yrs}
+                      type="button"
+                      aria-pressed={sampleYears === yrs}
+                      onClick={() => setSampleYears(yrs)}
+                      className={`min-h-9 cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums transition-colors ${
+                        sampleYears === yrs
+                          ? "border-[#15803D] bg-[#15803D] text-white"
+                          : "border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#15803D]"
+                      }`}
+                    >
+                      {yrs} años
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div
+                id={`family-scenario-panel-${scenario}`}
+                role="tabpanel"
+                aria-labelledby={`family-scenario-tab-${scenario}`}
+              >
+                <div className="mb-4 space-y-2.5">
+                  {current.rows.map((row, idx) => (
+                    <div
+                      key={row.label}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#0B1B3A] border border-[#E2E8F0]">
+                          {idx === 0 ? (
+                            <GraduationCap className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
+                          ) : idx === 1 ? (
+                            <Utensils className="h-4 w-4 text-[#475569]" aria-hidden="true" />
+                          ) : (
+                            <Building2 className="h-4 w-4 text-[#475569]" aria-hidden="true" />
+                          )}
+                        </span>
+                        <div>
+                          <p className="text-sm font-bold text-[#0F172A]">{row.label}</p>
+                          <p className="text-xs text-[#475569]">{row.sub}</p>
+                        </div>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold tabular-nums sm:text-sm ${
+                          row.highlight
+                            ? "border border-[#16A34A]/25 bg-[#F0FDF4] text-[#15803D]"
+                            : "text-[#0B1B3A]"
+                        }`}
+                      >
+                        {row.amount}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#0B1B3A]/10 bg-[#EEF2F8] p-4">
+                  <div>
+                    <span className="block text-xs font-bold uppercase tracking-wider text-[#475569]">
+                      {current.totalLabel} ({sampleYears} años)
+                    </span>
+                    <span className="text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
+                      S/ {liveCalc.totalMonthly.toLocaleString("es-PE")}
+                    </span>
+                    <span className="text-sm text-[#475569]"> / mes</span>
+                    <span className="block text-xs font-semibold tabular-nums text-[#475569]">
+                      Total carrera ref.: S/ {liveCalc.totalCareerEstimate.toLocaleString("es-PE")}
                     </span>
                   </div>
-                ))}
-              </div>
-
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#0B1B3A]/10 bg-[#EEF2F8] p-4">
-                <div>
-                  <span className="block text-xs font-bold uppercase tracking-wider text-[#475569]">
-                    {current.totalLabel}
+                  <span
+                    className={`rounded-full border px-3 py-1 text-xs font-extrabold ${
+                      liveCalc.fitsBudget
+                        ? "border-[#16A34A]/30 bg-[#F0FDF4] text-[#15803D]"
+                        : "border-[#F25C1F]/30 bg-[#FFF4EE] text-[#B83B0B]"
+                    }`}
+                  >
+                    {liveCalc.fitsBudget ? "Calza con tu presupuesto" : "Requiere beca o ajuste"}
                   </span>
-                  <span className="text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
-                    {current.totalAmount}
-                  </span>
-                  <span className="text-sm text-[#475569]"> / mes</span>
                 </div>
-                <span className="rounded-full border border-[#16A34A]/30 bg-[#F0FDF4] px-3 py-1 text-xs font-extrabold text-[#15803D]">
-                  {current.badge}
-                </span>
-              </div>
 
-              <p className="mb-5 text-xs leading-relaxed text-[#475569]">
-                {current.note}
-              </p>
+                <p className="mb-5 text-xs leading-relaxed text-[#475569]">
+                  {current.note}
+                </p>
+              </div>
 
               <Button
                 variant="primary"

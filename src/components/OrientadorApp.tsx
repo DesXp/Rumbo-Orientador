@@ -251,10 +251,14 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
         errorMsg={errorMsg}
         onClearError={clearError}
         onNavigate={handleNavigate}
+        onOpenCatalogCareer={(careerId) => {
+          setPendingCatalogCareerId(careerId);
+          handleNavigate("catalog");
+        }}
+        onExportJson={exportSessionJson}
         onSubmitGuidance={(payload) =>
           requestGuidance(payload, {
-            onStart: () => handleNavigate("results"),
-            onError: () => handleNavigate("landing"),
+            onSuccess: () => handleNavigate("results"),
           })
         }
       />
@@ -289,8 +293,7 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
         onJumpToFamily={handleJumpToFamily}
         onGenerateRoutes={(payload) =>
           requestGuidance(payload, {
-            onStart: () => handleNavigate("results"),
-            onError: () => handleNavigate("landing"),
+            onSuccess: () => handleNavigate("results"),
           })
         }
       />

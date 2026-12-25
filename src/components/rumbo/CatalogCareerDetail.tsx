@@ -2,14 +2,6 @@
 
 import React, { useMemo, useState } from "react";
 import {
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  ResponsiveContainer,
-} from "recharts";
-import {
   AlertTriangle,
   ArrowRight,
   Bot,
@@ -101,8 +93,6 @@ export function CatalogCareerDetail({
   const [radarTab, setRadarTab] = useState<"realidad" | "competencias">(
     "realidad"
   );
-  const [waOpen, setWaOpen] = useState(false);
-  const [waPhone, setWaPhone] = useState("");
   const [exportingPdf, setExportingPdf] = useState(false);
   const c = item.career;
   const theme = getAreaVisualTheme(c.area);
@@ -144,22 +134,9 @@ export function CatalogCareerDetail({
     }
   }
 
-  function handleSendWhatsapp(e?: React.FormEvent) {
-    e?.preventDefault();
-    const digits = waPhone.replace(/\D/g, "");
-    if (
-      digits.length > 0 &&
-      digits.length !== 9 &&
-      !(digits.length === 11 && digits.startsWith("51"))
-    ) {
-      toast.info(
-        "Ingresa un celular peruano de 9 dígitos (ej. 987654321) o déjalo vacío para elegir el chat en WhatsApp."
-      );
-      return;
-    }
-    const url = buildCareerWhatsappUrl(item, waPhone);
-    window.open(url, "_blank", "noopener,noreferrer");
-    toast.success("Abriendo WhatsApp con la ficha lista para enviar.");
+  function handleSendWhatsapp() {
+    window.open(buildCareerWhatsappUrl(item), "_blank", "noopener,noreferrer");
+    toast.success("Abriendo WhatsApp con la ficha lista (elige el chat allá).");
   }
 
   return (
@@ -196,13 +173,8 @@ export function CatalogCareerDetail({
             </button>
             <button
               type="button"
-              aria-expanded={waOpen}
-              onClick={() => setWaOpen((v) => !v)}
-              className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-colors ${
-                waOpen
-                  ? "border-[#86EFAC] bg-[#16A34A] text-white"
-                  : "border-[#86EFAC]/45 bg-[#15803D] text-white hover:bg-[#16A34A]"
-              }`}
+              onClick={handleSendWhatsapp}
+              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#86EFAC]/45 bg-[#15803D] px-3 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#16A34A]"
             >
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
               <span>WhatsApp</span>
@@ -239,49 +211,6 @@ export function CatalogCareerDetail({
             </button>
           </div>
         </div>
-
-        {/* Panel desplegable 100% en navegador para enviar la ficha por WhatsApp */}
-        {waOpen && (
-          <form
-            onSubmit={handleSendWhatsapp}
-            className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5"
-          >
-            <div className="flex flex-wrap items-center gap-2">
-              <label htmlFor="wa-career-phone" className="text-xs font-bold text-white">
-                Enviar ficha por WhatsApp:
-              </label>
-              <input
-                id="wa-career-phone"
-                type="tel"
-                inputMode="numeric"
-                maxLength={12}
-                value={waPhone}
-                onChange={(e) => setWaPhone(e.target.value)}
-                placeholder="Celular Perú opcional (9XXXXXXXX)"
-                className="min-h-9 w-56 rounded-lg border border-white/30 bg-white px-2.5 py-1 text-xs font-semibold text-[#0F172A] placeholder:text-[#475569] focus:border-[#86EFAC] focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-[#16A34A] px-3 py-1 text-xs font-extrabold text-white transition-colors hover:bg-[#15803D]"
-              >
-                <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Abrir WhatsApp</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                disabled={exportingPdf}
-                className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-white/30 bg-white/15 px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-white/25"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Descargar PDF para adjuntar</span>
-              </button>
-            </div>
-            <p className="text-xs text-white/80">
-              Privacidad: abre tu WhatsApp directo sin guardar ni enviar tu número a servidores.
-            </p>
-          </form>
-        )}
 
         {/* 4 KPIs compactos en una sola franja */}
         <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -340,17 +269,17 @@ export function CatalogCareerDetail({
             </p>
           </section>
 
-          {/* Mapa Radar de la carrera (Realidad laboral / Competencias) */}
+          {/* Perfil comparativo de la carrera (Realidad laboral / Competencias) */}
           <section className="flex flex-1 flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-3.5">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <h4 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
                   <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Mapa radar</span>
+                  <span>Perfil comparativo (1–5)</span>
                 </h4>
                 <div
                   role="tablist"
-                  aria-label="Vista del mapa radar"
+                  aria-label="Vista del perfil comparativo"
                   className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5"
                 >
                   <button
@@ -388,31 +317,27 @@ export function CatalogCareerDetail({
               </p>
             </div>
 
-            <div className="mt-1 h-[205px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="68%">
-                  <PolarGrid stroke="#CBD5E1" />
-                  <PolarAngleAxis
-                    dataKey="eje"
-                    tick={{ fill: "#0F172A", fontSize: 11, fontWeight: 700 }}
-                  />
-                  <PolarRadiusAxis
-                    angle={90}
-                    domain={[0, 5]}
-                    tick={false}
-                    axisLine={false}
-                  />
-                  <Radar
-                    name={c.nombre}
-                    dataKey="c0"
-                    stroke={theme.hex}
-                    fill={theme.hex}
-                    fillOpacity={0.22}
-                    strokeWidth={2.4}
-                    dot={{ r: 3.5, fill: theme.hex }}
-                  />
-                </RadarChart>
-              </ResponsiveContainer>
+            <div className="mt-2 space-y-2">
+              {radarData.map((row) => {
+                const value = Number(row.c0 ?? 0);
+                const pct = Math.max(8, Math.min(100, Math.round((value / 5) * 100)));
+                return (
+                  <div key={row.eje} className="space-y-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-[#0F172A]">{row.eje}</span>
+                      <span className="font-extrabold tabular-nums text-[#0B1B3A]">
+                        {value}/5
+                      </span>
+                    </div>
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
+                      <div
+                        style={{ width: `${pct}%`, backgroundColor: theme.hex }}
+                        className="h-full rounded-full transition-[width] duration-300"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </section>
         </div>
