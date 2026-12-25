@@ -4,6 +4,11 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import type { OrientarInput, OrientarResponse } from "@/lib/schemas";
 import { clearStoredStudentMemory } from "@/hooks/useStudentMemory";
+import {
+  clearAllRumboLocalData,
+  readLocalWithTtl,
+  writeLocalWithTtl,
+} from "@/lib/local-storage-ttl";
 
 const STORAGE_KEY = "rumbo_sesion_local_v2";
 const LEGACY_SESSION_KEY = "rumbo_sesion_efimera_v1";
@@ -14,22 +19,15 @@ export function useRumboSession() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as OrientarResponse;
-        if (parsed && Array.isArray(parsed.rutas) && parsed.rutas.length > 0) {
-          setResult(parsed);
-        }
-      }
-    } catch {
-      // Ignorar si localStorage no está disponible
+    const parsed = readLocalWithTtl<OrientarResponse>(STORAGE_KEY);
+    if (parsed && Array.isArray(parsed.rutas) && parsed.rutas.length > 0) {
+      setResult(parsed);
     }
   }, []);
 
   async function requestGuidance(
     payload: OrientarInput,
-    callbacks?: { onStart?: () => void; onError?: () => void }
+    callbacks?: { onStart?: () => void; onSuccess?: () => void; onError?: () => void }
   ) {
     setIsLoading(true);
     setErrorMsg(null);
@@ -59,12 +57,9 @@ export function useRumboSession() {
       setResult(data);
 
       if (data.estado !== "crisis_derivacion") {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        } catch {
-          // Navegación privada estricta
-        }
+        writeLocalWithTtl(STORAGE_KEY, data);
       }
+      callbacks?.onSuccess?.();
     } catch (err) {
       setErrorMsg(
         err instanceof Error
@@ -78,37 +73,12 @@ export function useRumboSession() {
   }
 
   function clearSession() {
-    try {
-      const keysToRemove: string[] = [];
-      for (let i = 0; i < window.localStorage.length; i += 1) {
-        const key = window.localStorage.key(i);
-        if (key && key.startsWith("rumbo_")) {
-          keysToRemove.push(key);
-        }
-      }
-      for (const key of keysToRemove) {
-        window.localStorage.removeItem(key);
-      }
-      window.localStorage.removeItem(STORAGE_KEY);
-      const sessionKeysToRemove: string[] = [];
-      for (let i = 0; i < window.sessionStorage.length; i += 1) {
-        const key = window.sessionStorage.key(i);
-        if (key && key.startsWith("rumbo_")) {
-          sessionKeysToRemove.push(key);
-        }
-      }
-      for (const key of sessionKeysToRemove) {
-        window.sessionStorage.removeItem(key);
-      }
-      window.sessionStorage.removeItem(LEGACY_SESSION_KEY);
-    } catch {
-      // Sin acción requerida
-    }
+    clearAllRumboLocalData(LEGACY_SESSION_KEY);
     setResult(null);
     setErrorMsg(null);
     clearStoredStudentMemory();
     toast.success(
-      "Sesión local borrada de este dispositivo. Si generaste un código de recuperación anónimo, esas rutas temporales expiran solas en 7 días."
+      "Todo tu avance, chat y memoria local fueron borrados de esta computadora."
     );
   }
 
@@ -135,11 +105,7 @@ export function useRumboSession() {
           throw new Error("Formato no válido.");
         }
         setResult(parsed);
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-        } catch {
-          // Sin acción requerida
-        }
+        writeLocalWithTtl(STORAGE_KEY, parsed);
         onImported?.();
         toast.success("Avance importado correctamente.");
       } catch {
@@ -151,11 +117,7 @@ export function useRumboSession() {
 
   function restoreSessionResult(recovered: OrientarResponse) {
     setResult(recovered);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(recovered));
-    } catch {
-      // Sin acción requerida
-    }
+    writeLocalWithTtl(STORAGE_KEY, recovered);
   }
 
   return {

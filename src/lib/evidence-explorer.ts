@@ -258,7 +258,7 @@ export const METHOD_PILLARS = [
     summary:
       "Las 40 carreras, su duración y rangos de pensión se consultan directamente del catálogo base del proyecto. La IA nunca inventa carreras ni cambia montos.",
     detail:
-      "Los sueldos iniciales referenciales (MTPE Mi Carrera) y las tendencias globales de habilidades al 2030 (WEF 2025) se muestran en capas separadas con su alcance y fuente.",
+      "Los sueldos iniciales (estimación referencial a contrastar en Mi Carrera · MTPE) y las tendencias globales de habilidades al 2030 (WEF 2025) se muestran en capas separadas con su alcance y fuente.",
   },
   {
     title: "Exploración trazable en 4–5 min",
@@ -569,9 +569,9 @@ export function buildModalityComparison(
         note: "Útil para aportar en casa pronto sin cerrar la meta de bachiller universitario.",
       },
       {
-        from: "Diseño Gráfico Digital (3 años)",
-        to: "Marketing Digital o Diseño Gráfico Universitario (5 años)",
-        note: "Combina portafolio creativo temprano con estrategia comercial y digital.",
+        from: "Diseño y Desarrollo Web o Marketing Digital y Publicidad (3 años)",
+        to: "Diseño Gráfico o Marketing (5 años)",
+        note: "Combina portafolio creativo y digital temprano con formación universitaria en estrategia o diseño.",
       },
     ],
   };

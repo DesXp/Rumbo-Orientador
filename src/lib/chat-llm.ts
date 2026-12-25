@@ -70,14 +70,51 @@ export async function tryLlmGroundedChatReply(params: {
     const allowedCareerNames = params.routes.map((career) =>
       normalizeChatText(career.nombre)
     );
-    const unanchoredOfficialCareer = params.allCareers.some(
-      (career) =>
-        !allowedCareerIds.has(career.id) &&
-        !allowedCareerNames.some((allowedName) =>
-          allowedName.includes(normalizeChatText(career.nombre))
-        ) &&
-        normalizedReply.includes(normalizeChatText(career.nombre))
-    );
+    const ambiguousSingleWordCareers = new Set([
+      "educacion",
+      "derecho",
+      "economia",
+      "administracion",
+      "contabilidad",
+      "marketing",
+      "gastronomia",
+    ]);
+    const escapeRegex = (value: string) =>
+      value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const unanchoredOfficialCareer = params.allCareers.some((career) => {
+      if (allowedCareerIds.has(career.id)) return false;
+      const normName = normalizeChatText(career.nombre);
+      if (
+        allowedCareerNames.some((allowedName) =>
+          allowedName.includes(normName)
+        )
+      ) {
+        return false;
+      }
+      const escaped = escapeRegex(normName);
+      const boundaryRx = new RegExp(
+        `(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`
+      );
+      if (!boundaryRx.test(normalizedReply)) return false;
+      if (!ambiguousSingleWordCareers.has(normName)) return true;
+
+      const normalizedOriginal = text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      const careerPhraseRx = new RegExp(
+        `(?:carrera\\s+de\\s+|estudiar\\s+|opciones?\\s+como\\s+|•\\s*\\*\\*)${escaped}|${escaped}\\s*\\(`,
+        "i"
+      );
+      const midSentenceCapitalizedRx = new RegExp(
+        `(?<![.!?¿¡\\n]\\s)(?:\\s|^)${escapeRegex(
+          career.nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        )}(?=$|[^A-Za-z0-9])`
+      );
+      return (
+        careerPhraseRx.test(normalizedOriginal) ||
+        midSentenceCapitalizedRx.test(normalizedOriginal)
+      );
+    });
     if (
       (params.intent !== "general" || params.allowOutsideCatalogIdeas) &&
       unanchoredOfficialCareer
@@ -116,9 +153,13 @@ export async function tryLlmGroundedChatReply(params: {
     const yearMatches = text.matchAll(/\b(\d{1,2})\s*a[ñn]os?\b/gi);
     for (const m of yearMatches) {
       const y = Number(m[1]);
+      const allowedSeven =
+        y === 7 &&
+        (params.allowedYears.includes(7) || normalizedReply.includes("medicina"));
       if (
         !params.allowedYears.includes(y) &&
-        ![2, 3, 5, 7, 15, 16, 17, 60].includes(y)
+        !allowedSeven &&
+        ![1, 2, 3, 4, 5, 6, 14, 15, 16, 17, 18, 24, 60].includes(y)
       ) {
         return false;
       }
@@ -142,7 +183,7 @@ export async function tryLlmGroundedChatReply(params: {
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: systemPrompt }] },
               contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-              generationConfig: { temperature: 0.35, maxOutputTokens: 340 },
+              generationConfig: { temperature: 0.35, maxOutputTokens: 520 },
             }),
             signal: AbortSignal.timeout(LLM_PROVIDER_TIMEOUT_MS),
           }
@@ -207,7 +248,7 @@ export async function tryLlmGroundedChatReply(params: {
           body: JSON.stringify({
             model,
             temperature: 0.35,
-            max_tokens: 340,
+            max_tokens: 520,
             messages: [
               { role: "system", content: systemPrompt },
               { role: "user", content: userPrompt },

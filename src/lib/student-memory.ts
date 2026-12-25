@@ -14,6 +14,16 @@ import {
 
 export const STUDENT_MEMORY_STORAGE_KEY = "rumbo_student_memory_v1";
 export const STUDENT_MEMORY_EVENT = "rumbo:student-memory";
+export const STUDENT_MEMORY_TTL_MS = 24 * 60 * 60 * 1000;
+
+export function isStudentMemoryExpired(
+  memory: StudentMemory,
+  now = Date.now(),
+  ttlMs = STUDENT_MEMORY_TTL_MS
+): boolean {
+  if (memory.updatedAt <= 0) return hasStudentMemorySignals(memory);
+  return now - memory.updatedAt > ttlMs;
+}
 
 export type ModalityPreference = "tecnica" | "universitaria" | "publica";
 export type TriajeChoice = "descubrir" | "comparar" | "bloqueo";
@@ -190,10 +200,13 @@ export function detectExplicitBudget(text: string): number | undefined {
   if (
     /^0(\s*soles?)?$/i.test(norm) ||
     /^cero(\s*soles?)?$/i.test(norm) ||
-    /\b(gratis|gratuita|sin pagar|sin dinero|sin plata|no tengo plata|cero soles|0 soles|no podemos pagar|no tengo dinero|no puedo pagar|solo publica)\b/i.test(
+    /\b(gratis|gratuita|sin pagar|sin dinero|sin plata|no tengo plata|cero soles|0 soles|no tengo dinero|solo publica)\b/i.test(
       norm
     ) ||
-    /\bs\/\s*0\b/i.test(norm) ||
+    /\b(?:no podemos pagar|no puedo pagar)(?!\s*(?:mas\s+de\s+)?(?:s\/\s*)?[1-9])\b/i.test(
+      norm
+    ) ||
+    /\bs\/\s*0\b(?!\d)/i.test(norm) ||
     /\b(?:presupuesto|pagar|maximo|hasta|tengo|disponible|solo|es)\D{0,16}\b0\b(?!\s*(?:anos|grado|ciclo|semestre))/i.test(
       norm
     )
@@ -201,15 +214,19 @@ export function detectExplicitBudget(text: string): number | undefined {
     return 0;
   }
 
+  const numGroup = "(\\d{1,3}(?:[.,]\\d{3})+|\\d{1,5})";
   const match =
-    norm.match(/\bs\/\s*(\d{1,5})\b/i) ??
-    norm.match(/\b(\d{1,5})\s*soles\b/i) ??
+    norm.match(new RegExp(`\\bs\\/\\s*${numGroup}\\b`, "i")) ??
+    norm.match(new RegExp(`\\b${numGroup}\\s*soles\\b`, "i")) ??
     norm.match(
-      /\b(?:presupuesto|pagar|maximo|hasta)\D{0,16}(\d{1,5})\b(?!\s*(?:anos|grado|ciclo|semestre))/i
+      new RegExp(
+        `\\b(?:presupuesto|pagar|maximo|hasta)\\D{0,16}${numGroup}\\b(?!\\s*(?:anos|grado|ciclo|semestre))`,
+        "i"
+      )
     );
 
   if (match) {
-    const parsed = Number(match[1]);
+    const parsed = Number(match[1].replace(/[.,]/g, ""));
     if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 10000) {
       return parsed;
     }

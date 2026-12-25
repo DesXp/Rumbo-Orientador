@@ -1,60 +1,68 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { isTrustedOrigin, jsonApiResponse } from "@/lib/api-security";
-import { checkRateLimit } from "@/lib/security";
+import {
+  ApiRouteError,
+  buildRestrictedCorsHeaders,
+  corsPreflightResponse,
+  enforceJsonApiGuard,
+  handleApiRouteError,
+  jsonApiResponse,
+} from "@/lib/api-security";
 import { recoverAnonymousSession } from "@/lib/session-store";
 
-const RecoverSchema = z.object({
-  code: z.string().min(20).max(44),
-});
+const MAX_BODY_BYTES = 2 * 1024;
+const ALLOWED_METHODS = "POST, OPTIONS";
 
-function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return req.headers.get("x-real-ip") ?? "local";
+const RecoverSchema = z
+  .object({
+    code: z.string().min(20).max(48),
+  })
+  .strict();
+
+export async function OPTIONS(req: NextRequest) {
+  return corsPreflightResponse(req, ALLOWED_METHODS);
 }
 
 export async function POST(req: NextRequest) {
-  if (!isTrustedOrigin(req)) {
-    return jsonApiResponse({ error: "Origen no permitido." }, 403);
-  }
-
-  const rate = checkRateLimit(`sess-rec:${getClientIp(req)}`);
-  if (!rate.allowed) {
-    return jsonApiResponse(
-      { error: "Demasiados intentos. Espera un minuto e intenta de nuevo." },
-      429
-    );
-  }
-
-  let body: unknown;
+  const fallbackCorsHeaders = buildRestrictedCorsHeaders(req, ALLOWED_METHODS);
   try {
-    body = await req.json();
-  } catch {
-    return jsonApiResponse({ error: "JSON inválido." }, 400);
-  }
+    const { jsonBody, corsHeaders, rateHeaders } = await enforceJsonApiGuard(req, {
+      rateKeyPrefix: "sess-rec",
+      maxBodyBytes: MAX_BODY_BYTES,
+      methods: ALLOWED_METHODS,
+      rateLimitMessage:
+        "Demasiados intentos. Espera un minuto e intenta de nuevo.",
+      tooLargeMessage: "Solicitud demasiado grande.",
+    });
+    const responseHeaders = { ...corsHeaders, ...rateHeaders };
 
-  const parsed = RecoverSchema.safeParse(body);
-  if (!parsed.success) {
+    const parsed = RecoverSchema.safeParse(jsonBody);
+    if (!parsed.success) {
+      throw new ApiRouteError(
+        400,
+        "Ingresa el código completo generado por Rumbo (26 caracteres).",
+        responseHeaders
+      );
+    }
+
+    const record = await recoverAnonymousSession(parsed.data.code);
+    if (!record) {
+      throw new ApiRouteError(
+        404,
+        "Código no encontrado, vencido o reiniciado en esta sesión piloto. Si guardaste tu respaldo local, puedes importarlo desde el menú superior.",
+        responseHeaders
+      );
+    }
+
     return jsonApiResponse(
-      { error: "Ingresa el código completo generado por Rumbo (26 caracteres)." },
-      400
+      {
+        savedAt: record.savedAt,
+        result: record.result,
+      },
+      200,
+      responseHeaders
     );
+  } catch (err) {
+    return handleApiRouteError(err, fallbackCorsHeaders);
   }
-
-  const record = await recoverAnonymousSession(parsed.data.code);
-  if (!record) {
-    return jsonApiResponse(
-      { error: "Código no encontrado o vencido en esta sesión demo." },
-      404
-    );
-  }
-
-  return jsonApiResponse(
-    {
-      savedAt: record.savedAt,
-      result: record.result,
-    },
-    200
-  );
 }

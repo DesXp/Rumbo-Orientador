@@ -44,6 +44,7 @@ export type { ChatTraceStep };
 const MAX_BODY_BYTES = 16 * 1024;
 const MAX_TURNS_PER_SESSION = 15;
 const SERVER_TURN_WINDOW_MS = 30 * 60_000;
+const MAX_SERVER_TURN_ENTRIES = 2000;
 const serverTurnTracker = new Map<string, { count: number; resetAt: number }>();
 
 const ChatRequestSchema = z.object({
@@ -84,14 +85,33 @@ const ChatRequestSchema = z.object({
     .default([]),
 });
 
+function pruneServerTurnTracker(now: number) {
+  for (const [k, item] of serverTurnTracker.entries()) {
+    if (now > item.resetAt) {
+      serverTurnTracker.delete(k);
+    }
+  }
+  while (serverTurnTracker.size >= MAX_SERVER_TURN_ENTRIES) {
+    const oldestKey = serverTurnTracker.keys().next().value;
+    if (!oldestKey) break;
+    serverTurnTracker.delete(oldestKey);
+  }
+}
+
 function consumeServerChatTurn(key: string): number {
   const now = Date.now();
   const entry = serverTurnTracker.get(key);
   if (!entry || now > entry.resetAt) {
+    if (entry) serverTurnTracker.delete(key);
+    if (serverTurnTracker.size >= MAX_SERVER_TURN_ENTRIES) {
+      pruneServerTurnTracker(now);
+    }
     serverTurnTracker.set(key, { count: 1, resetAt: now + SERVER_TURN_WINDOW_MS });
     return 1;
   }
+  serverTurnTracker.delete(key);
   entry.count += 1;
+  serverTurnTracker.set(key, entry);
   return entry.count;
 }
 
@@ -217,9 +237,7 @@ export async function POST(req: NextRequest) {
       routeReasons,
       history,
     } = parsed.data;
-    const serverTurn = consumeServerChatTurn(
-      `${clientIp}:${careerIds.join(",") || viewMode}`
-    );
+    const serverTurn = consumeServerChatTurn(clientIp);
     const effectiveTurn = Math.max(turnCount, serverTurn);
 
     if (effectiveTurn > MAX_TURNS_PER_SESSION) {
@@ -250,7 +268,7 @@ export async function POST(req: NextRequest) {
     const pii = sanitizePii(message);
 
     // 2. Circuit-Breaker de crisis emocional (sin invocar LLM)
-    if (detectEmotionalCrisis([message])) {
+    if (detectEmotionalCrisis([message, guidanceContext])) {
       const crisisCard = buildPeruCrisisCard();
       return jsonApiResponse(
         {
@@ -262,15 +280,15 @@ export async function POST(req: NextRequest) {
           trace: {
             steps: [
               {
-                label: "Escudo Zero-PII",
+                label: "Privacidad protegida",
                 detail: pii.piiDetected
                   ? `Datos redactados: ${pii.redactedTypes.join(", ")}`
                   : "Sin datos personales detectados",
                 status: "shield",
               },
               {
-                label: "Circuit-Breaker Emocional",
-                detail: "Derivación determinista activada sin invocar LLM.",
+                label: "Protocolo de apoyo emocional",
+                detail: "Derivación directa activada sin invocar IA.",
                 status: "shield",
               },
             ],
@@ -354,10 +372,29 @@ export async function POST(req: NextRequest) {
       career.nombre,
       career.id,
     ]);
+    const ambiguousSingleWordCareers = new Set([
+      "educacion",
+      "derecho",
+      "economia",
+      "administracion",
+      "contabilidad",
+      "marketing",
+      "gastronomia",
+    ]);
+    const normalizedMessage = normalizeChatText(pii.sanitizedText);
+    const hasCareerContext =
+      /\b(carrera|estudi\w*|profesion\w*|universidad\w*|instituto\w*|opcion\w*|que tal|como es|cuanto dura|cuesta|pension|sueldo)\b/.test(
+        normalizedMessage
+      );
     const mentionsCatalogCareer = allCareers.some((career) => {
-      const normalizedName = normalizeChatText(career.nombre);
-      return normalizedName.length >= 5 &&
-        normalizeChatText(pii.sanitizedText).includes(normalizedName);
+      const normalizedName = normalizeChatText(career.nombre).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (normalizedName.length < 5) return false;
+      const boundaryRx = new RegExp(`(?:^|[^a-z0-9])${normalizedName}(?:$|[^a-z0-9])`);
+      if (!boundaryRx.test(normalizedMessage)) return false;
+      if (ambiguousSingleWordCareers.has(normalizeChatText(career.nombre))) {
+        return hasCareerContext;
+      }
+      return true;
     });
     const intentCandidate = classifyChatTurnIntent(
       pii.sanitizedText,
@@ -449,7 +486,7 @@ export async function POST(req: NextRequest) {
     ]);
     const steps: ChatTraceStep[] = [
       {
-        label: "Escudo Zero-PII",
+        label: "Privacidad protegida",
         detail: pii.piiDetected
           ? `Redactado automáticamente (${pii.redactedTypes.join(", ")})`
           : "Texto libre de datos personales",

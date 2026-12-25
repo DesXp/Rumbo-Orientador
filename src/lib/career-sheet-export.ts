@@ -56,7 +56,7 @@ export function buildCareerWhatsappText(item: CatalogExplorerItem): string {
     `${c.area} · ${c.tipo} · ${c.duracion_anios} años`,
     ``,
     `• *Costo ref.:* ${cost.chipText}`,
-    `• *Ingreso inicial ref.*:* ${salary.label}`,
+    `• *Ingreso inicial ref.:* ${salary.label}`,
     `• *Señal 2030:* ${market.senialCorta2030}`,
     `• *Independencia:* ${market.nivelIndependencia.nivel} | *Exterior:* ${market.proyeccionExterior.nivel.split(" ")[0]}`,
     ``,
@@ -76,24 +76,11 @@ export function buildCareerWhatsappText(item: CatalogExplorerItem): string {
 }
 
 /**
- * Construye enlace directo de WhatsApp (100% en navegador: el número nunca se envía ni almacena).
+ * Construye enlace directo de WhatsApp sin pedir ni incluir números telefónicos en la URL.
  */
-export function buildCareerWhatsappUrl(
-  item: CatalogExplorerItem,
-  rawPeruPhone?: string
-): string {
+export function buildCareerWhatsappUrl(item: CatalogExplorerItem): string {
   const text = buildCareerWhatsappText(item);
-  const digits = (rawPeruPhone ?? "").replace(/\D/g, "");
-  const phonePrefix =
-    digits.length === 9
-      ? `51${digits}`
-      : digits.length === 11 && digits.startsWith("51")
-        ? digits
-        : "";
-
-  return phonePrefix
-    ? `https://wa.me/${phonePrefix}?text=${encodeURIComponent(text)}`
-    : `https://wa.me/?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
 /**
@@ -335,26 +322,32 @@ export async function downloadCareerSheetPdf(
     true
   );
 
-  // 4. Alerta honesta destacada en la parte inferior
-  const alertY = Math.min(256, Math.max(leftY, rightY) + 5);
+  // 4. Alerta honesta destacada con paginación dinámica (sin superponer columnas)
+  const alertLines = doc.splitTextToSize(
+    pdfSafeText(market.alertaHonesta),
+    contentW - 7
+  );
+  const alertBoxH = Math.max(16, 8.5 + alertLines.length * 4.2);
+  let alertY = Math.max(leftY, rightY) + 5;
+  if (alertY + alertBoxH + 16 > 280) {
+    doc.addPage();
+    alertY = 20;
+  }
   doc.setFillColor(255, 251, 235);
   doc.setDrawColor(217, 119, 6);
-  doc.roundedRect(margin, alertY, contentW, 18, 2.5, 2.5, "FD");
+  doc.roundedRect(margin, alertY, contentW, alertBoxH, 2.5, 2.5, "FD");
   doc.setTextColor(146, 64, 14);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
   doc.text("ALERTA HONESTA:", margin + 3.5, alertY + 6);
   doc.setFont("helvetica", "normal");
   doc.setTextColor(120, 53, 15);
-  const alertLines = doc.splitTextToSize(
-    pdfSafeText(market.alertaHonesta),
-    contentW - 7
-  );
-  doc.text(alertLines.slice(0, 2), margin + 3.5, alertY + 11);
+  doc.text(alertLines, margin + 3.5, alertY + 11);
 
-  // 5. Pie de página institucional con fuentes
+  // 5. Pie de página institucional con fuentes en la página actual
+  const footerLineY = Math.max(281, alertY + alertBoxH + 6);
   doc.setDrawColor(226, 232, 240);
-  doc.line(margin, 281, pageW - margin, 281);
+  doc.line(margin, footerLineY, pageW - margin, footerLineY);
   doc.setTextColor(71, 85, 105);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7.6);
@@ -363,14 +356,14 @@ export async function downloadCareerSheetPdf(
       "*Sueldos iniciales referenciales (contrastar en MTPE Mi Carrera). Verifica licenciamiento vigente en MINEDU / SUNEDU."
     ),
     margin,
-    286
+    footerLineY + 5
   );
   doc.text(
     pdfSafeText(
       `Rumbo Vocacional IA Peru (sin registro ni datos personales)  |  ${APP_PUBLIC_URL}`
     ),
     margin,
-    290.5
+    footerLineY + 9.5
   );
 
   const filename = `ficha-${slugify(c.nombre)}-rumbo.pdf`;

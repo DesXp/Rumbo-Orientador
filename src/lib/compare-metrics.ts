@@ -1,5 +1,6 @@
+import enrichmentData from "../../data/processed/carreras-enriquecimiento.json";
 import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
-import type { CareerCsvRow, RiasecKey } from "@/lib/schemas";
+import type { CareerCsvRow, CareerId, RiasecKey } from "@/lib/schemas";
 import { getCareerMarketContext } from "@/lib/career-market-meta";
 import { getCareerSalaryRange } from "@/lib/career-ui-meta";
 
@@ -16,7 +17,7 @@ export interface CompareSeriesStyle {
 }
 
 /**
- * Paleta consistente de 3 series para vincular Radar, Barras y Tarjetas
+ * Paleta consistente de 3 series para vincular Comparativa, Barras y Tarjetas
  * (0 púrpura/violeta; colores oficiales del sistema de diseño).
  */
 export const COMPARE_SERIES_STYLES: readonly CompareSeriesStyle[] = [
@@ -122,27 +123,25 @@ export function getCareerScorecard(item: CatalogExplorerItem): CareerScorecard {
       ? 4
       : 3;
 
-  // 6. Demanda 2030 (derivada de las señales con fuente por área/carrera)
+  // 6. Demanda 2030 (priorizar señales de alta oferta/saturación antes de 'alta')
   const shortSig = market.senialCorta2030.toLowerCase();
   let demanda2030 = 4;
   let demandaTono: "alta" | "solida" | "competitiva" = "solida";
   if (
-    shortSig.includes("alta") ||
-    shortSig.includes("estructural") ||
-    shortSig.includes("crece") ||
-    c.id === "C11" ||
-    c.id === "C12" ||
-    c.id === "C37"
-  ) {
-    demanda2030 = 5;
-    demandaTono = "alta";
-  } else if (
+    shortSig.includes("oferta") ||
     shortSig.includes("competitiva") ||
     shortSig.includes("portafolio") ||
     shortSig.includes("especializ")
   ) {
     demanda2030 = 3;
     demandaTono = "competitiva";
+  } else if (
+    shortSig.includes("estructural") ||
+    shortSig.includes("alta") ||
+    shortSig.includes("crece")
+  ) {
+    demanda2030 = 5;
+    demandaTono = "alta";
   }
 
   // 7. Impacto IA (lectura clara en lenguaje cotidiano)
@@ -171,85 +170,30 @@ export function getCareerScorecard(item: CatalogExplorerItem): CareerScorecard {
   };
 }
 
-const AREA_BASE_COMPETENCIES: Record<string, Record<RiasecKey, number>> = {
-  Tecnología: { R: 3, I: 5, A: 2, S: 2, E: 3, C: 4 },
-  Ingeniería: { R: 5, I: 5, A: 2, S: 2, E: 3, C: 4 },
-  Salud: { R: 3, I: 4, A: 1, S: 5, E: 2, C: 4 },
-  Industria: { R: 5, I: 3, A: 2, S: 2, E: 3, C: 4 },
-  Negocios: { R: 1, I: 3, A: 2, S: 3, E: 5, C: 5 },
-  "Arte y diseño": { R: 3, I: 2, A: 5, S: 3, E: 3, C: 2 },
-  "Sociales y comunicación": { R: 1, I: 3, A: 4, S: 5, E: 4, C: 3 },
-  Servicios: { R: 4, I: 2, A: 3, S: 5, E: 4, C: 3 },
-};
-
-function normalize(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-}
+const ENRICHMENT_BY_ID = enrichmentData.carreras as Partial<
+  Record<CareerId, { riasec: Record<RiasecKey, number> }>
+>;
 
 /**
- * Perfil de 6 competencias cotidianas que pide cada carrera (escala 1–5),
- * refinado con sus intereses afines, cursos y salidas oficiales del CSV
- * para diferenciar carreras incluso dentro de la misma área.
+ * Perfil de 6 competencias cotidianas (escala 1–5) derivado directamente de los
+ * mismos vectores RIASEC de `carreras-enriquecimiento.json` que usa el motor.
  */
 export function getCareerCompetencyProfile(
   career: CareerCsvRow
 ): Record<RiasecKey, number> {
-  const base = {
-    ...(AREA_BASE_COMPETENCIES[career.area] ?? {
-      R: 3,
-      I: 3,
-      A: 3,
-      S: 3,
-      E: 3,
-      C: 3,
-    }),
+  const vec = ENRICHMENT_BY_ID[career.id]?.riasec;
+  if (!vec) {
+    return { R: 3, I: 3, A: 3, S: 3, E: 3, C: 3 };
+  }
+  const scale = (v: number) => Math.max(1, Math.min(5, Math.round(v * 5)));
+  return {
+    R: scale(vec.R),
+    I: scale(vec.I),
+    A: scale(vec.A),
+    S: scale(vec.S),
+    E: scale(vec.E),
+    C: scale(vec.C),
   };
-
-  const blob = normalize(
-    [
-      career.nombre,
-      career.intereses_afines.join(" "),
-      career.cursos_relacionados.join(" "),
-      career.salidas_laborales.join(" "),
-    ].join(" ")
-  );
-
-  const bump = (key: RiasecKey, delta: number) => {
-    base[key] = Math.max(1, Math.min(5, base[key] + delta));
-  };
-
-  if (/derecho|leyes|normativa|contabilidad|finanzas|auditoria/.test(blob)) {
-    bump("C", 2);
-    bump("I", 1);
-    bump("A", -2);
-  }
-  if (/comunicacion|periodismo|audiovisual|diseno|arquitectura|musica|arte/.test(blob)) {
-    bump("A", 1);
-    bump("E", 1);
-    bump("C", -1);
-  }
-  if (/educacion|docencia|psicologia|trabajo social|enfermeria|medicina|nutricion/.test(blob)) {
-    bump("S", 1);
-    bump("I", 1);
-    bump("E", -1);
-  }
-  if (/taller|mecanica|electricidad|gastronomia|laboratorio|obra|campo|redes/.test(blob)) {
-    bump("R", 1);
-  }
-  if (/marketing|administracion|negocios|comercio|turismo|gestion|emprend/.test(blob)) {
-    bump("E", 1);
-  }
-  if (/datos|software|ciencia|matematica|estadistica|fisica|quimica|ciberseguridad/.test(blob)) {
-    bump("I", 1);
-  }
-  if (career.tipo === "Programa técnico") {
-    bump("R", 1);
-  }
-
-  return base;
 }
 
 export interface CompareRadarRow {

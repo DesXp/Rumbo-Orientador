@@ -27,9 +27,9 @@ const SALARY_REF_PERU: Record<CareerId, { min: number; max: number }> = {
   C20: { min: 2300, max: 4300 },
   C21: { min: 2200, max: 4200 },
   C22: { min: 1900, max: 3600 },
-  C23: { min: 2300, max: 4400 },
+  C23: { min: 1700, max: 3200 },
   C24: { min: 1700, max: 3200 },
-  C25: { min: 1800, max: 3300 },
+  C25: { min: 2200, max: 4200 },
   C26: { min: 1900, max: 3700 },
   C27: { min: 2400, max: 4500 },
   C28: { min: 2300, max: 4200 },
@@ -37,8 +37,8 @@ const SALARY_REF_PERU: Record<CareerId, { min: number; max: number }> = {
   C30: { min: 1800, max: 3400 },
   C31: { min: 2200, max: 4100 },
   C32: { min: 2100, max: 3900 },
-  C33: { min: 1900, max: 3500 },
-  C34: { min: 2000, max: 3800 },
+  C33: { min: 2300, max: 4400 },
+  C34: { min: 1700, max: 3100 },
   C35: { min: 1700, max: 3000 },
   C36: { min: 1800, max: 3200 },
   C37: { min: 1800, max: 3500 },
@@ -114,11 +114,16 @@ export interface PlanVisualTheme {
  */
 export function cleanUiCopy(text: string): string {
   return text
-    .replace(/\s*\(C\d{2}\)/g, "")
-    .replace(/\bC\d{2}\s*\(/g, "(")
+    .replace(/\s*\(C(?:0[1-9]|[1-3][0-9]|40)\)/g, "")
+    .replace(/\bC(?:0[1-9]|[1-3][0-9]|40)\s*\(/g, "(")
+    .replace(/\bC(?:0[1-9]|[1-3][0-9]|40)\b/g, "")
+    .replace(/\bZero-PII\b/gi, "sin datos personales")
+    .replace(/\bCircuit-Breaker\b/gi, "protocolo de apoyo")
+    .replace(/\bHMAC-SHA256\b/gi, "cifrado seguro")
     .replace(/la Ficha Modo Familia de abajo/gi, "la pestaña Modo Familia")
     .replace(/del CSV oficial/gi, "del catálogo oficial")
     .replace(/\s{2,}/g, " ")
+    .replace(/\s+([.,;:])/g, "$1")
     .trim();
 }
 

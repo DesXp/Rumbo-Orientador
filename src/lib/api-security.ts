@@ -78,19 +78,24 @@ export function isTrustedOrigin(req: NextRequest): boolean {
 
   const originHost = parsedOrigin.host.toLowerCase();
   if (
-    parsedOrigin.hostname === "localhost" ||
-    parsedOrigin.hostname === "127.0.0.1"
+    process.env.NODE_ENV !== "production" &&
+    (parsedOrigin.hostname === "localhost" ||
+      parsedOrigin.hostname === "127.0.0.1")
   ) {
     return true;
   }
 
   const allowedHosts = new Set<string>();
+  const extraOrigins = (process.env.ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((v) => v.trim())
+    .filter(Boolean);
   const candidates = [
     req.headers.get("host"),
-    req.headers.get("x-forwarded-host"),
     process.env.NEXT_PUBLIC_APP_URL,
     process.env.VERCEL_URL,
     process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    ...extraOrigins,
   ];
 
   for (const candidate of candidates) {
@@ -151,6 +156,7 @@ export async function enforceJsonApiGuard(
   options: {
     rateKeyPrefix: string;
     maxBodyBytes: number;
+    methods?: string;
     rateLimitMessage?: string;
     tooLargeMessage?: string;
   }
@@ -160,7 +166,7 @@ export async function enforceJsonApiGuard(
   corsHeaders: Record<string, string>;
   rateHeaders: Record<string, string>;
 }> {
-  const corsHeaders = buildRestrictedCorsHeaders(req);
+  const corsHeaders = buildRestrictedCorsHeaders(req, options.methods);
   if (!isTrustedOrigin(req)) {
     throw new ApiRouteError(403, "Origen no permitido.", corsHeaders);
   }

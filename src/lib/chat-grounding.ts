@@ -60,6 +60,24 @@ const EJES_SIGNAL_KEYWORDS: { pattern: RegExp; keywords: string[]; areas: string
   },
 ];
 
+const CHAT_SEARCH_STOPWORDS = new Set([
+  "con", "para", "por", "que", "como", "cual", "cuales", "una", "uno", "unas", "unos",
+  "las", "los", "del", "pero", "mas", "muy", "sin", "son", "hay", "tiene", "tienen",
+  "quiero", "quiere", "quisiera", "busco", "buscar", "sobre", "entre", "todo", "todos",
+  "toda", "todas", "esta", "este", "estas", "estos", "eso", "esa", "hola", "carrera",
+  "carreras", "programa", "programas", "profesion", "profesiones", "opcion", "opciones",
+  "estudiar", "estudio", "buena", "bueno", "mejor", "mejores", "paga", "pagar", "salir",
+  "adelante", "aqui", "alla", "tengo", "duda", "dudas", "donde", "cuando", "cuanto",
+  "dura", "ano", "anos", "peru", "puedo", "podria", "relacionarse", "relacionadas",
+]);
+
+function normalizeSearchText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
 export function selectRelevantCatalogCareers(
   question: string,
   allCareers: CareerCsvRow[],
@@ -71,16 +89,27 @@ export function selectRelevantCatalogCareers(
   }
 ): CareerCsvRow[] {
   const ejesText = (options?.ejesEtiquetas ?? []).join(" ");
-  const combinedQuery = `${question} ${options?.studentMemorySummary ?? ""} ${ejesText}`.toLowerCase();
+  const combinedQuery = normalizeSearchText(
+    `${question} ${options?.studentMemorySummary ?? ""} ${ejesText}`
+  );
+  const queryTokens = combinedQuery
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t.length >= 3 && !CHAT_SEARCH_STOPWORDS.has(t));
   const exploredSet = new Set(options?.exploredCareerIds ?? []);
 
   const matchedEjes = EJES_SIGNAL_KEYWORDS.filter((entry) => entry.pattern.test(ejesText));
 
   const scored = allCareers.map((c) => {
     let score = 0;
-    const haystack = `${c.nombre} ${c.area} ${c.tipo} ${c.salidas_laborales.join(" ")} ${c.intereses_afines.join(" ")}`.toLowerCase();
-    for (const token of combinedQuery.split(/[^a-záéíóúñ0-9]+/i).filter((t) => t.length >= 3)) {
-      if (haystack.includes(token)) score += 3;
+    const haystackNorm = normalizeSearchText(
+      `${c.nombre} ${c.area} ${c.salidas_laborales.join(" ")} ${c.intereses_afines.join(" ")}`
+    );
+    const haystackWords = haystackNorm.split(/[^a-z0-9]+/).filter(Boolean);
+    for (const token of queryTokens) {
+      const matched = haystackWords.some(
+        (w) => w === token || (token.length >= 5 && w.startsWith(token))
+      );
+      if (matched) score += 3;
     }
     if (exploredSet.has(c.id)) {
       score += 10;
@@ -88,17 +117,20 @@ export function selectRelevantCatalogCareers(
     for (const eje of matchedEjes) {
       if (eje.areas.includes(c.area)) score += 6;
       for (const kw of eje.keywords) {
-        if (haystack.includes(kw)) score += 2;
+        const kwNorm = normalizeSearchText(kw);
+        if (haystackWords.some((w) => w === kwNorm || w.startsWith(kwNorm))) {
+          score += 2;
+        }
       }
     }
     if (
-      /\b(tecnic\w*|técnic\w*|cort\w*|rapid\w*|rápid\w*|3\s*a[ñn]os)\b/i.test(combinedQuery) &&
+      /\b(tecnic\w*|cort\w*|rapid\w*|3\s*anos)\b/.test(combinedQuery) &&
       c.tipo === "Programa técnico"
     ) {
       score += 4;
     }
     if (
-      /\b(public\w*|públic\w*|gratis|s\/\s*0|barat\w*|beca)\b/i.test(combinedQuery) &&
+      /\b(public\w*|gratis|s\/\s*0|barat\w*|beca)\b/.test(combinedQuery) &&
       c.pension_mensual_min_soles_ref === 0
     ) {
       score += 4;
@@ -188,7 +220,7 @@ export function buildGroundedChatPrompts(params: {
         ? ` | IA 2030: transformación ${enr.radarIa.nivelTransformacion}, ventaja humana: ${enr.radarIa.habilidadesHumanas[0]}`
         : "";
       const marketText =
-        ` | Ingreso inicial ref. (MTPE Mi Carrera): ${salary.label}` +
+        ` | Ingreso inicial ref. (estimación referencial; validar en Mi Carrera MTPE): ${salary.label}` +
         ` | Demanda 2030: ${market.senialCorta2030} (${market.demandaNivel})` +
         ` | Independencia: ${market.nivelIndependencia.nivel} | Exterior: ${market.proyeccionExterior.nivel}` +
         ` | Alerta: ${market.alertaHonesta}`;
@@ -432,7 +464,10 @@ export function buildDeterministicChatReply(params: {
     return `En Perú, las empresas privadas formales proyectaron fuerte demanda en Gestión, Mecánica, Marketing, Contabilidad, Sistemas e Ingenierías Civil/Industrial, y lo decisivo es elegir una institución licenciada (51 institutos públicos licenciados de 246 totales). Aparte, como tendencia global hacia 2030 (no predicción local de Perú), grandes empleadores esperan cambios en cerca de 4 de cada 10 habilidades, con menos tareas administrativas rutinarias y más peso en datos, ciberseguridad y criterio humano.${careerHighlight} ¿Quieres comparar 2 carreras específicas por duración y costos en soles?`;
   }
 
-  if (/\b(independien\w*|emprend\w*|freelance|negocio propio|taller propio|consultor)/i.test(q)) {
+  if (
+    params.selectedRoutes.length > 0 &&
+    /\b(independien\w*|emprend\w*|freelance|negocio propio|taller propio|consultor)/i.test(q)
+  ) {
     const picked = params.selectedRoutes.slice(0, 2);
     params.sources.add("Señales de mercado Perú 2030 (MTPE · OIT)");
     params.steps.push({
@@ -447,7 +482,10 @@ export function buildDeterministicChatReply(params: {
     return `Si buscas trabajar de forma independiente o emprender${contextSuffix}, mira cómo se comportan estas opciones:\n${lines.join("\n")}\n¿Quieres ver también qué tan viable es proyectarlas al exterior o compararlas por costo en soles?`;
   }
 
-  if (/\b(exterior|extranjero|fuera del pa[ií]s|remoto|internacional|migrar)\b/i.test(q)) {
+  if (
+    params.selectedRoutes.length > 0 &&
+    /\b(exterior|extranjero|fuera del pa[ií]s|remoto|internacional|migrar)\b/i.test(q)
+  ) {
     const picked = params.selectedRoutes.slice(0, 2);
     params.sources.add("Proyección global 2030 (WEF · homologación)");
     params.steps.push({
@@ -487,11 +525,8 @@ export function buildDeterministicChatReply(params: {
       return "No tengo esas rutas disponibles en este turno. Esta demo trabaja con información parcial; dime el nombre de la carrera que quieres revisar y buscaré si aparece en el catálogo. La iremos ampliando en próximas actualizaciones.";
     }
     if (intent === "career_request") {
-      if (params.allowOutsideCatalogIdeas) {
-        return "Esta demo trabaja con 40 carreras oficiales y no tengo información verificada a plenitud sobre opciones fuera del catálogo. En esta sesión no puedo ampliar esa búsqueda con confianza; iremos incorporando más información en próximas actualizaciones.";
-      }
       return params.ejesEtiquetas.length > 0 || params.studentMemorySummary.trim()
-        ? "En esta demo trabajamos con 40 carreras oficiales y no encontré una coincidencia clara para lo que buscas. Puedo explorar ideas generales fuera del catálogo y marcarlas como exploratorias, sin presentarlas como datos oficiales. ¿Quieres que lo hagamos?"
+        ? "En esta demo trabajamos con 40 carreras oficiales y no encontré una coincidencia clara para lo que buscas. Si quieres, cuéntame qué actividad o tema te atrae (por ejemplo tecnología, salud, diseño, industria o negocios) para buscar opciones cercanas en el catálogo."
         : "Para no adivinar carreras, primero cuéntame qué actividades o temas te gustan, o qué habilidades disfrutas usar. Con eso busco coincidencias entre las 40 opciones de esta demo.";
     }
     if (params.ejesEtiquetas.length > 0 || params.studentMemorySummary.trim()) {

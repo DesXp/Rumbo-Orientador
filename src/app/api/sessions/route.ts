@@ -1,117 +1,134 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { isTrustedOrigin, jsonApiResponse } from "@/lib/api-security";
-import { checkRateLimit } from "@/lib/security";
+import {
+  ApiRouteError,
+  buildRestrictedCorsHeaders,
+  corsPreflightResponse,
+  enforceJsonApiGuard,
+  handleApiRouteError,
+  jsonApiResponse,
+} from "@/lib/api-security";
+import { sanitizePii } from "@/lib/security";
 import {
   deleteAnonymousSession,
   saveAnonymousSession,
 } from "@/lib/session-store";
-import type { OrientarResponse } from "@/lib/schemas";
+import { OrientarResponseSchema, type OrientarResponse } from "@/lib/schemas";
 
-const MAX_BODY_BYTES = 48 * 1024;
+const MAX_SAVE_BODY_BYTES = 48 * 1024;
+const MAX_DELETE_BODY_BYTES = 2 * 1024;
+const ALLOWED_METHODS = "POST, DELETE, OPTIONS";
 
-const SaveSessionSchema = z.object({
-  result: z.object({
-    estado: z.enum(["ok", "modo_calma", "crisis_derivacion"]),
-    rutas: z.array(z.any()).max(3),
-    resumenPerfil: z.any(),
-  }).passthrough(),
-});
+const SaveSessionSchema = z
+  .object({
+    result: OrientarResponseSchema,
+  })
+  .strict();
 
-const DeleteSessionSchema = z.object({
-  code: z.string().min(8).max(48),
-});
+const DeleteSessionSchema = z
+  .object({
+    code: z.string().min(8).max(48),
+  })
+  .strict();
 
-function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return req.headers.get("x-real-ip") ?? "local";
+function hasPiiInSessionResult(result: OrientarResponse): boolean {
+  const freeTextFields = [
+    result.introduccionEmpatica,
+    result.resumenPerfil.ciudad,
+    ...(result.resumenPerfil.interesesDeclarados ?? []),
+    ...(result.resumenPerfil.fortalezasDeclaradas ?? []),
+    ...(result.resumenPerfil.trazabilidadBase ?? []),
+    ...result.rutas.flatMap((r) => [
+      r.porQueEncaja,
+      r.pasoWoop,
+      ...r.trazabilidad,
+    ]),
+    ...(result.modoFamilia
+      ? [result.modoFamilia.resumenPadres, result.modoFamilia.mensajeWhatsapp]
+      : []),
+  ];
+  return freeTextFields.some((field) => sanitizePii(field).piiDetected);
+}
+
+export async function OPTIONS(req: NextRequest) {
+  return corsPreflightResponse(req, ALLOWED_METHODS);
 }
 
 export async function POST(req: NextRequest) {
-  if (!isTrustedOrigin(req)) {
-    return jsonApiResponse({ error: "Origen no permitido." }, 403);
-  }
-
-  const rate = checkRateLimit(`sess-save:${getClientIp(req)}`);
-  if (!rate.allowed) {
-    return jsonApiResponse(
-      { error: "Demasiadas solicitudes seguidas. Espera un minuto." },
-      429
-    );
-  }
-
-  let raw = "";
+  const fallbackCorsHeaders = buildRestrictedCorsHeaders(req, ALLOWED_METHODS);
   try {
-    raw = await req.text();
-  } catch {
-    return jsonApiResponse({ error: "No se pudo leer la solicitud." }, 400);
-  }
+    const { jsonBody, corsHeaders, rateHeaders } = await enforceJsonApiGuard(req, {
+      rateKeyPrefix: "sess-save",
+      maxBodyBytes: MAX_SAVE_BODY_BYTES,
+      methods: ALLOWED_METHODS,
+      rateLimitMessage: "Demasiadas solicitudes seguidas. Espera un minuto.",
+      tooLargeMessage: "Sesión demasiado grande.",
+    });
+    const responseHeaders = { ...corsHeaders, ...rateHeaders };
 
-  if (Buffer.byteLength(raw, "utf-8") > MAX_BODY_BYTES) {
-    return jsonApiResponse({ error: "Sesión demasiado grande." }, 413);
-  }
+    const parsed = SaveSessionSchema.safeParse(jsonBody);
+    if (!parsed.success) {
+      throw new ApiRouteError(400, "Formato de sesión inválido.", responseHeaders);
+    }
 
-  let parsedBody: unknown;
-  try {
-    parsedBody = JSON.parse(raw);
-  } catch {
-    return jsonApiResponse({ error: "JSON inválido." }, 400);
-  }
+    // No persistir tarjetas de crisis ni estados sin rutas
+    if (
+      parsed.data.result.estado === "crisis_derivacion" ||
+      parsed.data.result.rutas.length === 0
+    ) {
+      throw new ApiRouteError(
+        400,
+        "Por privacidad, solo se pueden guardar sesiones con rutas explorables.",
+        responseHeaders
+      );
+    }
 
-  const parsed = SaveSessionSchema.safeParse(parsedBody);
-  if (!parsed.success) {
-    return jsonApiResponse({ error: "Formato de sesión inválido." }, 400);
-  }
+    if (hasPiiInSessionResult(parsed.data.result)) {
+      throw new ApiRouteError(
+        400,
+        "Por privacidad, no se almacenan sesiones con datos personales.",
+        responseHeaders
+      );
+    }
 
-  // No persistir tarjetas de crisis ni estados sin rutas
-  if (parsed.data.result.estado === "crisis_derivacion") {
+    const saved = await saveAnonymousSession(parsed.data.result);
+
     return jsonApiResponse(
-      { error: "Por privacidad, las derivaciones de apoyo no se almacenan." },
-      400
+      {
+        code: saved.code,
+        expiresAt: saved.expiresAt,
+        modoAlmacenamiento: "memoria_temporal",
+        notaPrivacidad:
+          "Código temporal en memoria del servidor (modo piloto; puede reiniciarse). No guarda nombre, correo ni DNI. Para respaldo permanente, guarda tu copia local o reporte HTML.",
+      },
+      201,
+      responseHeaders
     );
+  } catch (err) {
+    return handleApiRouteError(err, fallbackCorsHeaders);
   }
-
-  const saved = await saveAnonymousSession(
-    parsed.data.result as unknown as OrientarResponse
-  );
-
-  return jsonApiResponse(
-    {
-      code: saved.code,
-      expiresAt: saved.expiresAt,
-      notaPrivacidad:
-        "Código anónimo Zero-PII válido por 7 días. No guarda nombre, correo ni DNI.",
-    },
-    201
-  );
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!isTrustedOrigin(req)) {
-    return jsonApiResponse({ error: "Origen no permitido." }, 403);
-  }
-
-  const rate = checkRateLimit(`sess-del:${getClientIp(req)}`);
-  if (!rate.allowed) {
-    return jsonApiResponse(
-      { error: "Demasiadas solicitudes seguidas. Espera un minuto." },
-      429
-    );
-  }
-
-  let parsedBody: unknown;
+  const fallbackCorsHeaders = buildRestrictedCorsHeaders(req, ALLOWED_METHODS);
   try {
-    parsedBody = await req.json();
-  } catch {
-    return jsonApiResponse({ error: "JSON inválido." }, 400);
-  }
+    const { jsonBody, corsHeaders, rateHeaders } = await enforceJsonApiGuard(req, {
+      rateKeyPrefix: "sess-del",
+      maxBodyBytes: MAX_DELETE_BODY_BYTES,
+      methods: ALLOWED_METHODS,
+      rateLimitMessage: "Demasiadas solicitudes seguidas. Espera un minuto.",
+      tooLargeMessage: "Solicitud demasiado grande.",
+    });
+    const responseHeaders = { ...corsHeaders, ...rateHeaders };
 
-  const parsed = DeleteSessionSchema.safeParse(parsedBody);
-  if (!parsed.success) {
-    return jsonApiResponse({ error: "Código inválido." }, 400);
-  }
+    const parsed = DeleteSessionSchema.safeParse(jsonBody);
+    if (!parsed.success) {
+      throw new ApiRouteError(400, "Código inválido.", responseHeaders);
+    }
 
-  const deleted = await deleteAnonymousSession(parsed.data.code);
-  return jsonApiResponse({ deleted }, 200);
+    const deleted = await deleteAnonymousSession(parsed.data.code);
+    return jsonApiResponse({ deleted }, 200, responseHeaders);
+  } catch (err) {
+    return handleApiRouteError(err, fallbackCorsHeaders);
+  }
 }

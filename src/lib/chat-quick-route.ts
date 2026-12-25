@@ -55,57 +55,6 @@ function detectPreference(text: string, memory?: StudentMemory): string {
   return "comparar opciones técnicas y universitarias";
 }
 
-function inferRiasecSjt(text: string): {
-  sjt1?: { best: "R" | "C" | "S"; worst: "R" | "C" | "S" };
-  sjt2?: { best: "I" | "A" | "E"; worst: "I" | "A" | "E" };
-} {
-  const norm = text.toLowerCase();
-  const scores1: Record<"R" | "C" | "S", number> = { R: 0, C: 0, S: 0 };
-  const scores2: Record<"I" | "A" | "E", number> = { I: 0, A: 0, E: 0 };
-
-  if (/(program|c[oó]dig|software|comput|mec[aá]nic|electr|m[aá]quin|redes|obra|robot|taller|hardware)/i.test(norm)) {
-    scores1.R += 2;
-    scores2.I += 1;
-  }
-  if (/(contab|finanz|n[uú]mer|excel|dato|orden|presupuesto|administr)/i.test(norm)) {
-    scores1.C += 2;
-  }
-  if (/(salud|medic|enferm|psicolog|ense[ñn]|ayudar|personas|comunidad|ni[ñn]os)/i.test(norm)) {
-    scores1.S += 2;
-  }
-  if (/(invest|cienc|laborat|biolog|qu[ií]m|f[ií]sic|an[aá]lis|matem[aá]t|ia\b|inteligencia)/i.test(norm)) {
-    scores2.I += 2;
-  }
-  if (/(dise[ñn]|dibuj|arte|video|m[uú]sic|animac|creativ|arquitect|audiovis|juego|foto)/i.test(norm)) {
-    scores2.A += 2;
-  }
-  if (/(negoc|empres|vend|market|lider|emprend|comerc|derech|gestion|abogad)/i.test(norm)) {
-    scores2.E += 2;
-  }
-
-  const best1 = (Object.entries(scores1).sort((a, b) => b[1] - a[1])[0] ?? ["R", 0]) as [
-    "R" | "C" | "S",
-    number,
-  ];
-  const worst1 = (Object.entries(scores1).sort((a, b) => a[1] - b[1])[0] ?? ["C", 0]) as [
-    "R" | "C" | "S",
-    number,
-  ];
-  const best2 = (Object.entries(scores2).sort((a, b) => b[1] - a[1])[0] ?? ["I", 0]) as [
-    "I" | "A" | "E",
-    number,
-  ];
-  const worst2 = (Object.entries(scores2).sort((a, b) => a[1] - b[1])[0] ?? ["E", 0]) as [
-    "I" | "A" | "E",
-    number,
-  ];
-
-  return {
-    sjt1: best1[1] > 0 && best1[0] !== worst1[0] ? { best: best1[0], worst: worst1[0] } : undefined,
-    sjt2: best2[1] > 0 && best2[0] !== worst2[0] ? { best: best2[0], worst: worst2[0] } : undefined,
-  };
-}
-
 function hasVocationalTopicSignal(text: string): boolean {
   return /(gusta|interesa|program|software|salud|medic|enferm|dise[ñn]|arte|negoc|admin|ingenier|mec[aá]nic|electr|psicolog|derech|contab|turismo|gastronom|arquitect|datos|ciencia|resolver problemas|crear cosas|tecnolog)/i.test(
     text
@@ -150,7 +99,6 @@ export function buildChatQuickRouteSummary(
     ? memory.presupuestoMensual
     : detectExplicitBudget(joined);
   const preferencia = detectPreference(joined, memory);
-  const { sjt1, sjt2 } = inferRiasecSjt(joined);
 
   const memoryInterests = (memory?.interesesIds ?? []).map((id) =>
     interestIdToLabel(id).slice(0, 60)
@@ -189,19 +137,17 @@ export function buildChatQuickRouteSummary(
   const safeBudget =
     typeof confirmedBudget === "number" && Number.isFinite(confirmedBudget)
       ? Math.min(10000, Math.max(0, Math.round(confirmedBudget)))
-      : 0;
+      : 800;
 
   const candidatePayload: OrientarInput = {
     modo: "conversacional",
     turno1Triaje: memory?.triaje ?? "comparar",
-    ...(sjt1 ? { sjt1 } : {}),
-    ...(sjt2 ? { sjt2 } : {}),
     horizonte2Anios: joined.slice(0, 260),
     interesesLibres,
     fortalezasLibres: memoryStrengths,
     notas: {},
     contexto: {
-      ciudad: (confirmedCiudad ?? "Perú (por definir)").slice(0, 60),
+      ciudad: (confirmedCiudad ?? "Por definir").slice(0, 60),
       presupuestoMensual: safeBudget,
       preferencia: preferencia.slice(0, 120),
       preocupacion: (
@@ -228,7 +174,7 @@ export function buildChatQuickRouteSummary(
         fortalezasLibres: memoryStrengths.slice(0, 6),
         notas: {},
         contexto: {
-          ciudad: "Perú (por definir)",
+          ciudad: "Por definir",
           presupuestoMensual: safeBudget,
           preferencia: "comparar opciones técnicas y universitarias",
           preocupacion: "comparar caminos reales antes de decidir",

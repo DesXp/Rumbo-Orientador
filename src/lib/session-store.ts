@@ -4,7 +4,7 @@ import type { OrientarResponse } from "./schemas";
 const CROCKFORD_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 const RECOVERY_PAYLOAD_CHARS = 26; // 128 bits de entropía codificados en Crockford Base32
 const MAX_LOCAL_SESSIONS = 500;
-const DEFAULT_TTL_SECONDS = 7 * 24 * 60 * 60; // 7 días
+const DEFAULT_TTL_SECONDS = 24 * 60 * 60; // 24 horas en memoria del proceso (modo piloto)
 
 export interface StoredAnonymousSession {
   codeHash: string;
@@ -13,8 +13,8 @@ export interface StoredAnonymousSession {
   result: OrientarResponse;
 }
 
-// Almacén temporal en memoria del proceso para demo/piloto sin credenciales AWS.
-// La persistencia multi-instancia corresponde a DynamoDB en el despliegue AWS (`infra/aws/rumbo-aws-stack.yaml`).
+// Almacén temporal en memoria del proceso para demo/piloto sin base de datos externa.
+// No persiste entre reinicios ni entre instancias serverless.
 const globalStore = globalThis as unknown as {
   __rumboSessionMap?: Map<string, StoredAnonymousSession>;
   __rumboEphemeralPepper?: string;
@@ -37,10 +37,8 @@ function getPepper(): string {
 
 export function normalizeRecoveryCode(raw: string): string {
   const cleaned = raw.toUpperCase().replace(/[^0-9A-Z]/g, "");
-  if (cleaned.startsWith("RUMBO")) {
-    return cleaned.slice(5);
-  }
-  return cleaned;
+  const withoutPrefix = cleaned.startsWith("RUMBO") ? cleaned.slice(5) : cleaned;
+  return withoutPrefix.replace(/O/g, "0").replace(/[IL]/g, "1");
 }
 
 export function generateRecoveryCode(): string {
@@ -89,7 +87,7 @@ function pruneExpiredSessions() {
 
 export async function saveAnonymousSession(
   result: OrientarResponse
-): Promise<{ code: string; expiresAt: string }> {
+): Promise<{ code: string; expiresAt: string; storageMode: "ephemeral_memory" }> {
   pruneExpiredSessions();
 
   const code = generateRecoveryCode();
@@ -97,7 +95,7 @@ export async function saveAnonymousSession(
   const nowSec = Math.floor(Date.now() / 1000);
   const expiresAtSec = nowSec + DEFAULT_TTL_SECONDS;
 
-  // Nunca almacenar chat ni datos personales; solo la orientación estructurada Zero-PII
+  // Nunca almacenar chat ni datos personales; solo la orientación estructurada anónima
   const record: StoredAnonymousSession = {
     codeHash,
     savedAt: new Date().toISOString(),
@@ -110,6 +108,7 @@ export async function saveAnonymousSession(
   return {
     code,
     expiresAt: new Date(expiresAtSec * 1000).toISOString(),
+    storageMode: "ephemeral_memory",
   };
 }
 

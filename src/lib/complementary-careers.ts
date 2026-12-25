@@ -25,21 +25,21 @@ export const COMPLEMENTARY_CAREERS: ComplementaryCareer[] = [
     porQueComplementa:
       "Para vocaciones con alta energía social y vocación docente. Los Institutos de Educación Superior Pedagógica (IESP) licenciados forman profesores con título equivalente al universitario para la Carrera Pública Magisterial.",
     articulacionRecomendada:
-      "Excelente alternativa complementaria frente a Psicología (C13) o Comunicación (C22), con acceso a plazas docentes del Estado.",
+      "Alternativa pedagógica pública sin pensión que complementa Educación universitaria, Psicología o Ciencias de la Comunicación, con acceso a la Carrera Pública Magisterial.",
     ejesAfines: ["S", "A"],
   },
   {
     id: "COMP-02",
-    nombre: "Ciberseguridad y Gestión de Infraestructura Cloud",
+    nombre: "Especialización Modular en Seguridad Cloud y DevSecOps",
     tipo: "Especialización Tecnológica Modular",
     area: "Tecnología",
     duracion: "1 a 2 años modulares (Certificaciones técnicas oficiales)",
     costoReferencial: "S/ 350 – S/ 900/mes (programas modulares y becas estatales)",
-    fuenteOficial: "O*NET 15-1212.00 / Foro Económico Mundial (WEF) Future of Jobs 2026",
+    fuenteOficial: "O*NET 15-1212.00 · Foro Económico Mundial (WEF) Future of Jobs 2025",
     porQueComplementa:
       "Especialización técnica de máxima demanda internacional frente a amenazas digitales. No requiere 5 años para emplearse; se puede iniciar en paralelo a un programa técnico de 3 años.",
     articulacionRecomendada:
-      "Complemento acelerador para Computación e Informática (C01) o Desarrollo de Sistemas (C03).",
+      "Complemento modular acelerador para Ingeniería de Sistemas, Ingeniería de Software, Desarrollo de Software o Redes y Computación en la Nube.",
     ejesAfines: ["R", "I", "C"],
   },
   {
@@ -53,7 +53,7 @@ export const COMPLEMENTARY_CAREERS: ComplementaryCareer[] = [
     porQueComplementa:
       "Responde al auge del comercio marítimo y centros logísticos en Perú (Megapuerto de Chancay, Callao y corredores intermodales).",
     articulacionRecomendada:
-      "Articula directamente con Comercio Exterior (C37), Administración Industrial (C06) o Mecánica (C31).",
+      "Articula directamente con Logística y Operaciones, Negocios Internacionales, Ingeniería Industrial o Electrónica y Automatización Industrial.",
     ejesAfines: ["E", "C", "R"],
   },
   {
@@ -67,7 +67,7 @@ export const COMPLEMENTARY_CAREERS: ComplementaryCareer[] = [
     porQueComplementa:
       "Une la creatividad visual con el modelado 3D, corte láser e impresión de prototipos físicos, reduciendo la brecha entre diseño e ingeniería.",
     articulacionRecomendada:
-      "Complementa Diseño Digital (C39), Diseño de Interiores (C26) o Ingeniería Mecatrónica (C08).",
+      "Complementa Diseño Gráfico, Diseño y Desarrollo Web, Arquitectura o Ingeniería Mecánica.",
     ejesAfines: ["A", "R", "I"],
   },
 ];

@@ -66,10 +66,19 @@ const PUBLIC_UI_ONLY_PATTERNS = [
   },
   {
     name: "Zero Jerga (UI-REQUIREMENTS): no exponer términos internos ni rutas de repo en UI pública",
-    regex: /\bZero-PII\b|\bMotor determinista\b|\bCatálogo CSV\b|\bcircuit-breaker\b|docs\/evidencia-investigacion\.md/i,
+    regex: /\bZero-PII\b|\bMotor determinista\b|\bCatálogo CSV\b|\bcircuit-breaker\b|\bHMAC-SHA256\b|\bAWS DynamoDB\b|docs\/evidencia-investigacion\.md/i,
     ignoreFiles: ["src/components/rumbo/MethodologyDialog.tsx"],
   },
 ];
+
+const LIB_DIR = path.join(ROOT, "src", "lib");
+const LIB_VISIBLE_COPY_FILES = new Set([
+  "src/lib/report-export.ts",
+  "src/lib/career-sheet-export.ts",
+  "src/lib/chat-grounding.ts",
+  "src/lib/career-market-meta.ts",
+  "src/lib/career-ui-meta.ts",
+]);
 
 function collectFiles(dir, acc = []) {
   if (!fs.existsSync(dir)) return acc;
@@ -108,7 +117,7 @@ if (fs.existsSync(pkgPath)) {
   }
 }
 
-// 2. Auditar archivos de interfaz
+// 2. Auditar archivos de interfaz + rutas API
 const files = UI_DIRS.flatMap((d) => collectFiles(d));
 for (const file of files) {
   const rel = path.relative(ROOT, file).replace(/\\/g, "/");
@@ -130,12 +139,53 @@ for (const file of files) {
       }
     }
 
-    if (isTsx && !isApiRoute && !isCommentLine(line)) {
-      for (const rule of PUBLIC_UI_ONLY_PATTERNS) {
-        if (rule.ignoreFiles?.includes(rel)) continue;
-        if (rule.regex.test(line)) {
-          violations.push(`[UI/UX] ${rel}:${idx + 1} -> ${rule.name}`);
+    if (!isCommentLine(line)) {
+      if (isTsx && !isApiRoute) {
+        for (const rule of PUBLIC_UI_ONLY_PATTERNS) {
+          if (rule.ignoreFiles?.includes(rel)) continue;
+          if (rule.regex.test(line)) {
+            violations.push(`[UI/UX] ${rel}:${idx + 1} -> ${rule.name}`);
+          }
         }
+      } else if (isApiRoute) {
+        const jargonRule = PUBLIC_UI_ONLY_PATTERNS[2];
+        if (jargonRule.regex.test(line)) {
+          violations.push(`[API] ${rel}:${idx + 1} -> ${jargonRule.name}`);
+        }
+      }
+    }
+  });
+}
+
+// 2b. Auditar src/lib/ (sin límite de líneas) y texto visible en exportables/chat
+const libFiles = collectFiles(LIB_DIR);
+for (const file of libFiles) {
+  const rel = path.relative(ROOT, file).replace(/\\/g, "/");
+  const content = fs.readFileSync(file, "utf-8");
+  const lines = content.split(/\r?\n/);
+  const isVisibleLib = LIB_VISIBLE_COPY_FILES.has(rel);
+
+  lines.forEach((line, idx) => {
+    if (isCommentLine(line)) return;
+    for (const rule of FORBIDDEN_PATTERNS) {
+      if (
+        (rel === "src/lib/security.ts" || rel === "src/lib/llm-orchestrator.ts") &&
+        rule.name.includes("lenguaje prescriptivo")
+      ) {
+        continue;
+      }
+      if (rule.regex.test(line)) {
+        violations.push(`[LIB] ${rel}:${idx + 1} -> ${rule.name}`);
+      }
+    }
+    if (isVisibleLib) {
+      const contrastRule = PUBLIC_UI_ONLY_PATTERNS[0];
+      const jargonRule = PUBLIC_UI_ONLY_PATTERNS[2];
+      if (contrastRule.regex.test(line) || /#64748B/i.test(line)) {
+        violations.push(`[LIB/UI] ${rel}:${idx + 1} -> ${contrastRule.name}`);
+      }
+      if (jargonRule.regex.test(line)) {
+        violations.push(`[LIB/UI] ${rel}:${idx + 1} -> ${jargonRule.name}`);
       }
     }
   });

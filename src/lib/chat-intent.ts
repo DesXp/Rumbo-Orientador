@@ -75,13 +75,13 @@ export function isOutsideVocationalScope(
   }
   const normalized = normalizeForChatMatch(text);
   const vocationalTopic =
-    /\b(carrera\w*|profesion\w*|vocacion\w*|estudi\w*|universidad\w*|instituto\w*|curso\w*|interes\w*|habilidad\w*|competencia\w*|fortaleza\w*|trabajo|empleo|sueldo|salario|presupuesto|costo\w*|pension\w*|beca\w*|tecnic\w*|profesional\w*|disen\w*|arte|creativ\w*|tecnologia|salud|ingenier\w*|mercado laboral|2030|recomiend\w*|opcion\w*|actividad\w*|ciudad|region|donde estudiar)\b/.test(
+    /\b(carrera\w*|profesion\w*|vocacion\w*|estudi\w*|universidad\w*|instituto\w*|curso\w*|interes\w*|habilidad\w*|competencia\w*|fortaleza\w*|trabajo|empleo|sueldo|salario|presupuesto|costo\w*|pension\w*|beca\w*|tecnic\w*|profesional\w*|disen\w*|arte|creativ\w*|tecnologia|salud|ingenier\w*|mercado laboral|2030|recomiend\w*|opcion\w*|actividad\w*|ciudad|region|donde estudiar|familia\w*|padres?|papa\w*|mama\w*|hijo\w*|hija\w*|apoderad\w*|colegio|secundaria|quinto|5to|cuarto|4to|futuro|decid\w*|elegir|eleccion\w*|duda\w*|miedo\w*|presion\w*|bloquead\w*|perdid\w*|dinero|plata|mensualidad\w*|matricula\w*|mudar\w*|sunedu|minedu|pronabec|mtpe|sovio|convalid\w*|licenciad\w*|medicin\w*|derecho|psicolog\w*|arquitect\w*|enfermer\w*|contabil\w*|econom\w*|administrac\w*|negocio\w*|marketing|comunicac\w*|educac\w*|gastronom\w*|turismo|software|sistema\w*|program\w*|codigo|python|java\w*|mecanic\w*|electric\w*|electron\w*|logistic\w*|nutricion|odontolog\w*|minas|ambiental|robotic\w*|ciberseguridad|nube|redes|web|grafico|trabajo social)\b/.test(
       normalized
     );
   if (vocationalTopic) return false;
 
   const obviousOffTopic =
-    /\b(clima|tiempo|receta|futbol|partido|presidente|eleccion|cancion|pelicula|serie|chiste|traduce|traduccion|poema|capital de|noticias|horoscopo|tarea de|resuelve|dibuja)\b/.test(
+    /\b(clima|receta|futbol|partido|presidente|elecciones presidenciales|cancion|pelicula|serie|chiste|traduce|traduccion|poema|capital de|noticias|horoscopo|tarea de|resuelve|dibuja)\b/.test(
       normalized
     );
   if (obviousOffTopic) return true;

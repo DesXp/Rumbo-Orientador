@@ -50,6 +50,14 @@ const COURSE_GRADE_POINTS: Record<MineduGrade, number> = {
   C: 0.15,
 };
 
+const INTEREST_STOPWORDS = new Set([
+  "para", "como", "algo", "cosas", "varias", "varios", "trabajo", "trabajar",
+  "carrera", "carreras", "estudiar", "quiero", "gusta", "hacer", "tener",
+  "donde", "cuando", "sobre", "entre", "todos", "todas", "todo", "mucho",
+  "poco", "bien", "pero", "desde", "hacia", "esta", "este", "estos", "estas",
+  "unas", "unos", "porque",
+]);
+
 interface NormalizedStudentProfile {
   perfilDemoCargado: string | null;
   turno1Triaje: "descubrir" | "comparar" | "bloqueo";
@@ -57,8 +65,11 @@ interface NormalizedStudentProfile {
   brechaExposicion: RiasecKey[];
   autoeficaciaBajaConInteres: RiasecKey[];
   valorOcupacional: ValorOcupacional | null;
+  interesesFrases: string[];
   interesesTokens: string[];
   fortalezasTokens: string[];
+  hasUserSignals: boolean;
+  presupuestoConfirmado: boolean;
   setpointMatchedIds: string[];
   interesesDeclarados: string[];
   fortalezasDeclaradas: string[];
@@ -73,14 +84,25 @@ interface NormalizedStudentProfile {
   trazabilidadBase: string[];
 }
 
+function cleanPhrases(items: string[]): string[] {
+  const out: string[] = [];
+  for (const item of items) {
+    const clean = stripAccents(item).trim();
+    if (!clean) continue;
+    out.push(clean);
+  }
+  return Array.from(new Set(out));
+}
+
 function tokenizeList(items: string[]): string[] {
   const tokens: string[] = [];
   for (const item of items) {
     const clean = stripAccents(item).trim();
     if (!clean) continue;
-    tokens.push(clean);
     for (const part of clean.split(/[^a-z0-9]+/)) {
-      if (part.length >= 4) tokens.push(part);
+      if (part.length >= 4 && !INTEREST_STOPWORDS.has(part)) {
+        tokens.push(part);
+      }
     }
   }
   return Array.from(new Set(tokens));
@@ -169,6 +191,7 @@ function normalizeStudentInput(input: OrientarInput): {
     ...(input.fortalezasLibres ?? []),
     input.contexto?.preocupacion ?? "",
     input.contexto?.preferencia ?? "",
+    input.contexto?.ciudad ?? "",
   ];
 
   // PII Shield Pre-LLM sobre todos los campos de texto libre
@@ -190,8 +213,11 @@ function normalizeStudentInput(input: OrientarInput): {
         brechaExposicion: [],
         autoeficaciaBajaConInteres: [],
         valorOcupacional: null,
+        interesesFrases: cleanPhrases([...demo.intereses, ...demo.fortalezas]),
         interesesTokens: tokenizeList([...demo.intereses, ...demo.fortalezas]),
         fortalezasTokens: tokenizeList(demo.fortalezas),
+        hasUserSignals: true,
+        presupuestoConfirmado: true,
         setpointMatchedIds: [],
         interesesDeclarados: demo.intereses,
         fortalezasDeclaradas: demo.fortalezas,
@@ -348,18 +374,20 @@ function normalizeStudentInput(input: OrientarInput): {
     trazabilidadBase.push(`Fortalezas reconocidas: ${cleanFortalezasLibres.join(", ")}.`);
   }
 
-  const extraTokens = tokenizeList([
-    horizonteSanitizado,
+  const rawPhraseItems = [
     ...cleanInteresesLibres,
     ...matchedSetpoint.flatMap((s) => s.keywords),
     ...cleanFortalezasLibres,
     ...matchedStrengths.flatMap((s) => s.keywords),
-  ]);
+    ...(horizonteSanitizado ? [horizonteSanitizado] : []),
+  ];
+  const interesesFrases = cleanPhrases(rawPhraseItems);
+  const extraTokens = tokenizeList(rawPhraseItems);
   const fortalezasTokens = tokenizeList([
     ...cleanFortalezasLibres,
     ...matchedStrengths.flatMap((s) => s.keywords),
   ]);
-  const corpus = stripAccents(extraTokens.join(" "));
+  const corpus = stripAccents([...interesesFrases, ...extraTokens].join(" "));
 
   for (const mapping of KEYWORD_TO_RIASEC) {
     if (mapping.terms.some((t) => corpus.includes(t))) {
@@ -374,17 +402,32 @@ function normalizeStudentInput(input: OrientarInput): {
   }
 
   const notas = input.notas ?? {};
-  const ciudad = sanitizePii(input.contexto?.ciudad ?? "Lima").sanitizedText || "Lima";
+  const rawCity = sanitizePii(input.contexto?.ciudad ?? "").sanitizedText.trim();
+  const ciudad = rawCity || "Por definir";
+  const presupuestoConfirmado = input.contexto?.presupuestoMensual !== undefined;
   const presupuestoMensual = input.contexto?.presupuestoMensual ?? 800;
   const preferencia = sanitizePii(input.contexto?.preferencia ?? "comparar opciones").sanitizedText;
   const preocupacion = sanitizePii(input.contexto?.preocupacion ?? "").sanitizedText;
   const presionFamiliar = Boolean(input.contexto?.presionFamiliar);
   const senialVocacionPrestada = detectBorrowedVocation(preocupacion, presionFamiliar, notas);
+  const hasUserSignals = Boolean(
+    input.sjt1 ||
+      input.sjt2 ||
+      cleanInteresesLibres.length > 0 ||
+      cleanFortalezasLibres.length > 0 ||
+      horizonteSanitizado.length > 0 ||
+      Object.keys(notas).length > 0 ||
+      valorOcupacional
+  );
 
   if (horizonteSanitizado) {
     trazabilidadBase.push(`En tu horizonte a 2 años destacaste: "${horizonteSanitizado.slice(0, 90)}".`);
   }
-  trazabilidadBase.push(`Contexto real: ${ciudad}, presupuesto referencial S/ ${presupuestoMensual}/mes.`);
+  trazabilidadBase.push(
+    presupuestoConfirmado
+      ? `Contexto real: ${ciudad}, presupuesto referencial S/ ${presupuestoMensual}/mes.`
+      : `Contexto real: ${ciudad}, presupuesto por definir (priorizamos opciones públicas S/ 0 al comparar).`
+  );
 
   return {
     profile: {
@@ -394,8 +437,11 @@ function normalizeStudentInput(input: OrientarInput): {
       brechaExposicion,
       autoeficaciaBajaConInteres,
       valorOcupacional,
+      interesesFrases,
       interesesTokens: extraTokens,
       fortalezasTokens,
+      hasUserSignals,
+      presupuestoConfirmado,
       setpointMatchedIds: matchedSetpoint.map((s) => s.id),
       interesesDeclarados: cleanInteresesLibres,
       fortalezasDeclaradas: cleanFortalezasLibres,
@@ -415,20 +461,25 @@ function normalizeStudentInput(input: OrientarInput): {
   };
 }
 
-function cosineSimilarity(
+function centeredRiasecAffinity(
   a: Record<RiasecKey, number>,
   b: Record<RiasecKey, number>
 ): number {
+  const meanA = RIASEC_KEYS.reduce((sum, k) => sum + a[k], 0) / RIASEC_KEYS.length;
+  const meanB = RIASEC_KEYS.reduce((sum, k) => sum + b[k], 0) / RIASEC_KEYS.length;
   let dot = 0;
   let magA = 0;
   let magB = 0;
   for (const k of RIASEC_KEYS) {
-    dot += a[k] * b[k];
-    magA += a[k] * a[k];
-    magB += b[k] * b[k];
+    const da = a[k] - meanA;
+    const db = b[k] - meanB;
+    dot += da * db;
+    magA += da * da;
+    magB += db * db;
   }
-  if (magA === 0 || magB === 0) return 0;
-  return dot / (Math.sqrt(magA) * Math.sqrt(magB));
+  if (magA < 1e-6 || magB < 1e-6) return 0;
+  const r = dot / (Math.sqrt(magA) * Math.sqrt(magB));
+  return Math.max(0, Math.min(1, (r + 0.35) / 1.35));
 }
 
 function scoreCareer(
@@ -438,9 +489,9 @@ function scoreCareer(
 ): { breakdown: ScoreBreakdown; matchedReasons: string[] } {
   const matchedReasons: string[] = [];
 
-  // 1. Afinidad RIASEC (0 - 40 pts)
-  const sim = cosineSimilarity(student.riasecVector, enrichment.riasec);
-  const riasecScore = Number((Math.max(0, sim) * 40).toFixed(1));
+  // 1. Afinidad RIASEC centrada / Pearson (0 - 40 pts; perfil plano = 0)
+  const sim = centeredRiasecAffinity(student.riasecVector, enrichment.riasec);
+  const riasecScore = Number((sim * 40).toFixed(1));
 
   // 2. Coincidencia de Cursos MINEDU (0 - 25 pts)
   let notasScore = 12.5;
@@ -477,6 +528,7 @@ function scoreCareer(
 
   let interestHits = 0;
   const hitLabels: string[] = [];
+  const countedWords = new Set<string>();
 
   // 3a. Cruce estructurado SETPOINT (modo conversacional)
   const matchedSetpointForCareer = SETPOINT_INTERESTS.filter(
@@ -489,20 +541,46 @@ function scoreCareer(
     );
   }
 
-  for (const token of student.interesesTokens) {
-    if (token.length < 4) continue;
-    const directMatch = careerDirect.some((c) => c.includes(token) || token.includes(c));
-    const bridgeMatch = careerBridge.some((c) => c.includes(token) || token.includes(c));
-    const titleMatch = careerTitleArea.includes(token);
+  // Frase primero sin doble conteo de subpalabras
+  for (const phrase of student.interesesFrases) {
+    if (phrase.length < 4) continue;
+    const directPhrase = careerDirect.some((c) => c.includes(phrase) || phrase.includes(c));
+    const bridgePhrase = careerBridge.some((c) => c.includes(phrase) || phrase.includes(c));
+    const titlePhrase = careerTitleArea.includes(phrase);
 
-    if (directMatch) {
+    if (directPhrase) {
       interestHits += 2.2;
-      if (hitLabels.length < 3 && !hitLabels.includes(token)) hitLabels.push(token);
-    } else if (bridgeMatch) {
+      if (hitLabels.length < 3 && !hitLabels.includes(phrase)) hitLabels.push(phrase);
+      continue;
+    }
+    if (bridgePhrase) {
       interestHits += 1.6;
-      if (hitLabels.length < 3 && !hitLabels.includes(token)) hitLabels.push(token);
-    } else if (titleMatch) {
+      if (hitLabels.length < 3 && !hitLabels.includes(phrase)) hitLabels.push(phrase);
+      continue;
+    }
+    if (titlePhrase) {
       interestHits += 0.9;
+      continue;
+    }
+
+    // Solo si la frase completa no coincidió, evaluamos subpalabras únicas
+    for (const part of phrase.split(/[^a-z0-9]+/)) {
+      if (part.length < 4 || INTEREST_STOPWORDS.has(part) || countedWords.has(part)) continue;
+      const directWord = careerDirect.some((c) => c.includes(part));
+      const bridgeWord = careerBridge.some((c) => c.includes(part));
+      const titleWord = careerTitleArea.includes(part);
+      if (directWord) {
+        interestHits += 1.1;
+        countedWords.add(part);
+        if (hitLabels.length < 3 && !hitLabels.includes(part)) hitLabels.push(part);
+      } else if (bridgeWord) {
+        interestHits += 0.8;
+        countedWords.add(part);
+        if (hitLabels.length < 3 && !hitLabels.includes(part)) hitLabels.push(part);
+      } else if (titleWord) {
+        interestHits += 0.45;
+        countedWords.add(part);
+      }
     }
   }
   if (matchedSetpointForCareer.length === 0 && hitLabels.length > 0) {
@@ -543,7 +621,7 @@ function scoreCareer(
     }
   }
 
-  const interesesScore = Number(Math.min(20, interestHits * 4.2).toFixed(1));
+  const interesesScore = Number(Math.min(20, interestHits * 3.2).toFixed(1));
 
   // 4. Factibilidad Económica y Preferencia (0 - 15 pts)
   let viabilidad = 6;
@@ -601,9 +679,10 @@ function scoreCareer(
   }
 
   // Protección contra recomendar Medicina (7 años) sin interés explícito en salud/medicina
-  const mentionsHealth = student.interesesTokens.some((t) =>
-    ["salud", "medicina", "enfermeria", "curar", "hospitales", "pacientes", "biologia"].includes(t)
-  );
+  const healthTerms = ["salud", "medicina", "enfermeria", "curar", "hospitales", "pacientes", "biologia"];
+  const mentionsHealth =
+    student.interesesTokens.some((t) => healthTerms.includes(t)) ||
+    student.interesesFrases.some((f) => healthTerms.some((t) => f.includes(t)));
   if (career.id === "C11" && !mentionsHealth) {
     viabilidad -= 6;
   }
@@ -652,7 +731,7 @@ function buildAlivioPreocupacion(
   rutas: RutaRecomendada[]
 ): AlivioPreocupacion {
   const preoc = stripAccents(student.preocupacion);
-  const isRegional = stripAccents(student.ciudad) !== "lima";
+  const isRegional = !["lima", "por definir"].includes(stripAccents(student.ciudad));
 
   if (preoc.includes("medicina") || (student.senialVocacionPrestada && preoc.includes("presion"))) {
     return {
@@ -718,8 +797,8 @@ function buildAlivioPreocupacion(
       validacion:
         "No necesitas destacar en cursos de letras o memorización teórica para construir una carrera formal, bien pagada y resistente a la automatización.",
       datosVerificados:
-        "En Perú, el 65% de la demanda empresarial busca perfiles técnicos frente a solo 35% de matrícula (PRONABEC / MTPE EDO). Especialidades técnicas prácticas como Mecánica, Electricidad y Automatización figuran entre las de mayor demanda y menor riesgo de automatización por IA.",
-      fuente: "PRONABEC (RDE 033-2026) · MTPE EDO · OIT WP140 (2025)",
+        "En empresas privadas formales de 20+ trabajadores en Perú (MTPE Mi Carrera / EDO 2025), varias especialidades técnicas prácticas —como Mecánica, Electricidad y Automatización— figuran entre las de mayor demanda proyectada y menor exposición a automatización por IA.",
+      fuente: "MTPE Mi Carrera / EDO (2025) · OIT WP140 (2025)",
       accionConcreta:
         "Prioriza un instituto técnico licenciado por MINEDU con talleres reales y refuerza lectura técnica aplicada (manuales y diagramas), sin bloquearte por notas escolares generales.",
     };
@@ -785,7 +864,14 @@ function buildModoFamilia(
   rutas: RutaRecomendada[],
   alivio: AlivioPreocupacion
 ): ModoFamiliaPayload {
-  const isRegional = stripAccents(student.ciudad) !== "lima";
+  const isRegional = !["lima", "por definir"].includes(stripAccents(student.ciudad));
+  const ciudadTexto =
+    stripAccents(student.ciudad) === "por definir"
+      ? "tu ciudad (por definir)"
+      : student.ciudad;
+  const presupuestoLabel = student.presupuestoConfirmado
+    ? `S/ ${student.presupuestoMensual}/mes`
+    : "presupuesto por definir";
   const resumenRutas = rutas
     .map(
       (r) =>
@@ -794,13 +880,13 @@ function buildModoFamilia(
     .join("\n");
 
   const resumenPadres =
-    `Hola familia: este resumen busca facilitar una conversación serena y con datos oficiales sobre las opciones vocacionales en ${student.ciudad}. ` +
+    `Hola familia: este resumen busca facilitar una conversación serena y con datos oficiales sobre las opciones vocacionales en ${ciudadTexto}. ` +
     `Las áreas con mayor afinidad exploradas son ${rutas[0].datosOficialesCsv.area} y ${rutas[1].datosOficialesCsv.area}. ` +
     `Proponemos comparar 3 rutas reversibles —incluyendo al menos una alternativa técnica corta de 3 años— antes de comprometer matrícula.`;
 
   const alertaCostosOcultos = isRegional
     ? `Atención a costos ocultos desde ${student.ciudad}: además de la pensión (S/ 0 en públicas), migrar a otra ciudad implica manutención de referencia cercana a S/ 1,260/mes (PRONABEC) y preparación de admisión. Verifiquen primero oferta licenciada local en TUNI.PE y MINEDU.`
-    : `Atención a costos ocultos: incluso con pensión S/ 0 en oferta pública, consideren preparación de admisión, movilidad, materiales/instrumental y tiempo real hasta titulación. Para institutos técnicos, verifiquen siempre que esté licenciado por MINEDU (hoy solo 51 de 343 IESTP públicos lo están).`;
+    : `Atención a costos ocultos: incluso con pensión S/ 0 en oferta pública, consideren preparación de admisión, movilidad, materiales/instrumental y tiempo real hasta titulación. Para institutos técnicos, verifiquen siempre que esté licenciado por MINEDU (al 1 de julio de 2026 el MINEDU registraba 51 institutos públicos licenciados de 246 totales, frente a 343 IEST públicos reportados en 2025).`;
 
   const dinamica15Min = [
     {
@@ -828,7 +914,7 @@ function buildModoFamilia(
       fraseComun: "“Una carrera técnica es menos que la universidad.”",
       miedoProtector: "Miedo a que le falte estabilidad o reconocimiento en el futuro.",
       respuestaConDatos:
-        "En Perú el mercado demanda 65% perfiles técnicos frente a 35% de matrícula (PRONABEC/MTPE). En un instituto licenciado MINEDU, en 3 años ya genera ingresos y puede convalidar créditos después (Ley 30512).",
+        "En Perú, las empresas privadas formales (20+ trabajadores) proyectan fuerte demanda de perfiles técnicos como Gestión, Mecánica, Marketing, Contabilidad y Sistemas (MTPE Mi Carrera / EDO 2025). En un instituto licenciado por MINEDU, en 3 años ya genera ingresos y puede convalidar créditos después si existe convenio vigente (Ley 30512).",
     },
     {
       fraseComun: "“Estudia algo seguro y tradicional aunque no te guste mucho.”",
@@ -857,7 +943,7 @@ function buildModoFamilia(
 
   const mensajeWhatsapp =
     `*Resumen Vocacional — Modo Familia (Datos Oficiales)*\n` +
-    `Ciudad: ${student.ciudad} | Presupuesto ref.: S/ ${student.presupuestoMensual}/mes\n\n` +
+    `Ciudad: ${student.ciudad} | Presupuesto ref.: ${presupuestoLabel}\n\n` +
     `*3 Rutas Reversibles para conversar en casa:*\n${resumenRutas}\n\n` +
     `*Dato clave:* ${alivio.datosVerificados}\n\n` +
     `*Propuesta de 15 min:* Hagamos 2 llamadas cortas a conocidos de estos rubros y revisemos juntos si la institución está licenciada (SUNEDU/MINEDU).`;
@@ -955,63 +1041,100 @@ export function runDeterministicCounselor(rawInput: OrientarInput): {
   // 3. Selección de las 3 Hipótesis Reversibles con Paridad Técnica/Universitaria + Opción C
   const selected: typeof scored = [];
   const usedIds = new Set<CareerId>();
+  const selectionReasons = new Map<CareerId, string>();
+
+  const fitsBudget = (s: (typeof scored)[number]) =>
+    s.career.pension_mensual_min_soles_ref === 0 ||
+    s.career.pension_mensual_min_soles_ref <= profile.presupuestoMensual;
+  const studentHasInterests =
+    profile.hasUserSignals &&
+    (profile.interesesFrases.length > 0 || profile.setpointMatchedIds.length > 0);
+  const hasMinInterest = (s: (typeof scored)[number]) =>
+    !studentHasInterests || s.breakdown.intereses > 0;
 
   // Plan A: Mejor afinidad global
   selected.push(scored[0]);
   usedIds.add(scored[0].career.id);
+  selectionReasons.set(
+    scored[0].career.id,
+    profile.hasUserSignals
+      ? "Plan A seleccionado por mayor afinidad integral entre intereses, notas y viabilidad."
+      : "Plan A exploratorio inicial (aún sin respuestas suficientes para calcular afinidad personal)."
+  );
 
-  // Plan B: Contraste estructural / ruta modular (garantiza paridad técnica vs universitaria)
+  // Plan B: Contraste estructural / ruta modular respetando presupuesto e intereses mínimos
   const planAIsTech = scored[0].career.tipo === "Programa técnico";
+  const oppositeCandidates = scored.filter(
+    (s) => !usedIds.has(s.career.id) && s.career.tipo !== scored[0].career.tipo
+  );
   const modularPartnerId = scored[0].enr.rutaModular.carreraRelacionadaId;
   const modularPartner =
     modularPartnerId && !usedIds.has(modularPartnerId)
       ? scored.find((s) => s.career.id === modularPartnerId)
       : undefined;
 
+  const canUseModular = Boolean(
+    modularPartner &&
+      modularPartner.career.tipo !== scored[0].career.tipo &&
+      (fitsBudget(modularPartner) || !oppositeCandidates.some(fitsBudget)) &&
+      (hasMinInterest(modularPartner) ||
+        !oppositeCandidates.some((s) => fitsBudget(s) && hasMinInterest(s))) &&
+      modularPartner.breakdown.total >= (oppositeCandidates[0]?.breakdown.total ?? 0) - 12
+  );
+
   let planB: (typeof scored)[number] | undefined;
-  if (modularPartner && modularPartner.career.tipo !== scored[0].career.tipo) {
+  let planBReason = "Plan B seleccionado como contraste entre ruta técnica y universitaria.";
+  if (canUseModular && modularPartner) {
     planB = modularPartner;
+    planBReason = `Plan B seleccionado como puente modular directo desde ${scored[0].career.nombre} dentro de tu viabilidad.`;
   } else {
-    // Buscar la mejor carrera del tipo opuesto (técnica si A es univ., o univ. si A es téc.)
-    const oppositeCandidates = scored.filter(
-      (s) => !usedIds.has(s.career.id) && s.career.tipo !== scored[0].career.tipo
-    );
-    planB = oppositeCandidates[0] ?? scored.find((s) => !usedIds.has(s.career.id));
+    planB =
+      oppositeCandidates.find((s) => fitsBudget(s) && hasMinInterest(s)) ??
+      oppositeCandidates.find(fitsBudget) ??
+      oppositeCandidates.find(hasMinInterest) ??
+      oppositeCandidates[0] ??
+      scored.find((s) => !usedIds.has(s.career.id));
+    if (planB) {
+      planBReason = fitsBudget(planB)
+        ? `Plan B seleccionado como contraste ${planB.career.tipo === "Programa técnico" ? "técnico de 3 años" : "universitario"} ajustado a tu presupuesto.`
+        : "Plan B seleccionado como contraste de modalidad (evalúa beca o ruta pública complementaria).";
+    }
   }
   if (planB) {
     selected.push(planB);
     usedIds.add(planB.career.id);
+    selectionReasons.set(planB.career.id, planBReason);
   }
 
-  // Plan C ("Opción C" Exploratoria): amplía el radar hacia un área/especialidad distinta
-  // priorizando brecha de exposición SCCT, factibilidad económica o una 3.ª ruta con buena afinidad
+  // Plan C ("Opción C" Exploratoria): amplía el radar respetando presupuesto e intereses mínimos
   const usedAreas = new Set(selected.map((s) => s.career.area));
   const needsTechParity = !selected.some((s) => s.career.tipo === "Programa técnico");
+  const remaining = scored.filter(
+    (s) =>
+      !usedIds.has(s.career.id) &&
+      (!needsTechParity || s.career.tipo === "Programa técnico")
+  );
+  const isDiverseOrExposure = (s: (typeof scored)[number]) =>
+    !usedAreas.has(s.career.area) ||
+    (profile.brechaExposicion.length > 0 &&
+      profile.brechaExposicion.some((p) => s.enr.riasec[p] >= 0.75));
 
-  let planC = scored.find((s) => {
-    if (usedIds.has(s.career.id)) return false;
-    if (needsTechParity && s.career.tipo !== "Programa técnico") return false;
-    const fitsBudget =
-      s.career.pension_mensual_min_soles_ref === 0 ||
-      s.career.pension_mensual_min_soles_ref <= profile.presupuestoMensual;
-    const matchesExposure =
-      profile.brechaExposicion.length > 0 &&
-      profile.brechaExposicion.some((p) => s.enr.riasec[p] >= 0.75);
-    return (fitsBudget && (!usedAreas.has(s.career.area) || matchesExposure));
-  });
+  const planC =
+    remaining.find((s) => fitsBudget(s) && isDiverseOrExposure(s) && hasMinInterest(s)) ??
+    remaining.find((s) => fitsBudget(s) && hasMinInterest(s)) ??
+    remaining.find((s) => fitsBudget(s) && isDiverseOrExposure(s)) ??
+    remaining.find(fitsBudget) ??
+    remaining[0] ??
+    scored.find((s) => !usedIds.has(s.career.id))!;
 
-  if (!planC) {
-    planC = scored.find(
-      (s) =>
-        !usedIds.has(s.career.id) &&
-        (!needsTechParity || s.career.tipo === "Programa técnico")
-    );
-  }
-  if (!planC) {
-    planC = scored.find((s) => !usedIds.has(s.career.id))!;
-  }
   selected.push(planC);
   usedIds.add(planC.career.id);
+  selectionReasons.set(
+    planC.career.id,
+    !usedAreas.has(planC.career.area)
+      ? `Plan C exploratorio para ampliar tu panorama hacia ${planC.career.area}${fitsBudget(planC) ? " dentro de tu presupuesto" : ""}.`
+      : `Plan C exploratorio con buena afinidad complementaria${fitsBudget(planC) ? " dentro de tu presupuesto" : ""}.`
+  );
 
   // Garantizar orden claro: si Plan A y Plan B son ambos técnicos pero el usuario quiere universidad,
   // ya el bloque anterior aseguró diversidad técnica/universitaria.
@@ -1024,7 +1147,9 @@ export function runDeterministicCounselor(rawInput: OrientarInput): {
   const ejesDominantes = [...RIASEC_KEYS]
     .sort((a, b) => profile.riasecVector[b] - profile.riasecVector[a])
     .slice(0, 3);
-  const ejesEtiquetas = ejesDominantes.map((k) => RIASEC_LABELS[k].nombre);
+  const ejesEtiquetas = profile.hasUserSignals
+    ? ejesDominantes.map((k) => RIASEC_LABELS[k].nombre)
+    : [];
 
   const rutas: RutaRecomendada[] = selected.map((item, idx) => {
     const { career, enr, breakdown, matchedReasons } = item;
@@ -1036,8 +1161,9 @@ export function runDeterministicCounselor(rawInput: OrientarInput): {
         ? `cuenta con oferta pública (pensión referencial S/ 0) hasta S/ ${career.pension_mensual_max_soles_ref}/mes en privadas`
         : `tiene pensión referencial de S/ ${career.pension_mensual_min_soles_ref} a S/ ${career.pension_mensual_max_soles_ref}/mes`;
 
-    const roleReason =
-      idx === 0
+    const roleReason = !profile.hasUserSignals
+      ? `Opción inicial de muestra para empezar a comparar (${career.tipo}, ${career.duracion_anios} años). Completa tus escenarios o intereses para afinar estas 3 rutas.`
+      : idx === 0
         ? `Encaja contigo porque disfrutas ${RIASEC_SIMPLE_PHRASE[ejesDominantes[0]]} y ${RIASEC_SIMPLE_PHRASE[ejesDominantes[1]]}, justo lo que pide ${career.nombre} (${career.duracion_anios} años).`
         : idx === 1
           ? planAIsTech
@@ -1052,7 +1178,7 @@ export function runDeterministicCounselor(rawInput: OrientarInput): {
     const checklistConvalidacion =
       career.tipo === "Programa técnico"
         ? [
-            "¿El instituto está licenciado por el MINEDU? (Hoy solo 51 de 343 IESTP públicos cuentan con licenciamiento).",
+            "¿El instituto está licenciado por el MINEDU? (Al 1 de julio de 2026 había 51 institutos públicos licenciados de 246 totales, frente a 343 IEST públicos reportados en 2025).",
             "¿Tiene convenio escrito de convalidación de créditos con alguna universidad licenciada por SUNEDU?",
           ]
         : [
@@ -1061,9 +1187,10 @@ export function runDeterministicCounselor(rawInput: OrientarInput): {
           ];
 
     const trazabilidad = [
+      selectionReasons.get(career.id) ?? "",
       ...matchedReasons,
       `Desglose auditable: RIASEC ${breakdown.riasec}/40 · Notas ${breakdown.notas}/25 · Intereses ${breakdown.intereses}/20 · Viabilidad ${breakdown.viabilidad}/15.`,
-    ];
+    ].filter(Boolean);
 
     return {
       rol: roles[idx],
@@ -1091,13 +1218,20 @@ export function runDeterministicCounselor(rawInput: OrientarInput): {
   const modoFamilia = buildModoFamilia(profile, rutas, alivioPreocupacion);
 
   const estado: OrientarResponse["estado"] =
-    profile.turno1Triaje === "bloqueo" ? "modo_calma" : "ok";
+    profile.turno1Triaje === "bloqueo" || !profile.hasUserSignals
+      ? "modo_calma"
+      : "ok";
 
+  const ciudadIntro =
+    stripAccents(profile.ciudad) === "por definir"
+      ? "Perú (ciudad por definir)"
+      : profile.ciudad;
   const fraseEstilo = `${RIASEC_SIMPLE_PHRASE[ejesDominantes[0]]} y ${RIASEC_SIMPLE_PHRASE[ejesDominantes[1]]}`;
-  const introduccionEmpatica =
-    estado === "modo_calma"
-      ? `Explora a tu ritmo: no tienes que decidir tu vida hoy. Armamos 3 caminos reversibles para tu realidad en ${profile.ciudad}, conectando tu interés por ${fraseEstilo} con opciones oficiales en Perú.`
-      : `A partir de tus intereses, fortalezas y tu realidad en ${profile.ciudad}, cruzamos las 40 opciones oficiales para proponerte 3 caminos contrastados (técnico y universitario) donde aprovechas ${fraseEstilo}.`;
+  const introduccionEmpatica = !profile.hasUserSignals
+    ? `Aún no marcaste escenarios ni intereses específicos, así que activamos el Modo Calma con 3 opciones referenciales para que compares sin presión y luego ajustes tus respuestas.`
+    : estado === "modo_calma"
+      ? `Explora a tu ritmo: no tienes que decidir tu vida hoy. Armamos 3 caminos reversibles para tu realidad en ${ciudadIntro}, conectando tu interés por ${fraseEstilo} con opciones oficiales en Perú.`
+      : `A partir de tus intereses, fortalezas y tu realidad en ${ciudadIntro}, cruzamos las 40 opciones oficiales para proponerte 3 caminos contrastados (técnico y universitario) donde aprovechas ${fraseEstilo}.`;
 
   return {
     response: {
@@ -1110,7 +1244,7 @@ export function runDeterministicCounselor(rawInput: OrientarInput): {
       avisoEtico,
       introduccionEmpatica,
       resumenPerfil: {
-        ejesDominantes,
+        ejesDominantes: profile.hasUserSignals ? ejesDominantes : [],
         ejesEtiquetas,
         interesesDeclarados: profile.interesesDeclarados.slice(0, 4),
         fortalezasDeclaradas: profile.fortalezasDeclaradas.slice(0, 4),
@@ -1121,6 +1255,8 @@ export function runDeterministicCounselor(rawInput: OrientarInput): {
         perfilDemoCargado: profile.perfilDemoCargado,
         ciudad: profile.ciudad,
         presupuestoMensual: profile.presupuestoMensual,
+        presupuestoConfirmado: profile.presupuestoConfirmado,
+        trazabilidadBase: profile.trazabilidadBase,
       },
       rutas,
       alivioPreocupacion,

@@ -1,4 +1,4 @@
-import type { CareerCsvRow } from "./schemas";
+import type { CareerCsvRow, CareerId } from "./schemas";
 
 export interface DemandSignal {
   eje: "Demanda Perú" | "Tendencia global 2030" | "Fuerza social";
@@ -495,8 +495,205 @@ const AREA_MARKET_MAP: Record<string, CareerMarketContext> = {
   },
 };
 
+const CAREER_MARKET_OVERRIDES: Partial<
+  Record<CareerId, Partial<CareerMarketContext>>
+> = {
+  C10: {
+    demandaNivel: "Demanda ligada a operaciones mineras, seguridad y planificación de yacimientos",
+    senialCorta2030: "Demanda en operaciones mineras",
+    alertaHonesta:
+      "Implica trabajo en campo/campamento con regímenes atípicos y evaluación médica obligatoria; verifica licenciamiento SUNEDU y convenios de prácticas.",
+    proyeccionExterior: {
+      nivel: "Media-Alta (certificación)",
+      resumen: "Operaciones mineras y consultoría en Chile, Canadá y Australia valoran experiencia en seguridad y planificación con inglés.",
+    },
+    proyectosTipicos: [
+      "Planeamiento de operaciones mineras, ventilación y control de costos",
+      "Protocolos de seguridad minera y mitigación de riesgos en tajo o socavón",
+    ],
+    oportunidadesEstudiando:
+      "Prácticas preprofesionales en operaciones mineras, consultoras geotécnicas o seguridad industrial (con examen médico apto).",
+    trabajoDependiente:
+      "Empresas mineras, contratistas de operaciones, proveedores de maquinaria y organismos fiscalizadores.",
+    trabajoIndependiente:
+      "Consultoría en seguridad minera, voladura, geomecánica o supervisión de operaciones.",
+  },
+  C11: {
+    demandaNivel: "Alta demanda estructural; formación larga (7 años + internado/SERUMS)",
+    senialCorta2030: "Demanda estructural",
+    alertaHonesta:
+      "Son 7 años mínimos más internado, SERUMS y colegiatura (CMP). Exige preparación de admisión muy competitiva y compromiso sostenido.",
+    oportunidadesEstudiando:
+      "Ayudantías de laboratorio, rotaciones hospitalarias guiadas e internado médico en el último año.",
+  },
+  C12: {
+    demandaNivel: "Demanda sostenida en hospitales, clínicas y salud comunitaria",
+    senialCorta2030: "Demanda estructural",
+    alertaHonesta:
+      "Exige 5 años, internado clínico, SERUMS y colegiatura (CEP), además de turnos rotativos en hospital o posta.",
+    oportunidadesEstudiando:
+      "Prácticas clínicas supervisadas en hospitales, campañas de vacunación e internado sanitario.",
+  },
+  C13: {
+    demandaNivel: "Crecimiento en salud mental, educación y gestión del talento",
+    senialCorta2030: "Demanda estructural",
+    alertaHonesta:
+      "Alta oferta de egresados: especializarte (clínica, educativa u organizacional) y contar con colegiatura (CPsP) y ética profesional marca la diferencia.",
+    competenciasClave: [
+      "Escucha activa, empatía y manejo ético confidencial",
+      "Evaluación psicométrica e interpretación responsable",
+      "Redacción de informes y comunicación clara con familias",
+      "Trabajo en equipos educativos, clínicos u organizacionales",
+    ],
+    proyectosTipicos: [
+      "Evaluación vocacional, acompañamiento socioemocional y talleres escolares",
+      "Clima laboral, selección de talento o intervención clínica supervisada",
+    ],
+    oportunidadesEstudiando:
+      "Prácticas supervisadas en colegios, áreas de recursos humanos, ONGs o consultorios de psicología.",
+    trabajoDependiente:
+      "Colegios, universidades, empresas (RR. HH.), centros de salud mental comunitaria y ONGs.",
+    trabajoIndependiente:
+      "Consulta psicológica privada (tras colegiatura), talleres para familias y consultoría organizacional.",
+  },
+  C14: {
+    demandaNivel: "Demanda sostenida en clínicas, consultorios y prevención dental",
+    senialCorta2030: "Demanda estructural",
+    alertaHonesta:
+      "Considera desde el inicio el costo adicional de instrumental y materiales clínicos, además del internado y colegiatura (COP).",
+    oportunidadesEstudiando:
+      "Clínicas universitarias supervisadas, campañas de prevención escolar y asistencia en consultorios dentales.",
+  },
+  C15: {
+    demandaNivel: "Creciente interés en nutrición clínica, deportiva y salud preventiva",
+    senialCorta2030: "Demanda estructural",
+    alertaHonesta:
+      "Para destacar conviene elegir un nicho claro (clínico, deportivo o industria alimentaria) y mantener colegiatura (CNP) vigente.",
+    oportunidadesEstudiando:
+      "Prácticas en comedores institucionales, consulta nutricional supervisada o industria alimentaria.",
+  },
+  C22: {
+    demandaNivel: "Competitiva; crece en contenido digital, audio/video y comunicación estratégica",
+    senialCorta2030: "Competitiva · especializar",
+    nivelIndependencia: {
+      nivel: "Alta",
+      resumen: "Permite producción audiovisual, consultoría de comunicación, periodismo digital o creación de contenido.",
+    },
+    oportunidadesEstudiando:
+      "Prácticas en medios digitales, agencias de comunicación, productoras audiovisuales o proyectos de portafolio.",
+    trabajoDependiente:
+      "Medios de comunicación, agencias creativas, áreas de comunicación corporativa, ONGs y sector público.",
+    trabajoIndependiente:
+      "Productora audiovisual propia, consultoría de marca/prensa o gestión de contenidos digitales.",
+  },
+  C23: {
+    demandaNivel: "Demanda constante en colegios, institutos y diseño de materiales educativos",
+    senialCorta2030: "Demanda docente constante",
+    alertaHonesta:
+      "Los ingresos iniciales en docencia básica suelen ser moderados; verifica opciones públicas (universidades e IESP S/ 0) y acceso a la Carrera Pública Magisterial.",
+    nivelIndependencia: {
+      nivel: "Media-Alta",
+      resumen: "Permite tutorías privadas, asesoría pedagógica, cursos digitales o creación de material didáctico.",
+    },
+    oportunidadesEstudiando:
+      "Ayudantías de aula, tutorías escolares, diseño de recursos didácticos y prácticas pedagógicas.",
+    trabajoDependiente:
+      "Colegios públicos y privados, institutos, universidades, editoriales educativas y programas del Estado.",
+    trabajoIndependiente:
+      "Clases y asesorías personalizadas, creación de contenidos educativos y consultoría pedagógica.",
+  },
+  C24: {
+    demandaNivel: "Demanda estable en programas sociales, salud comunitaria y bienestar laboral",
+    senialCorta2030: "Demanda social estable",
+    alertaHonesta:
+      "Trabajo con alto contacto humano y casos complejos en campo; la remuneración inicial suele ser moderada y se potencia en sector público, minería o bienestar corporativo.",
+    nivelIndependencia: {
+      nivel: "Media",
+      resumen: "Orientada principalmente a instituciones, aunque permite consultoría social o proyectos comunitarios.",
+    },
+    oportunidadesEstudiando:
+      "Prácticas preprofesionales en municipalidades, programas sociales, hospitales o áreas de bienestar en empresas.",
+    trabajoDependiente:
+      "Municipalidades, ministerios, hospitales, ONGs, colegios y áreas de bienestar laboral corporativo.",
+    trabajoIndependiente:
+      "Consultoría en proyectos sociales, estudios socioeconómicos y mediación comunitaria.",
+  },
+  C25: {
+    demandaNivel: "Demanda ligada a vivienda, urbanismo sostenible y supervisión de obra",
+    senialCorta2030: "Fuerte con enfoque BIM",
+    alertaHonesta:
+      "Combina diseño creativo con cálculo técnico, normativa municipal y gastos continuos de maquetas/software; considera colegiatura (CAP).",
+    oportunidadesEstudiando:
+      "Prácticas en estudios de arquitectura, elaboración de planos CAD/BIM, modelado 3D y apoyo en obra.",
+  },
+  C35: {
+    demandaNivel: "Alta actividad en restaurantes, pastelería y emprendimiento culinario",
+    senialCorta2030: "Demanda en cocina y emprendimiento",
+    senialesDemanda: [
+      {
+        eje: "Demanda Perú",
+        resumen:
+          "Gastronomía ofrece inserción práctica de 3 años en restaurantes, panaderías, pastelerías, catering y comedores institucionales.",
+        fuente: "MTPE · Contexto sectorial",
+      },
+      {
+        eje: "Tendencia global 2030",
+        resumen:
+          "Los pedidos y reservas simples se digitalizan, pero la técnica culinaria, control de inocuidad y experiencia gastronómica siguen siendo presenciales.",
+        fuente: "WEF Future of Jobs 2025",
+      },
+      {
+        eje: "Fuerza social",
+        resumen:
+          "El emprendimiento culinario permite crecer con cocina propia o catering si se dominan costeo de recetas, mermas e higiene.",
+        fuente: "OIT · Contexto sectorial",
+      },
+    ],
+    alertaHonesta:
+      "Exige inversión adicional en insumos y uniforme, además de horarios en fines de semana; dominar costos e higiene diferencia los negocios rentables.",
+    nivelIndependencia: {
+      nivel: "Alta",
+      resumen:
+        "Muy orientada a emprendimiento gastronómico, pastelería artesanal, catering o dark kitchen propia.",
+    },
+    proyeccionExterior: {
+      nivel: "Alta (remoto/global)",
+      resumen:
+        "La cocina peruana abre pasantías y empleo presencial en restaurantes, hoteles y cruceros en el extranjero.",
+    },
+    competenciasClave: [
+      "Técnica culinaria, higiene y control de inocuidad",
+      "Costeo de recetas, mermas e inventarios",
+      "Rapidez, precisión y trabajo bajo presión en cocina",
+      "Creatividad gastronómica y presentación de platos",
+    ],
+    proyectosTipicos: [
+      "Diseño de cartas rentables, estandarización de recetas y control de insumos",
+      "Prototipos de pastelería, catering o negocio culinario propio",
+    ],
+    oportunidadesEstudiando:
+      "Prácticas en cocinas, panaderías, pastelerías o producción de catering en fines de semana.",
+    trabajoDependiente:
+      "Restaurantes, cocinas industriales, cadenas de pastelería, catering y hoteles.",
+    trabajoIndependiente:
+      "Restaurante o dark kitchen propia, pastelería artesanal o servicio de catering.",
+  },
+  C40: {
+    demandaNivel: "Demanda ligada a turismo regional, hotelería e idiomas",
+    senialCorta2030: "Crecimiento en turismo",
+    alertaHonesta:
+      "Ingresos sujetos a temporada y turnos rotativos; dominar inglés y atención de experiencias eleva mucho las oportunidades formales.",
+    oportunidadesEstudiando:
+      "Prácticas en recepción hotelera, guiado local en temporada alta o agencias de viajes.",
+  },
+};
+
 export function getCareerMarketContext(career: CareerCsvRow): CareerMarketContext {
-  const base = AREA_MARKET_MAP[career.area] ?? AREA_MARKET_MAP["Negocios"];
+  const areaBase = AREA_MARKET_MAP[career.area] ?? AREA_MARKET_MAP["Negocios"];
+  const override = CAREER_MARKET_OVERRIDES[career.id];
+  const base: CareerMarketContext = override
+    ? { ...areaBase, ...override }
+    : areaBase;
   if (career.tipo === "Programa técnico") {
     return {
       ...base,

@@ -14,6 +14,28 @@ import {
 const PROVIDER_TIMEOUT_MS = 6000;
 const RESPONSE_CACHE = new Map<string, { value: OrientarResponse; expiresAt: number }>();
 const CACHE_TTL_MS = 1000 * 60 * 30; // 30 minutos para ahorrar cuota en perfiles demo
+export const MAX_RESPONSE_CACHE_ENTRIES = 200;
+
+function pruneResponseCache(now: number) {
+  for (const [key, item] of RESPONSE_CACHE.entries()) {
+    if (item.expiresAt <= now) {
+      RESPONSE_CACHE.delete(key);
+    }
+  }
+  while (RESPONSE_CACHE.size >= MAX_RESPONSE_CACHE_ENTRIES) {
+    const oldestKey = RESPONSE_CACHE.keys().next().value;
+    if (!oldestKey) break;
+    RESPONSE_CACHE.delete(oldestKey);
+  }
+}
+
+export function getResponseCacheSizeForTests(): number {
+  return RESPONSE_CACHE.size;
+}
+
+export function resetResponseCacheForTests(): void {
+  RESPONSE_CACHE.clear();
+}
 
 function isValidConfiguredKey(key: string | undefined): key is string {
   if (!key) return false;
@@ -62,7 +84,10 @@ function buildUserPrompt(
     pension_min_soles: r.datosOficialesCsv.pension_mensual_min_soles_ref,
     pension_max_soles: r.datosOficialesCsv.pension_mensual_max_soles_ref,
     salidas: r.datosOficialesCsv.salidas_laborales,
+    diaReal: r.diaReal,
+    razonesCruce: r.trazabilidad.slice(0, 3),
     microReto: r.radarIa.microReto7Dias.titulo,
+    pruebaCriterioIa: r.radarIa.microReto7Dias.pruebaCriterioIa,
   }));
 
   return JSON.stringify({
@@ -70,8 +95,16 @@ function buildUserPrompt(
       "Redacta explicaciones breves (2-3 frases) en español simple para cada una de las 3 rutas oficiales seleccionadas por el motor determinista, un paso WOOP de 1 frase por ruta y un resumen respetuoso para los padres.",
     perfilAnonimo: {
       ejesDominantes: ctx.ejesEtiquetas,
+      interesesDeclarados: baseResponse.resumenPerfil.interesesDeclarados ?? [],
+      fortalezasDeclaradas: baseResponse.resumenPerfil.fortalezasDeclaradas ?? [],
+      brechaExposicion: baseResponse.resumenPerfil.brechaExposicion,
+      autoeficaciaBajaConInteres: baseResponse.resumenPerfil.autoeficaciaBajaConInteres ?? [],
+      valorOcupacional: baseResponse.resumenPerfil.valorOcupacional ?? null,
+      preferencia: ctx.preferencia,
       ciudad: ctx.ciudad,
-      presupuestoMensualSoles: ctx.presupuestoMensual,
+      presupuestoMensualSoles: baseResponse.resumenPerfil.presupuestoConfirmado === false ? null : ctx.presupuestoMensual,
+      presupuestoConfirmado: baseResponse.resumenPerfil.presupuestoConfirmado ?? true,
+      trazabilidadBase: baseResponse.resumenPerfil.trazabilidadBase ?? [],
       senialVocacionPrestada: ctx.senialVocacionPrestada,
       horizonte2AniosNoConfiable: wrapUntrustedUserText(ctx.horizonteSanitizado),
       preocupacionNoConfiable: wrapUntrustedUserText(ctx.preocupacion),
@@ -187,8 +220,22 @@ async function callOpenAiCompatibleProvider(
   model: string,
   systemPrompt: string,
   userPrompt: string,
-  extraHeaders: Record<string, string> = {}
-): Promise<LlmNarrative | null> {
+  extraHeaders: Record<string, string> = {},
+  includeResponseFormat = true
+): Promise<{ narrative: LlmNarrative | null; statusCode?: number }> {
+  const payload: Record<string, unknown> = {
+    model,
+    temperature: 0.35,
+    max_tokens: 900,
+    messages: [
+      { role: "system", content: systemPrompt },
+      { role: "user", content: userPrompt },
+    ],
+  };
+  if (includeResponseFormat) {
+    payload.response_format = { type: "json_object" };
+  }
+
   const res = await fetchWithTimeout(url, {
     method: "POST",
     headers: {
@@ -196,16 +243,7 @@ async function callOpenAiCompatibleProvider(
       Authorization: `Bearer ${apiKey}`,
       ...extraHeaders,
     },
-    body: JSON.stringify({
-      model,
-      temperature: 0.35,
-      max_tokens: 900,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: userPrompt },
-      ],
-    }),
+    body: JSON.stringify(payload),
   });
 
   if (!res.ok) {
@@ -216,13 +254,16 @@ async function callOpenAiCompatibleProvider(
       reason: "http_error",
       statusCode: res.status,
     });
-    return null;
+    return { narrative: null, statusCode: res.status };
   }
   const data = (await res.json()) as {
     choices?: { message?: { content?: string } }[];
   };
   const text = data.choices?.[0]?.message?.content;
-  return parseNarrativeWithTelemetry("openrouter", "orientar", model, text);
+  return {
+    narrative: parseNarrativeWithTelemetry("openrouter", "orientar", model, text),
+    statusCode: res.status,
+  };
 }
 
 async function callOpenRouterProvider(
@@ -234,18 +275,34 @@ async function callOpenRouterProvider(
   const model = resolveFreeOpenRouterModel(process.env.OPENROUTER_MODEL);
   if (!model) return null;
 
+  const headers = {
+    "HTTP-Referer": "https://rumbo-vocacional.vercel.app",
+    "X-Title": "Rumbo Vocacional IA - HACKCIS UNI 2026",
+  };
+
   try {
-    return await callOpenAiCompatibleProvider(
+    const first = await callOpenAiCompatibleProvider(
       "https://openrouter.ai/api/v1/chat/completions",
       apiKey.trim(),
       model,
       systemPrompt,
       userPrompt,
-      {
-        "HTTP-Referer": "https://rumbo-vocacional.vercel.app",
-        "X-Title": "Rumbo Vocacional IA - HACKCIS UNI 2026",
-      }
+      headers,
+      true
     );
+    if (first.narrative || first.statusCode !== 400) {
+      return first.narrative;
+    }
+    const retry = await callOpenAiCompatibleProvider(
+      "https://openrouter.ai/api/v1/chat/completions",
+      apiKey.trim(),
+      model,
+      systemPrompt,
+      userPrompt,
+      headers,
+      false
+    );
+    return retry.narrative;
   } catch (err) {
     recordLlmFailure({
       provider: "openrouter",
@@ -275,6 +332,7 @@ function mergeValidatedLlmNarrative(
   // Guardrail ético post-LLM (anti-prescripción, cero URLs y cero montos S/ inventados)
   const allowedAmounts = [
     0,
+    1130,
     1260,
     base.resumenPerfil.presupuestoMensual,
     ...base.rutas.flatMap((r) => [
@@ -318,9 +376,15 @@ function mergeValidatedLlmNarrative(
  */
 export async function orchestrateGuidance(input: OrientarInput): Promise<OrientarResponse> {
   const cacheKey = buildCacheKey(input);
+  const now = Date.now();
   const cached = RESPONSE_CACHE.get(cacheKey);
-  if (cached && cached.expiresAt > Date.now()) {
+  if (cached && cached.expiresAt > now) {
+    RESPONSE_CACHE.delete(cacheKey);
+    RESPONSE_CACHE.set(cacheKey, cached);
     return cached.value;
+  }
+  if (cached) {
+    RESPONSE_CACHE.delete(cacheKey);
   }
 
   const { response: baseResponse, studentContextForLlm } = runDeterministicCounselor(input);
@@ -332,6 +396,10 @@ export async function orchestrateGuidance(input: OrientarInput): Promise<Orienta
 
   const systemPrompt = buildSystemPrompt();
   const userPrompt = buildUserPrompt(baseResponse, studentContextForLlm);
+
+  const hasAnyProviderKey =
+    isValidConfiguredKey(process.env.GEMINI_API_KEY) ||
+    isValidConfiguredKey(process.env.OPENROUTER_API_KEY);
 
   const cascade: {
     name: "gemini" | "openrouter";
@@ -375,10 +443,16 @@ export async function orchestrateGuidance(input: OrientarInput): Promise<Orienta
     recordDeterministicFallback({ endpoint: "orientar" });
   }
 
-  RESPONSE_CACHE.set(cacheKey, {
-    value: finalResponse,
-    expiresAt: Date.now() + CACHE_TTL_MS,
-  });
+  if (finalResponse.proveedorUsado !== "determinista" || !hasAnyProviderKey) {
+    const insertNow = Date.now();
+    if (RESPONSE_CACHE.size >= MAX_RESPONSE_CACHE_ENTRIES) {
+      pruneResponseCache(insertNow);
+    }
+    RESPONSE_CACHE.set(cacheKey, {
+      value: finalResponse,
+      expiresAt: insertNow + CACHE_TTL_MS,
+    });
+  }
 
   return finalResponse;
 }

@@ -7,7 +7,7 @@ export const DEFAULT_GEMINI_FREE_MODELS = [
   "gemini-3.1-flash-lite",
 ] as const;
 
-const GEMINI_MODEL_ID_PATTERN = /^gemini-[a-z0-9][a-z0-9._-]{1,60}$/i;
+const GEMINI_MODEL_ID_PATTERN = /^gemini-[0-9]+(?:\.[0-9]+)?-flash(?:-[a-z0-9._-]+)?$/i;
 
 export function resolveGeminiFreeModelCandidates(configured?: string): string[] {
   const model = configured?.trim();

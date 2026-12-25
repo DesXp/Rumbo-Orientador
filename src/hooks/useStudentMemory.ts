@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   EMPTY_STUDENT_MEMORY,
   extractStudentSignalsFromText,
+  isStudentMemoryExpired,
   mergeStudentMemory,
   removeStudentMemoryChip,
   sanitizeStoredMemory,
@@ -19,7 +20,12 @@ function readStoredMemory(): StudentMemory {
   try {
     const raw = window.localStorage.getItem(STUDENT_MEMORY_STORAGE_KEY);
     if (!raw) return EMPTY_STUDENT_MEMORY;
-    return sanitizeStoredMemory(JSON.parse(raw));
+    const sanitized = sanitizeStoredMemory(JSON.parse(raw));
+    if (isStudentMemoryExpired(sanitized)) {
+      window.localStorage.removeItem(STUDENT_MEMORY_STORAGE_KEY);
+      return EMPTY_STUDENT_MEMORY;
+    }
+    return sanitized;
   } catch {
     return EMPTY_STUDENT_MEMORY;
   }
