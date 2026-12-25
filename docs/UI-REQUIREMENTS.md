@@ -70,12 +70,12 @@
   * **And** en móvil (`< 1024px`) el detalle se abre en una hoja inferior o pantalla enfocada limpia.
 
 ### RF-07 · Header Minimalista y Continuidad Local Sin Cuenta
-* **Descripción:** Simplificar la cabecera a 2–3 acciones y mantener control total sobre la sesión local.
+* **Descripción:** Simplificar la cabecera a 2–3 acciones y mantener control total sobre la sesión local en computadoras compartidas.
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** el usuario navega cualquier pantalla
   * **When** observa el header
-  * **Then** solo aparecen el logo `Rumbo`, el CTA `Nueva exploración` / `Empezar`, `Exportar` (si existe avance) y un menú desplegable con `Explorar catálogo`, `Importar avance` y `Borrar sesión`.
-  * **And** pulsar `Borrar sesión` elimina todas las claves locales `rumbo_*` de `localStorage` y `sessionStorage` en 1 clic, regresa al inicio e informa que cualquier código de recuperación anónimo generado expira automáticamente en 7 días.
+  * **Then** solo aparecen el logo `Rumbo`, el CTA `Empezar (4–5 min)` / `Test en curso`, el botón visible `Salir y borrar de esta PC` en escritorio y un menú desplegable con `Recuperar con código`, `Explorar catálogo`, `Guardar respaldo local` (si existe avance), `Importar avance` y `Salir y borrar de esta PC`.
+  * **And** los datos locales (`rumbo_*`) expiran automáticamente después de **24 horas**; pulsar `Salir y borrar de esta PC` los elimina de inmediato de `localStorage` y `sessionStorage` y regresa al inicio.
 
 ### RF-08 · Ruta Dedicada de Evaluación (`/demo`)
 * **Descripción:** Mantener los 10 perfiles ficticios oficiales accesibles para jurado/QA sin contaminar la experiencia estudiantil.
@@ -85,13 +85,13 @@
   * **Then** la app ejecuta `/api/orientar` con ese perfil ficticio y hace scroll suave hacia los resultados completos.
 
 ### RF-09 · Chat IA disponible y continuidad local
-* **Descripción:** Hacer accesible el agente desde orientación, catálogo, resultados y la ruta `/demo`, y permitir retomar la conversación en el mismo dispositivo.
+* **Descripción:** Hacer accesible el agente desde orientación, catálogo, resultados y la ruta `/demo`, y permitir retomar la conversación en el mismo dispositivo durante 24 horas.
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** el usuario abre el agente en cualquier sección
   * **When** envía una pregunta
   * **Then** la consulta se procesa por `/api/chat` con contexto de la sección y, si está disponible, las rutas sugeridas.
-  * **And** al recargar en el mismo navegador se restauran hasta 20 mensajes con PII evidente redactada; el agente ofrece borrar el historial.
-  * **And** se informa que el chat queda en el dispositivo y que el código anónimo actual solo recupera las rutas, no la conversación.
+  * **And** al recargar en el mismo navegador dentro de 24 horas se restauran hasta 20 mensajes con PII evidente redactada; el agente ofrece borrar el historial.
+  * **And** se informa que el chat queda en el dispositivo por 24 horas y que el código temporal solo recupera las rutas, no la conversación.
   * **And** borrar la sesión desde la app elimina también el historial local del chat; ningún historial se añade a la persistencia temporal del servidor.
   * **And** el botón «Hablar con Rumbo» permite dictar una consulta tras activación explícita; el micrófono solo se habilita para el mismo sitio y los errores de permiso o compatibilidad indican cómo continuar por texto.
   * **And** si la persona comparte un interés sin pedir carreras (ej. «me gusta el arte»), Rumbo lo reconoce y hace una pregunta breve y pertinente, sin listar carreras automáticamente.
@@ -106,11 +106,11 @@
 | Categoría | Requerimiento Verificable | Umbral de Aceptación |
 | :--- | :--- | :--- |
 | **Lenguaje UX (Zero Jerga)** | Prohibido mostrar en la UI: `motor determinista`, `neuro-simbólico`, `Zero-PII`, `circuit-breaker`, `Living Breadcrumb`, `Audit Trail`, `perfil demo P0X`, `100% CSV`, `sin dependencia externa`, códigos `C01–C40`. | `0` ocurrencias visibles en DOM. |
-| **Legibilidad y Tipografía** | Cuerpo base `>= 16px`, texto auxiliar `>= 14px`, nada menor a `12px`. Fuente `Plus Jakarta Sans` con respaldo `Inter`. | Verificado en estilos computados. |
+| **Legibilidad y Tipografía** | Cuerpo base `>= 16px`, texto auxiliar `>= 14px`, nada menor a `12px`. Fuente `Inter` auto-hospedada (`@fontsource/inter`, pesos `400–800`). | Verificado en estilos computados. |
 | **Accesibilidad (WCAG AA)** | Contraste texto principal `>= 7:1`, secundario `>= 4.5:1` (`#475569` mín. sobre blanco), foco visible, zonas táctiles `>= 44px`, `<html lang="es">`, 1 solo `<h1>` por página. | `0` violaciones críticas; `prefers-reduced-motion` respetado. |
 | **Responsive Mobile-First** | Sin desborde horizontal ni textos cortados en `360px`, `768px` y `1280px`. | `scrollWidth <= innerWidth` en todas las vistas. |
-| **Salud Técnica Next.js** | Indicador de desarrollo Next.js limpio, `0` errores de consola, `0` respuestas HTTP `>= 400`, `0` violaciones en `npm run ui:guard`. | `0 Issues` en `next dev`, `tsc --noEmit` y `vitest` 100% verde. |
-| **Integridad de Datos** | No alterar `data/raw/manantial-carreras.csv` ni la lógica del motor en `scoring-engine.ts`. Los sueldos referenciales viven en capa separada y se etiquetan explícitamente como referencia MTPE/Mi Carrera. | `tests/eval_benchmark.test.ts` 7/7 en verde. |
+| **Salud Técnica Next.js** | Indicador de desarrollo Next.js limpio, `0` errores de consola, `0` respuestas HTTP `>= 400`, `0` violaciones en `npm run ui:guard`. | `0 Issues` en `next dev`, `tsc --noEmit` y suite Vitest 100% verde. |
+| **Integridad de Datos** | No alterar `data/raw/manantial-carreras.csv` ni `data/raw/manantial-perfiles.csv`. Los sueldos viven en capa separada y se etiquetan explícitamente como estimación referencial (contrastar en Mi Carrera · MTPE). | Suite Vitest completa en verde (`P01–P10`, API, seguridad y presupuesto). |
 
 ---
 

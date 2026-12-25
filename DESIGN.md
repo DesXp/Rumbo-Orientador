@@ -91,7 +91,7 @@ Toda la aplicación utiliza exclusivamente tres roles de color semántico más u
 
 ```mermaid
 flowchart TD
-    NAV["Navbar: Logo + Empezar + Catálogo + Exportar/Importar + Borrar sesión"]
+    NAV["Navbar: Logo + Empezar + Catálogo + Exportar/Importar + Salir y borrar de esta PC"]
     LANDING["1. Landing Page (/)\nHero con switch Estudiante/Familia -> Puente de métricas -> Carrusel 40 carreras -> Cómo funciona -> Confianza"]
     TEST["2. Exploración Guiada en 6 Pasos (/)\n1 decisión por pantalla -> Barra verde táctil -> Micro-escenarios SJT -> SCCT autoeficacia 1-4 -> Horizonte 2 años + Valores -> Realidad S/"]
     LOAD["3. Pantalla de Carga Neuro-Simbólica\nChecklist dinámico de 5 pasos -> Cero spinner genérico -> Latencia < 1s"]

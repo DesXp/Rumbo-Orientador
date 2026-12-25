@@ -9,7 +9,7 @@
 Cualquier intervención en la interfaz **DEBE** cumplir estas 9 reglas estrictas:
 
 1. **Ediciones Quirúrgicas (Cero Reescritura Innecesaria):**
-   * Mantener componentes modulares (< 500 líneas por archivo) y modificar solo el bloque objetivo.
+   * Mantener componentes modulares (`< 500–620` líneas por archivo, enforzado por `scripts/ui-guard.mjs`) y modificar solo el bloque objetivo.
 2. **Modo Diurno Vivo, Profundidad Moderna y Contraste (WCAG 2.1 AA / AAA):**
    * **Con vida, sin saturar:** alternar bandas oscuras profundas (`#0B1B3A`) con superficies limpias (`#FFFFFF` / `#F8FAFC`). Se permite *glassmorphism* limpio (`backdrop-blur-md`/`xl`), degradados ambientales sutiles e iluminación suave en bandas oscuras siempre que el texto mantenga contraste WCAG AA/AAA.
    * **Prohibido:** fondos oscuros morado/neón sin contraste, textos con gradiente CSS ilegibles (`bg-clip-text text-transparent`) o librerías 3D pesadas (Three.js/shaders).
@@ -23,20 +23,20 @@ Cualquier intervención en la interfaz **DEBE** cumplir estas 9 reglas estrictas
    * Reservar pastillas cromáticas **exclusivamente** para las 3 señales vitales: **`Oferta pública S/ 0`**, **`Duración 3 años / 5–7 años`** y **`Radar IA`**.
 6. **Cero Muro de Texto en el Chat y Cero Gráficos de Telaraña/Radar Confusos:**
    * Máximo **2–3 frases por burbuja del agente**; trasladar cifras, gráficas y comparativas al panel visual derecho sincronizado en vivo.
-   * Usar **4 visualizaciones limpias y directas** con etiquetas siempre visibles: (1) barras horizontales de afinidad, (2) línea de tiempo escalonada `3 vs. 5–7 años` + costo estimado, (3) medidor doble **Impacto IA vs. Ventaja Humana**, y (4) termómetro interactivo de ajuste al presupuesto.
+   * Usar **visualizaciones limpias y directas** (barras horizontales comparativas, medidores lineales y línea de tiempo `3 vs. 5–7 años`) con etiquetas siempre visibles; prohibido `<RadarChart>`.
 7. **Transparencia Agéntica (Prohibido *Spinners* Genéricos `"Cargando..."`):**
    * Reemplazar cualquier círculo giratorio genérico por transparencia verificable:
      * **Living Breadcrumb** (chat rápido 1–2 s): *"Revisando catálogo oficial Manantial…"* → *"Redactando respuesta simple…"*.
      * **Dynamic Checklist** (cruce de 40 carreras): lista viva `[Listo] · [En curso] · [Pendiente]`.
      * **Audit Trail (`Ver por qué`)**: recibo trazable de puntaje en cada tarjeta de ruta.
      * **Partial Success:** si un proveedor LLM externo falla, notificar con calma que el motor determinista oficial continúa activo.
-8. **Privacidad Zero-PII, Sin Login y Continuidad Local:**
+8. **Privacidad Zero-PII, Sin Login y Continuidad Local (TTL 24 h):**
    * **Prohibido exigir login o cuentas de usuario** (cero recolección de correos, contraseñas o datos personales de menores).
-   * Permitir **auto-guardado local opcional** en el dispositivo (`localStorage`, solo datos sanitizados sin PII), **Exportar / Importar avance (`.json` anónimo)** para retomar sin repetir la conversación, exportación legible (**WhatsApp / PNG / PDF A4**) y botón fijo **"Borrar sesión"** en 1 clic.
+   * Permitir **auto-guardado local temporal (expira automáticamente en 24 h)** en el dispositivo (`localStorage` sanitizado sin PII), **Exportar / Importar avance (`.json` anónimo)** para respaldo permanente, exportación legible (**WhatsApp `wa.me/?text=` sin pedir teléfono / HTML / PDF A4**) y botón fijo **"Salir y borrar de esta PC"** en 1 clic.
 9. **"Cicatrices Reales" del Perú, Accesibilidad DOM y Fronteras Server/Client:**
    * `tabular-nums` obligatorio en cifras en soles (`S/`) y años.
    * Visibilidad explícita de `S/ 0` en públicas, alerta de manutención por migración (`~S/ 1,260/mes`), licenciamiento **MINEDU/SUNEDU** y protocolo de crisis (**Línea 113 op. 5 / Línea 100**).
-   * `<html lang="es">`, único `<h1>`, 100% de inputs/selects/textareas con `<label>` o `aria-label`, `0` desborde horizontal en móvil (`390×844` px) y `"use client"` solo en islas interactivas.
+   * `<html lang="es">`, único `<h1>`, 100% de inputs/selects/textareas con `<label>` o `aria-label`, `0` desborde horizontal en móvil (`360×844` / `390×844` px) y `"use client"` solo en islas interactivas.
 
 ---
 
@@ -53,8 +53,8 @@ Definido en `@theme inline` de `src/app/globals.css`, calibrado para proyección
   * **Verde de Éxito Vivo** `#16A34A` *(tinta `#15803D` sobre fondo `#F0FDF4`, 5.2:1 AA)* → rutas técnicas de **3 años**, **`Oferta pública S/ 0`** y señales positivas de ajuste.
   * **Azul Cobalto** `#1D4ED8` *(tinta `#1E40AF` sobre fondo `#EFF6FF`, 8.0:1 AAA)* → rutas universitarias (`5–7 años`), foco interactivo y controles activos.
   * **Ámbar Dorado** `#D97706` *(tinta `#92400E` sobre fondo `#FFFBEB`, 6.8:1 AA)* → **Opción C exploratoria** y alertas de presupuesto o migración regional (`~S/ 1,260/mes`).
-* **Tipografía (`next/font/google`, sincronizada con `DESIGN.md`):**
-  * **Familia principal:** `Plus Jakarta Sans` (pesos `400–800`) con respaldo `Inter` y `font-variant-numeric: tabular-nums` en montos `S/` y años.
+* **Tipografía (auto-hospedada en `@fontsource/inter`, sincronizada con `DESIGN.md`):**
+  * **Familia principal:** `Inter` (`@fontsource/inter`, pesos `400–800`) con respaldo en fuentes del sistema y `font-variant-numeric: tabular-nums` en montos `S/` y años.
 
 ---
 

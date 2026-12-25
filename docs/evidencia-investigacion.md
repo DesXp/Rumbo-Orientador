@@ -19,8 +19,8 @@
   * **78%** elige solo por "vocación percibida" y apenas **13%** revisa salidas laborales (Banco Mundial / SENAJU); **58%–62%** sufre inadecuación ocupacional (OCDE/MTPE) y **~6 de cada 10** jóvenes eligen sin información adecuada (MTPE).
   * Tener padres con educación superior casi **duplica (2x)** la postulación, pero un buen apoyo vocacional eleva **1.25x** las chances, compensando la brecha familiar (GRADE: Guerrero et al., 2013; León & Sugimaru, 2013).
 * **Pirámide invertida técnica vs. universitaria y sesgo de calidad (MTPE / PRONABEC / MINEDU / INEI):**
-  * **65%** de la demanda laboral busca perfiles técnicos frente a **31%–35%** de matrícula (PRONABEC RDE 033-2026; MTPE EDO: Top 10 técnicas proyectan **28,670** puestos vs. **24,557** universitarias).
-  * **Matiz honesto (clave ante jurado UNI):** No se trata de romantizar cualquier instituto. Solo **51 de 343 IESTP públicos (14.87%)** están licenciados por MINEDU y **54.3%** de egresados no universitarios trabaja en informalidad vs. **37.5%** universitarios (INEI EPEN). Sin embargo, **52%** de universitarios está sobrecualificado y **38%–40%** de programas universitarios de baja calidad tuvo retornos negativos (CIUP/BCRP). **La clave es la pertinencia + licenciamiento.**
+  * En 2025, las empresas privadas formales (20+ trabajadores) proyectaron fuerte demanda técnica en Gestión/Administración, Mecánica/Metalúrgica, Marketing, Contabilidad y Sistemas (MTPE Mi Carrera / EDO 2025). *(Nota: evitar mezclar el dato de "65% demanda técnica / 35% matrícula" sin citar la tabla metodológica exacta; usar el alcance observado de EDO 2025).*
+  * **Matiz honesto (clave ante jurado UNI):** No se trata de romantizar cualquier instituto. Al **1 de julio de 2026**, el MINEDU registraba **246 institutos licenciados (51 públicos y 195 privados)**, frente a **343 IEST públicos** que ofrecieron **48,000 vacantes sin pensión mensual en 2025-I** (no son necesariamente universos idénticos por fecha de corte; verificar siempre el registro vigente antes de postular). En paralelo, la informalidad laboral nacional fue **69.3%** y juvenil **84.0%** (INEI Empleo Nacional, II Trim. 2026). **La clave es la pertinencia + licenciamiento.**
   * **Barrera regional y costos ocultos:** Lima concentra **52%** de la matrícula; **45.6%** de becarios Beca 18 tuvo que migrar de departamento (hasta >80% en Apurímac/Huancavelica/Ayacucho; PRONABEC). Mudarse cuesta ~**S/ 1,260/mes** de manutención (referencia Beca 18), y las becas cubren apenas **2.4%** de la matrícula (BID).
 
 ### B. Brechas Exactas frente a Portales Actuales (Por qué nuestra solución es necesaria)
@@ -63,7 +63,7 @@
 ### C. Módulo "Modo Familia" (1 Página, WhatsApp-Ready / PDF Imprimible)
 1. **Validación del miedo protector + Alivio de Preocupación:** Reencuadra con datos de Perú los 3 temores clásicos:
    * *Prestigio universitario (P08):* 52% sobrecualificación y duración real (ej. Medicina `C11` = 7 años) vs. costo de interrumpir por presión.
-   * *Estigma técnico (P01, P04, P06, P09):* 65% de demanda técnica + ruta escalonada (3 años → empleo → convalidación, Ley 30512), con **Checklist Honesto de 2 Preguntas** *(¿Instituto licenciado por MINEDU? ¿Convenio escrito de convalidación? — pues aún no existe Marco Nacional de Cualificaciones universal)*.
+   * *Estigma técnico (P01, P04, P06, P09):* Fuerte demanda técnica proyectada en empresas privadas formales de 20+ trabajadores (MTPE Mi Carrera / EDO 2025) + ruta escalonada (3 años → empleo → convalidación, Ley 30512), con **Checklist Honesto de 2 Preguntas** *(¿Instituto licenciado por MINEDU? ¿Convenio escrito de convalidación? — pues aún no existe Marco Nacional de Cualificaciones universal)*.
    * *Prejuicio contra el arte (P03):* Datos oficiales PRONABEC–MINEDU (Arte y Humanidades formal promedia S/ 2,052, similar a Admin/Salud) + estrategia de **aleación vocacional** (creatividad + habilidades digitales como `C39` o `C30`).
 2. **Matriz Visual de 3 Rutas (Plan A / Plan B Puente / Plan C Aleación/Exploratoria):** Compara con datos oficiales del CSV: duración (3 vs. 5–7 años), pensión (`S/ 0` público vs. privado), alerta de costos ocultos (mudanza ~S/ 1,260/mes si aplica) y salidas laborales.
 3. **Dinámica de 15 minutos ("Mapa de Miedos vs. Sueños") + Traductor de Objeciones:** Guía simple para conversar en casa (incluyendo hermanos mayores/red extendida) pasando del monólogo al diálogo.
@@ -71,7 +71,7 @@
 5. **Reto de 2 Entrevistas Informativas (Padre como Conector):** Guion de 5 preguntas WhatsApp para conversar 15 min con un conocido del rubro (*"Cuéntame un martes típico..."*).
 
 ### D. Guardrails Éticos y Privacidad (Cumplimiento Estricto de Bases + Ley 29733 / D.S. 016-2024-JUS)
-* **Zero-PII by Design:** Sin registro, sin cuentas, sin BD de usuarios. Estado efímero en navegador (`localStorage`/`sessionStorage`) + botón prominente **"Borrar sesión"**.
+* **Zero-PII by Design:** Sin registro, sin cuentas, sin BD de usuarios. Estado temporal en navegador (`localStorage` con TTL 24 h) + botón prominente **"Salir y borrar de esta PC"**.
 * **PII Shield Pre-LLM:** Filtro regex/reglas en español antes de enviar texto al LLM que redacta DNI, teléfonos, correos o nombres de colegios por `[DATO_PROTEGIDO]` y muestra un aviso amable no punitivo.
 * **Orienta, nunca decide + Anti-sicofancia:** Bloqueo en prompt/validador de frases prescriptivas (*"Tu carrera ideal es..."*, *"95% compatibilidad"*). Tono cálido pero **inequívocamente artificial** (cero slang forzado, cero simulación de amistad, cero rachas adictivas).
 * **Lenguaje neutro sin género:** Enmascarar género/nombre en el motor de scoring; usar verbos de actividad neutros.
@@ -106,3 +106,22 @@ Para un archivo `data/processed/carreras-enriquecimiento.json` indexado por `are
    * *The Fast Track to New Skills* (Banco Mundial: 9% matrícula corta, 57% vs. 46% graduación) es de **2021** (no 2026).
    * En sanciones de la Ley 29733 (Perú), citar **"hasta 100 UIT"** en vez de un monto en soles calculado con la UIT 2025.
    * Antes del pitch final, verificar en 5 minutos las URLs primarias oficiales de los 4–5 datos clave elegidos para las láminas.
+
+---
+
+## 5. Fuentes Primarias Verificables (URLs y Fecha de Consulta)
+
+> **Fecha de consolidación/consulta de enlaces base:** `2026-12-25` *(verificar vigencia de cifras y cortes estadísticos antes de cada presentación pública)*.
+
+| Fuente / Institución | Qué respalda | URL Primaria |
+| :--- | :--- | :--- |
+| **SUNEDU · TUNI.PE** | Licenciamiento universitario y oferta oficial por región | https://www.tuni.pe/ |
+| **MINEDU · Institutos y EES Licenciados** | Registro oficial de IEST/EEST licenciados y normativa de licenciamiento | https://www.gob.pe/7775-licenciamiento-para-instituto-y-escuela-de-educacion-superior-del-minedu |
+| **MTPE · Mi Carrera / EDO** | Demanda ocupacional proyectada e ingresos formales referenciales | https://micarrera.trabajo.gob.pe/ |
+| **PRONABEC · Beca 18** | Convocatoria, requisitos, cobertura integral y manutención referencial | https://www.pronabec.gob.pe/beca-18/ |
+| **INEI · Empleo Nacional** | Informalidad nacional/juvenil y situación del mercado laboral peruano | https://www.gob.pe/inei |
+| **MINSA / MIMP · Líneas de Ayuda** | Línea 113 op. 5 (salud mental) y Línea 100 / Chat 100 (violencia) | https://www.gob.pe/minsa · https://www.gob.pe/mimp |
+| **WEF · Future of Jobs Report 2025** | Tendencias globales de habilidades y transformación tecnológica 2025–2030 | https://www.weforum.org/publications/the-future-of-jobs-report-2025/ |
+| **OIT · GenAI & Jobs (WP 140, 2025)** | Exposición y transformación ocupacional frente a IA generativa | https://www.ilo.org/publications |
+| **OCDE · Education & Skills / Career Prep** | Claridad vocacional juvenil y educación superior en Perú | https://www.oecd.org/education/ |
+| **Banco Mundial · The Fast Track to New Skills (2021)** | Programas cortos de educación superior en América Latina | https://www.worldbank.org/ |

@@ -48,6 +48,7 @@ La versión pública corre en Vercel. El prototipo no tiene una base de datos pe
 | Arquitectura y contratos del producto | [Especificación técnica](docs/SPEC.md) |
 | Privacidad, controles y límites conocidos | [Seguridad](docs/SEGURIDAD.md) |
 | Evidencia y fuentes de investigación | [Investigación](docs/evidencia-investigacion.md) |
+| Modelo de impacto, piloto escolar y actualización de datos | [Impacto y piloto](docs/MODELO-IMPACTO-Y-PILOTO.md) |
 | Mapa del resto de documentos | [Índice de documentación](docs/README.md) |
 
 ## Licencia

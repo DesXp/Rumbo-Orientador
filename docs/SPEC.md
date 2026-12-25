@@ -83,10 +83,10 @@ Consulta los catálogos vigentes antes de cambiar IDs: [modelos Gemini](https://
 3. **Validador post-LLM (Zod + Reglas):** si el LLM intenta mencionar una carrera fuera de las 3 seleccionadas, inventar montos en soles, emitir un veredicto prescriptivo (*"tu carrera ideal es..."*) o romper el JSON, su salida se descarta automáticamente y se sirve la explicación determinista trazable.
 
 ### D. Alcance Honesto de Anonimización y Privacidad
-1. **Diseño Zero-PII sin registro ni login:** Sin cuentas, contraseñas, cookies de rastreo ni base de datos persistente de usuarios. El historial del chat y el avance viven localmente en el navegador (`localStorage` sanitizado sin PII), con opción de **Exportar / Importar avance (`.json` anónimo)**, código de recuperación anónimo opcional (que guarda solo las rutas temporalmente en memoria del servidor por **7 días**), exportación de ficha (**WhatsApp / PNG / PDF A4**) y botón fijo **"Borrar sesión"** en 1 clic.
+1. **Diseño Zero-PII sin registro ni login:** Sin cuentas, contraseñas, cookies de rastreo ni base de datos persistente de usuarios. El historial del chat, memoria local y avance viven en el navegador (`localStorage` sanitizado con **caducidad automática de 24 h**), con opción de **Exportar / Importar avance (`.json` anónimo)**, código temporal en memoria del servidor (hasta **24 h** sin reinicios, solo rutas estructuradas validadas con esquema estricto), exportación de ficha (**WhatsApp `wa.me/?text=` sin pedir teléfono / HTML / PDF A4**) y botón fijo **"Salir y borrar de esta PC"** en 1 clic.
 2. **Minimización estructural:** 5 de los 6 turnos usan **chips / opciones cerradas**, reduciendo al mínimo el texto libre.
-3. **PII Shield Pre-LLM (Servidor):** Antes de llamar a cualquier LLM, un sanitizador determinista redacta por `[DATO_PROTEGIDO]`: DNI (8 dígitos), celulares peruanos (`9XXXXXXXX`), correos, URLs y patrones nominales (`me llamo ...`, `colegio ...`).
-4. **Transparencia de límite técnico:** Ningún regex es 100% infalible ante texto libre inusual; por ello: (a) banner persistente *"100% anónimo · No escribas tu nombre, DNI ni colegio"*, (b) en la hackathon se prueba **solo con los 10 perfiles ficticios**, y (c) cualquier proveedor futuro debe evaluarse por separado según privacidad, retención y costos.
+3. **PII Shield Pre-LLM (Servidor):** Antes de llamar a cualquier LLM, un sanitizador determinista redacta por `[DATO_PROTEGIDO]`: DNI (8 dígitos o con puntos/guiones/espacios), celulares peruanos (`9XXXXXXXX` con o sin espacios/guiones/`+51`), correos, URLs (`http`/`www.`), usuarios `@`, direcciones y patrones nominales/colegios declarados (incluyendo `contexto.ciudad` en `/api/orientar`).
+4. **Transparencia de límite técnico:** Ningún regex es 100% infalible ante texto libre inusual; por ello: (a) banner persistente *"Sin cuenta · No escribas tu nombre, DNI ni colegio"*, (b) en la hackathon se prueba **solo con los 10 perfiles ficticios**, y (c) cualquier proveedor futuro debe evaluarse por separado según privacidad, retención y costos.
 
 ---
 
@@ -113,7 +113,7 @@ Reglas transversales de interfaz:
    * Selección múltiple de hasta **3 mundos de interés** alineados al modelo **SETPOINT** (Su et al., 2019; validaciones breves 2023–2025: *Technology, Health Science, Creative Expression, People, Organization, Influence, Nature, Things*), mapeados directamente a las 8 áreas del catálogo de 40 carreras.
    * Complementado con horizonte cercano a 2 años (*"Imagina un martes dentro de 2 años..."*, ≤ 300 chars), valor ocupacional (Dawis & Lofquist) y notas opcionales `AD/A/B/C` MINEDU.
 6. **Turno 6 — Realidad Económica, Región y "Deuda Familiar" (Dietrich & Kracke):**
-   * Presupuesto mensual referencial (S/ 0 público hasta S/ 1,800+), ciudad/región, preferencia de duración y preocupación principal (costos, mudanza, carrera larga, prejuicio contra el arte, presión familiar, indecisión).
+   * Presupuesto mensual referencial (opcional; S/ 0 público hasta S/ 1,800+), ciudad/región (opcional, sin default silencioso a Lima), preferencia de duración y preocupación principal (costos, mudanza, carrera larga, prejuicio contra el arte, presión familiar, indecisión).
 
 ---
 
@@ -121,9 +121,9 @@ Reglas transversales de interfaz:
 
 ### Cálculo Determinista sobre `C01`–`C40`
 Para cada carrera `c` del CSV oficial:
-1. **Afinidad RIASEC (`0–40 pts`):** Similitud coseno entre el vector RIASEC del estudiante (Turnos 2–5, sin género ni nombre) y el vector RIASEC offline de la carrera.
+1. **Afinidad RIASEC (`0–40 pts`):** Correlación de Pearson centrada (`centeredRiasecAffinity`) entre el vector RIASEC del estudiante (Turnos 2–5, sin género ni nombre) y el vector RIASEC offline de la carrera (perfil vacío devuelve `0` y activa `modo_calma`).
 2. **Coincidencia de Fortalezas / Cursos MINEDU (`0–25 pts`):** Cruce entre `cursos_relacionados` del CSV y notas `AD/A` del estudiante.
-3. **Coincidencia de Intereses y Propósito (`0–20 pts`):** Cruce léxico/semántico con `intereses_afines` del CSV y `valores_proposito` del Turno 5 (incluye "Carreras Puente" para gustos atípicos como videojuegos, música o astronomía).
+3. **Coincidencia de Intereses y Propósito (`0–20 pts`):** Cruce léxico/semántico con deduplicación y prioridad de frases sobre `intereses_afines` del CSV y `valores_proposito` del Turno 5 (incluye "Carreras Puente" para gustos atípicos como videojuegos, música o astronomía).
 4. **Factibilidad Económica y Preferencia (`0–15 pts`):** Evalúa `pension_mensual_min_soles_ref` ≤ presupuesto declarado (destacando oferta pública `S/ 0` en 33 de 40 carreras) y preferencia de duración (3 años vs. 5–7 años).
 
 ### Reglas Obligatorias de Selección (En Código)
@@ -133,11 +133,11 @@ Para cada carrera `c` del CSV oficial:
 * **Cero datos inventados:** `nombre`, `tipo`, `area`, `duracion_anios`, `pension_mensual_min/max_soles_ref`, `requisitos`, `cursos_relacionados` y `salidas_laborales` se inyectan **directamente desde `manantial-carreras.csv`**.
 
 ### Módulos Diferenciadores en el Panel de Resultados
-1. **Explicabilidad Trazable (XAI):** Por qué encaja cada opción citando respuestas concretas del diálogo y campos del CSV.
+1. **Explicabilidad Trazable (XAI):** Por qué encaja cada opción citando respuestas concretas del diálogo y campos del CSV (`trazabilidad` y `trazabilidadBase`).
 2. **Módulo "Alivio de Preocupación":** Responde a la preocupación específica (`costos`, `mudanza`, `presión familiar`, `arte`, `letras`, `indecisión`) con datos verificados de Perú (alerta de costos ocultos de mudanza ~S/ 1,260/mes ref. Beca 18, checklist honesto de licenciamiento MINEDU y convenio de convalidación).
 3. **Radar de Futuro e IA (2026–2030) + Micro-Reto de 7 Días:** Muestra 3 tareas que absorbe la IA, habilidades humanas ganadoras y 1 reto gratuito de 7 días con **"Prueba de Criterio Humano frente a la IA"** (etiquetado explícitamente como *Contexto complementario WEF/OIT/OCDE*).
-4. **Ficha "Modo Familia" (1 página, copiable para WhatsApp / imprimible PDF):**
-   * Matriz comparativa de las 3 rutas (Plan A / Plan B Puente / Plan C Exploratoria).
+4. **Ficha "Modo Familia" (1 página, copiable para WhatsApp / HTML / PDF imprimible):**
+   * Matriz comparativa de las 3 rutas (Plan A / Plan B Puente / Plan C Exploratoria) con simulador sincronizado (`family-budget.ts`).
    * Dinámica de 15 minutos (*"Mapa de Miedos vs. Sueños"*) + Traductor de Objeciones.
    * **Cláusula de Revisión Temprana sin Culpa** (1.er–2.° ciclo).
    * Guion de 5 preguntas para 2 entrevistas informativas (padre como conector).
@@ -153,14 +153,14 @@ Para cada carrera `c` del CSV oficial:
    * El agente tiene **privilegios cero**: no ejecuta código, no navega internet, no accede a BD ni archivos.
 2. **Validación Estricta de Salida (*Output Guardrails*):**
    * La respuesta del LLM debe cumplir un esquema **Zod** estricto (`JSON`). Si falla o intenta devolver un ID fuera del allowlist `C01`–`C40`, se descarta y se activa el fallback determinista.
-   * Filtro post-generación que bloquea veredictos prescriptivos (*"tu carrera ideal es"*, *"debes estudiar"*, *"95% de compatibilidad"*), enlaces inventados y eco de PII.
+   * Filtro post-generación que bloquea veredictos prescriptivos y paráfrasis (*"tu carrera ideal es"*, *"debes/deberías estudiar"*, *"la carrera perfecta"*, *"95% de coincidencia/compatibilidad"*), enlaces (`http`/`www.`), montos `"S/"` o `"soles"` no permitidos y eco de PII.
 3. **Circuit-Breaker Determinista de Crisis Emocional (Pre-LLM):**
-   * Evaluador determinista en servidor sobre el texto acumulado antes de llamar al LLM: ante señales de autolesión, ideación suicida, violencia o abuso, **corta completamente el LLM** y devuelve una tarjeta estática verificada con líneas gratuitas de Perú (**Línea 113 op. 5 MINSA**, **Línea 100 / Chat 100 MIMP**), sin indagar detalles ni alertar automáticamente a terceros.
+   * Evaluador determinista en 2 niveles en servidor sobre el texto acumulado (incluyendo `guidanceContext` en chat y `contexto.ciudad` en orientación) antes de llamar al LLM: ante señales de autolesión, ideación suicida, violencia o abuso, **corta completamente el LLM** y devuelve una tarjeta estática verificada con líneas gratuitas de Perú (**Línea 113 op. 5 MINSA**, **Línea 100 / Chat 100 MIMP**), sin falsos positivos en metas vocacionales preventivas.
 4. **Protección de Cuota / Anti-Abuso (DoS):**
-   * Rate limiting por IP en `/api/orientar`, `/api/chat` y `/api/sessions` (`25 req/min` en memoria por instancia), límite de cuerpo HTTP (`32 KB` / `16 KB` en chat) y timeout estricto (`6–6.5 s` por proveedor LLM).
+   * Middleware unificado `enforceJsonApiGuard` en `/api/orientar`, `/api/chat`, `/api/sessions` y `/api/sessions/recover`: rate limiting por IP (`25 req/min` en memoria por instancia con cota LRU de `2,000` entradas), `OPTIONS` CORS restringido (`localhost` solo en no-producción), topes de cuerpo HTTP (`32 KB` orientar · `16 KB` chat · `48 KB` POST sessions · `2 KB` DELETE/recover), tope de `15` turnos de chat keyed solo por IP, y timeout estricto (`6–6.5 s` por proveedor LLM).
 
 ### B. Requisitos Técnicos No Funcionales (Auditoría Estática + Playwright)
-* **Secretos y `.env`:** `.env*` en `.gitignore` (excepto `.env.example`), cero keys hardcodeadas, llaves exclusivamente en servidor (`process.env.GEMINI_API_KEY`, `process.env.OPENROUTER_API_KEY`), nunca `NEXT_PUBLIC_*`.
+* **Secretos y `.env`:** `.env*` en `.gitignore` (excepto `.env.example`), cero keys hardcodeadas, llaves exclusivamente en servidor (`process.env.GEMINI_API_KEY`, `process.env.OPENROUTER_API_KEY`, opcional `HEALTH_DIAGNOSTICS_TOKEN`), nunca `NEXT_PUBLIC_*`.
 * **Anti-XSS / Anti-Injection:** Cero `dangerouslySetInnerHTML`, cero `innerHTML`, cero `eval()` / `execSync()`.
 * **Cabeceras HTTP de Seguridad (en `next.config` y `/api/*`):** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store` en API, sin `Access-Control-Allow-Origin: *`.
 * **Accesibilidad DOM (Playwright):** `<html lang="es">`, `<meta name="viewport">`, `<header>`/`<nav>` semántico, un `<h1>` único, 100% de `input`/`textarea`/`select` con `<label>` o `aria-label`, 100% de `<img>` con `alt`, `favicon` válido, cero `console.error`, cero `pageerror` y cero HTTP ≥ 400.

@@ -9,7 +9,7 @@ Antes de proponer cambios de arquitectura, diseño o producto, respeta siempre l
 - Requerimientos y arquitectura UI: `docs/UI-REQUIREMENTS.md` y `docs/UI-CORE.md`
 - Sistema de Diseño: `DESIGN.md` (enforzado en `.agents/rules/ui-design-system.md`)
 - Gobernanza Anti-Slop y Seguridad: `docs/UI-GOVERNANCE.md` y `.agents/rules/security-and-sdd.md`
-- Evidencia peruana e investigación: `docs/evidencia-investigacion.md`, `docs/resumen-video-manantial.md` y `docs/*.docx`
+- Evidencia peruana e investigación: `docs/evidencia-investigacion.md` y `docs/resumen-video-manantial.md`
 
 ## 2. Reglas Innegociables (NO TOCAR sin orden explícita)
 - **Integridad de datos oficiales:** Nunca modificar `data/raw/manantial-carreras.csv` ni `data/raw/manantial-perfiles.csv`. Nunca inventar carreras ni alterar montos oficiales; cualquier dato complementario (como sueldos referenciales MTPE/Mi Carrera) debe vivir en capa separada y etiquetarse como referencial.

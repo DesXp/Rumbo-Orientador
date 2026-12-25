@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >
-  Rumbo Vocacional IA (Peru) — Stack AWS serverless minimo privilegio y bajo costo:
+  PROPUESTA FUTURA NO DESPLEGADA EN EL PILOTO VERCEL — Stack AWS serverless minimo privilegio y bajo costo:
   DynamoDB (sesiones anonimas con TTL + rate limiting), IAM Compute Role para AWS Amplify Hosting
   (DynamoDB + Amazon Bedrock Nova Lite/Micro + SSM Standard SecureString) y AWS Budgets.
 
@@ -149,6 +149,17 @@ Resources:
                   - ssm:GetParameter
                 Resource:
                   - !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/rumbo/${Environment}/*"
+
+              # KMS: permitir descifrado de SecureString exclusivamente via SSM en esta region
+              - Sid: SsmDecryptSecureString
+                Effect: Allow
+                Action:
+                  - kms:Decrypt
+                Resource:
+                  - !Sub "arn:aws:kms:${AWS::Region}:${AWS::AccountId}:alias/aws/ssm"
+                Condition:
+                  StringEquals:
+                    kms:ViaService: !Sub "ssm.${AWS::Region}.amazonaws.com"
 
               # CloudWatch Logs basicos para observabilidad SSR sin payloads sensibles
               - Sid: CloudWatchLogsWrite

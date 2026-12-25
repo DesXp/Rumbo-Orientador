@@ -2,7 +2,7 @@
 
 > **Metodología:** SDD / TSDD (*Spec-Driven & Test-Driven Development*)  
 > **Estado:** v2.0 — Arquitectura frontend real sincronizada con `src/`  
-> **Documentos hermanos:** [`UI-REQUIREMENTS.md`](./UI-REQUIREMENTS.md) · [`UI-DESIGN.md`](./UI-DESIGN.md) · [`SPEC.md`](./SPEC.md)
+> **Documentos hermanos:** [`UI-REQUIREMENTS.md`](./UI-REQUIREMENTS.md) · [`DESIGN.md`](../DESIGN.md) · [`SPEC.md`](./SPEC.md)
 
 ---
 
@@ -12,11 +12,11 @@ El rediseño respeta una separación estricta entre el **Core de Dominio/Datos**
 
 | Capa | Archivos | Regla de Gobernanza |
 | :--- | :--- | :--- |
-| **Core de Datos Oficiales** | `data/raw/manantial-carreras.csv`, `data/raw/manantial-perfiles.csv`, `data/processed/carreras-enriquecimiento.json` | **No tocar.** Fuente oficial intacta (`C01`–`C40`, `P01`–`P10`). |
-| **Core de Cálculo y Seguridad** | `src/lib/scoring-engine.ts`, `src/lib/llm-orchestrator.ts`, `src/lib/security.ts`, `src/lib/schemas.ts`, `src/app/api/orientar/route.ts` | **No alterar lógica ni privacidad.** Sin registro, sin BD de usuarios, PII Shield + Circuit-Breaker intactos. |
-| **Adaptador de Presentación UI** | `src/lib/career-ui-meta.ts`, `src/lib/utils.ts` | Traduce datos del core a presentación humana: costos sin ambigüedad (`getCareerCostInfo`), sueldos referenciales MTPE separados (`getCareerSalaryRange`), colores fijos por plan (`getPlanTheme`) y limpieza de códigos internos (`cleanUiCopy`). |
-| **Sistema de Primitivas (`shadcn/ui`)** | `src/components/ui/*` (`button`, `card`, `badge`, `tabs`, `accordion`, `dialog`, `progress`, `tooltip`) | Primitivas accesibles sobre Radix UI + CVA + Tailwind v4. Cero duplicación de estilos. |
-| **Componentes de Dominio** | `src/components/rumbo/*` (`CareerAreaIcon`, `SectionHeader`, `StatChip`, `ProgressStepper`, `RouteDetailDialog`) | Bloques reutilizables compartidos entre Landing, Resultados, Catálogo y `/demo`. |
+| **Core de Datos Oficiales** | `data/raw/manantial-carreras.csv`, `data/raw/manantial-perfiles.csv`, `data/processed/carreras-enriquecimiento.json` | **Inmutable en `data/raw/*`.** Fuente oficial intacta (`C01`–`C40`, `P01`–`P10`). |
+| **Core de Cálculo y Seguridad** | `src/lib/scoring-engine.ts`, `src/lib/llm-orchestrator.ts`, `src/lib/security.ts`, `src/lib/api-security.ts`, `src/lib/schemas.ts`, `src/lib/local-storage-ttl.ts`, `src/app/api/*` | Sin registro, sin BD de usuarios, middleware unificado (`enforceJsonApiGuard`), PII Shield + Circuit-Breaker + TTL local 24 h. |
+| **Adaptador de Presentación UI** | `src/lib/career-ui-meta.ts`, `src/lib/family-budget.ts`, `src/lib/utils.ts` | Traduce datos del core a presentación humana: costos sin ambigüedad (`getCareerCostInfo`), sueldos referenciales separados (`getCareerSalaryRange`), presupuesto familiar compartido (`family-budget.ts`) y limpieza de códigos internos (`cleanUiCopy`). |
+| **Sistema de Primitivas (`shadcn/ui`)** | `src/components/ui/*` (`button`, `card`, `badge`, `accordion`, `dialog`, `progress`, `sheet`) | Primitivas accesibles sobre Radix UI + CVA + Tailwind v4. Cero duplicación de estilos. |
+| **Componentes de Dominio** | `src/components/rumbo/*` (`CareerAreaIcon`, `ProgressStepper`, `RouteDetailDialog`, `ResultsGuidanceBlocks`, `FamilyCompareCareerBox`, `RumboAgentRail`) | Bloques reutilizables compartidos entre Landing, Resultados, Catálogo y `/demo`. |
 | **Pantallas y Orquestación** | `src/app/page.tsx` (Server), `src/app/demo/page.tsx` (Server), `src/components/OrientadorApp.tsx`, `LandingHero.tsx`, `ResultsView.tsx`, `RouteCard.tsx`, `FamilySimulator.tsx`, `DemoProfilesView.tsx`, `GuidedFlow.tsx`, `CareerExplorerPanel.tsx`, `LoadingChecklist.tsx` | Server Components cargan datasets; `"use client"` vive únicamente en islas interactivas. |
 
 ---
@@ -27,19 +27,19 @@ El rediseño respeta una separación estricta entre el **Core de Dominio/Datos**
 * **`Button` (`button.tsx`):** Variantes `primary` (`#F25C1F` + `border-b-4`), `secondary` (`#0B1B3A` + `border-b-4`), `success` (`#16A34A` + `border-b-4`), `outline`, `outlineDark`, `ghost`. Altura táctil mínima `48px` (`min-h-12`).
 * **`Card` (`card.tsx`):** `forwardRef` compatible con exportación PNG (`modern-screenshot`), radio `20px`, sombra única suave y borde hairline `#E2E8F0`.
 * **`Badge` (`badge.tsx`):** Pastillas `rounded-full` en `14px` (`neutral`, `brand`, `success`, `accent`, `solidBrand`, `solidSuccess`, `solidAccent`).
-* **`Tabs` (`tabs.tsx`), `Accordion` (`accordion.tsx`), `Dialog` (`dialog.tsx`), `Progress` (`progress.tsx`), `Tooltip` (`tooltip.tsx`):** Basados en `@radix-ui/react-*` con accesibilidad por teclado, ARIA completo y soporte de hoja inferior en móvil para `Dialog`.
+* **`Accordion` (`accordion.tsx`), `Dialog` (`dialog.tsx`), `Sheet` (`sheet.tsx`), `Progress` (`progress.tsx`):** Basados en `@radix-ui/react-*` con accesibilidad por teclado, ARIA completo y soporte de hoja inferior en móvil para `Dialog`.
 
 ### B. Componentes de Dominio (`src/components/rumbo/`)
-* **`CareerAreaIcon`:** Asigna íconos vectoriales consistentes según el área profesional (`Tecnología`, `Ingeniería`, `Salud`, `Negocios`, `Arte/Diseño`, `Derecho/Sociales`, `Construcción`, `Técnica`).
-* **`SectionHeader`:** Jerarquía uniforme `H2 (24–32px)` + subtítulo `16px` para fondos claros y oscuros.
-* **`StatChip`:** Envoltorio semántico de `Badge` con ícono y `tabular-nums`.
-* **`ProgressStepper`:** Stepper interactivo de 4 pasos persistido en `localStorage` (`rumbo_misiones_v1`).
+* **`CareerAreaIcon`:** Asigna íconos vectoriales consistentes según el área profesional (`Tecnología`, `Ingeniería`, `Salud`, `Negocios`, `Arte/Diseño`, `Derecho/Sociales`, `Industria`, `Servicios`).
+* **`ResultsGuidanceBlocks`:** Bloques de alivio de preocupación, aviso de autoeficacia SCCT, puente humano gratuito (SOVIO/MINEDU/SUNEDU), vista `modo_calma` y resumen imprimible A4.
+* **`FamilyCompareCareerBox`:** Comparador compacto de carrera alterna dentro de Modo Familia sincronizado con `family-budget.ts`.
+* **`ProgressStepper`:** Stepper interactivo de 4 pasos persistido en `localStorage` con TTL de **24 h** (`rumbo_misiones_v1`).
 * **`RouteDetailDialog`:** Modal/hoja enfocado al pulsar `"Ver ruta"` en cualquier `RouteCard`.
-* **`RumboAgentRail`:** Agente `/api/chat` accesible en la app principal y `/demo`; restaura localmente hasta 20 mensajes con PII evidente redactada. El código de recuperación del servidor guarda las rutas, pero no el chat.
+* **`RumboAgentRail`:** Agente `/api/chat` accesible en la app principal y `/demo`; restaura localmente hasta 20 mensajes por **24 h** con PII evidente redactada. El código temporal en memoria del servidor solo guarda las rutas, no el chat.
 
 ### C. Adaptador de Datos UI (`src/lib/career-ui-meta.ts`)
 * **`getCareerCostInfo(min, max)`:** Resuelve el bug histórico de texto repetido `"Pública S/ 0 disponible"`, devolviendo `publicBadge` (`"Opción pública gratuita disponible"` vs `"Sin opción pública"`), `privateDetail` (`"En privada: hasta S/ X/mes"`) y `chipText` diferenciado por carrera.
-* **`getCareerSalaryRange(id)`:** Provee rangos salariales referenciales iniciales en Perú (MTPE / Mi Carrera) para `C01`–`C40` sin modificar `manantial-carreras.csv`.
+* **`getCareerSalaryRange(id)`:** Provee una estimación referencial en capa separada (contrastar en Mi Carrera · MTPE) para `C01`–`C40` sin modificar `manantial-carreras.csv`.
 * **`cleanUiCopy(text)`:** Elimina códigos internos como `(C11)` o menciones a `"CSV oficial"` en la capa de visualización sin tocar `scoring-engine.ts`.
 
 ---

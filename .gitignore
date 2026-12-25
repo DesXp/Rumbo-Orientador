@@ -54,3 +54,6 @@ yarn-error.log*
 # OS Files
 .DS_Store
 Thumbs.db
+
+# Local planning notes (not committed)
+.local/

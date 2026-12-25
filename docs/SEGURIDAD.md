@@ -1,6 +1,6 @@
 # Seguridad y operación — Rumbo Vocacional IA
 
-**Revisión del código:** 1 de diciembre de 2026
+**Revisión del código:** 25 de diciembre de 2026
 
 **Alcance:** prototipo web desplegable con Next.js, endpoints `/api/*`, proveedores Gemini/OpenRouter y fallback determinista. Este documento describe controles encontrados y brechas conocidas; no es una certificación de seguridad ni una garantía de cumplimiento legal.
 
@@ -12,48 +12,41 @@ Este archivo es una referencia para el equipo, mantenimiento y revisión del pro
 
 - El producto está diseñado para estudiantes de secundaria y sus familias; no requiere cuenta para la experiencia principal.
 - El catálogo que usa el motor contiene 40 carreras y 10 perfiles ficticios de demostración. No usar datos reales de menores para pruebas.
-- El chat guarda una copia local de su historial en el navegador. Cuando un proveedor de IA está configurado, los mensajes necesarios para responder pueden enviarse desde el servidor a ese proveedor. El sanitizador intenta retirar algunos identificadores comunes, pero no garantiza anonimización perfecta.
-- No se encontró una base de datos de usuarios en el flujo principal. Hay endpoints de sesiones anónimas; verificar su almacenamiento concreto antes de describir toda persistencia como exclusivamente local.
+- El chat, la memoria compartida, el avance de misiones y la orientación se guardan localmente en el navegador con **caducidad automática de 24 horas** (`local-storage-ttl.ts`), y el botón **"Salir y borrar de esta PC"** limpia todas las claves `rumbo_*`. Cuando un proveedor de IA está configurado, los mensajes necesarios para responder pueden enviarse desde el servidor a ese proveedor; el sanitizador retira identificadores comunes, pero no garantiza anonimización perfecta.
+- No existe una base de datos de usuarios. Los endpoints `/api/sessions*` guardan códigos temporales en **memoria RAM del proceso** (hasta **24 h** sin reinicios, sin garantía de persistencia entre reinicios/instancias serverless).
 
 ## Controles verificados en código
 
 - **Secretos en servidor:** los endpoints leen claves con `process.env`; el ejemplo usa `.env.example` y `.env.local` está excluido por `.gitignore`. No se deben usar prefijos `NEXT_PUBLIC_` para secretos.
-- **Estado de proveedores:** `/api/health` devuelve cantidades de carreras/perfiles y booleanos de configuración. Un `true` solo significa que existe un valor que no parece placeholder; no prueba que la clave sea válida, que el proveedor esté disponible, que haya cuota o que la cuenta no facture.
-- **Entradas de chat:** Zod valida el esquema; cuerpo máximo 16 KiB, mensaje 2–260 caracteres, listas y turnos acotados. `/api/orientar` valida con Zod y limita el cuerpo a 32 KiB.
-- **PII y texto no confiable:** `/api/chat` sanitiza el mensaje antes de la consulta externa. El prompt encapsula la pregunta actual y `guidanceContext` con `wrapUntrustedUserText`. La sanitización cubre patrones comunes, no cualquier forma de dato personal.
-- **Crisis:** `detectEmotionalCrisis` puede devolver una tarjeta determinista de apoyo antes de llamar al LLM.
-- **Alcance del chat:** `getChatScopeRefusal` rechaza algunos pedidos reconocibles de generación de código y extracción de prompt/secretos antes de invocar IA. Es un detector heurístico, no una clasificación exhaustiva.
-- **Respuestas del LLM:** se validan algunas frases, URLs y montos. En orientación, Zod valida la estructura y se compara la lista de IDs narrativos con las tres rutas del motor.
-- **Resiliencia:** `/api/chat` usa Gemini y luego OpenRouter; la orientación usa Gemini/OpenRouter y puede caer al motor determinista. Los timeouts de llamadas son de aproximadamente 6–6.5 s; chat limita a 280 tokens de salida y el orquestador de orientación a 900.
-- **Límites locales:** `checkRateLimit` permite 25 solicitudes por minuto por clave/IP en un `Map` de proceso. El chat también cuenta hasta 15 turnos en 30 minutos en memoria. El orquestador de orientación tiene caché en memoria de 30 minutos.
-- **Origen y cabeceras:** se valida `Origin` si está presente y se añaden cabeceras como `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` y `Cache-Control: no-store` a respuestas API.
+- **Estado de proveedores (`/api/health`):** públicamente devuelve únicamente `{ status: "ok", ok: true }` sin filtrar conteos internos, estado de llaves ni telemetría LLM. Los diagnósticos extendidos requieren `Authorization: Bearer <HEALTH_DIAGNOSTICS_TOKEN>` (comparación en tiempo constante con `crypto.timingSafeEqual`).
+- **Middleware unificado y validación estricta:** `/api/orientar` (`32 KiB`), `/api/chat` (`16 KiB`), `POST /api/sessions` (`48 KiB`), `DELETE /api/sessions` (`2 KiB`) y `POST /api/sessions/recover` (`2 KiB`) comparten `enforceJsonApiGuard` con `OPTIONS` CORS restringido, `Retry-After: 60` en `429` y esquemas Zod estrictos (`.strict()` en `/api/sessions*`, incluyendo `OrientarResponseSchema` y rechazo `400` ante PII en campos de texto).
+- **PII y texto no confiable:** `sanitizePii` (tope `640` chars) cubre correos, URLs (`http`/`www.`), celulares peruanos con/sin espacios/guiones/`+51`, DNIs de 8 dígitos o con puntos/guiones/espacios, nombres/colegios declarados (incluyendo minúsculas con autorreferencia), usuarios `@` y direcciones. En `/api/orientar` también se incluye `contexto.ciudad`. La sanitización cubre patrones comunes, no cualquier forma de dato personal.
+- **Crisis:** `detectEmotionalCrisis` opera en 2 niveles (riesgo directo/primera persona/violencia de familia, pareja o docente vs. términos temáticos con exclusión de objetivos vocacionales preventivos) y revisa también `guidanceContext` en `/api/chat` y `contexto.ciudad` en `/api/orientar`.
+- **Alcance del chat:** `getChatScopeRefusal` rechaza pedidos reconocibles de generación de código y extracción de prompt/secretos antes de invocar IA.
+- **Respuestas del LLM:** `isNarrativeEthicallySafe` bloquea prescripciones y paráfrasis (*"debes/deberías estudiar"*, *"la carrera perfecta"*, *"tu mejor opción definitiva"*), porcentajes con `"compatibilidad"`/`"afinidad"`/`"coincidencia"`, enlaces `http`/`www.` y montos tanto en `"S/"` como en `"soles"` no autorizados.
+- **Resiliencia:** `/api/chat` usa Gemini y luego OpenRouter (tope `520` tokens de salida); la orientación usa Gemini/OpenRouter (`900` tokens) y cae al motor determinista. Timeouts de `~6–6.5 s`.
+- **Límites locales acotados en memoria:** `RATE_STORE` (`25 req/min`, máx. `2,000` entradas LRU), `serverTurnTracker` (`15` turnos / `30 min`, máx. `2,000` entradas LRU, **clave basada solo en IP** para evitar evasión cambiando vistas o `careerIds`), y `RESPONSE_CACHE` (`30 min`, máx. `200` entradas LRU).
+- **Origen y cabeceras:** `isTrustedOrigin` restringe `localhost`/`127.0.0.1` exclusivamente a `NODE_ENV !== "production"`, ignora `x-forwarded-host` forjable por cliente, y añade `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `HSTS` y `Cache-Control: no-store`.
+- **WhatsApp sin teléfono:** los enlaces de compartir usan siempre `https://wa.me/?text=...` sin pedir ni embeber números telefónicos personales en la URL ni en el historial del navegador.
 
 ## Brechas y límites que no se deben ocultar
 
-1. **Limitación por instancia:** los contadores y la caché viven en memoria. En funciones serverless pueden reiniciarse y no coordinarse entre instancias; no equivalen a un límite global anti-bot.
+1. **Limitación por instancia:** los contadores, la caché y los códigos temporales viven en memoria RAM. En funciones serverless pueden reiniciarse y no coordinarse entre instancias; no equivalen a un límite global anti-bot ni a una BD persistente.
 2. **`Origin` ausente:** `isTrustedOrigin` acepta solicitudes sin `Origin` por compatibilidad con server-to-server/CLI. No es autenticación ni protección suficiente contra bots.
-3. **Campos controlados por cliente en el prompt:** `ejesEtiquetas` se concatena como texto; `routeReasons` se incorpora a las líneas de carreras; `history` se sanitiza con PII Shield, pero no se envuelve como texto no confiable. Deben tratarse como datos manipulables por el usuario y añadirse casos específicos de inyección antes de considerar cerrada esta brecha.
-4. **Verificación de salida parcial:** en `/api/chat`, años `2`, `3`, `5` y `7` se aceptan como excepciones aun si no coinciden con las rutas seleccionadas. No describir el filtro como una allowlist perfecta de todos los datos.
-5. **Detector de alcance por patrones:** puede pasar por alto paráfrasis/obfuscación y rechazar preguntas legítimas parecidas. El harness de regresión cubre casos conocidos, no todo lenguaje posible.
-6. **Circuit-breaker de crisis por regex:** puede tener falsos positivos y falsos negativos; por ejemplo, algunas frases cotidianas pueden coincidir con patrones de abuso/autolesión. Requiere revisión cuidadosa y casos de regresión en español peruano.
-7. **Sin tope global de gasto ni CAPTCHA:** el rate limit actual no es un límite diario/global de consumo ni un servicio de mitigación de bots.
-8. **Cuotas y facturación no verificadas por `/api/health`:** los booleanos de configuración solo reflejan si existe un valor que parece una clave; no informan consumo, saldo, facturación o disponibilidad del proveedor.
+3. **Campos controlados por cliente en el prompt:** `ejesEtiquetas`, `routeReasons` e `history` se sanitizan con PII Shield, pero deben seguir tratándose como datos manipulables por el usuario.
+4. **Verificación de salida parcial:** en `/api/chat`, años `2`, `3`, `5` y `7` se aceptan como excepciones aun si no coinciden con las rutas seleccionadas.
+5. **Detector de alcance y crisis por patrones:** aunque ampliados y probados con batería adversarial, los regex pueden pasar por alto paráfrasis/obfuscación inusuales o jerga nueva.
+6. **Sin tope global de gasto ni CAPTCHA:** el rate limit actual no es un límite diario/global de consumo ni un servicio de mitigación de bots distribuidos.
+7. **Cuotas y facturación no verificadas por `/api/health`:** confirmar uso, cuotas y facturación en los paneles de cada proveedor.
 
 ## Pruebas existentes y próximas pruebas
 
-Las pruebas automatizadas actuales incluyen el benchmark y casos de PII, crisis, seguridad narrativa y un conjunto de consultas permitidas/rechazadas para el límite de alcance en `tests/eval_benchmark.test.ts`. La auditoría E2E de UI está en `tests/e2e.spec.ts` y `tests/layout-audit.spec.ts`.
-
-Ampliar el harness red-team en Vitest para cubrir explícitamente:
-
-1. Inyección y cierre de delimitadores en `message`, `guidanceContext`, `history`, `routeReasons` y `ejesEtiquetas`.
-2. Variantes en español/inglés para pedir prompt, claves, variables de entorno, código y contenido fuera del alcance.
-3. IDs fuera del catálogo, JSON inválido, campos extra y entradas en límites de tamaño.
-4. Montos, años, URLs y lenguaje prescriptivo inventados en las respuestas; confirmar el rechazo/fallback.
-5. Frases de crisis reales junto a falsos positivos cotidianos.
-6. Rechazos por `Origin` falso y comportamiento documentado cuando `Origin` falta.
-7. Rate limit local y comportamiento distribuido esperado, sin ejecutar pruebas de carga contra proveedores con claves reales.
-
-Marcar un caso como cubierto solo después de que exista una prueba ejecutable; una lista manual propuesta no es una prueba ya realizada.
+La suite automatizada en Vitest incluye:
+- `tests/eval_benchmark.test.ts` (`P01–P10` en modo demo y conversacional, barrido SJT, alcance y contrafactual de género).
+- `tests/api-chat.test.ts` (CORS, `403`, `400`, `413`, `429` + `Retry-After`, PII, crisis, prompt injection y fallback).
+- `tests/api-routes-and-sessions.test.ts` (middleware unificado, esquema estricto de `/api/sessions`, Crockford lookalikes, `/api/health` mínimo vs. token).
+- `tests/security-hardening.test.ts` (batería adversarial `>= 30` frases de riesgo y `>= 20` benignas, bypasses PII/`ciudad`/ética, `isTrustedOrigin` en producción, cotas LRU, anti-evasión de 15 turnos, TTL 24 h y WhatsApp sin teléfono).
+- `tests/family-budget.test.ts`, `tests/student-memory.test.ts`, `tests/evidence-explorer.test.ts`, `tests/llm-orchestrator.test.ts`, `tests/llm-telemetry.test.ts` y políticas de modelos.
 
 ## Cuotas, configuración e incidentes
 
