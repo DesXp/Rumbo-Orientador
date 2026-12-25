@@ -9,7 +9,6 @@ import {
   Scale,
   Search,
 } from "lucide-react";
-import { toast } from "sonner";
 import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
 import {
   buildAreaSummaries,
@@ -23,6 +22,7 @@ import {
   hasStudentMemorySignals,
 } from "@/lib/student-memory";
 import { useStudentMemory } from "@/hooks/useStudentMemory";
+import { useCareerComparator } from "@/hooks/useCareerComparator";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { CatalogCareerDetail } from "@/components/rumbo/CatalogCareerDetail";
 import { CatalogComparatorDialog } from "@/components/rumbo/CatalogComparatorDialog";
@@ -86,8 +86,6 @@ export function LandingEvidenceFaq({
   const [filters, setFilters] = useState<EvidenceFilterState>(
     DEFAULT_EVIDENCE_FILTERS
   );
-  const [detailItem, setDetailItem] = useState<CatalogExplorerItem | null>(null);
-  const [compareIds, setCompareIds] = useState<string[]>([]);
   const [comparatorOpen, setComparatorOpen] = useState(false);
   const [methodologyOpen, setMethodologyOpen] = useState(false);
   const {
@@ -96,6 +94,15 @@ export function LandingEvidenceFaq({
     recordExploredCareer,
     recordExploredArea,
   } = useStudentMemory();
+  const {
+    detailItem,
+    setDetailItem,
+    openDetail: handleOpenDetail,
+    compareIds,
+    setCompareIds,
+    compareItems,
+    toggleCompare,
+  } = useCareerComparator(catalogItems, recordExploredCareer);
 
   const memoryChips = useMemo(
     () => getStudentMemoryChips(studentMemory),
@@ -112,23 +119,6 @@ export function LandingEvidenceFaq({
     [catalogItems]
   );
 
-  const compareItems = useMemo(
-    () =>
-      compareIds
-        .map((id) => catalogItems.find((i) => i.career.id === id))
-        .filter((x): x is CatalogExplorerItem => Boolean(x)),
-    [compareIds, catalogItems]
-  );
-
-  function handleOpenDetail(item: CatalogExplorerItem) {
-    recordExploredCareer({
-      id: item.career.id,
-      nombre: item.career.nombre,
-      area: item.career.area,
-    });
-    setDetailItem(item);
-  }
-
   function handleFiltersChange(
     updater: (prev: EvidenceFilterState) => EvidenceFilterState
   ) {
@@ -143,25 +133,6 @@ export function LandingEvidenceFaq({
     if (next.costMode === "publica" && filters.costMode !== "publica") {
       patchMemory({ preferenciaModalidad: "publica" });
     }
-  }
-
-  function toggleCompare(id: string) {
-    const found = catalogItems.find((i) => i.career.id === id);
-    if (found && !compareIds.includes(id)) {
-      recordExploredCareer({
-        id: found.career.id,
-        nombre: found.career.nombre,
-        area: found.career.area,
-      });
-    }
-    setCompareIds((prev) => {
-      if (prev.includes(id)) return prev.filter((x) => x !== id);
-      if (prev.length >= 3) {
-        toast.info("Máximo 3 carreras en el comparador. Quita una para agregar otra.");
-        return prev;
-      }
-      return [...prev, id];
-    });
   }
 
   function applyStudentMemoryToFilters() {

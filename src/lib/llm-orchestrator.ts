@@ -10,6 +10,7 @@ import {
   recordLlmFailure,
   recordLlmSuccess,
 } from "./llm-telemetry";
+import { isValidConfiguredKey } from "./utils";
 
 const PROVIDER_TIMEOUT_MS = 6000;
 const RESPONSE_CACHE = new Map<string, { value: OrientarResponse; expiresAt: number }>();
@@ -35,13 +36,6 @@ export function getResponseCacheSizeForTests(): number {
 
 export function resetResponseCacheForTests(): void {
   RESPONSE_CACHE.clear();
-}
-
-function isValidConfiguredKey(key: string | undefined): key is string {
-  if (!key) return false;
-  const trimmed = key.trim();
-  if (trimmed.length < 12) return false;
-  return !/your_|dummy|placeholder|example|changeme|00000/i.test(trimmed);
 }
 
 function buildCacheKey(input: OrientarInput): string {

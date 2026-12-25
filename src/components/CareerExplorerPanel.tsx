@@ -9,7 +9,6 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
 import type { CareerCsvRow } from "@/lib/schemas";
 import { getAreaVisualTheme } from "@/lib/career-area-theme";
 import { Button } from "@/components/ui/button";
@@ -19,7 +18,9 @@ import { CatalogCareerDetail } from "@/components/rumbo/CatalogCareerDetail";
 import { CatalogCompareGrid } from "@/components/rumbo/CatalogCompareGrid";
 import { SETPOINT_INTERESTS } from "@/lib/sjt-content";
 import { getStudentMemoryChips, hasStudentMemorySignals } from "@/lib/student-memory";
+import { normalizeText } from "@/lib/utils";
 import { useStudentMemory } from "@/hooks/useStudentMemory";
+import { useCareerComparator } from "@/hooks/useCareerComparator";
 
 export interface CatalogExplorerItem {
   career: CareerCsvRow;
@@ -53,13 +54,6 @@ const SEMANTIC_ALIASES: Record<string, string[]> = {
   gratis: ["publica", "0"],
 };
 
-function normalizeText(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-}
-
 export function CareerExplorerPanel({
   items,
   initialCareerId = null,
@@ -70,24 +64,25 @@ export function CareerExplorerPanel({
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("todas");
   const [areaFilter, setAreaFilter] = useState<string>("todas");
-  const [detailItem, setDetailItem] = useState<CatalogExplorerItem | null>(null);
-  const [compareIds, setCompareIds] = useState<string[]>([]);
   const { memory: studentMemory, recordExploredCareer } = useStudentMemory();
+  const {
+    detailItem,
+    setDetailItem,
+    openDetail,
+    compareIds,
+    compareItems,
+    toggleCompare,
+  } = useCareerComparator(items, recordExploredCareer);
 
   useEffect(() => {
     if (!initialCareerId) return;
     const found = items.find((i) => i.career.id === initialCareerId);
     if (found) {
       setTab("explorar");
-      setDetailItem(found);
-      recordExploredCareer({
-        id: found.career.id,
-        nombre: found.career.nombre,
-        area: found.career.area,
-      });
+      openDetail(found);
     }
     onClearInitialCareer?.();
-  }, [initialCareerId, items, onClearInitialCareer, recordExploredCareer]);
+  }, [initialCareerId, items, onClearInitialCareer, openDetail]);
   const hasMemoryContext = hasStudentMemorySignals(studentMemory);
   const memoryPreviewChips = useMemo(
     () => getStudentMemoryChips(studentMemory).slice(0, 4),
@@ -138,33 +133,6 @@ export function CareerExplorerPanel({
     }
     return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0], "es"));
   }, [items]);
-
-  const compareItems = useMemo(
-    () =>
-      compareIds
-        .map((id) => items.find((i) => i.career.id === id))
-        .filter((x): x is CatalogExplorerItem => Boolean(x)),
-    [compareIds, items]
-  );
-
-  function toggleCompare(id: string) {
-    const found = items.find((i) => i.career.id === id);
-    if (found && !compareIds.includes(id)) {
-      recordExploredCareer({
-        id: found.career.id,
-        nombre: found.career.nombre,
-        area: found.career.area,
-      });
-    }
-    setCompareIds((prev) => {
-      if (prev.includes(id)) return prev.filter((x) => x !== id);
-      if (prev.length >= 3) {
-        toast.info("Máximo 3 carreras en el comparador. Quita una para agregar otra.");
-        return prev;
-      }
-      return [...prev, id];
-    });
-  }
 
   const filtered = useMemo(() => {
     const normQuery = normalizeText(query.trim());
@@ -484,14 +452,7 @@ export function CareerExplorerPanel({
                     item={item}
                     isComparing={compareIds.includes(c.id)}
                     isSelected={detailItem?.career.id === c.id}
-                    onOpenDetail={() => {
-                      recordExploredCareer({
-                        id: c.id,
-                        nombre: c.nombre,
-                        area: c.area,
-                      });
-                      setDetailItem(item);
-                    }}
+                    onOpenDetail={() => openDetail(item)}
                     onToggleCompare={() => toggleCompare(c.id)}
                   />
                 );

@@ -42,6 +42,7 @@ import {
   extractStudentSignalsFromText,
   interestIdToLabel,
 } from "@/lib/student-memory";
+import { normalizeText as normalizeChatText } from "@/lib/utils";
 
 export type { ChatTraceStep };
 
@@ -90,13 +91,6 @@ const ChatRequestSchema = z.object({
     .optional()
     .default([]),
 });
-
-function normalizeChatText(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-}
 
 function getActiveInterestLabels(params: {
   question: string;

@@ -249,3 +249,17 @@ export function buildCompetencyRadarData(
     return row;
   });
 }
+
+export function computeMoneyChartScale(
+  entries: ReadonlyArray<{ careerId: CareerId; pensionMaxSoles: number }>
+): { maxMoneyScale: number; rmvPct: number } {
+  let top = 4000;
+  for (const entry of entries) {
+    const sal = getCareerSalaryRange(entry.careerId);
+    top = Math.max(top, sal.max, entry.pensionMaxSoles);
+  }
+  const maxMoneyScale = Math.ceil(top / 1000) * 1000;
+  const rmvPct = Math.min(100, Math.round((RMV_PERU_SOLES / maxMoneyScale) * 100));
+  return { maxMoneyScale, rmvPct };
+}
+

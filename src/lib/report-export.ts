@@ -1,6 +1,7 @@
 import type { OrientarResponse } from "./schemas";
 import type { ExplorationPassport } from "./exploration-passport";
 import { getCareerCostInfo, getCareerSalaryRange } from "./career-ui-meta";
+import { escapeHtml } from "./utils";
 
 const APP_PUBLIC_URL = "https://rumbo-vocacional.vercel.app";
 
@@ -9,15 +10,6 @@ const MOOD_LABELS = {
   igual: "Se mantuvo igual",
   bajo: "Bajó (me sirvió descartar)",
 } as const;
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 /**
  * Construye enlace directo de WhatsApp sin pedir ni incluir números telefónicos en la URL.

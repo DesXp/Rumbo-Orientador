@@ -14,22 +14,12 @@ import {
   type ChatTurnIntent,
   type ChatViewMode,
 } from "@/lib/chat-grounding";
+import {
+  isValidConfiguredKey,
+  normalizeText as normalizeChatText,
+} from "@/lib/utils";
 
 const LLM_PROVIDER_TIMEOUT_MS = 9500;
-
-function isValidConfiguredKey(key: string | undefined): key is string {
-  if (!key) return false;
-  const trimmed = key.trim();
-  if (trimmed.length < 12) return false;
-  return !/your_|dummy|placeholder|example|changeme|00000/i.test(trimmed);
-}
-
-function normalizeChatText(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-}
 
 export async function tryLlmGroundedChatReply(params: {
   sanitizedQuestion: string;

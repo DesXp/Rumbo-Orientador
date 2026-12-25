@@ -9,7 +9,7 @@ import {
   getPlanTheme,
   SALARY_REF_METADATA,
 } from "@/lib/career-ui-meta";
-import { RMV_PERU_SOLES } from "@/lib/compare-metrics";
+import { computeMoneyChartScale, RMV_PERU_SOLES } from "@/lib/compare-metrics";
 import { Card, CardContent } from "@/components/ui/card";
 
 const AXIS_INFO: { key: RiasecKey; label: string; plain: string }[] = [
@@ -105,17 +105,12 @@ export function RiasecRadarChart({
 }
 
 export function CostVsSalaryChart({ rutas }: { rutas: RutaRecomendada[] }) {
-  let maxScale = 4000;
-  for (const r of rutas) {
-    const sal = getCareerSalaryRange(r.carreraId);
-    maxScale = Math.max(
-      maxScale,
-      sal.max,
-      r.datosOficialesCsv.pension_mensual_max_soles_ref
-    );
-  }
-  maxScale = Math.ceil(maxScale / 1000) * 1000;
-  const rmvPct = Math.min(100, Math.round((RMV_PERU_SOLES / maxScale) * 100));
+  const { maxMoneyScale: maxScale, rmvPct } = computeMoneyChartScale(
+    rutas.map((r) => ({
+      careerId: r.carreraId,
+      pensionMaxSoles: r.datosOficialesCsv.pension_mensual_max_soles_ref,
+    }))
+  );
 
   return (
     <Card className="border-[#E2E8F0] bg-white">

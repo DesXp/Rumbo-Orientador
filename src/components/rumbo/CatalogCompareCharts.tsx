@@ -7,6 +7,7 @@ import {
   buildCompetencyRadarData,
   buildRealityRadarData,
   COMPARE_SERIES_STYLES,
+  computeMoneyChartScale,
   RMV_PERU_SOLES,
 } from "@/lib/compare-metrics";
 import {
@@ -36,14 +37,16 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
   );
 
   // Escala común en soles para que todas las barras sean 100% comparables entre sí
-  const maxMoneyScale = useMemo(() => {
-    let top = 4000;
-    for (const item of items) {
-      const sal = getCareerSalaryRange(item.career.id);
-      top = Math.max(top, sal.max, item.career.pension_mensual_max_soles_ref);
-    }
-    return Math.ceil(top / 1000) * 1000;
-  }, [items]);
+  const { maxMoneyScale, rmvPct } = useMemo(
+    () =>
+      computeMoneyChartScale(
+        items.map((item) => ({
+          careerId: item.career.id,
+          pensionMaxSoles: item.career.pension_mensual_max_soles_ref,
+        }))
+      ),
+    [items]
+  );
 
   // Resumen instantáneo "En 1 vistazo" para padres y estudiantes
   const summary = useMemo(() => {
@@ -87,8 +90,6 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
       ),
     };
   }, [items]);
-
-  const rmvPct = Math.min(100, Math.round((RMV_PERU_SOLES / maxMoneyScale) * 100));
 
   return (
     <div className="space-y-5">

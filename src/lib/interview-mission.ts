@@ -1,20 +1,12 @@
 import { cleanUiCopy } from "./career-ui-meta";
 import type { RutaRecomendada } from "./schemas";
+import { escapeHtml } from "./utils";
 
 export interface InterviewScript {
   careerName: string;
   area: string;
   adultTip: string;
   questions: string[];
-}
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 }
 
 export function buildInterviewScript(ruta: RutaRecomendada): InterviewScript {
