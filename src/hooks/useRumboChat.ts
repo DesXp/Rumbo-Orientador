@@ -1,16 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { toast } from "sonner";
 import type { OrientarResponse } from "@/lib/schemas";
 import type { AudienceMode } from "@/components/LandingHero";
 import type { ViewMode } from "@/components/rumbo/SiteNavbar";
-import type { ChatMessage } from "@/components/rumbo/ChatMessageList";
 import { sanitizePii } from "@/lib/security";
 import { readLocalWithTtl, writeLocalWithTtl } from "@/lib/local-storage-ttl";
-import { buildStudentMemorySummary, interestIdToLabel } from "@/lib/student-memory";
-import type { GuidanceFlowSnapshot } from "@/hooks/useGuidanceContext";
-import type { StudentMemory } from "@/lib/student-memory";
+import {
+  buildStudentMemorySummary,
+  interestIdToLabel,
+} from "@/lib/student-memory";
+import { useGuidanceContext } from "@/hooks/useGuidanceContext";
+import { useStudentMemory } from "@/hooks/useStudentMemory";
+import { useSpeechDictation } from "@/hooks/useSpeechDictation";
+import {
+  getProactiveGreeting,
+  getSuggestedQuestions,
+} from "@/components/rumbo/ChatStarterPrompts";
+import type { ChatMessage } from "@/components/rumbo/ChatMessageList";
 
 export const MAX_CHAT_TURNS = 15;
 const CHAT_STORAGE_KEY = "rumbo_chat_local_v1";
@@ -24,7 +33,12 @@ function createChatSessionId(): string {
 
 function sanitizeSavedMessages(value: unknown): ChatMessage[] {
   if (!Array.isArray(value)) return [];
-  const validMotors = ["gemini", "openrouter", "determinista_csv", "circuit_breaker"];
+  const validMotors = [
+    "gemini",
+    "openrouter",
+    "determinista_csv",
+    "circuit_breaker",
+  ];
   return value
     .slice(-30)
     .filter((i): i is ChatMessage =>
@@ -32,7 +46,8 @@ function sanitizeSavedMessages(value: unknown): ChatMessage[] {
         i &&
           typeof i === "object" &&
           typeof (i as ChatMessage).id === "string" &&
-          ((i as ChatMessage).role === "user" || (i as ChatMessage).role === "agent") &&
+          ((i as ChatMessage).role === "user" ||
+            (i as ChatMessage).role === "agent") &&
           typeof (i as ChatMessage).text === "string"
       )
     )
@@ -44,25 +59,15 @@ function sanitizeSavedMessages(value: unknown): ChatMessage[] {
     }));
 }
 
-interface UseRumboChatParams {
+export function useRumboChat(params: {
   viewMode: ViewMode;
   audience: AudienceMode;
   result: OrientarResponse | null;
-  guidanceSnapshot: GuidanceFlowSnapshot | null;
-  reduceMotion: boolean | null;
-  ingestChatText: (text: string) => StudentMemory;
-  clearMemory: () => void;
-}
+}) {
+  const { viewMode, audience, result } = params;
+  const apiViewMode = viewMode === "chat" ? "landing" : viewMode;
+  const reduceMotion = useReducedMotion();
 
-export function useRumboChat({
-  viewMode,
-  audience,
-  result,
-  guidanceSnapshot,
-  reduceMotion,
-  ingestChatText,
-  clearMemory,
-}: UseRumboChatParams) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
@@ -71,6 +76,19 @@ export function useRumboChat({
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [latestLiveAgentId, setLatestLiveAgentId] = useState<string | null>(null);
   const [chatReady, setChatReady] = useState(false);
+
+  const { listening, toggleVoiceInput } = useSpeechDictation(setInput);
+  const guidanceSnapshot = useGuidanceContext();
+  const {
+    memory: studentMemory,
+    patchMemory,
+    ingestChatText,
+    recordExploredCareer,
+    removeChip,
+    clearMemory,
+  } = useStudentMemory();
+
+  const scrollRef = useRef<HTMLDivElement>(null);
   const sessionIdRef = useRef<string>("");
 
   useEffect(() => {
@@ -81,7 +99,7 @@ export function useRumboChat({
     if (saved) {
       const restored = sanitizeSavedMessages(saved);
       setMessages(restored);
-      setTurnCount(restored.filter((message) => message.role === "user").length);
+      setTurnCount(restored.filter((m) => m.role === "user").length);
       if (restored.length > 0) setShowSuggestions(false);
     }
     setChatReady(true);
@@ -91,6 +109,7 @@ export function useRumboChat({
       setMessages([]);
       setTurnCount(0);
       setShowSuggestions(true);
+      setChatError(null);
       clearMemory();
       try {
         window.localStorage.removeItem(CHAT_STORAGE_KEY);
@@ -115,147 +134,180 @@ export function useRumboChat({
     }
   }, [chatReady, messages]);
 
-  async function sendQuestion(text: string, focusCareerId?: string) {
-    const sanitized = sanitizePii(text.trim());
-    const clean = sanitized.sanitizedText;
-    if (!clean || loading || turnCount >= MAX_CHAT_TURNS) return;
-    if (sanitized.piiDetected) {
-      toast.info("Quité datos personales evidentes antes de procesar tu consulta.");
-    }
+  const greetingText = useMemo(
+    () => getProactiveGreeting(apiViewMode, result, guidanceSnapshot, audience),
+    [apiViewMode, result, guidanceSnapshot, audience]
+  );
 
-    const nextTurn = turnCount + 1;
-    setTurnCount(nextTurn);
-    setInput("");
-    setChatError(null);
-    setLatestLiveAgentId(null);
-    setLoading(true);
-    setShowSuggestions(false);
+  const suggestedQuestions = useMemo(
+    () =>
+      getSuggestedQuestions(
+        apiViewMode,
+        Boolean(result),
+        guidanceSnapshot,
+        audience
+      ),
+    [apiViewMode, result, guidanceSnapshot, audience]
+  );
 
-    const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
-      role: "user",
-      text: clean,
-    };
-    setMessages((prev) => [...prev.slice(-29), userMsg]);
-
-    const recentHistory = messages
-      .slice(-3)
-      .map((m) => ({
-        role: m.role,
-        text: sanitizePii(m.text).sanitizedText.slice(0, 300),
-      }));
-
-    const updatedMemory = ingestChatText(clean);
-    const confirmedCiudad =
-      updatedMemory.ciudad ??
-      guidanceSnapshot?.ciudad ??
-      result?.resumenPerfil.ciudad;
-    const confirmedPresupuesto =
-      updatedMemory.presupuestoMensual ??
-      guidanceSnapshot?.presupuestoMensual ??
-      result?.resumenPerfil.presupuestoMensual;
-    const confirmedEjes =
-      result?.resumenPerfil.ejesEtiquetas.slice(0, 4) ??
-      Array.from(
-        new Set([
-          ...(guidanceSnapshot?.energyPoles ?? []),
-          ...updatedMemory.interesesIds.map(interestIdToLabel),
-        ])
-      ).slice(0, 4);
-
-    const startedAt = Date.now();
-    try {
-      const exploredIds = Array.from(
-        new Set([
-          ...(focusCareerId ? [focusCareerId] : []),
-          ...updatedMemory.carrerasExploradas.map((c) => c.id),
-        ])
-      ).slice(0, 6);
-      if (!sessionIdRef.current) {
-        sessionIdRef.current = createChatSessionId();
+  const sendQuestion = useCallback(
+    async (text: string, focusCareerId?: string) => {
+      const sanitized = sanitizePii(text.trim());
+      const clean = sanitized.sanitizedText;
+      if (!clean || loading || turnCount >= MAX_CHAT_TURNS) return;
+      if (sanitized.piiDetected) {
+        toast.info(
+          "Quité datos personales evidentes antes de procesar tu consulta."
+        );
       }
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: clean,
-          sessionId: sessionIdRef.current,
-          viewMode,
-          audience,
-          guidanceContext: guidanceSnapshot?.summary ?? "",
-          studentMemorySummary: buildStudentMemorySummary(updatedMemory),
-          exploredCareerIds: exploredIds,
-          careerIds: result ? result.rutas.map((r) => r.carreraId) : [],
-          ...(confirmedCiudad ? { ciudad: confirmedCiudad } : {}),
-          ...(confirmedPresupuesto !== undefined
-            ? { presupuestoMensual: confirmedPresupuesto }
-            : {}),
-          turnCount: nextTurn,
-          ejesEtiquetas: confirmedEjes,
-          routeReasons: result
-            ? result.rutas.map((r) => ({
-                id: r.carreraId,
-                reasons: r.trazabilidad.slice(0, 3),
-              }))
-            : [],
-          history: recentHistory,
-        }),
-      });
 
-      const data = await res.json();
-      if (!res.ok) {
-        const apiErr =
-          typeof data.error === "string"
-            ? data.error
+      const nextTurn = turnCount + 1;
+      setTurnCount(nextTurn);
+      setInput("");
+      setChatError(null);
+      setLatestLiveAgentId(null);
+      setLoading(true);
+      setShowSuggestions(false);
+
+      const userMsg: ChatMessage = {
+        id: `u-${Date.now()}`,
+        role: "user",
+        text: clean,
+      };
+      setMessages((prev) => [...prev.slice(-29), userMsg]);
+
+      const recentHistory = messages
+        .slice(-5)
+        .map((m) => ({
+          role: m.role,
+          text: sanitizePii(m.text).sanitizedText.slice(0, 300),
+        }));
+
+      const updatedMemory = ingestChatText(clean);
+      const confirmedCiudad =
+        updatedMemory.ciudad ??
+        guidanceSnapshot?.ciudad ??
+        result?.resumenPerfil.ciudad;
+      const confirmedPresupuesto =
+        updatedMemory.presupuestoMensual ??
+        guidanceSnapshot?.presupuestoMensual ??
+        result?.resumenPerfil.presupuestoMensual;
+      const confirmedEjes =
+        result?.resumenPerfil.ejesEtiquetas.slice(0, 4) ??
+        Array.from(
+          new Set([
+            ...(guidanceSnapshot?.energyPoles ?? []),
+            ...updatedMemory.interesesIds.map(interestIdToLabel),
+          ])
+        ).slice(0, 4);
+
+      const startedAt = Date.now();
+      try {
+        const exploredIds = Array.from(
+          new Set([
+            ...(focusCareerId ? [focusCareerId] : []),
+            ...updatedMemory.carrerasExploradas.map((c) => c.id),
+          ])
+        ).slice(0, 6);
+        if (!sessionIdRef.current) {
+          sessionIdRef.current = createChatSessionId();
+        }
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: clean,
+            sessionId: sessionIdRef.current,
+            viewMode: apiViewMode,
+            audience,
+            guidanceContext: guidanceSnapshot?.summary ?? "",
+            studentMemorySummary: buildStudentMemorySummary(updatedMemory),
+            exploredCareerIds: exploredIds,
+            careerIds: result ? result.rutas.map((r) => r.carreraId) : [],
+            ...(confirmedCiudad ? { ciudad: confirmedCiudad } : {}),
+            ...(confirmedPresupuesto !== undefined
+              ? { presupuestoMensual: confirmedPresupuesto }
+              : {}),
+            turnCount: nextTurn,
+            ejesEtiquetas: confirmedEjes,
+            routeReasons: result
+              ? result.rutas.map((r) => ({
+                  id: r.carreraId,
+                  reasons: r.trazabilidad.slice(0, 3),
+                }))
+              : [],
+            history: recentHistory,
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          const apiErr =
+            typeof data.error === "string"
+              ? data.error
+              : "No pude procesar tu consulta. Intenta nuevamente.";
+          setTurnCount((c) => Math.max(0, c - 1));
+          setChatError(apiErr);
+          toast.error(apiErr);
+          return;
+        }
+
+        const replyText =
+          typeof data.reply === "string"
+            ? data.reply
             : "No pude procesar tu consulta. Intenta nuevamente.";
+
+        const elapsed = Date.now() - startedAt;
+        if (!reduceMotion && elapsed < 750) {
+          await new Promise((resolve) =>
+            window.setTimeout(resolve, 750 - elapsed)
+          );
+        }
+
+        const agentId = `a-${Date.now() + 1}`;
+        setLatestLiveAgentId(agentId);
+        setMessages((prev) => [
+          ...prev.slice(-29),
+          {
+            id: agentId,
+            role: "agent",
+            text: replyText,
+            motor: data.motor,
+            trace: data.trace,
+          },
+        ]);
+      } catch {
+        const connErr =
+          "Hubo un problema momentáneo de conexión. Verifica tu red e inténtalo otra vez.";
         setTurnCount((c) => Math.max(0, c - 1));
-        setChatError(apiErr);
-        toast.error(apiErr);
-        return;
+        setChatError(connErr);
+        toast.error(connErr);
+        const errId = `err-${Date.now()}`;
+        setLatestLiveAgentId(errId);
+        setMessages((prev) => [
+          ...prev.slice(-29),
+          {
+            id: errId,
+            role: "agent",
+            text: "Hubo un problema momentáneo de conexión. Puedes revisar tus rutas o el catálogo oficial en el panel principal.",
+          },
+        ]);
+      } finally {
+        setLoading(false);
       }
-
-      const replyText =
-        typeof data.reply === "string"
-          ? data.reply
-          : "No pude procesar tu consulta. Intenta nuevamente.";
-
-      const elapsed = Date.now() - startedAt;
-      if (!reduceMotion && elapsed < 750) {
-        await new Promise((resolve) => window.setTimeout(resolve, 750 - elapsed));
-      }
-
-      const agentId = `a-${Date.now() + 1}`;
-      setLatestLiveAgentId(agentId);
-      setMessages((prev) => [
-        ...prev.slice(-29),
-        {
-          id: agentId,
-          role: "agent",
-          text: replyText,
-          motor: data.motor,
-          trace: data.trace,
-        },
-      ]);
-    } catch {
-      const connErr =
-        "Hubo un problema momentáneo de conexión. Verifica tu red e inténtalo otra vez.";
-      setTurnCount((c) => Math.max(0, c - 1));
-      setChatError(connErr);
-      toast.error(connErr);
-      const errId = `err-${Date.now()}`;
-      setLatestLiveAgentId(errId);
-      setMessages((prev) => [
-        ...prev.slice(-29),
-        {
-          id: errId,
-          role: "agent",
-          text: "Hubo un problema momentáneo de conexión. Puedes revisar tus rutas o el catálogo oficial en el panel principal.",
-        },
-      ]);
-    } finally {
-      setLoading(false);
-    }
-  }
+    },
+    [
+      apiViewMode,
+      audience,
+      guidanceSnapshot,
+      ingestChatText,
+      loading,
+      messages,
+      reduceMotion,
+      result,
+      turnCount,
+    ]
+  );
 
   return {
     input,
@@ -266,8 +318,18 @@ export function useRumboChat({
     turnCount,
     showSuggestions,
     setShowSuggestions,
+    listening,
+    toggleVoiceInput,
     messages,
     latestLiveAgentId,
+    guidanceSnapshot,
+    studentMemory,
+    patchMemory,
+    recordExploredCareer,
+    removeChip,
+    scrollRef,
+    greetingText,
+    suggestedQuestions,
     sendQuestion,
   };
 }

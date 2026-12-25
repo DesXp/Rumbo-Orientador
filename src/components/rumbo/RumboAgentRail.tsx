@@ -1,17 +1,14 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AlertCircle, ArrowRight, ArrowUp, Loader2, MessageCircle, Mic, MicOff, X } from "lucide-react";
 import type { OrientarInput, OrientarResponse } from "@/lib/schemas";
 import type { AudienceMode } from "@/components/LandingHero";
 import type { ViewMode } from "@/components/rumbo/SiteNavbar";
-import { useGuidanceContext } from "@/hooks/useGuidanceContext";
-import { useStudentMemory } from "@/hooks/useStudentMemory";
 import { useChatCareerAsk } from "@/hooks/useChatCareerAsk";
-import { useSpeechDictation } from "@/hooks/useSpeechDictation";
-import { MAX_CHAT_TURNS as MAX_TURNS, useRumboChat } from "@/hooks/useRumboChat";
-import { ChatStarterPrompts, getProactiveGreeting, getSuggestedQuestions } from "@/components/rumbo/ChatStarterPrompts";
+import { MAX_CHAT_TURNS, useRumboChat } from "@/hooks/useRumboChat";
+import { ChatStarterPrompts } from "@/components/rumbo/ChatStarterPrompts";
 import { ChatMemoryStrip } from "@/components/rumbo/ChatMemoryStrip";
 import { ChatQuickRouteCard } from "@/components/rumbo/ChatQuickRouteCard";
 import { ChatPrivacyDialog } from "@/components/rumbo/ChatPrivacyDialog";
@@ -40,6 +37,8 @@ interface RumboAgentRailProps {
   onGenerateRoutes?: (payload: OrientarInput) => void;
 }
 
+const MAX_TURNS = MAX_CHAT_TURNS;
+
 export function RumboAgentRail({
   viewMode,
   audience = "estudiante",
@@ -57,16 +56,6 @@ export function RumboAgentRail({
   const reduceMotion = useReducedMotion();
   const [pillVisible, setPillVisible] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
-  const guidanceSnapshot = useGuidanceContext();
-  const {
-    memory: studentMemory,
-    patchMemory,
-    ingestChatText,
-    recordExploredCareer,
-    removeChip,
-    clearMemory,
-  } = useStudentMemory();
-  const scrollRef = useRef<HTMLDivElement>(null);
 
   const {
     input,
@@ -77,20 +66,20 @@ export function RumboAgentRail({
     turnCount,
     showSuggestions,
     setShowSuggestions,
+    listening,
+    toggleVoiceInput,
     messages,
     latestLiveAgentId,
-    sendQuestion,
-  } = useRumboChat({
-    viewMode,
-    audience,
-    result,
     guidanceSnapshot,
-    reduceMotion,
-    ingestChatText,
-    clearMemory,
-  });
-
-  const { listening, toggleVoiceInput } = useSpeechDictation(setInput);
+    studentMemory,
+    patchMemory,
+    recordExploredCareer,
+    removeChip,
+    scrollRef,
+    greetingText,
+    suggestedQuestions,
+    sendQuestion,
+  } = useRumboChat({ viewMode, audience, result });
 
   useEffect(() => {
     if (reduceMotion) {
@@ -118,16 +107,6 @@ export function RumboAgentRail({
     };
   }, [isOpen, privacyOpen, onOpenChange]);
 
-  const greetingText = useMemo(
-    () => getProactiveGreeting(viewMode, result, guidanceSnapshot, audience),
-    [viewMode, result, guidanceSnapshot, audience]
-  );
-
-  const suggestedQuestions = useMemo(
-    () => getSuggestedQuestions(viewMode, Boolean(result), guidanceSnapshot, audience),
-    [viewMode, result, guidanceSnapshot, audience]
-  );
-
   useChatCareerAsk((prompt, detail) => {
     if (detail.careerId && detail.careerArea) {
       recordExploredCareer({ id: detail.careerId, nombre: detail.careerName, area: detail.careerArea });
@@ -135,6 +114,8 @@ export function RumboAgentRail({
     onOpenChange(true);
     void sendQuestion(prompt, detail.careerId);
   });
+
+  if (viewMode === "chat") return null;
 
   const primaryCta =
     viewMode === "results" && result
@@ -177,6 +158,10 @@ export function RumboAgentRail({
                 audience={audience}
                 hasMessages={messages.length > 0}
                 onAudienceChange={onAudienceChange}
+                onExpandToWorkspace={() => {
+                  onOpenChange(false);
+                  onNavigate("chat");
+                }}
                 onClearChat={() => window.dispatchEvent(new Event("rumbo:clear-chat"))}
                 onClose={() => onOpenChange(false)}
               />

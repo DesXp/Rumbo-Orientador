@@ -103,6 +103,9 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
   ).length;
 
   function handleNavigate(mode: ViewMode) {
+    if (mode === "chat") {
+      setAgentOpen(false);
+    }
     setViewMode(mode);
     if (mode === "landing") {
       scrollLockUntilRef.current = Date.now() + 700;

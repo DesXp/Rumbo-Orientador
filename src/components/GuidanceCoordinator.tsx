@@ -11,6 +11,7 @@ import {
 import { GuidanceFlowContainer } from "./GuidanceFlowContainer";
 import { LoadingChecklist } from "./LoadingChecklist";
 import { ResultsDisplay } from "./ResultsDisplay";
+import { ChatWorkspaceView } from "./rumbo/ChatWorkspaceView";
 import type { ViewMode } from "./rumbo/SiteNavbar";
 
 interface GuidanceCoordinatorProps {
@@ -94,6 +95,18 @@ export function GuidanceCoordinator({
             </Button>
           </div>
         </div>
+      )}
+
+      {viewMode === "chat" && (
+        <ChatWorkspaceView
+          audience={audience}
+          onAudienceChange={onAudienceChange}
+          catalogItems={catalogItems}
+          result={result}
+          onNavigate={onNavigate}
+          onOpenCatalogCareer={onOpenCatalogCareer}
+          onGenerateRoutes={onSubmitGuidance}
+        />
       )}
 
       {viewMode === "catalog" && (

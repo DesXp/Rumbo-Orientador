@@ -18,6 +18,7 @@ import {
   LayoutGrid,
   ListChecks,
   Menu,
+  MessageCircle,
   Trash2,
   Upload,
   Users,
@@ -32,7 +33,7 @@ import {
 } from "@/components/ui/sheet";
 import { SessionManagementPanel } from "@/components/SessionManagementPanel";
 
-export type ViewMode = "landing" | "catalog" | "focus" | "results";
+export type ViewMode = "landing" | "catalog" | "focus" | "results" | "chat";
 export type LandingSectionId =
   | "inicio"
   | "como-funciona"
@@ -71,6 +72,7 @@ const useIsomorphicLayoutEffect =
 type DesktopNavKey =
   | Exclude<LandingSectionId, "preguntas-frecuentes">
   | "catalog"
+  | "chat"
   | "results";
 
 interface SlidingIndicatorState {
@@ -91,7 +93,7 @@ function desktopNavItemClass(
   useFallbackPill = true
 ) {
   const base = `relative z-10 inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F25C1F] ${
-    compact ? "px-2.5 py-1.5 text-xs" : "px-3.5 py-1.5 text-sm"
+    compact ? "px-2 py-1.5 text-xs" : "px-2.5 py-1.5 text-xs 2xl:px-3.5 2xl:text-sm"
   }`;
 
   if (tone === "green") {
@@ -155,9 +157,11 @@ export function SiteNavbar({
       ? activeSection
       : viewMode === "catalog"
         ? "catalog"
-        : viewMode === "results" && hasResult
-          ? "results"
-          : null;
+        : viewMode === "chat"
+          ? "chat"
+          : viewMode === "results" && hasResult
+            ? "results"
+            : null;
 
   const syncIndicator = useCallback(
     (allowAnimate: boolean) => {
@@ -321,21 +325,25 @@ export function SiteNavbar({
           />
 
           <button
-            ref={(el) => {
-              desktopItemRefs.current.catalog = el;
-            }}
+            ref={(el) => { desktopItemRefs.current.catalog = el; }}
             type="button"
             aria-current={viewMode === "catalog" ? "page" : undefined}
             onClick={() => onNavigate("catalog")}
-            className={desktopNavItemClass(
-              viewMode === "catalog",
-              "navy",
-              compact,
-              !indicator.ready
-            )}
+            className={desktopNavItemClass(viewMode === "catalog", "navy", compact, !indicator.ready)}
           >
             <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Catálogo ({totalCareers})</span>
+          </button>
+
+          <button
+            ref={(el) => { desktopItemRefs.current.chat = el; }}
+            type="button"
+            aria-current={viewMode === "chat" ? "page" : undefined}
+            onClick={() => onNavigate("chat")}
+            className={desktopNavItemClass(viewMode === "chat", "navy", compact, !indicator.ready)}
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Conversar</span>
           </button>
 
           {hasResult && (
@@ -486,17 +494,22 @@ export function SiteNavbar({
                     className={mobileNavItemClass(viewMode === "catalog")}
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <LayoutGrid
-                        className={`h-4 w-4 ${
-                          viewMode === "catalog" ? "text-[#FDBA74]" : "text-[#0B1B3A]"
-                        }`}
-                        aria-hidden="true"
-                      />
+                      <LayoutGrid className={`h-4 w-4 ${viewMode === "catalog" ? "text-[#FDBA74]" : "text-[#0B1B3A]"}`} aria-hidden="true" />
                       <span>Catálogo ({totalCareers} carreras)</span>
                     </span>
-                    {viewMode === "catalog" && (
-                      <span className="h-2 w-2 rounded-full bg-[#F25C1F]" aria-hidden="true" />
-                    )}
+                    {viewMode === "catalog" && <span className="h-2 w-2 rounded-full bg-[#F25C1F]" aria-hidden="true" />}
+                  </button>
+                  <button
+                    type="button"
+                    aria-current={viewMode === "chat" ? "page" : undefined}
+                    onClick={() => handleMobileNav("chat")}
+                    className={mobileNavItemClass(viewMode === "chat")}
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <MessageCircle className={`h-4 w-4 ${viewMode === "chat" ? "text-[#FDBA74]" : "text-[#0F766E]"}`} aria-hidden="true" />
+                      <span>Conversar con Rumbo</span>
+                    </span>
+                    {viewMode === "chat" && <span className="h-2 w-2 rounded-full bg-[#F25C1F]" aria-hidden="true" />}
                   </button>
 
                   {hasResult && (

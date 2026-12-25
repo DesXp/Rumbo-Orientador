@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
-import { Trash2, X } from "lucide-react";
+import { Maximize2, Trash2, X } from "lucide-react";
 import type { AudienceMode } from "@/components/LandingHero";
 
 interface ChatHeaderBarProps {
   audience: AudienceMode;
   hasMessages: boolean;
   onAudienceChange?: (mode: AudienceMode) => void;
+  onExpandToWorkspace?: () => void;
   onClearChat: () => void;
   onClose: () => void;
 }
@@ -16,6 +17,7 @@ export function ChatHeaderBar({
   audience,
   hasMessages,
   onAudienceChange,
+  onExpandToWorkspace,
   onClearChat,
   onClose,
 }: ChatHeaderBarProps) {
@@ -59,6 +61,17 @@ export function ChatHeaderBar({
       </div>
 
       <div className="flex items-center gap-1.5">
+        {onExpandToWorkspace && (
+          <button
+            type="button"
+            aria-label="Abrir vista completa con pizarra interactiva"
+            title="Expandir con pizarra interactiva"
+            onClick={onExpandToWorkspace}
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20"
+          >
+            <Maximize2 className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
         {hasMessages && (
           <button
             type="button"
