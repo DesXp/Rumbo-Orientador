@@ -37,9 +37,12 @@ import { CareerAreaIcon } from "@/components/rumbo/CareerAreaIcon";
 import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 import { CareerSpiderChart } from "@/components/rumbo/CareerSpiderChart";
 import { CareerResourcesPanel } from "@/components/rumbo/CareerResourcesPanel";
+import { CareerDiscoverySidebar } from "@/components/rumbo/CareerDiscoverySidebar";
+import type { RelatedCareerItem } from "@/lib/related-careers";
 
 interface CareerPageClientProps {
   item: CatalogExplorerItem;
+  related?: RelatedCareerItem[];
 }
 
 function getAiLabel(nivel: CatalogExplorerItem["nivelTransformacion"]): string {
@@ -55,7 +58,7 @@ function getAiLabel(nivel: CatalogExplorerItem["nivelTransformacion"]): string {
   }
 }
 
-export function CareerPageClient({ item }: CareerPageClientProps) {
+export function CareerPageClient({ item, related = [] }: CareerPageClientProps) {
   const [exportingPdf, setExportingPdf] = useState(false);
   const c = item.career;
   const theme = getAreaVisualTheme(c.area);
@@ -242,6 +245,12 @@ export function CareerPageClient({ item }: CareerPageClientProps) {
           </div>
 
           <div className="space-y-6 lg:col-span-5">
+            <CareerDiscoverySidebar
+              career={c}
+              competenciasClave={market.competenciasClave}
+              related={related}
+            />
+
             <section className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
               <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0B1B3A]">
                 Proyección y modalidad laboral

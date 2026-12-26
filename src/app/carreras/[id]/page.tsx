@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { loadOfficialCareers } from "@/lib/data-loader";
 import { loadCatalogItemById } from "@/lib/catalog-items";
+import { getRelatedCareers } from "@/lib/related-careers";
 import { CareerPageClient } from "@/components/rumbo/CareerPageClient";
 
 interface CareerPageProps {
@@ -31,5 +32,7 @@ export default async function CareerDetailPage({ params }: CareerPageProps) {
   const item = loadCatalogItemById(id);
   if (!item) notFound();
 
-  return <CareerPageClient item={item} />;
+  const related = getRelatedCareers(item.career, loadOfficialCareers(), 4);
+
+  return <CareerPageClient item={item} related={related} />;
 }
