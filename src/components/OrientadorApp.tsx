@@ -107,9 +107,22 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
     (i) => i.career.pension_mensual_min_soles_ref === 0,
   ).length;
 
+  useEffect(() => {
+    const vista = new URLSearchParams(window.location.search).get("vista");
+    if (vista === "catalogo") setViewMode("catalog");
+    else if (vista === "orientador") setViewMode("focus");
+    else if (vista === "familias") {
+      setAudience("familia");
+      setViewMode("families");
+    } else if (vista === "conversar") setViewMode("chat");
+  }, []);
+
   function handleNavigate(mode: ViewMode) {
     if (mode === "chat") {
       setAgentOpen(false);
+    }
+    if (mode === "families") {
+      setAudience("familia");
     }
     setViewMode(mode);
     if (mode === "landing") {
@@ -122,42 +135,43 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
   }
 
   function handleJumpToSection(sectionId: LandingSectionId) {
-    if (sectionId === "para-familias" && viewMode === "results" && result) {
-      setFamilyJumpSignal((n) => n + 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (sectionId === "para-familias") {
+      if (viewMode === "results" && result) {
+        setFamilyJumpSignal((n) => n + 1);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      setAudience("familia");
+      setViewMode("families");
+      window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
 
-    const switchingToFamily =
-      sectionId === "para-familias" && audience !== "familia";
-    if (switchingToFamily) {
-      setAudience("familia");
-    }
-
     const tracked: TrackedLandingSection =
-      sectionId === "preguntas-frecuentes" ? "evidencia" : sectionId;
+      sectionId === "preguntas-frecuentes" || sectionId === "evidencia"
+        ? "como-funciona"
+        : sectionId;
     scrollLockUntilRef.current = Date.now() + 900;
     setActiveSection(tracked);
 
+    const targetDomId =
+      sectionId === "evidencia" ? "preguntas-frecuentes" : sectionId;
+
     const scrollTarget = () => {
-      if (sectionId === "inicio") {
+      if (targetDomId === "inicio") {
         window.history.replaceState(null, "", window.location.pathname);
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
-      window.history.replaceState(null, "", `#${sectionId}`);
+      window.history.replaceState(null, "", `#${targetDomId}`);
       document
-        .getElementById(sectionId)
+        .getElementById(targetDomId)
         ?.scrollIntoView({ behavior: "smooth" });
     };
 
     if (viewMode !== "landing") {
       setViewMode("landing");
       setTimeout(scrollTarget, 90);
-    } else if (switchingToFamily) {
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(scrollTarget);
-      });
     } else {
       scrollTarget();
     }

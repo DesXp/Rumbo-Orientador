@@ -65,7 +65,8 @@ export function useRumboChatState(params: {
   result: OrientarResponse | null;
 }) {
   const { viewMode, audience, result } = params;
-  const apiViewMode = viewMode === "chat" ? "landing" : viewMode;
+  const apiViewMode =
+    viewMode === "chat" || viewMode === "families" ? "landing" : viewMode;
   const reduceMotion = useReducedMotion();
 
   const [input, setInput] = useState("");

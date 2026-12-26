@@ -56,7 +56,7 @@ export function buildCareerWhatsappText(item: CatalogExplorerItem): string {
     `• *Salidas:* ${c.salidas_laborales.slice(0, 3).join(", ")}`,
     `• *Ten en cuenta:* ${market.alertaHonesta}`,
     ``,
-    `Verifica licenciamiento MINEDU/SUNEDU. Más carreras: ${APP_PUBLIC_URL}`,
+    `Verifica licenciamiento MINEDU/SUNEDU. Ficha completa: ${APP_PUBLIC_URL}/carreras/${c.id}`,
   ];
 
   return lines.join("\n");

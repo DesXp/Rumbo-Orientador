@@ -8,6 +8,8 @@ import {
   Clock,
   Compass,
   GraduationCap,
+  LayoutGrid,
+  MessageCircle,
   MessageSquareHeart,
   Search,
   Share2,
@@ -18,13 +20,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/rumbo/AnimatedCounter";
-import { LandingCareerCarousel } from "@/components/rumbo/LandingCareerCarousel";
 import { HeroVisualShowcase } from "@/components/rumbo/HeroVisualShowcase";
 import { LandingSectionNav } from "@/components/rumbo/LandingSectionNav";
-import { LandingFutureHooksBand } from "@/components/rumbo/LandingFutureHooksBand";
-import { LandingFamilySection } from "@/components/rumbo/LandingFamilySection";
-import { LandingEvidenceFaq } from "@/components/rumbo/LandingEvidenceFaq";
-import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
+import { LandingFaqCompact } from "@/components/rumbo/LandingFaqCompact";
 
 export type AudienceMode = "estudiante" | "familia";
 
@@ -34,19 +32,19 @@ interface LandingHeroProps {
   onAudienceChange: (mode: AudienceMode) => void;
   totalCareers: number;
   publicCareersCount: number;
-  catalogItems: CatalogExplorerItem[];
   onStartExploration: () => void;
   onOpenExplorer: () => void;
-  onOpenCatalogCareer?: (careerId: string) => void;
+  onOpenFamilies: () => void;
+  onOpenChat: () => void;
 }
 
 const HOW_IT_WORKS_STEPS = [
   {
     step: "1",
-    title: "1. Descubre tus intereses y fortalezas",
+    title: "1. Cuéntanos intereses y contexto",
     description:
-      "Responde escenarios reales, elige tus fortalezas e intereses y cuéntanos tu presupuesto o ciudad.",
-    badge: "Toma 4–5 minutos",
+      "Responde escenarios reales, elige fortalezas e indica tu ciudad y presupuesto mensual aproximado.",
+    badge: "4–5 minutos",
     badgeIcon: Clock,
     icon: Compass,
     iconBox: "bg-[#EEF2F8] text-[#0B1B3A]",
@@ -54,10 +52,10 @@ const HOW_IT_WORKS_STEPS = [
   },
   {
     step: "2",
-    title: "2. Recibe tus 3 rutas comparadas",
+    title: "2. Recibe 3 rutas comparadas",
     description:
-      "Plan A (mayor afinidad), Plan B (técnica de 3 años para trabajar pronto) y Plan C (exploratoria con proyección).",
-    badge: "Reversibles y sin presiones",
+      "Plan A (mayor afinidad), Plan B (técnica de 3 años para empezar antes) y Plan C (opción exploratoria).",
+    badge: "Comparables entre sí",
     badgeIcon: Waypoints,
     icon: Waypoints,
     iconBox: "bg-[#F0FDF4] text-[#15803D]",
@@ -65,10 +63,10 @@ const HOW_IT_WORKS_STEPS = [
   },
   {
     step: "3",
-    title: "3. Conversen en casa con números claros",
+    title: "3. Revísalo en casa con montos en soles",
     description:
-      "Simulador de presupuesto familiar con costos de pensión, traslados y opciones públicas de matrícula cero.",
-    badge: "Exportable a WhatsApp y PDF",
+      "Simulador de presupuesto familiar, costos de traslado y fichas exportables por WhatsApp o PDF.",
+    badge: "Listo para compartir",
     badgeIcon: Share2,
     icon: MessageSquareHeart,
     iconBox: "bg-[#FFF4EE] text-[#B83B0B]",
@@ -82,17 +80,18 @@ export function LandingHero({
   onAudienceChange,
   totalCareers,
   publicCareersCount,
-  catalogItems,
   onStartExploration,
   onOpenExplorer,
-  onOpenCatalogCareer,
+  onOpenFamilies,
+  onOpenChat,
 }: LandingHeroProps) {
   const reduceMotion = useReducedMotion();
 
   return (
     <div className="no-print">
       <LandingSectionNav />
-      {/* BANDA 1: HERO DINÁMICO OSCURO (#0B1B3A) CON RETRATO DOCUMENTAL PERUANO */}
+
+      {/* BANDA 1: HERO PRINCIPAL */}
       <section
         id="inicio"
         aria-label="Presentación principal de Rumbo Vocacional"
@@ -106,25 +105,15 @@ export function LandingHero({
           aria-hidden="true"
           className="pointer-events-none absolute right-1/4 bottom-0 h-[520px] w-[520px] rounded-full bg-[#16A34A]/10 blur-[130px]"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-15"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
-          }}
-        />
 
         <div
-          className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 pt-14 pb-24 sm:px-8 sm:pt-20 sm:pb-28 ${
+          className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 pt-12 pb-20 sm:px-8 sm:pt-16 sm:pb-24 ${
             isAgentOpen
               ? "min-[1400px]:grid-cols-12 min-[1400px]:gap-14"
               : "lg:grid-cols-12 lg:gap-14"
           }`}
         >
           <div className={isAgentOpen ? "min-[1400px]:col-span-7" : "lg:col-span-7"}>
-            {/* Switch Estudiante / Padre-Madre con píldora elástica layoutId */}
             <div
               role="tablist"
               aria-label="Elige tu vista"
@@ -163,28 +152,28 @@ export function LandingHero({
               })}
             </div>
 
-            <div className="min-h-[340px] sm:min-h-[285px] lg:min-h-[300px]">
+            <div className="min-h-[290px] sm:min-h-[250px] lg:min-h-[270px]">
               <motion.div
                 key={audience}
                 initial={reduceMotion ? false : { opacity: 0.45, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.16, ease: [0.19, 1, 0.22, 1] }}
               >
-                <h1 className="mt-7 max-w-2xl text-[38px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-[50px] lg:text-[56px]">
+                <h1 className="mt-6 max-w-2xl text-[36px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-[48px] lg:text-[54px]">
                   {audience === "estudiante"
                     ? "Explora 3 caminos reales para empezar, con información clara."
-                    : "Acompaña el futuro de tu hijo o hija entendiendo el mercado actual."}
+                    : "Acompaña la decisión vocacional con costos y opciones claras en Perú."}
                 </h1>
 
-                <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#E2E8F0]">
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E2E8F0] sm:text-lg">
                   {audience === "estudiante"
-                    ? "Explora tus intereses y fortalezas en 4–5 min, sin registro. Compara opciones universitarias y técnicas de 3 años con costos referenciales en soles y actividades prácticas gratuitas."
-                    : `Revisa la demanda formal en Perú, qué habilidades globales cambian al 2030 y compara costos referenciales en soles (${publicCareersCount} de ${totalCareers} opciones del catálogo tienen modalidad pública sin pensión mensual).`}
+                    ? "Explora intereses y fortalezas en 4–5 min, sin registro. Compara opciones universitarias y técnicas de 3 años con costos referenciales en soles."
+                    : `Compara ${totalCareers} carreras técnicas y universitarias en soles (${publicCareersCount} con modalidad pública sin pensión mensual) y simula el presupuesto familiar.`}
                 </p>
               </motion.div>
             </div>
 
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
                 variant="primary"
                 size="lg"
@@ -210,14 +199,14 @@ export function LandingHero({
               </Button>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-6 text-sm font-medium text-[#CBD5E1]">
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-5 text-sm font-medium text-[#CBD5E1]">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
-                Sin registro ni contraseñas
+                Sin registro
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
-                Catálogo 40 carreras · fuentes públicas Perú
+                {totalCareers} carreras en Perú
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
@@ -226,7 +215,6 @@ export function LandingHero({
             </div>
           </div>
 
-          {/* Escena documental y tarjeta flotante dinámica (Estudiante vs. Familia) */}
           <HeroVisualShowcase
             audience={audience}
             isAgentOpen={isAgentOpen}
@@ -236,180 +224,201 @@ export function LandingHero({
         </div>
       </section>
 
-      {/* PUENTE FLOTANTE DE MÉTRICAS CON CONTADORES ANIMADOS */}
+      {/* MÉTRICAS COMPACTAS */}
       <section
         aria-label="Cifras principales de Rumbo"
-        className="relative z-20 mx-auto -mt-10 max-w-5xl px-5 sm:px-8"
+        className="relative z-20 mx-auto -mt-8 max-w-5xl px-5 sm:px-8"
       >
-        <div className="rounded-[20px] border border-[#E2E8F0] bg-white p-6 shadow-[0_14px_32px_-10px_rgba(11,27,58,0.14)] sm:p-8">
-          <div className="grid grid-cols-1 gap-8 divide-y divide-[#E2E8F0] md:grid-cols-3 md:divide-x md:divide-y-0">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
-              className="flex flex-col items-center px-4 text-center"
-            >
+        <div className="rounded-[20px] border border-[#E2E8F0] bg-white p-5 shadow-[0_14px_32px_-10px_rgba(11,27,58,0.12)] sm:p-6">
+          <div className="grid grid-cols-1 gap-6 divide-y divide-[#E2E8F0] md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="flex flex-col items-center px-4 text-center">
               <AnimatedCounter
                 value={totalCareers}
-                durationMs={1650}
-                delayMs={120}
-                className="text-4xl font-extrabold tabular-nums text-[#0B1B3A] sm:text-5xl"
+                durationMs={1200}
+                delayMs={80}
+                className="text-3xl font-extrabold tabular-nums text-[#0B1B3A] sm:text-4xl"
               />
-              <p className="mt-1.5 max-w-[220px] text-sm font-bold text-[#475569]">
-                Carreras y programas oficiales en Perú analizados a fondo
+              <p className="mt-1 text-sm font-bold text-[#475569]">
+                Carreras técnicas y universitarias
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 0.4, delay: 0.15, ease: [0.19, 1, 0.22, 1] }}
-              className="flex flex-col items-center px-4 pt-6 text-center md:pt-0"
-            >
-              <p className="text-4xl font-extrabold tabular-nums text-[#16A34A] sm:text-5xl">
-                <AnimatedCounter
-                  value={publicCareersCount}
-                  durationMs={1900}
-                  delayMs={320}
-                />{" "}
-                de {totalCareers}
+            <div className="flex flex-col items-center px-4 pt-5 text-center md:pt-0">
+              <p className="text-3xl font-extrabold tabular-nums text-[#16A34A] sm:text-4xl">
+                <AnimatedCounter value={publicCareersCount} durationMs={1300} delayMs={160} /> de {totalCareers}
               </p>
-              <p className="mt-1.5 max-w-[240px] text-sm font-bold text-[#475569]">
-                Del catálogo con modalidad pública sin pensión mensual (sujeto a admisión y gastos propios)
+              <p className="mt-1 text-sm font-bold text-[#475569]">
+                Con opción pública sin pensión mensual
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 0.4, delay: 0.3, ease: [0.19, 1, 0.22, 1] }}
-              className="flex flex-col items-center px-4 pt-6 text-center md:pt-0"
-            >
+            <div className="flex flex-col items-center px-4 pt-5 text-center md:pt-0">
               <AnimatedCounter
                 value={5}
                 prefix="4–"
                 suffix=" min"
-                durationMs={1400}
-                delayMs={520}
-                className="text-4xl font-extrabold tabular-nums text-[#F25C1F] sm:text-5xl"
+                durationMs={1100}
+                delayMs={240}
+                className="text-3xl font-extrabold tabular-nums text-[#F25C1F] sm:text-4xl"
               />
-              <p className="mt-1.5 max-w-[230px] text-sm font-bold text-[#475569]">
-                Para descubrir intereses, fortalezas y 3 rutas sin dar tu correo
+              <p className="mt-1 text-sm font-bold text-[#475569]">
+                Para obtener 3 rutas comparadas
               </p>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* GANCHOS Y DIFERENCIALES: justo tras las cifras de la primera pantalla */}
-      <LandingFutureHooksBand audience={audience} />
-
-      {/* CÓMO FUNCIONA EN 3 PASOS (COMPACTO, SIN RELLENO) */}
+      {/* BANDA 2: CÓMO FUNCIONA EN 3 PASOS */}
       <section
         id="como-funciona"
         aria-label="Cómo funciona Rumbo en 3 pasos"
-        className="w-full scroll-mt-24 bg-gradient-to-b from-[#F1F5F9] via-white to-[#F1F5F9] py-12 sm:py-16"
+        className="w-full scroll-mt-24 py-12 sm:py-16"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mx-auto mb-10 max-w-3xl text-center">
-            <span className="mb-3 inline-block rounded-full border border-[#CBD5E1] bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
-              Recorrido en 4–5 minutos
-            </span>
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1B3A] sm:text-3xl lg:text-4xl">
-              Cómo funciona Rumbo en 3 pasos
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1B3A] sm:text-3xl">
+              Cómo funciona en 3 pasos
             </h2>
-            <p className="mt-2.5 text-base text-[#475569] sm:text-lg">
-              Sin tests aburridos de 100 preguntas. Directo a decisiones claras
-              para tu futuro.
+            <p className="mt-2 text-base text-[#475569]">
+              Sin tests de 100 preguntas. Directo a opciones concretas.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
-            {HOW_IT_WORKS_STEPS.map((item, idx) => {
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {HOW_IT_WORKS_STEPS.map((item) => {
               const Icon = item.icon;
               const BadgeIcon = item.badgeIcon;
               return (
-                <motion.div
+                <div
                   key={item.step}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.3, delay: idx * 0.08 }}
-                  className="flex flex-col justify-between rounded-[20px] border border-[#E2E8F0] bg-white p-7 shadow-[0_6px_24px_-8px_rgba(11,27,58,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_32px_-10px_rgba(11,27,58,0.14)]"
+                  className="flex flex-col justify-between rounded-[20px] border border-[#E2E8F0] bg-white p-6 shadow-xs"
                 >
                   <div>
                     <div
-                      className={`mb-5 flex h-14 w-14 items-center justify-center rounded-2xl ${item.iconBox}`}
+                      className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${item.iconBox}`}
                     >
-                      <Icon className="h-7 w-7" aria-hidden="true" />
+                      <Icon className="h-6 w-6" aria-hidden="true" />
                     </div>
-                    <h3 className="mb-2.5 text-xl font-extrabold text-[#0B1B3A]">
+                    <h3 className="mb-2 text-lg font-extrabold text-[#0B1B3A]">
                       {item.title}
                     </h3>
-                    <p className="mb-6 text-base leading-relaxed text-[#475569]">
+                    <p className="mb-5 text-sm leading-relaxed text-[#475569]">
                       {item.description}
                     </p>
                   </div>
                   <div
-                    className={`inline-flex w-fit items-center gap-2 rounded-xl border px-3 py-1.5 text-sm font-bold ${item.badgeBox}`}
+                    className={`inline-flex w-fit items-center gap-1.5 rounded-xl border px-3 py-1 text-xs font-bold ${item.badgeBox}`}
                   >
-                    <BadgeIcon className="h-4 w-4" aria-hidden="true" />
+                    <BadgeIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{item.badge}</span>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      <LandingFamilySection
-        publicCareersCount={publicCareersCount}
-        totalCareers={totalCareers}
-        onStartExploration={onStartExploration}
-      />
+      {/* BANDA 3: ACCESOS DIRECTOS POR SECCIÓN (SIN DUPLICAR CONTENIDO EN LA LANDING) */}
+      <section
+        aria-label="Explorar herramientas de Rumbo"
+        className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-12 sm:py-14"
+      >
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1B3A] sm:text-3xl">
+            Explora según lo que necesitas ahora
+          </h2>
 
-      {/* EXPLORACIÓN RÁPIDA: CARRUSEL DE CARRERAS REALES */}
-      <LandingCareerCarousel
-        items={catalogItems}
-        onOpenExplorer={onOpenExplorer}
-        onOpenCatalogCareer={onOpenCatalogCareer}
-      />
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <button
+              type="button"
+              onClick={onOpenExplorer}
+              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#0B1B3A] hover:shadow-md"
+            >
+              <div>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF2F8] text-[#0B1B3A]">
+                  <LayoutGrid className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-3 text-lg font-extrabold text-[#0B1B3A]">
+                  Catálogo de {totalCareers} carreras
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                  Filtra por área, modalidad o pensión, revisa fichas con mapa visual y compara hasta 3 opciones.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0B1B3A] group-hover:text-[#F25C1F]">
+                <span>Abrir catálogo</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
 
-      {/* BANDA 5: EVIDENCIA, TRANSPARENCIA Y PREGUNTAS FRECUENTES */}
-      <LandingEvidenceFaq
-        catalogItems={catalogItems}
-        onStartExploration={onStartExploration}
-        onOpenExplorer={onOpenExplorer}
-      />
+            <button
+              type="button"
+              onClick={onOpenFamilies}
+              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#0B1B3A] hover:shadow-md"
+            >
+              <div>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0FDF4] text-[#15803D]">
+                  <Users className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-3 text-lg font-extrabold text-[#0B1B3A]">
+                  Guía para familias y costos
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                  Ejemplos de presupuesto en soles, gastos de mudanza, becas PRONABEC y licenciamiento oficial.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0B1B3A] group-hover:text-[#F25C1F]">
+                <span>Ver guía familiar</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
 
-      {/* BANNER CTA DE CIERRE */}
+            <button
+              type="button"
+              onClick={onOpenChat}
+              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#0F766E] hover:shadow-md"
+            >
+              <div>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDF8F5] text-[#0F766E]">
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-3 text-lg font-extrabold text-[#0B1B3A]">
+                  Conversar con Rumbo
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                  Resuelve dudas puntuales sobre carreras, duración o costos mientras se arma tu pizarra en vivo.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0F766E] group-hover:text-[#0B1B3A]">
+                <span>Ir a conversar</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* BANDA 4: FAQ COMPACTO + CTA FINAL */}
+      <LandingFaqCompact />
+
       <section
         aria-label="Comenzar exploración vocacional"
-        className="w-full bg-gradient-to-b from-white via-[#F8FAFC] to-[#EEF2F8]/30 py-14 text-center"
+        className="w-full border-t border-[#E2E8F0] bg-[#F8FAFC] py-12 text-center"
       >
-        <div className="mx-auto flex max-w-3xl flex-col items-center px-5 sm:px-8">
-          <span className="mb-4 rounded-full border border-[#16A34A]/25 bg-[#F0FDF4] px-3.5 py-1 text-sm font-bold uppercase tracking-wider text-[#15803D]">
-            100% libre y gratuito
-          </span>
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#0B1B3A] sm:text-4xl lg:text-5xl">
-            Empieza ahora y aclara tu panorama en 4–5 minutos.
+        <div className="mx-auto flex max-w-2xl flex-col items-center px-5 sm:px-8">
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1B3A] sm:text-3xl">
+            Empieza tu recorrido en 4–5 minutos
           </h2>
-          <p className="mt-4 max-w-xl text-base text-[#475569] sm:text-lg">
-            Sin formularios eternos ni llamadas comerciales. Solo información
-            honesta para construir tus propias opciones.
-          </p>
-          <div className="mt-8 w-full sm:w-auto">
+          <div className="mt-5 w-full sm:w-auto">
             <Button
               variant="primary"
               size="lg"
               onClick={onStartExploration}
-              className="w-full whitespace-normal text-center sm:w-auto sm:whitespace-nowrap"
+              className="w-full sm:w-auto"
             >
-              <span>Comenzar exploración vocacional</span>
+              <span>Comenzar orientación</span>
               <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             </Button>
           </div>

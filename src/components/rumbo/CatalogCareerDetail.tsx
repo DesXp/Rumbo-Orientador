@@ -1,14 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
   Check,
   CheckCircle2,
   Clock,
-  Download,
   Copy,
+  Download,
+  ExternalLink,
   MessageCircle,
   Plus,
   Send,
@@ -34,6 +36,8 @@ import { dispatchAskCareer } from "@/hooks/useChatCareerAsk";
 import { Button } from "@/components/ui/button";
 import { SalaryRefHint } from "@/components/rumbo/SalaryRefHint";
 import { CareerAreaIcon } from "@/components/rumbo/CareerAreaIcon";
+import { CareerSpiderChart } from "@/components/rumbo/CareerSpiderChart";
+import { CareerResourcesPanel } from "@/components/rumbo/CareerResourcesPanel";
 
 interface CatalogCareerDetailProps {
   item: CatalogExplorerItem;
@@ -43,36 +47,16 @@ interface CatalogCareerDetailProps {
   onClose?: () => void;
 }
 
-function getAiMeterConfig(nivel: CatalogExplorerItem["nivelTransformacion"]) {
+function getAiLabel(nivel: CatalogExplorerItem["nivelTransformacion"]): string {
   switch (nivel) {
     case "alta":
-      return {
-        label: "Alta transformación con IA",
-        positionPct: 82,
-        toneText: "text-[#B83B0B]",
-        markerBg: "bg-[#F25C1F]",
-      };
+      return "Alta transformación con IA";
     case "media-alta":
-      return {
-        label: "Transformación media-alta",
-        positionPct: 65,
-        toneText: "text-[#0B1B3A]",
-        markerBg: "bg-[#0B1B3A]",
-      };
+      return "Transformación media-alta";
     case "media":
-      return {
-        label: "Transformación moderada",
-        positionPct: 45,
-        toneText: "text-[#15803D]",
-        markerBg: "bg-[#16A34A]",
-      };
+      return "Transformación moderada";
     default:
-      return {
-        label: "Alta ventaja presencial",
-        positionPct: 24,
-        toneText: "text-[#15803D]",
-        markerBg: "bg-[#16A34A]",
-      };
+      return "Alta ventaja presencial";
   }
 }
 
@@ -83,12 +67,13 @@ export function CatalogCareerDetail({
   onStartGuided,
   onClose,
 }: CatalogCareerDetailProps) {
-  const [tab, setTab] = useState<"resumen" | "paraMi" | "compartir">("resumen");
+  const [tab, setTab] = useState<"resumen" | "mapa" | "recursos" | "compartir">(
+    "resumen"
+  );
   const [exportingPdf, setExportingPdf] = useState(false);
   const c = item.career;
   const theme = getAreaVisualTheme(c.area);
   const market = getCareerMarketContext(c);
-  const aiMeter = getAiMeterConfig(item.nivelTransformacion);
   const cost = getCareerCostInfo(
     c.pension_mensual_min_soles_ref,
     c.pension_mensual_max_soles_ref
@@ -129,7 +114,7 @@ export function CatalogCareerDetail({
   return (
     <div
       aria-label={`Detalle completo de ${c.nombre}`}
-      className="overflow-hidden rounded-t-[24px] bg-white sm:rounded-[20px]"
+      className="overflow-hidden rounded-[20px] bg-white"
     >
       {/* Cabecera compacta coloreada edge-to-edge */}
       <div className={`${theme.headerBg} px-5 py-4 text-white sm:px-6`}>
@@ -148,6 +133,14 @@ export function CatalogCareerDetail({
             </div>
           </div>
 
+          <Link
+            href={`/carreras/${c.id}`}
+            onClick={() => onClose?.()}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-white/30 bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-white/25"
+          >
+            <span>Abrir página completa</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
 
         {/* 4 KPIs compactos en una sola franja */}
@@ -192,11 +185,16 @@ export function CatalogCareerDetail({
       </div>
 
       <div className="p-4 sm:p-5">
-        <div role="tablist" aria-label="Secciones de la ficha" className="inline-flex rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1">
+        <div
+          role="tablist"
+          aria-label="Secciones de la ficha"
+          className="flex flex-wrap gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+        >
           {(
             [
               ["resumen", "Resumen"],
-              ["paraMi", "¿Es para mí?"],
+              ["mapa", "Mapa y perfil"],
+              ["recursos", "Recursos y becas"],
               ["compartir", "Compartir"],
             ] as const
           ).map(([id, label]) => (
@@ -207,7 +205,9 @@ export function CatalogCareerDetail({
               aria-selected={tab === id}
               onClick={() => setTab(id)}
               className={`min-h-10 cursor-pointer rounded-lg px-3.5 py-1.5 text-sm font-bold transition-colors ${
-                tab === id ? "bg-[#0B1B3A] text-white" : "text-[#475569] hover:text-[#0B1B3A]"
+                tab === id
+                  ? "bg-[#0B1B3A] text-white"
+                  : "text-[#475569] hover:text-[#0B1B3A]"
               }`}
             >
               {label}
@@ -224,6 +224,10 @@ export function CatalogCareerDetail({
               <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">
                 {cleanUiCopy(item.diaReal || c.salidas_laborales.join(" · "))}
               </p>
+              <p className="mt-2.5 border-t border-[#E2E8F0] pt-2.5 text-xs text-[#475569]">
+                <strong className="text-[#0B1B3A]">Mientras estudias:</strong>{" "}
+                {market.oportunidadesEstudiando}
+              </p>
             </section>
             <section>
               <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
@@ -236,6 +240,16 @@ export function CatalogCareerDetail({
                   </span>
                 ))}
               </div>
+            </section>
+            <section className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 text-sm text-[#334155]">
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+                ¿Y la inteligencia artificial?
+              </h4>
+              <p className="mt-1">
+                <strong className="text-[#0F172A]">{getAiLabel(item.nivelTransformacion)}.</strong>{" "}
+                Automatiza: {item.automatiza.slice(0, 2).join(", ")}. Ventaja humana:{" "}
+                {item.habilidadesHumanas.slice(0, 2).join(", ")}.
+              </p>
             </section>
             {cost.hasPublic && (
               <p className="text-xs text-[#475569]">
@@ -253,11 +267,12 @@ export function CatalogCareerDetail({
           </div>
         )}
 
-        {tab === "paraMi" && (
+        {tab === "mapa" && (
           <div className="mt-4 space-y-3.5">
-            <section className="rounded-2xl border border-[#E2E8F0] bg-white p-4">
+            <CareerSpiderChart item={item} accentHex={theme.hex} />
+            <section className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
               <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
-                Lo que más te pedirá
+                Competencias y cursos base
               </h4>
               <ul className="mt-2 space-y-1.5 text-sm font-medium text-[#0F172A]">
                 {market.competenciasClave.slice(0, 3).map((comp) => (
@@ -267,28 +282,27 @@ export function CatalogCareerDetail({
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 border-t border-[#E2E8F0] pt-2.5 text-sm text-[#475569]">
-                <strong className="text-[#0F172A]">En el colegio te ayudan:</strong>{" "}
-                {c.cursos_relacionados.join(", ")}
+              <p className="mt-3 border-t border-[#E2E8F0] pt-2.5 text-xs text-[#475569]">
+                <strong className="text-[#0F172A]">Colegio:</strong>{" "}
+                {c.cursos_relacionados.join(", ")} ·{" "}
+                <strong className="text-[#0F172A]">Requisitos:</strong> {c.requisitos}
+              </p>
+              <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D]">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                Verifica el licenciamiento en MINEDU / SUNEDU antes de pagar matrícula.
               </p>
             </section>
-            <section className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-sm text-[#334155]">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
-                ¿Y la inteligencia artificial?
-              </h4>
-              <p className="mt-1.5">
-                <strong className="text-[#0F172A]">{aiMeter.label}.</strong> Puede automatizar:{" "}
-                {item.automatiza.slice(0, 2).join(", ")}. Lo que seguirá valiendo de ti:{" "}
-                {item.habilidadesHumanas.slice(0, 2).join(", ")}.
-              </p>
-            </section>
-            <p className="text-sm text-[#475569]">
-              <strong className="text-[#0F172A]">Requisitos:</strong> {c.requisitos}
-            </p>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D]">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              Verifica el licenciamiento en MINEDU / SUNEDU antes de pagar matrícula.
-            </p>
+          </div>
+        )}
+
+        {tab === "recursos" && (
+          <div className="mt-4">
+            <CareerResourcesPanel
+              area={c.area}
+              tipo={c.tipo}
+              microRetoTitulo={item.microRetoTitulo}
+              microRetoDuracion={item.microRetoDuracion}
+            />
           </div>
         )}
 

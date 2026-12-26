@@ -4,6 +4,7 @@ import React from "react";
 import type { OrientarInput, OrientarResponse } from "@/lib/schemas";
 import { Button } from "@/components/ui/button";
 import { LandingHero, type AudienceMode } from "./LandingHero";
+import { LandingFamilySection } from "./rumbo/LandingFamilySection";
 import {
   CareerExplorerPanel,
   type CatalogExplorerItem,
@@ -75,10 +76,22 @@ export function GuidanceCoordinator({
           onAudienceChange={onAudienceChange}
           totalCareers={totalCareers}
           publicCareersCount={publicCareersCount}
-          catalogItems={catalogItems}
           onStartExploration={() => onNavigate("focus")}
           onOpenExplorer={() => onNavigate("catalog")}
-          onOpenCatalogCareer={onOpenCatalogCareer}
+          onOpenFamilies={() => onNavigate("families")}
+          onOpenChat={() => onNavigate("chat")}
+        />
+      </main>
+    );
+  }
+
+  if (viewMode === "families") {
+    return (
+      <main className="flex-1">
+        <LandingFamilySection
+          publicCareersCount={publicCareersCount}
+          totalCareers={totalCareers}
+          onStartExploration={() => onNavigate("focus")}
         />
       </main>
     );

@@ -143,16 +143,15 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     await expect(page.getByRole("dialog")).toBeHidden();
   });
 
-  test("Navegación del landing: orden coherente, estados activos, evidencia y FAQ accesibles en escritorio y móvil", async ({ page }) => {
+  test("Navegación del landing: orden coherente, vistas segmentadas y FAQ accesibles en escritorio y móvil", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: /¿Cómo construimos estas rutas\?/i })).toBeAttached();
     await expect(page.locator("#preguntas-frecuentes details")).toHaveCount(4);
     await expect(page.locator("body")).not.toContainText("docs/evidencia-investigacion.md");
 
-    // Verificar orden visual correcto: Hero (#inicio) -> Cómo funciona -> Familias -> Evidencia
+    // Verificar orden visual correcto: Hero (#inicio) -> Cómo funciona -> FAQ
     const sectionOrder = await page.evaluate(() => {
-      const ids = ["inicio", "como-funciona", "para-familias", "evidencia"];
+      const ids = ["inicio", "como-funciona", "preguntas-frecuentes"];
       return ids.map((id) => {
         const el = document.getElementById(id);
         return el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : -1;
@@ -161,12 +160,11 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     expect(sectionOrder[0]).toBeGreaterThanOrEqual(0);
     expect(sectionOrder[1]).toBeGreaterThan(sectionOrder[0]);
     expect(sectionOrder[2]).toBeGreaterThan(sectionOrder[1]);
-    expect(sectionOrder[3]).toBeGreaterThan(sectionOrder[2]);
 
-    // Verificar navbar consistente: sin botón duplicado "Orientador" y Catálogo después de Modo Familia
+    // Verificar navbar consistente: Para familias antes de Catálogo
     const header = page.locator("header").first();
     await expect(header.getByRole("button", { name: /^Orientador$/i })).toHaveCount(0);
-    const familyBox = await header.getByRole("button", { name: /^Modo Familia$/i }).boundingBox();
+    const familyBox = await header.getByRole("button", { name: /^Para familias$/i }).boundingBox();
     const catalogBox = await header.getByRole("button", { name: /Catálogo \(40\)/i }).boundingBox();
     expect(familyBox).not.toBeNull();
     expect(catalogBox).not.toBeNull();
@@ -175,22 +173,15 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     // Estado activo inicial en Inicio
     await expect(header.getByRole("button", { name: /^Inicio$/i })).toHaveAttribute("aria-current", "location");
 
-    // Ir a Estudios y FAQ desde el navbar (mantiene estado activo claro)
-    await header.getByRole("button", { name: /^Estudios y FAQ$/i }).click();
-    await expect(page).toHaveURL(/#evidencia$/);
-    await expect(header.getByRole("button", { name: /^Estudios y FAQ$/i })).toHaveAttribute("aria-current", "location");
+    // Ir a Para familias (vista dedicada)
+    await header.getByRole("button", { name: /^Para familias$/i }).click();
+    await expect(page.locator("#para-familias")).toBeVisible();
+    await expect(header.getByRole("button", { name: /^Para familias$/i })).toHaveAttribute("aria-current", "location");
 
-    // Ir a Catálogo: los mismos enlaces permanecen visibles (nada desaparece) y Catálogo queda activo
+    // Ir a Catálogo
     await header.getByRole("button", { name: /Catálogo \(40\)/i }).click();
     await expect(page.locator("#explorador-carreras")).toBeVisible();
     await expect(header.getByRole("button", { name: /Catálogo \(40\)/i })).toHaveAttribute("aria-current", "page");
-    await expect(header.getByRole("button", { name: /^Estudios y FAQ$/i })).toBeVisible();
-    await expect(header.getByRole("button", { name: /^Modo Familia$/i })).toBeVisible();
-
-    // Volver a Modo Familia desde Catálogo mantiene el distintivo activo
-    await header.getByRole("button", { name: /^Modo Familia$/i }).click();
-    await expect(page).toHaveURL(/#para-familias$/);
-    await expect(header.getByRole("button", { name: /^Modo Familia$/i })).toHaveAttribute("aria-current", "location");
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
@@ -345,8 +336,8 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     await page.keyboard.press("Escape");
     await expect(simDialog).toBeHidden();
 
-    // Verificar que pulsar "Modo Familia" en el navbar desde Resultados abre la pestaña Modo Familia
-    await page.locator("header").getByRole("button", { name: /^Modo Familia$/i }).click();
+    // Verificar que pulsar "Para familias" en el navbar desde Resultados abre la pestaña Modo Familia
+    await page.locator("header").getByRole("button", { name: /^Para familias$/i }).click();
     await expect(page.getByRole("tab", { name: /Modo Familia/i })).toHaveAttribute(
       "aria-selected",
       "true"
@@ -388,7 +379,7 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     expect(consoleErrors).toEqual([]);
   });
 
-  test("4. Sección #evidencia: búsqueda, filtros por interés/habilidad, panorama Perú y comparador sin desborde", async ({
+  test("4. Página dedicada /carreras/C01 y vista Para familias: 0 desborde y recursos visibles en 360px, 768px y 1280px", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -397,54 +388,19 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     });
     page.on("pageerror", (e) => consoleErrors.push(e.message));
 
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto("/#evidencia");
+    for (const vp of VIEWPORTS) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto("/carreras/C01");
+      await expect(
+        page.getByRole("heading", { level: 1, name: /Ingeniería de Sistemas/i })
+      ).toBeVisible();
+      await expect(page.locator("svg[role='img']")).toBeVisible();
+      await assertNoHorizontalOverflow(page, `/carreras/C01 ${vp.name}`);
 
-    const evidencia = page.locator("#evidencia");
-    await expect(evidencia).toBeVisible();
-    await assertNoHorizontalOverflow(page, "#evidencia desktop-1280");
-    await assertNoCardOverlap(page, "#evidencia article", "#evidencia cards desktop-1280");
-
-    // Filtrar por interés + habilidad y probar búsqueda
-    await evidencia.getByRole("button", { name: "Tecnología y apps" }).click();
-    await evidencia.getByRole("button", { name: "Resolver problemas" }).click();
-    await expect(evidencia.getByText(/coincide|coinciden/i)).toBeVisible();
-
-    // Abrir ficha oficial en modal desde #evidencia
-    await evidencia.getByRole("button", { name: /Ver ficha/i }).first().click();
-    await expect(page.getByRole("dialog")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toBeHidden();
-
-    // Comparar 2 carreras lado a lado sin salir de #evidencia
-    const compareButtons = evidencia.getByRole("button", { name: /^Comparar$/i });
-    await compareButtons.nth(0).click();
-    await compareButtons.nth(0).click();
-    await evidencia.getByRole("button", { name: /Comparar lado a lado/i }).click();
-    await expect(page.getByRole("dialog")).toContainText("Comparador de Carreras (2)");
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toBeHidden();
-
-    // Pestaña Panorama Perú y salto desde un área a sus carreras
-    await evidencia.getByRole("tab", { name: /Panorama Perú y áreas/i }).click();
-    await expect(evidencia.getByText("69,3% · 84,0%")).toBeVisible();
-    await assertNoHorizontalOverflow(page, "#evidencia panorama desktop-1280");
-    await evidencia.getByRole("button", { name: /^Ver \d+ carreras$/i }).first().click();
-    await expect(
-      evidencia.getByRole("tab", { name: /Explorar por interés y habilidades/i })
-    ).toHaveAttribute("aria-selected", "true");
-
-    // Pestaña Técnica vs. Universitaria
-    await evidencia.getByRole("tab", { name: /Técnica vs\. Universitaria/i }).click();
-    await expect(evidencia.getByText(/14 opciones en catálogo/i)).toBeVisible();
-    await expect(evidencia.getByText(/26 opciones en catálogo/i)).toBeVisible();
-    await assertNoHorizontalOverflow(page, "#evidencia comparativa desktop-1280");
-
-    // Verificar en móvil 360px
-    await page.setViewportSize({ width: 360, height: 800 });
-    await assertNoHorizontalOverflow(page, "#evidencia mobile-360");
-    await evidencia.getByRole("tab", { name: /Explorar por interés y habilidades/i }).click();
-    await assertNoHorizontalOverflow(page, "#evidencia explorer mobile-360");
+      await page.goto("/?vista=familias");
+      await expect(page.locator("#para-familias")).toBeVisible();
+      await assertNoHorizontalOverflow(page, `/?vista=familias ${vp.name}`);
+    }
 
     expect(consoleErrors).toEqual([]);
   });

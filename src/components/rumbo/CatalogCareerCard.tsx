@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Check, Eye, Plus } from "lucide-react";
 import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
 import { getAreaVisualTheme } from "@/lib/career-area-theme";
@@ -74,7 +75,12 @@ export function CatalogCareerCard({
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
           <h3 className="text-lg font-extrabold leading-snug text-[#0B1B3A]">
-            {c.nombre}
+            <Link
+              href={`/carreras/${c.id}`}
+              className="transition-colors hover:text-[#F25C1F]"
+            >
+              {c.nombre}
+            </Link>
           </h3>
 
           <p className="mt-2 line-clamp-2 text-sm leading-snug text-[#475569]">

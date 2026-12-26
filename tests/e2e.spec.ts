@@ -113,19 +113,12 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
     expect(failedRequests).toEqual([]);
   });
 
-  test("2. Exploración del Catálogo: carrusel landing, detalle oficial, impacto IA y comparador", async ({
+  test("2. Exploración del Catálogo: detalle con mapa visual/recursos, comparador y página dedicada /carreras/C01", async ({
     page,
   }) => {
     const { consoleErrors, failedRequests } = attachErrorListeners(page);
 
     await page.goto("/");
-
-    // Interacción con el carrusel de carreras en la landing
-    const nextArrow = page.getByRole("button", {
-      name: /Desplazar carreras a la derecha/i,
-    });
-    await expect(nextArrow).toBeVisible();
-    await nextArrow.click();
 
     // Abrir Catálogo de 40 carreras
     await page.getByRole("button", { name: /Explorar 40 carreras/i }).click();
@@ -133,15 +126,21 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
       page.getByRole("heading", { name: /Explora y compara 40 carreras/i })
     ).toBeVisible();
 
-    // Abrir detalle de la primera carrera y verificar información oficial + Impacto IA
+    // Abrir detalle de la primera carrera y verificar Resumen, Mapa visual, Recursos y Compartir
     await page.getByRole("button", { name: /Ver ficha/i }).first().click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText(/Un día real/i)).toBeVisible();
-    await expect(dialog.getByText(/Ten en cuenta:/i)).toBeVisible();
-    await dialog.getByRole("tab", { name: /¿Es para mí\?/i }).click();
-    await expect(dialog.getByText(/MINEDU \/ SUNEDU/i)).toBeVisible();
     await expect(dialog.getByText(/¿Y la inteligencia artificial\?/i)).toBeVisible();
+    await expect(dialog.getByText(/Ten en cuenta:/i)).toBeVisible();
+
+    await dialog.getByRole("tab", { name: /Mapa y perfil/i }).click();
+    await expect(dialog.locator("svg[role='img']")).toBeVisible();
+    await expect(dialog.getByText(/MINEDU \/ SUNEDU/i)).toBeVisible();
+
+    await dialog.getByRole("tab", { name: /Recursos y becas/i }).click();
+    await expect(dialog.getByRole("tab", { name: "Becas", exact: true })).toBeVisible();
+
     await dialog.getByRole("tab", { name: /Compartir/i }).click();
     await expect(
       dialog.getByRole("link", { name: /WhatsApp/i })
@@ -159,6 +158,14 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
       page.getByText(/Tendencias 2030 en un vistazo/i).first()
     ).toBeVisible();
     await expect(page.getByRole("button", { name: /Ver ficha completa/i })).toHaveCount(2);
+
+    // Visitar la página dedicada de una carrera (/carreras/C01)
+    await page.goto("/carreras/C01");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Ingeniería de Sistemas/i })
+    ).toBeVisible();
+    await expect(page.locator("svg[role='img']")).toBeVisible();
+    await expect(page.getByText(/Recursos para explorar hoy/i)).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
     expect(failedRequests).toEqual([]);

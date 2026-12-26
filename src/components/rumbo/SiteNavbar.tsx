@@ -9,7 +9,6 @@ import React, {
 } from "react";
 import {
   ArrowRight,
-  BookOpen,
   Compass,
   Download,
   HelpCircle,
@@ -33,13 +32,8 @@ import {
 } from "@/components/ui/sheet";
 import { SessionManagementPanel } from "@/components/SessionManagementPanel";
 
-export type ViewMode = "landing" | "catalog" | "focus" | "results" | "chat";
-export type LandingSectionId =
-  | "inicio"
-  | "como-funciona"
-  | "para-familias"
-  | "evidencia"
-  | "preguntas-frecuentes";
+export type ViewMode = "landing" | "catalog" | "families" | "focus" | "results" | "chat";
+export type LandingSectionId = "inicio" | "como-funciona" | "para-familias" | "evidencia" | "preguntas-frecuentes";
 
 interface SiteNavbarProps {
   viewMode: ViewMode;
@@ -62,8 +56,7 @@ const LANDING_NAV_ITEMS: ReadonlyArray<{
 }> = [
   { id: "inicio", label: "Inicio", Icon: Home },
   { id: "como-funciona", label: "Cómo funciona", Icon: Waypoints },
-  { id: "para-familias", label: "Modo Familia", Icon: Users },
-  { id: "evidencia", label: "Estudios y FAQ", Icon: BookOpen },
+  { id: "para-familias", label: "Para familias", Icon: Users },
 ];
 
 const useIsomorphicLayoutEffect =
@@ -155,13 +148,15 @@ export function SiteNavbar({
   const activeDesktopKey: DesktopNavKey | null =
     viewMode === "landing"
       ? activeSection
-      : viewMode === "catalog"
-        ? "catalog"
-        : viewMode === "chat"
-          ? "chat"
-          : viewMode === "results" && hasResult
-            ? "results"
-            : null;
+      : viewMode === "families"
+        ? "para-familias"
+        : viewMode === "catalog"
+          ? "catalog"
+          : viewMode === "chat"
+            ? "chat"
+            : viewMode === "results" && hasResult
+              ? "results"
+              : null;
 
   const syncIndicator = useCallback(
     (allowAnimate: boolean) => {
@@ -297,7 +292,10 @@ export function SiteNavbar({
           />
 
           {LANDING_NAV_ITEMS.map(({ id, label }) => {
-            const isActive = viewMode === "landing" && activeSection === id;
+            const isActive =
+              id === "para-familias"
+                ? viewMode === "families"
+                : viewMode === "landing" && activeSection === id;
             return (
               <button
                 key={id}
