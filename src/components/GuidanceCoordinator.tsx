@@ -24,6 +24,8 @@ interface GuidanceCoordinatorProps {
   catalogItems: CatalogExplorerItem[];
   initialCatalogCareerId?: string | null;
   onClearInitialCatalogCareer?: () => void;
+  initialChatCareerId?: string | null;
+  onClearInitialChatCareer?: () => void;
   totalCareers: number;
   publicCareersCount: number;
   result: OrientarResponse | null;
@@ -45,6 +47,8 @@ export function GuidanceCoordinator({
   catalogItems,
   initialCatalogCareerId = null,
   onClearInitialCatalogCareer,
+  initialChatCareerId = null,
+  onClearInitialChatCareer,
   totalCareers,
   publicCareersCount,
   result,
@@ -115,6 +119,8 @@ export function GuidanceCoordinator({
           audience={audience}
           onAudienceChange={onAudienceChange}
           catalogItems={catalogItems}
+          initialCareerId={initialChatCareerId}
+          onClearInitialCareer={onClearInitialChatCareer}
           result={result}
           onNavigate={onNavigate}
           onOpenCatalogCareer={onOpenCatalogCareer}

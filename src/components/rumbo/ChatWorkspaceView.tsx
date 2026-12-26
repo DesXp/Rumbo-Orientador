@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   AlertCircle,
   ArrowUp,
@@ -26,6 +26,8 @@ interface ChatWorkspaceViewProps {
   audience: AudienceMode;
   onAudienceChange: (mode: AudienceMode) => void;
   catalogItems: CatalogExplorerItem[];
+  initialCareerId?: string | null;
+  onClearInitialCareer?: () => void;
   result: OrientarResponse | null;
   onNavigate: (mode: ViewMode) => void;
   onOpenCatalogCareer?: (careerId: string) => void;
@@ -36,6 +38,8 @@ export function ChatWorkspaceView({
   audience,
   onAudienceChange,
   catalogItems,
+  initialCareerId = null,
+  onClearInitialCareer,
   result,
   onNavigate,
   onOpenCatalogCareer,
@@ -59,11 +63,36 @@ export function ChatWorkspaceView({
     latestLiveAgentId,
     studentMemory,
     patchMemory,
+    recordExploredCareer,
     scrollRef,
     greetingText,
     suggestedQuestions,
     sendQuestion,
   } = useRumboChat({ viewMode: "chat", audience, result });
+
+  useEffect(() => {
+    if (!initialCareerId) return;
+    const found = catalogItems.find((i) => i.career.id === initialCareerId);
+    if (found) {
+      recordExploredCareer({
+        id: found.career.id,
+        nombre: found.career.nombre,
+        area: found.career.area,
+      });
+      setInput(
+        `Cuéntame sobre ${found.career.nombre}: qué hace en el día a día y qué caminos tiene en Perú.`
+      );
+      setShowSuggestions(false);
+    }
+    onClearInitialCareer?.();
+  }, [
+    catalogItems,
+    initialCareerId,
+    onClearInitialCareer,
+    recordExploredCareer,
+    setInput,
+    setShowSuggestions,
+  ]);
 
   const catalogCareers = catalogItems.map((i) => ({
     id: i.career.id,

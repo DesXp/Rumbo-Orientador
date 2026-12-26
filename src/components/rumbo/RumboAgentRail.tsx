@@ -9,8 +9,6 @@ import type { ViewMode } from "@/components/rumbo/SiteNavbar";
 import { useChatCareerAsk } from "@/hooks/useChatCareerAsk";
 import { MAX_CHAT_TURNS, useRumboChat } from "@/hooks/useRumboChat";
 import { ChatStarterPrompts } from "@/components/rumbo/ChatStarterPrompts";
-import { ChatMemoryStrip } from "@/components/rumbo/ChatMemoryStrip";
-import { ChatQuickRouteCard } from "@/components/rumbo/ChatQuickRouteCard";
 import { ChatPrivacyDialog } from "@/components/rumbo/ChatPrivacyDialog";
 import { ChatMessageList } from "@/components/rumbo/ChatMessageList";
 import { ChatHeaderBar } from "@/components/rumbo/ChatHeaderBar";
@@ -51,7 +49,6 @@ export function RumboAgentRail({
   onNavigate,
   onOpenCatalogCareer,
   onJumpToFamily,
-  onGenerateRoutes,
 }: RumboAgentRailProps) {
   const reduceMotion = useReducedMotion();
   const [pillVisible, setPillVisible] = useState(false);
@@ -71,10 +68,7 @@ export function RumboAgentRail({
     messages,
     latestLiveAgentId,
     guidanceSnapshot,
-    studentMemory,
-    patchMemory,
     recordExploredCareer,
-    removeChip,
     scrollRef,
     greetingText,
     suggestedQuestions,
@@ -187,8 +181,25 @@ export function RumboAgentRail({
               </div>
             )}
 
-            {/* Historial confirmado en vivo (solo muestra lo que el estudiante compartió) */}
-            <ChatMemoryStrip memory={studentMemory} onRemoveChip={removeChip} />
+            {/* Acceso limpio a la pizarra interactiva completa (Conversar) */}
+            {!hidePrimaryCta && viewMode !== "focus" && (
+              <div className="flex items-center justify-between gap-2 border-b border-[#B7E4DC] bg-[#E3F5F1] px-4 py-2 text-xs">
+                <span className="font-semibold text-[#134E4A]">
+                  ¿Quieres ver carreras en vivo?
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onOpenChange(false);
+                    onNavigate("chat");
+                  }}
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#0F5E59] px-2.5 py-1 font-extrabold text-white transition-colors hover:bg-[#0D4F4B]"
+                >
+                  <span>Abrir pizarra</span>
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </button>
+              </div>
+            )}
 
             {/* Área de conversación limpia y diferenciada */}
             <ChatMessageList
@@ -221,39 +232,16 @@ export function RumboAgentRail({
 
             {/* Bloque inferior compacto con identidad Teal */}
             <div className="space-y-2 border-t border-[#CBEAE4] bg-[#E8F6F3] px-4 pt-2.5 pb-3 lg:px-5">
-              {onGenerateRoutes && (
-                <div className="max-h-[38dvh] overflow-y-auto">
-                  <ChatQuickRouteCard
-                    userMessages={messages
-                      .filter((m) => m.role === "user")
-                      .map((m) => m.text)}
-                    memory={studentMemory}
-                    disabled={loading}
-                    onUpdateContext={(patch) => patchMemory(patch)}
-                    onGenerateRoutes={(payload) => {
-                      onGenerateRoutes(payload);
-                      if (typeof window !== "undefined" && window.innerWidth < 1024) {
-                        onOpenChange(false);
-                      }
-                    }}
-                  />
-                </div>
-              )}
-
               {!hidePrimaryCta && (!showSuggestions || messages.length > 0) && (
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  {!(onGenerateRoutes && messages.length > 0) ? (
-                    <button
-                      type="button"
-                      onClick={primaryCta.action}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0F766E]/45 bg-[#D4F0EA] px-3 py-1 text-xs font-bold text-[#0F5E59] transition-colors hover:border-[#0F766E] hover:bg-[#0F766E] hover:text-white"
-                    >
-                      <span>{primaryCta.label}</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  ) : (
-                    <span />
-                  )}
+                  <button
+                    type="button"
+                    onClick={primaryCta.action}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0F766E]/45 bg-[#D4F0EA] px-3 py-1 text-xs font-bold text-[#0F5E59] transition-colors hover:border-[#0F766E] hover:bg-[#0F766E] hover:text-white"
+                  >
+                    <span>{primaryCta.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
                   {!showSuggestions && (
                     <button
                       type="button"

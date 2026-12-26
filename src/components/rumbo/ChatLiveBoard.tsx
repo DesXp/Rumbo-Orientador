@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   AlertCircle,
   ArrowRight,
@@ -47,7 +48,7 @@ interface ChatLiveBoardProps {
 }
 
 const BUDGET_PRESETS = [
-  { value: 0, label: "Pública S/ 0" },
+  { value: 0, label: "Pública sin pensión" },
   { value: 400, label: "Hasta S/ 400" },
   { value: 800, label: "Hasta S/ 800" },
   { value: 1500, label: "S/ 1,500+" },
@@ -447,16 +448,13 @@ export function ChatLiveBoard({
                       <MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Preguntar</span>
                     </button>
-                    {onOpenCatalogCareer && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenCatalogCareer(c.id)}
-                        className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1 rounded-xl border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0B1B3A] transition-colors hover:border-[#0B1B3A] hover:bg-[#F8FAFC]"
-                      >
-                        <span>Ficha</span>
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </button>
-                    )}
+                    <Link
+                      href={`/carreras/${c.id}`}
+                      className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1 rounded-xl border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0B1B3A] transition-colors hover:border-[#0B1B3A] hover:bg-[#F8FAFC]"
+                    >
+                      <span>Ver página</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
                   </div>
                 </article>
               );

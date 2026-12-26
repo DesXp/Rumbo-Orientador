@@ -42,6 +42,9 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
   const [pendingCatalogCareerId, setPendingCatalogCareerId] = useState<
     string | null
   >(null);
+  const [pendingChatCareerId, setPendingChatCareerId] = useState<string | null>(
+    null
+  );
 
   function handleAgentOpenChange(next: boolean) {
     setAgentOpen(next);
@@ -141,6 +144,15 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
         setViewMode("families");
         window.scrollTo({ top: 0, behavior: "auto" });
       } else if (vista === "conversar") {
+        const rawCareer = new URLSearchParams(window.location.search)
+          .get("carrera")
+          ?.trim()
+          .toUpperCase();
+        if (rawCareer && /^C(0[1-9]|[1-3][0-9]|40)$/.test(rawCareer)) {
+          setPendingChatCareerId(rawCareer);
+          window.history.replaceState(null, "", "/?vista=conversar");
+        }
+        setAgentOpen(false);
         setViewMode("chat");
         window.scrollTo({ top: 0, behavior: "auto" });
       } else if (vista === "resultados") {
@@ -292,6 +304,8 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
           catalogItems={catalogItems}
           initialCatalogCareerId={pendingCatalogCareerId}
           onClearInitialCatalogCareer={() => setPendingCatalogCareerId(null)}
+          initialChatCareerId={pendingChatCareerId}
+          onClearInitialChatCareer={() => setPendingChatCareerId(null)}
           totalCareers={totalOfficialCareers}
           publicCareersCount={publicCareersCount}
           result={result}

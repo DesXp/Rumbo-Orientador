@@ -13,6 +13,7 @@ import {
   Copy,
   Download,
   Globe2,
+  MessageCircle,
   Send,
   ShieldCheck,
   TrendingUp,
@@ -149,6 +150,13 @@ export function CareerPageClient({ item, related = [] }: CareerPageClientProps) 
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href={`/?vista=conversar&carrera=${c.id}`}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#0F766E] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#115E59]"
+              >
+                <MessageCircle className="h-3.5 w-3.5 text-[#99F6E4]" aria-hidden="true" />
+                <span>Preguntar sobre esta carrera</span>
+              </Link>
               <a
                 href={buildCareerWhatsappUrl(item)}
                 target="_blank"

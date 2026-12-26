@@ -384,4 +384,42 @@ describe("student-memory (cero suposiciones + memoria compartida Zero-PII)", () 
     expect(selectRelevantCatalogCareers("¿Qué carreras hay de astronomía espacial?", careers)).toEqual([]);
     expect(selectRelevantCatalogCareers("¿Qué carrera de aviación comercial tienen?", careers)).toEqual([]);
   });
+
+  it("chat-grounding inyecta ecosistema verificado de Perú (CONIDA/IGP) y guía familiar (SISFOH/EESP)", () => {
+    const enrichment = loadCareerEnrichment();
+
+    const spacePrompts = buildGroundedChatPrompts({
+      sanitizedQuestion: "Me gusta el espacio y los satélites",
+      intent: "interest_share",
+      activeInterestLabels: [],
+      catalogMatchStatus: "not_searched",
+      viewMode: "catalog",
+      audience: "estudiante",
+      guidanceContext: "",
+      studentMemorySummary: "",
+      history: [],
+      routes: [],
+      enrichmentMap: enrichment.carreras,
+      ejesEtiquetas: [],
+      routeReasons: [],
+    });
+    expect(spacePrompts.userPrompt).toContain("CONIDA");
+    expect(spacePrompts.userPrompt).toContain("IGP");
+
+    const familySteps: { label: string; detail: string; status: "done" | "shield" }[] = [];
+    const familySources = new Set<string>();
+    const sisfohReply = buildDeterministicChatReply({
+      question: "¿Qué trámites previos de SISFOH debo adelantar en 4to?",
+      viewMode: "landing",
+      audience: "familia",
+      selectedRoutes: [],
+      ejesEtiquetas: [],
+      routeReasons: [],
+      studentMemorySummary: "",
+      sources: familySources,
+      steps: familySteps,
+    });
+    expect(sisfohReply).toContain("SISFOH");
+    expect(sisfohReply).toContain("Beca 18");
+  });
 });
