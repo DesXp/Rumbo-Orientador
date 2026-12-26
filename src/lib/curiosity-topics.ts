@@ -85,6 +85,12 @@ export function findMatchingCuriosityTopic(text: string): CuriosityTopic | null 
   return null;
 }
 
+export function getEntityScopeLabel(href: string): string {
+  return /\.(?:gob\.pe|org\.pe|cultura\.pe|edu\.pe)(?:\/|$)/i.test(href)
+    ? "En Perú"
+    : "Recurso recomendado";
+}
+
 export function buildParentTopicWhatsappUrl(topic: CuriosityTopic): string {
   const firstEntity = topic.ecosistemaPeru[0];
   const lines = [
@@ -93,7 +99,9 @@ export function buildParentTopicWhatsappUrl(topic: CuriosityTopic): string {
     `${topic.hook}`,
     ``,
     `• *Idea gratuita para probar:* ${topic.ideaGratuita}`,
-    firstEntity ? `• *En Perú:* ${firstEntity.name} (${firstEntity.href})` : "",
+    firstEntity
+      ? `• *${getEntityScopeLabel(firstEntity.href)}:* ${firstEntity.name} (${firstEntity.href})`
+      : "",
   ].filter(Boolean);
   return `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
 }

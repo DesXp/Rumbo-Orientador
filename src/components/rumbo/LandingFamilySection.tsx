@@ -21,6 +21,7 @@ import {
 import {
   buildParentTopicWhatsappUrl,
   CURIOSITY_TOPICS,
+  getEntityScopeLabel,
 } from "@/lib/curiosity-topics";
 
 interface LandingFamilySectionProps {
@@ -59,6 +60,9 @@ export function LandingFamilySection({
       requiresRelocation: relocation,
     }
   );
+  const tuitionTotal = calc.monthlyTuition * 10 * years;
+  const livingMonthsPerYear = relocation ? 12 : 10;
+  const livingTotal = calc.monthlyLiving * livingMonthsPerYear * years;
 
   return (
     <section
@@ -67,17 +71,35 @@ export function LandingFamilySection({
       className="w-full scroll-mt-24 overflow-x-hidden bg-[#F8FAFC] py-10 sm:py-14"
     >
       <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-8">
-        {/* Encabezado limpio para acción inmediata del adulto */}
-        <header className="rounded-[22px] bg-[#0B1B3A] p-6 text-white sm:p-8">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[#86EFAC]">
-            Para madres, padres y tutores · Perú
-          </p>
-          <h1 className="mt-2 max-w-3xl text-2xl font-extrabold leading-tight sm:text-4xl">
-            Qué puedes gestionar y revisar desde hoy para acompañar su elección
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-            Hay trámites, becas y alternativas educativas que conviene conocer antes de terminar secundaria. Aquí tienes lo esencial en un solo lugar ({publicCareersCount} de {totalCareers} carreras del catálogo cuentan con modalidad pública sin pensión mensual).
-          </p>
+        {/* Encabezado balanceado para acción inmediata del adulto */}
+        <header className="grid grid-cols-1 items-center gap-6 rounded-[22px] bg-[#0B1B3A] p-6 text-white sm:p-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#86EFAC]">
+              Para madres, padres y tutores · Perú
+            </p>
+            <h1 className="mt-2 text-2xl font-extrabold leading-tight sm:text-4xl">
+              Qué puedes gestionar y revisar desde hoy para acompañar su elección
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+              Hay trámites, becas y alternativas educativas que conviene conocer antes de terminar secundaria. Aquí tienes lo esencial en un solo lugar.
+            </p>
+          </div>
+          <div className="grid grid-cols-3 gap-2.5 lg:col-span-4 lg:grid-cols-1">
+            <div className="rounded-xl border border-white/15 bg-white/8 px-3.5 py-2.5">
+              <p className="text-base font-extrabold tabular-nums text-[#86EFAC]">
+                {publicCareersCount} de {totalCareers}
+              </p>
+              <p className="text-xs text-[#CBD5E1]">Con opción pública sin pensión</p>
+            </div>
+            <div className="rounded-xl border border-white/15 bg-white/8 px-3.5 py-2.5">
+              <p className="text-base font-extrabold text-white">4 caminos</p>
+              <p className="text-xs text-[#CBD5E1]">Universidad, IEST, EESP y oficios</p>
+            </div>
+            <div className="rounded-xl border border-white/15 bg-white/8 px-3.5 py-2.5">
+              <p className="text-base font-extrabold text-[#FDBA74]">SISFOH · Beca 18</p>
+              <p className="text-xs text-[#CBD5E1]">Trámites que conviene adelantar</p>
+            </div>
+          </div>
         </header>
 
         {/* BLOQUE 1: Checklist previo por grado (trámites que hace el adulto) */}
@@ -286,28 +308,54 @@ export function LandingFamilySection({
               </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#EEF2F8] p-4">
-              <div>
-                <span className="block text-xs font-bold uppercase tracking-wider text-[#475569]">
-                  Estimado mensual referencial
-                </span>
-                <span className="text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
-                  S/ {calc.totalMonthly.toLocaleString("es-PE")}
-                </span>
-                <span className="text-sm text-[#475569]"> / mes</span>
+            <div className="mt-4 space-y-3 rounded-xl border border-[#E2E8F0] bg-[#EEF2F8] p-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <div>
+                  <span className="block text-xs font-bold uppercase tracking-wider text-[#475569]">
+                    Estimado mensual en ciclo de estudio
+                  </span>
+                  <span className="text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
+                    S/ {calc.totalMonthly.toLocaleString("es-PE")}
+                  </span>
+                  <span className="text-sm text-[#475569]"> / mes</span>
+                </div>
+                <div className="text-left sm:text-right">
+                  <span className="block text-xs font-semibold text-[#475569]">
+                    Total referencial ({years} años)
+                  </span>
+                  <span className="text-base font-extrabold tabular-nums text-[#0B1B3A]">
+                    S/ {calc.totalCareerEstimate.toLocaleString("es-PE")}
+                  </span>
+                </div>
               </div>
-              <div className="text-left sm:text-right">
-                <span className="block text-xs font-semibold text-[#475569]">
-                  Total referencial ({years} años)
-                </span>
-                <span className="text-base font-extrabold tabular-nums text-[#0B1B3A]">
-                  S/ {calc.totalCareerEstimate.toLocaleString("es-PE")}
-                </span>
+
+              {/* Desglose transparente 10 meses académicos vs 12 meses de manutención */}
+              <div className="space-y-1 border-t border-[#CBD5E1] pt-2.5 text-xs tabular-nums text-[#334155]">
+                <div className="flex items-center justify-between gap-2">
+                  <span>
+                    {modality === "publica"
+                      ? "Pensión mensual (pública sin pensión):"
+                      : `Pensión privada (S/ ${calc.monthlyTuition.toLocaleString("es-PE")} × 10 meses/año × ${years} años):`}
+                  </span>
+                  <strong className="text-[#0B1B3A]">
+                    S/ {tuitionTotal.toLocaleString("es-PE")}
+                  </strong>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span>
+                    {relocation
+                      ? `Manutención mudanza (S/ ${calc.monthlyLiving.toLocaleString("es-PE")} × 12 meses/año × ${years} años):`
+                      : `Pasajes y materiales (S/ ${calc.monthlyLiving.toLocaleString("es-PE")} × 10 meses/año × ${years} años):`}
+                  </span>
+                  <strong className="text-[#0B1B3A]">
+                    S/ {livingTotal.toLocaleString("es-PE")}
+                  </strong>
+                </div>
               </div>
             </div>
 
             <p className="mt-3 text-xs leading-relaxed text-[#475569]">
-              Incluye referencia de pasajes/materiales (o manutención mensual si implica mudanza). Los costos exactos dependen de cada institución y sede; en públicas no hay pensión mensual, pero sí gastos de postulación, matrícula y materiales.
+              Referencia basada en 10 meses académicos por año (y 12 meses/año cuando hay mudanza). Los costos exactos varían por institución y sede; en públicas considera postulación, matrícula y materiales.
             </p>
           </section>
 
@@ -399,7 +447,8 @@ export function LandingFamilySection({
               </p>
               {activeTopic.ecosistemaPeru[0] && (
                 <p className="text-xs font-semibold text-[#0F766E]">
-                  En Perú: {activeTopic.ecosistemaPeru[0].name}
+                  {getEntityScopeLabel(activeTopic.ecosistemaPeru[0].href)}:{" "}
+                  {activeTopic.ecosistemaPeru[0].name}
                 </p>
               )}
             </div>

@@ -19,7 +19,6 @@ import {
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AnimatedCounter } from "@/components/rumbo/AnimatedCounter";
 import { HeroVisualShowcase } from "@/components/rumbo/HeroVisualShowcase";
 import { LandingSectionNav } from "@/components/rumbo/LandingSectionNav";
 import { LandingFaqCompact } from "@/components/rumbo/LandingFaqCompact";
@@ -63,7 +62,7 @@ const HOW_IT_WORKS_STEPS = [
   },
   {
     step: "3",
-    title: "3. Revísalo en casa con montos en soles",
+    title: "3. Revisa costos reales en soles",
     description:
       "Simulador de presupuesto familiar, costos de traslado y fichas exportables por WhatsApp o PDF.",
     badge: "Listo para compartir",
@@ -224,7 +223,7 @@ export function LandingHero({
         </div>
       </section>
 
-      {/* MÉTRICAS COMPACTAS */}
+      {/* MÉTRICAS COMPACTAS (valores finales directos sin parpadeo intermedio) */}
       <section
         aria-label="Cifras principales de Rumbo"
         className="relative z-20 mx-auto -mt-8 max-w-5xl px-5 sm:px-8"
@@ -232,12 +231,9 @@ export function LandingHero({
         <div className="rounded-[20px] border border-[#E2E8F0] bg-white p-5 shadow-[0_14px_32px_-10px_rgba(11,27,58,0.12)] sm:p-6">
           <div className="grid grid-cols-1 gap-6 divide-y divide-[#E2E8F0] md:grid-cols-3 md:divide-x md:divide-y-0">
             <div className="flex flex-col items-center px-4 text-center">
-              <AnimatedCounter
-                value={totalCareers}
-                durationMs={1200}
-                delayMs={80}
-                className="text-3xl font-extrabold tabular-nums text-[#0B1B3A] sm:text-4xl"
-              />
+              <p className="text-3xl font-extrabold tabular-nums text-[#0B1B3A] sm:text-4xl">
+                {totalCareers}
+              </p>
               <p className="mt-1 text-sm font-bold text-[#475569]">
                 Carreras técnicas y universitarias
               </p>
@@ -245,7 +241,7 @@ export function LandingHero({
 
             <div className="flex flex-col items-center px-4 pt-5 text-center md:pt-0">
               <p className="text-3xl font-extrabold tabular-nums text-[#16A34A] sm:text-4xl">
-                <AnimatedCounter value={publicCareersCount} durationMs={1300} delayMs={160} /> de {totalCareers}
+                {publicCareersCount} de {totalCareers}
               </p>
               <p className="mt-1 text-sm font-bold text-[#475569]">
                 Con opción pública sin pensión mensual

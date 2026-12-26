@@ -154,6 +154,7 @@ export function ChatWorkspaceView({
           }`}
         >
           <ChatLiveBoard
+            audience={audience}
             catalogItems={catalogItems}
             messages={messages}
             memory={studentMemory}
@@ -163,9 +164,9 @@ export function ChatWorkspaceView({
               setMobileTab("chat");
               void sendQuestion(prompt, careerId);
             }}
-            onOpenCatalogCareer={onOpenCatalogCareer}
             onGenerateRoutes={onGenerateRoutes}
             onOpenCatalog={() => onNavigate("catalog")}
+            onOpenFamilies={() => onNavigate("families")}
           />
         </div>
 

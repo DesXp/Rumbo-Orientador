@@ -162,4 +162,24 @@ describe("integridad de datos oficiales y capa complementaria", () => {
       }
     }
   });
+
+  it("career-simulations.ts solo referencia carreras oficiales C01–C40 y getEntityScopeLabel distingue Perú vs global", async () => {
+    const { CAREER_SIMULATIONS } = await import("../src/lib/career-simulations");
+    const { getEntityScopeLabel } = await import("../src/lib/curiosity-topics");
+    const validIds = new Set<string>(loadOfficialCareers().map((c) => c.id));
+
+    expect(CAREER_SIMULATIONS.length).toBeGreaterThanOrEqual(4);
+    for (const sim of CAREER_SIMULATIONS) {
+      expect(sim.steps).toHaveLength(3);
+      for (const outcome of Object.values(sim.outcomes)) {
+        for (const cid of outcome.careerIds) {
+          expect(validIds.has(cid)).toBe(true);
+        }
+      }
+    }
+    expect(getEntityScopeLabel("https://www.gob.pe/conida")).toBe("En Perú");
+    expect(getEntityScopeLabel("https://www.freecodecamp.org/espanol/")).toBe(
+      "Recurso recomendado"
+    );
+  });
 });

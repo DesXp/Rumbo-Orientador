@@ -104,7 +104,7 @@ export function HeroVisualShowcase({
                       </p>
                     </div>
                     <span className="shrink-0 rounded-lg bg-[#F0FDF4] px-2.5 py-1 text-xs font-extrabold tabular-nums text-[#15803D]">
-                      Pública S/ 0
+                      Pública sin pensión
                     </span>
                   </div>
                   <div className="flex min-h-[54px] items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 transition-colors hover:bg-white/10">
@@ -114,8 +114,8 @@ export function HeroVisualShowcase({
                       </p>
                       <p className="text-xs text-[#CBD5E1]">Técnica · 3 años</p>
                     </div>
-                    <span className="shrink-0 rounded-lg bg-[#15803D] px-2.5 py-1 text-xs font-extrabold text-white">
-                      Ingreso rápido
+                    <span className="shrink-0 rounded-lg bg-[#F0FDF4] px-2.5 py-1 text-xs font-extrabold tabular-nums text-[#15803D]">
+                      Pública sin pensión
                     </span>
                   </div>
                   <div className="flex min-h-[54px] items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 transition-colors hover:bg-white/10">
@@ -127,8 +127,8 @@ export function HeroVisualShowcase({
                         Exploratoria · 3 años
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-lg bg-[#C8400D] px-2.5 py-1 text-xs font-extrabold text-white">
-                      Explorar
+                    <span className="shrink-0 rounded-lg bg-[#FFF4EE] px-2.5 py-1 text-xs font-extrabold tabular-nums text-[#B83B0B]">
+                      S/ 350–900/mes
                     </span>
                   </div>
                 </div>

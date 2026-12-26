@@ -111,8 +111,8 @@ export const PERU_EDUCATION_PATHS: readonly PeruEducationPath[] = [
   {
     id: "tecnica",
     title: "Instituto o Escuela Técnica (IEST / EEST)",
-    duration: "3 años (IEST) · 4 años (EEST)",
-    degree: "Profesional técnico o bachiller técnico",
+    duration: "3 a 4 años",
+    degree: "Profesional técnico (IEST) o bachiller técnico (EEST)",
     detail:
       "Enfoque práctico y entrada más rápida al trabajo formal. Si está licenciado por MINEDU, permite convalidar cursos luego.",
     verifyLabel: "Institutos licenciados MINEDU",
@@ -136,7 +136,7 @@ export const PERU_EDUCATION_PATHS: readonly PeruEducationPath[] = [
     duration: "Flexible",
     degree: "Especialización práctica o negocio propio",
     detail:
-      "Escuelas de arte públicas (como UNABAP), CETPROs para oficios rápidos o asesoría estatal gratuita para formalizar un emprendimiento.",
+      "Universidades y escuelas de arte públicas (como la UNABAP, ex Bellas Artes / ENSABAP), CETPROs para oficios rápidos o asesoría estatal gratuita para formalizar un emprendimiento.",
     verifyLabel: "Tu Empresa (PRODUCE)",
     verifyHref: "https://www.gob.pe/tuempresa",
   },

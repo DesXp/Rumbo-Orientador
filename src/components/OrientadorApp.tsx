@@ -255,13 +255,15 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
     ev.target.value = "";
   }
 
+  useEffect(() => {
+    if (viewMode !== "landing") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [viewMode]);
+
   return (
     <RumboChatProvider viewMode={viewMode} audience={audience} result={result}>
-      <div
-        className={`flex min-h-screen flex-col bg-[#F8FAFC] transition-[padding] duration-300 ${
-          agentOpen ? "xl:pr-[360px]" : ""
-        }`}
-      >
+      <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
         <Toaster position="bottom-left" richColors closeButton />
         <input
           ref={fileInputRef}

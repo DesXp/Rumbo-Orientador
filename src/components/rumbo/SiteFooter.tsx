@@ -22,7 +22,7 @@ export function SiteFooter({
 
   return (
     <footer className="no-print border-t border-white/10 bg-[#0B1B3A] text-sm text-[#CBD5E1]">
-      <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-24 sm:px-6 sm:pb-20 lg:px-10">
+      <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-28 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-8 pb-8 md:grid-cols-12">
           <div className="space-y-3 md:col-span-6">
             <div className="flex items-center gap-2.5">

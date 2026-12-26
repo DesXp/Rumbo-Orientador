@@ -123,7 +123,7 @@ export function RumboAgentRail({
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Fondo atenuado en móvil, tablet y portátil compacto (< 1280px): nunca aplasta el contenido */}
+            {/* Fondo atenuado en todos los tamaños para evitar ruido visual con botones del fondo */}
             <motion.div
               key="rumbo-chat-scrim"
               initial={reduceMotion ? false : { opacity: 0 }}
@@ -132,7 +132,7 @@ export function RumboAgentRail({
               transition={{ duration: 0.2 }}
               aria-hidden="true"
               onClick={() => onOpenChange(false)}
-              className="no-print fixed inset-0 z-40 bg-[#0B1B3A]/45 backdrop-blur-[2px] xl:hidden"
+              className="no-print fixed inset-0 z-40 bg-[#0B1B3A]/45 backdrop-blur-[2px]"
             />
             <motion.aside
               key="rumbo-chat-drawer"
