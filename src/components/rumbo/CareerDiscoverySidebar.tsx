@@ -2,12 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Compass,
-  MapPin,
-  Wallet,
-} from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import type { CareerCsvRow } from "@/lib/schemas";
 import type { RelatedCareerItem } from "@/lib/related-careers";
 import { getCareerCostInfo } from "@/lib/career-ui-meta";
@@ -18,38 +13,12 @@ interface CareerDiscoverySidebarProps {
   related: RelatedCareerItem[];
 }
 
-const REGIONS = [
-  { id: "lima", label: "Lima / Callao" },
-  { id: "costa", label: "Costa" },
-  { id: "sierra", label: "Sierra" },
-  { id: "selva", label: "Selva" },
-] as const;
-
-const BUDGETS = [
-  { id: "publica", label: "Solo pública", max: 0 },
-  { id: "hasta800", label: "Hasta S/ 800", max: 800 },
-  { id: "mas1500", label: "S/ 1,500+", max: 9999 },
-] as const;
-
 export function CareerDiscoverySidebar({
   career,
   competenciasClave,
   related,
 }: CareerDiscoverySidebarProps) {
-  const [region, setRegion] = useState<(typeof REGIONS)[number]["id"]>("lima");
-  const [budget, setBudget] = useState<(typeof BUDGETS)[number]["id"]>("publica");
   const [pulse, setPulse] = useState<"si" | "dudas" | "no" | null>(null);
-
-  const selectedBudget = BUDGETS.find((b) => b.id === budget) ?? BUDGETS[0];
-  const hasPublic = career.pension_mensual_min_soles_ref === 0;
-  const fitsBudget =
-    selectedBudget.max === 0
-      ? hasPublic
-      : career.pension_mensual_min_soles_ref <= selectedBudget.max;
-
-  const publicAlternative = related.find(
-    (r) => r.career.pension_mensual_min_soles_ref === 0
-  );
 
   return (
     <aside className="space-y-5">
@@ -84,96 +53,7 @@ export function CareerDiscoverySidebar({
         )}
       </section>
 
-      {/* 2. Filtro rápido por región y presupuesto en Perú */}
-      <section className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
-        <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0B1B3A]">
-          ¿Calza con tu región y presupuesto?
-        </h2>
-
-        <div className="mt-3 space-y-3">
-          <div>
-            <p className="mb-1.5 flex items-center gap-1 text-xs font-bold text-[#475569]">
-              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Tu zona en Perú</span>
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {REGIONS.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  onClick={() => setRegion(r.id)}
-                  className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors ${
-                    region === r.id
-                      ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                      : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0B1B3A]"
-                  }`}
-                >
-                  {r.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p className="mb-1.5 flex items-center gap-1 text-xs font-bold text-[#475569]">
-              <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Presupuesto mensual</span>
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {BUDGETS.map((b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  onClick={() => setBudget(b.id)}
-                  className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors ${
-                    budget === b.id
-                      ? "border-[#0F766E] bg-[#0F766E] text-white"
-                      : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F766E]"
-                  }`}
-                >
-                  {b.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs leading-relaxed text-[#334155]">
-          <p>
-            {fitsBudget ? (
-              <strong className="text-[#15803D]">
-                Calza con este presupuesto:
-              </strong>
-            ) : (
-              <strong className="text-[#B45309]">
-                Fuera de este rango sin beca:
-              </strong>
-            )}{" "}
-            {hasPublic
-              ? "Tiene modalidad pública sin pensión mensual (considera admisión y materiales)."
-              : `Solo aparece en modalidad privada desde S/ ${career.pension_mensual_min_soles_ref.toLocaleString("es-PE")}/mes; evalúa Beca 18.`}
-          </p>
-          {!fitsBudget && publicAlternative && (
-            <p className="mt-1.5">
-              Alternativa pública afín:{" "}
-              <Link
-                href={`/carreras/${publicAlternative.career.id}`}
-                className="font-extrabold text-[#0B1B3A] underline hover:text-[#F25C1F]"
-              >
-                {publicAlternative.career.nombre}
-              </Link>
-              .
-            </p>
-          )}
-          <p className="mt-1.5 text-[#475569]">
-            {region === "lima"
-              ? "En Lima y Callao hay amplia oferta presencial; verifica la sede exacta en TUNI.PE o MINEDU."
-              : "Verifica primero si existe en tu región en TUNI.PE / MINEDU; mudarse a otra ciudad suma aprox. S/ 1,260/mes en vivienda y alimentación."}
-          </p>
-        </div>
-      </section>
-
-      {/* 3. Mini-check rápido para no quedarse estancado */}
+      {/* 2. Mini-check rápido para abrir exploración */}
       <section className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
         <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
           ¿Te ves haciendo esto?
@@ -204,7 +84,7 @@ export function CareerDiscoverySidebar({
         {pulse === "si" && (
           <div className="mt-3 rounded-xl bg-[#F0FDF4] p-3 text-xs text-[#14532D]">
             <p className="font-bold">
-              Buen inicio. Compárala con tus 3 rutas personalizadas (4–5 min) para ver si aparece otra aún más afín.
+              Buen inicio. Compárala con tus 3 rutas personalizadas (4–5 min) para descubrir opciones igual de afines.
             </p>
             <Link
               href="/?vista=orientador"
@@ -219,7 +99,7 @@ export function CareerDiscoverySidebar({
         {pulse === "dudas" && (
           <div className="mt-3 rounded-xl bg-[#EEF2F8] p-3 text-xs text-[#0B1B3A]">
             <p>
-              Prueba 1 actividad gratuita en <strong>Recursos para explorar hoy</strong> o revisa abajo carreras parecidas.
+              Prueba una actividad gratuita en <strong>Recursos para explorar hoy</strong> o revisa abajo carreras parecidas.
             </p>
           </div>
         )}
@@ -227,20 +107,20 @@ export function CareerDiscoverySidebar({
         {pulse === "no" && related[0] && (
           <div className="mt-3 rounded-xl bg-[#FFFBEB] p-3 text-xs text-[#78350F]">
             <p>
-              Normal descartar. Si te gusta parte de esta área, explora{" "}
+              Normal descartar. Si te llama parte de esta área, revisa{" "}
               <Link
                 href={`/carreras/${related[0].career.id}`}
                 className="font-extrabold underline"
               >
                 {related[0].career.nombre}
               </Link>{" "}
-              o busca por tus gustos en el orientador.
+              o explora según tus intereses en el orientador.
             </p>
           </div>
         )}
       </section>
 
-      {/* 4. Carreras relacionadas por habilidades y sector */}
+      {/* 3. Carreras relacionadas por habilidades y sector */}
       <section className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0B1B3A]">
@@ -254,7 +134,7 @@ export function CareerDiscoverySidebar({
           </Link>
         </div>
         <p className="mt-0.5 text-xs text-[#475569]">
-          Opciones parecidas por habilidades, cursos o sector para que no te quedes con una sola idea.
+          Opciones parecidas por habilidades, cursos o sector para ampliar tu panorama.
         </p>
 
         <div className="mt-3 space-y-2.5">
