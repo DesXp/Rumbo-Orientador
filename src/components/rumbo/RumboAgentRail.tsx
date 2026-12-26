@@ -381,7 +381,7 @@ export function RumboAgentRail({
         onClearHistory={() => window.dispatchEvent(new Event("rumbo:clear-chat"))}
       />
 
-      {/* Estado cerrado: pill flotante verde petróleo diferenciada del resto de botones */}
+      {/* Estado cerrado: botón circular compacto en esquina inferior derecha para no tapar contenido */}
       <AnimatePresence>
         {!isOpen && pillVisible && (
           <motion.button
@@ -392,12 +392,13 @@ export function RumboAgentRail({
             transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
             onClick={() => onOpenChange(true)}
             aria-label="Abrir Agente IA Rumbo"
-            className={`no-print fixed right-4 z-40 flex cursor-pointer items-center gap-2 rounded-full border border-[#0D4F4B] bg-[#0F766E] px-3.5 py-2 text-xs font-bold text-white shadow-xl ring-2 ring-white/80 transition-transform hover:scale-[1.03] hover:bg-[#115E59] sm:right-5 sm:px-4 sm:py-2.5 sm:text-sm ${
-              viewMode === "catalog" ? "bottom-24 sm:bottom-24" : "bottom-4 sm:bottom-5"
-            }`}
+            title="Pregúntale a Rumbo"
+            className="group no-print fixed right-4 bottom-4 z-40 flex h-12 cursor-pointer items-center justify-center rounded-full border border-[#0D4F4B] bg-[#0F766E] px-3.5 text-xs font-bold text-white shadow-xl ring-2 ring-white/80 transition-all hover:bg-[#115E59] sm:right-5 sm:bottom-5"
           >
-            <MessageCircle className="h-4 w-4 text-[#99F6E4]" aria-hidden="true" />
-            <span>Pregúntale a Rumbo</span>
+            <MessageCircle className="h-5 w-5 shrink-0 text-[#99F6E4]" aria-hidden="true" />
+            <span className="max-w-0 overflow-hidden whitespace-nowrap pl-0 opacity-0 transition-all duration-150 group-hover:max-w-[160px] group-hover:pl-2 group-hover:opacity-100 group-focus-visible:max-w-[160px] group-focus-visible:pl-2 group-focus-visible:opacity-100">
+              Pregúntale a Rumbo
+            </span>
           </motion.button>
         )}
       </AnimatePresence>

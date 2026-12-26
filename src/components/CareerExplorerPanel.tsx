@@ -72,7 +72,10 @@ export function CareerExplorerPanel({
   function openComparatorTab() {
     setTab("comparar");
     requestAnimationFrame(() => {
-      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!sectionRef.current) return;
+      const top =
+        sectionRef.current.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     });
   }
   const filterKey = `${query}|${typeFilter}|${areaFilter}`;
@@ -518,7 +521,7 @@ export function CareerExplorerPanel({
 
       {/* Barra flotante cuando estás explorando y ya marcaste carreras */}
       {tab === "explorar" && compareItems.length > 0 && (
-        <div className="sticky bottom-4 z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0B1B3A] px-5 py-3.5 text-white shadow-2xl">
+        <div className="sticky bottom-4 z-30 mr-16 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0B1B3A] px-5 py-3.5 text-white shadow-2xl">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-extrabold text-[#86EFAC]">
               Comparador ({compareItems.length}/3):

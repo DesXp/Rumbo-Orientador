@@ -61,6 +61,8 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
   const [preocupacionConfirmed, setPreocupacionConfirmed] = useState<boolean>(false);
   const [fastClickNotice, setFastClickNotice] = useState<boolean>(false);
   const lastStepChangeRef = useRef<number>(0);
+  const fortalezasTouchedRef = useRef<boolean>(false);
+  const interesesTouchedRef = useRef<boolean>(false);
   const { memory: studentMemory, patchMemory } = useStudentMemory();
 
   // Sincronización viva: si el estudiante contó ciudad, presupuesto, intereses o fortalezas
@@ -81,12 +83,22 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
     if (studentMemory.presionFamiliar) {
       setPresionFamiliar(true);
     }
-    if (studentMemory.interesesIds.length > 0 && interesesSeleccionados.length === 0) {
+    if (
+      studentMemory.interesesIds.length > 0 &&
+      !interesesTouchedRef.current &&
+      interesesSeleccionados.length === 0
+    ) {
+      interesesTouchedRef.current = true;
       setInteresesSeleccionados(
         studentMemory.interesesIds.map(interestIdToLabel).slice(0, 3)
       );
     }
-    if (studentMemory.fortalezasIds.length > 0 && fortalezasSeleccionadas.length === 0) {
+    if (
+      studentMemory.fortalezasIds.length > 0 &&
+      !fortalezasTouchedRef.current &&
+      fortalezasSeleccionadas.length === 0
+    ) {
+      fortalezasTouchedRef.current = true;
       setFortalezasSeleccionadas(
         studentMemory.fortalezasIds.map(skillIdToLabel).slice(0, 3)
       );
@@ -380,10 +392,16 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
       if (sondaMotivo) setSondaConfirmed(true);
     },
     onChangeSondaMotivo: (m: "no_gusto" | "falta_exposicion" | "dificultad") => {
-      setSondaMotivo(m);
-      setSondaConfirmed(true);
+      if (sondaMotivo === m) {
+        setSondaMotivo(null);
+        setSondaConfirmed(false);
+      } else {
+        setSondaMotivo(m);
+        setSondaConfirmed(true);
+      }
     },
     onToggleFortaleza: (fortaleza: string) => {
+      fortalezasTouchedRef.current = true;
       toggleSelection(fortaleza, setFortalezasSeleccionadas);
       const id = skillLabelToId(fortaleza);
       if (id && !fortalezasSeleccionadas.includes(fortaleza)) {
@@ -391,8 +409,16 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
       }
     },
     onChangeAutoeficacia: (key: keyof AutoeficaciaScct, value: number) =>
-      setAutoeficaciaScct((prev) => ({ ...prev, [key]: value })),
+      setAutoeficaciaScct((prev) => {
+        if (prev[key] === value) {
+          const next = { ...prev };
+          delete next[key];
+          return next;
+        }
+        return { ...prev, [key]: value };
+      }),
     onToggleInteres: (interes: string) => {
+      interesesTouchedRef.current = true;
       toggleSelection(interes, setInteresesSeleccionados);
       const id = interestLabelToId(interes);
       if (id && !interesesSeleccionados.includes(interes)) {
@@ -402,7 +428,14 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
     setHorizonte2Anios,
     setValorOcupacional,
     onChangeNota: (course: MineduCourse, grade: MineduGrade | undefined) =>
-      setNotas((prev) => ({ ...prev, [course]: grade })),
+      setNotas((prev) => {
+        if (grade === undefined || prev[course] === grade) {
+          const next = { ...prev };
+          delete next[course];
+          return next;
+        }
+        return { ...prev, [course]: grade };
+      }),
     onChangeCiudad: (c: string) => {
       setCiudad(c);
       setCiudadConfirmed(Boolean(c));

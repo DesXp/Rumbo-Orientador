@@ -36,7 +36,7 @@ interface Step5Props {
   horizonte2Anios: string;
   onChangeHorizonte: (v: string) => void;
   valorOcupacional: ValorOcupacional | undefined;
-  onChangeValorOcupacional: (v: ValorOcupacional) => void;
+  onChangeValorOcupacional: (v: ValorOcupacional | undefined) => void;
   notas: Partial<Record<MineduCourse, MineduGrade>>;
   onChangeNota: (course: MineduCourse, grade: MineduGrade) => void;
 }
@@ -198,7 +198,9 @@ export function GuidedStep5({
                   type="button"
                   role="radio"
                   aria-checked={active}
-                  onClick={() => onChangeValorOcupacional(op.id)}
+                  onClick={() =>
+                    onChangeValorOcupacional(active ? undefined : op.id)
+                  }
                   className={`cursor-pointer rounded-xl border-2 px-3 py-2 text-left transition-all ${
                     active
                       ? "border-[#0B1B3A] bg-[#EEF2F8]/80"

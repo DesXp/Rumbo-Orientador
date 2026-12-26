@@ -253,14 +253,9 @@ export function LandingHero({
             </div>
 
             <div className="flex flex-col items-center px-4 pt-5 text-center md:pt-0">
-              <AnimatedCounter
-                value={5}
-                prefix="4–"
-                suffix=" min"
-                durationMs={1100}
-                delayMs={240}
-                className="text-3xl font-extrabold tabular-nums text-[#F25C1F] sm:text-4xl"
-              />
+              <p className="text-3xl font-extrabold tabular-nums text-[#F25C1F] sm:text-4xl">
+                4–5 min
+              </p>
               <p className="mt-1 text-sm font-bold text-[#475569]">
                 Para obtener 3 rutas comparadas
               </p>
