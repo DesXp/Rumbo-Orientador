@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Compass } from "lucide-react";
 
 export interface AgentDiscovery {
   notoSrc: string;
@@ -21,6 +22,7 @@ interface AgentTurnBubbleProps {
  */
 export function AgentTurnBubble({ turnKey, message, discovery }: AgentTurnBubbleProps) {
   const reduceMotion = useReducedMotion();
+  const [imgError, setImgError] = useState(false);
 
   return (
     <div className="mb-6 space-y-2.5">
@@ -33,12 +35,21 @@ export function AgentTurnBubble({ turnKey, message, discovery }: AgentTurnBubble
           transition={{ duration: 0.18, ease: [0.19, 1, 0.22, 1] }}
           className="flex items-start gap-3"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E2E8F0] bg-[#EEF2F8] p-1.5 shadow-xs">
-            <img
-              src="/images/noto/target.webp"
-              alt="Guía Rumbo"
-              className="h-8 w-8 object-contain"
-            />
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#CBD5E1] bg-[#EEF2F8] p-1.5 text-[#0B1B3A] shadow-xs">
+            {imgError ? (
+              <Compass className="h-6 w-6 text-[#0B1B3A]" aria-hidden="true" />
+            ) : (
+              <img
+                src="/images/noto/target.webp"
+                alt="Guía Rumbo"
+                width={32}
+                height={32}
+                loading="eager"
+                decoding="async"
+                onError={() => setImgError(true)}
+                className="h-8 w-8 object-contain"
+              />
+            )}
           </span>
           <div className="rounded-2xl rounded-tl-sm bg-[#EEF2F8] px-4 py-3 text-base font-bold leading-snug text-[#0B1B3A] sm:text-lg">
             {message}

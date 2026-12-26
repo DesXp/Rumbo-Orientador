@@ -28,7 +28,9 @@ export function AnimatedCounter({
 
   useEffect(() => {
     if (!isInView) return;
-    if (reduceMotion) {
+    const enteredViaHash =
+      typeof window !== "undefined" && Boolean(window.location.hash);
+    if (reduceMotion || enteredViaHash) {
       setDisplay(value);
       setSettled(true);
       return;
@@ -36,15 +38,16 @@ export function AnimatedCounter({
 
     let frameId = 0;
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
-    setDisplay(0);
+    const effectiveDuration = Math.min(durationMs, 500);
+    setDisplay(value);
     setSettled(false);
 
     const startAnimation = () => {
       const start = performance.now();
       const tick = (now: number) => {
         const elapsed = now - start;
-        const progress = Math.min(elapsed / durationMs, 1);
-        // Curva easeOutQuart más pausada para apreciar el recorrido numérico
+        const progress = Math.min(elapsed / effectiveDuration, 1);
+        // Curva easeOutQuart ágil para evitar estados intermedios rotos al hacer scroll rápido
         const eased = 1 - Math.pow(1 - progress, 4);
         setDisplay(Math.round(value * eased));
         if (progress < 1) {
@@ -58,7 +61,7 @@ export function AnimatedCounter({
     };
 
     if (delayMs > 0) {
-      timeoutId = setTimeout(startAnimation, delayMs);
+      timeoutId = setTimeout(startAnimation, Math.min(delayMs, 80));
     } else {
       startAnimation();
     }

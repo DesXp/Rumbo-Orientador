@@ -60,16 +60,16 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
   );
 
   const count = rows.length;
-  const cx = 170;
-  const cy = 148;
-  const maxR = 92;
+  const cx = 230;
+  const cy = 154;
+  const maxR = 86;
   const levels = [1, 2, 3, 4, 5];
 
   const points = rows.map((row, i) => {
     const val = Math.max(1, Math.min(5, Number(row.c0 ?? 3)));
     const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
     const pt = polarToCartesian(cx, cy, (val / 5) * maxR, angle);
-    const labelPt = polarToCartesian(cx, cy, maxR + 26, angle);
+    const labelPt = polarToCartesian(cx, cy, maxR + 20, angle);
     return {
       eje: row.eje,
       ayuda: row.ayuda,
@@ -147,10 +147,10 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
       </div>
 
       <div className="mt-3 grid grid-cols-1 items-center gap-4 md:grid-cols-12">
-        <div className="flex justify-center md:col-span-7">
+        <div className="flex justify-center overflow-visible md:col-span-7">
           <svg
-            viewBox="0 0 340 296"
-            className="h-auto w-full max-w-[340px]"
+            viewBox="0 0 460 308"
+            className="h-auto w-full max-w-[460px] overflow-visible"
             role="img"
             aria-label={`Gráfico radial de ${item.career.nombre}`}
           >

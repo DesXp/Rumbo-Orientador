@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -60,6 +60,21 @@ function getAiLabel(nivel: CatalogExplorerItem["nivelTransformacion"]): string {
 
 export function CareerPageClient({ item, related = [] }: CareerPageClientProps) {
   const [exportingPdf, setExportingPdf] = useState(false);
+  const [hasSavedRoutes, setHasSavedRoutes] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("rumbo_vocacional_session_v1");
+      if (raw) {
+        const parsed = JSON.parse(raw) as { result?: unknown };
+        if (parsed && parsed.result) {
+          setHasSavedRoutes(true);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
   const c = item.career;
   const theme = getAreaVisualTheme(c.area);
   const market = getCareerMarketContext(c);
@@ -104,10 +119,10 @@ export function CareerPageClient({ item, related = [] }: CareerPageClientProps) 
           </Link>
 
           <Link
-            href="/?vista=orientador"
+            href={hasSavedRoutes ? "/?vista=resultados" : "/?vista=orientador"}
             className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#F25C1F] px-4 py-1.5 text-sm font-extrabold text-white transition-colors hover:bg-[#D94A12]"
           >
-            <span>Ver mis 3 rutas</span>
+            <span>{hasSavedRoutes ? "Ver mis 3 rutas" : "Hacer test vocacional"}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -203,7 +218,7 @@ export function CareerPageClient({ item, related = [] }: CareerPageClientProps) 
           </div>
           {cost.hasPublic && (
             <p className="mt-3 text-xs text-white/80">
-              *En institución pública no hay pensión mensual; considera admisión, matrícula, materiales y traslado. En privada: {cost.privateDetail}.
+              *En institución pública no hay pensión mensual; considera admisión, matrícula, materiales y traslado. {cost.privateDetail}.
             </p>
           )}
         </section>

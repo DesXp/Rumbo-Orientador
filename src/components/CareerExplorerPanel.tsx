@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   LayoutGrid,
@@ -60,11 +60,19 @@ export function CareerExplorerPanel({
   onClearInitialCareer,
   onStartGuided,
 }: CareerExplorerPanelProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [tab, setTab] = useState<CatalogTab>("explorar");
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("todas");
   const [areaFilter, setAreaFilter] = useState<string>("todas");
   const [page, setPage] = useState({ key: "", n: 9 });
+
+  function openComparatorTab() {
+    setTab("comparar");
+    requestAnimationFrame(() => {
+      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
   const filterKey = `${query}|${typeFilter}|${areaFilter}`;
   const visibleN = page.key === filterKey ? page.n : 9;
   const { memory: studentMemory, recordExploredCareer } = useStudentMemory();
@@ -174,9 +182,10 @@ export function CareerExplorerPanel({
 
   return (
     <section
+      ref={sectionRef}
       id="explorador-carreras"
       aria-label="Catálogo oficial de 40 carreras en Perú"
-      className="no-print space-y-6"
+      className="no-print scroll-mt-24 space-y-6 pb-24"
     >
       {hasMemoryContext && memoryPreviewChips.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0F766E]/25 bg-[#EDF8F5] px-4 py-3">
@@ -444,21 +453,24 @@ export function CareerExplorerPanel({
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {filtered.slice(0, visibleN).map((item) => {
-                const c = item.career;
-                return (
-                  <CatalogCareerCard
-                    key={c.id}
-                    item={item}
-                    isComparing={compareIds.includes(c.id)}
-                    isSelected={detailItem?.career.id === c.id}
-                    onOpenDetail={() => openDetail(item)}
-                    onToggleCompare={() => toggleCompare(c.id)}
-                  />
-                );
-              })}
-            </div>
+            <>
+              <h2 className="sr-only">Resultados del catálogo de carreras</h2>
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+                {filtered.slice(0, visibleN).map((item) => {
+                  const c = item.career;
+                  return (
+                    <CatalogCareerCard
+                      key={c.id}
+                      item={item}
+                      isComparing={compareIds.includes(c.id)}
+                      isSelected={detailItem?.career.id === c.id}
+                      onOpenDetail={() => openDetail(item)}
+                      onToggleCompare={() => toggleCompare(c.id)}
+                    />
+                  );
+                })}
+              </div>
+            </>
           )}
           {filtered.length > visibleN && (
             <div className="flex justify-center">
@@ -515,7 +527,7 @@ export function CareerExplorerPanel({
           <Button
             variant="primary"
             size="sm"
-            onClick={() => setTab("comparar")}
+            onClick={openComparatorTab}
           >
             <Scale className="h-4 w-4" aria-hidden="true" />
             <span>Ver lado a lado</span>

@@ -33,7 +33,7 @@ export function CareerDiscoverySidebar({
               key={curso}
               className="rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1 text-xs font-bold text-[#0B1B3A]"
             >
-              {curso}
+              {curso.charAt(0).toUpperCase() + curso.slice(1)}
             </span>
           ))}
           {career.intereses_afines.map((interes) => (
@@ -41,7 +41,7 @@ export function CareerDiscoverySidebar({
               key={interes}
               className="rounded-full bg-[#EEF2F8] px-2.5 py-1 text-xs font-bold text-[#334155]"
             >
-              {interes}
+              {interes.charAt(0).toUpperCase() + interes.slice(1)}
             </span>
           ))}
         </div>

@@ -107,15 +107,53 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
     (i) => i.career.pension_mensual_min_soles_ref === 0,
   ).length;
 
+  function getUrlForView(mode: ViewMode): string {
+    switch (mode) {
+      case "catalog":
+        return "/?vista=catalogo";
+      case "focus":
+        return "/?vista=orientador";
+      case "families":
+        return "/?vista=familias";
+      case "chat":
+        return "/?vista=conversar";
+      case "results":
+        return "/?vista=resultados";
+      default:
+        return "/";
+    }
+  }
+
   useEffect(() => {
-    const vista = new URLSearchParams(window.location.search).get("vista");
-    if (vista === "catalogo") setViewMode("catalog");
-    else if (vista === "orientador") setViewMode("focus");
-    else if (vista === "familias") {
-      setAudience("familia");
-      setViewMode("families");
-    } else if (vista === "conversar") setViewMode("chat");
-  }, []);
+    function syncFromLocation() {
+      const vista = new URLSearchParams(window.location.search).get("vista");
+      if (vista === "catalogo") {
+        setViewMode("catalog");
+        if (window.location.hash) {
+          window.history.replaceState(null, "", "/?vista=catalogo");
+        }
+        window.scrollTo({ top: 0, behavior: "auto" });
+      } else if (vista === "orientador") {
+        setViewMode("focus");
+        window.scrollTo({ top: 0, behavior: "auto" });
+      } else if (vista === "familias") {
+        setAudience("familia");
+        setViewMode("families");
+        window.scrollTo({ top: 0, behavior: "auto" });
+      } else if (vista === "conversar") {
+        setViewMode("chat");
+        window.scrollTo({ top: 0, behavior: "auto" });
+      } else if (vista === "resultados") {
+        setViewMode(result ? "results" : "landing");
+      } else {
+        setViewMode("landing");
+      }
+    }
+
+    syncFromLocation();
+    window.addEventListener("popstate", syncFromLocation);
+    return () => window.removeEventListener("popstate", syncFromLocation);
+  }, [result]);
 
   function handleNavigate(mode: ViewMode) {
     if (mode === "chat") {
@@ -123,6 +161,14 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
     }
     if (mode === "families") {
       setAudience("familia");
+    }
+    const targetUrl = getUrlForView(mode);
+    if (
+      typeof window !== "undefined" &&
+      window.location.pathname + window.location.search + window.location.hash !==
+        targetUrl
+    ) {
+      window.history.pushState(null, "", targetUrl);
     }
     setViewMode(mode);
     if (mode === "landing") {
@@ -142,6 +188,9 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
         return;
       }
       setAudience("familia");
+      if (typeof window !== "undefined") {
+        window.history.pushState(null, "", "/?vista=familias");
+      }
       setViewMode("families");
       window.scrollTo({ top: 0, behavior: "auto" });
       return;
@@ -159,11 +208,11 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
 
     const scrollTarget = () => {
       if (targetDomId === "inicio") {
-        window.history.replaceState(null, "", window.location.pathname);
+        window.history.pushState(null, "", "/");
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
-      window.history.replaceState(null, "", `#${targetDomId}`);
+      window.history.pushState(null, "", `/#${targetDomId}`);
       document
         .getElementById(targetDomId)
         ?.scrollIntoView({ behavior: "smooth" });

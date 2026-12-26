@@ -392,8 +392,8 @@ export function RumboAgentRail({
             transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
             onClick={() => onOpenChange(true)}
             aria-label="Abrir Agente IA Rumbo"
-            className={`no-print fixed right-4 z-40 flex cursor-pointer items-center gap-2 rounded-full border border-[#0D4F4B] bg-[#0F766E] px-3.5 py-2.5 text-xs font-bold text-white shadow-xl ring-2 ring-white/80 transition-transform hover:scale-[1.03] hover:bg-[#115E59] sm:right-5 sm:bottom-5 sm:gap-2.5 sm:px-4 sm:py-3 sm:text-sm ${
-              viewMode === "catalog" ? "bottom-20" : "bottom-4"
+            className={`no-print fixed right-4 z-40 flex cursor-pointer items-center gap-2 rounded-full border border-[#0D4F4B] bg-[#0F766E] px-3.5 py-2 text-xs font-bold text-white shadow-xl ring-2 ring-white/80 transition-transform hover:scale-[1.03] hover:bg-[#115E59] sm:right-5 sm:px-4 sm:py-2.5 sm:text-sm ${
+              viewMode === "catalog" ? "bottom-24 sm:bottom-24" : "bottom-4 sm:bottom-5"
             }`}
           >
             <MessageCircle className="h-4 w-4 text-[#99F6E4]" aria-hidden="true" />

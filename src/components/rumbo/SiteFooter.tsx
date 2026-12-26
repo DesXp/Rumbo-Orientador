@@ -18,9 +18,11 @@ export function SiteFooter({
   onJumpToFamily,
   onClearSession,
 }: SiteFooterProps) {
+  const showDemoLink = process.env.NEXT_PUBLIC_SHOW_DEMO_LINK === "true";
+
   return (
     <footer className="no-print border-t border-white/10 bg-[#0B1B3A] text-sm text-[#CBD5E1]">
-      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-24 sm:px-6 sm:pb-20 lg:px-10">
         <div className="grid grid-cols-1 gap-8 pb-8 md:grid-cols-12">
           <div className="space-y-3 md:col-span-6">
             <div className="flex items-center gap-2.5">
@@ -69,12 +71,14 @@ export function SiteFooter({
               >
                 Modo Familia y Costos
               </button>
-              <Link
-                href="/demo"
-                className="font-medium text-[#CBD5E1] transition-colors hover:text-white"
-              >
-                Casos de prueba (/demo)
-              </Link>
+              {showDemoLink && (
+                <Link
+                  href="/demo"
+                  className="font-medium text-[#CBD5E1] transition-colors hover:text-white"
+                >
+                  Casos de prueba (/demo)
+                </Link>
+              )}
             </div>
           </div>
 
