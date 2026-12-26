@@ -1,0 +1,255 @@
+{
+  "version": "1.0",
+  "verifiedAt": "2026-12-26",
+  "topics": [
+    {
+      "id": "espacio-tierra",
+      "title": "El espacio, el clima y nuestro planeta",
+      "subtitle": "Satélites, astronomía, sensores y observación de la Tierra",
+      "hook": "Entender el cielo y la Tierra hoy combina telescopios, satélites y datos en tiempo real: desde medir sequías o volcanes en los Andes hasta diseñar electrónica que resiste el espacio.",
+      "enOrganizaciones": "Trabajar en agencias espaciales, centros geofísicos, monitoreo climático, telecomunicaciones o análisis de imágenes satelitales para agricultura y prevención de desastres.",
+      "porTuCuenta": "Desarrollar proyectos de divulgación científica, mapas digitales, estaciones meteorológicas caseras con sensores o consultoría en análisis geoespacial.",
+      "herramientasQueAprendes": [
+        "Matemática aplicada y física para modelar fenómenos reales",
+        "Programación y análisis de datos para leer imágenes satelitales",
+        "Electrónica, sensores y trabajo en equipo interdisciplinario"
+      ],
+      "rutaPosgrado": "En Perú puedes construir la base con carreras de ingeniería, ciencia de datos o física, y luego especializarte en astronomía, geomática o ingeniería aeroespacial.",
+      "careerIds": ["C02", "C05", "C09", "C01"],
+      "ecosistemaPeru": [
+        {
+          "name": "CONIDA — Agencia Espacial del Perú",
+          "detail": "Opera el satélite PeruSAT-1, el Observatorio Astronómico de Moquegua y realiza talleres de ciencia y tecnología espacial.",
+          "href": "https://www.gob.pe/conida"
+        },
+        {
+          "name": "IGP — Ciencias del Geoespacio y Astronomía",
+          "detail": "Investiga la atmósfera superior, el clima espacial y fenómenos geofísicos desde Perú.",
+          "href": "https://www.igp.gob.pe/programas-de-investigacion/ciencias-del-geoespacio-y-astronomia/"
+        },
+        {
+          "name": "SENAMHI — Clima y Meteorología",
+          "detail": "Pronóstico del tiempo, hidrología y datos climáticos abiertos de todo el territorio peruano.",
+          "href": "https://www.gob.pe/senamhi"
+        }
+      ],
+      "ideaGratuita": "Explora el monitor de clima espacial de CONIDA o arma un circuito sensor virtual en Tinkercad para entender cómo miden los instrumentos."
+    },
+    {
+      "id": "salud-cuerpo-mente",
+      "title": "Salud, cuerpo humano y bienestar",
+      "subtitle": "Cuidado clínico, ciencia biomédica, nutrición y salud mental",
+      "hook": "Acompañar la salud de las personas va mucho más allá de un consultorio: abarca desde salvar vidas en emergencias hasta investigar vacunas, diseñar planes de nutrición o cuidar la salud emocional de una comunidad.",
+      "enOrganizaciones": "Desempeñarte en hospitales, postas, laboratorios de investigación biomédica, clínicas odontológicas, programas escolares de psicología o salud ocupacional en empresas.",
+      "porTuCuenta": "Abrir tu propia consulta (psicología, nutrición, odontología), brindar acompañamiento comunitario, talleres de prevención o crear contenido serio de educación en salud.",
+      "herramientasQueAprendes": [
+        "Biología, anatomía y criterio clínico basado en evidencia",
+        "Escucha activa, empatía y comunicación clara con pacientes y familias",
+        "Trabajo bajo calma en equipo y rigor ético"
+      ],
+      "rutaPosgrado": "Puedes empezar en 3 años con Enfermería Técnica para ganar experiencia clínica real, o elegir carreras universitarias de 5 a 7 años con especialidad posterior.",
+      "careerIds": ["C11", "C12", "C13", "C15", "C34"],
+      "ecosistemaPeru": [
+        {
+          "name": "Instituto Nacional de Salud (INS)",
+          "detail": "Centro oficial de investigación científica, laboratorios y vigilancia nutricional del Perú.",
+          "href": "https://www.gob.pe/ins"
+        },
+        {
+          "name": "Cruz Roja Peruana — Voluntariado Juvenil",
+          "detail": "Programas de voluntariado, primeros auxilios y apoyo comunitario en salud y emergencias.",
+          "href": "https://www.cruzroja.org.pe/voluntariado.html"
+        },
+        {
+          "name": "Campus Virtual de Salud Pública (OPS)",
+          "detail": "Cursos gratuitos de prevención, salud comunitaria y fundamentos sanitarios en español.",
+          "href": "https://campus.paho.org/es"
+        }
+      ],
+      "ideaGratuita": "Toma un módulo gratuito de primeros auxilios o biología en OPS / Khan Academy y averigua cómo funciona el voluntariado juvenil de Cruz Roja en tu región."
+    },
+    {
+      "id": "codigo-apps-ia",
+      "title": "Crear apps, videojuegos e inteligencia artificial",
+      "subtitle": "Software, ciberseguridad, web y soluciones digitales",
+      "hook": "Con una computadora puedes construir herramientas que usen miles de personas: desde una app que resuelva un problema de tu barrio hasta sistemas seguros para bancos o mundos interactivos.",
+      "enOrganizaciones": "Integrar equipos de producto digital, bancos, startups, telecomunicaciones o empresas internacionales en modalidad presencial o remota.",
+      "porTuCuenta": "Crear tus propios productos digitales, sitios web, automatizaciones para negocios locales o ofrecer servicios freelance para clientes en Perú y el exterior.",
+      "herramientasQueAprendes": [
+        "Lógica de programación y diseño de interfaces claras",
+        "Arquitectura web, bases de datos y seguridad informática",
+        "Inglés técnico para acceder a documentación y proyectos globales"
+      ],
+      "rutaPosgrado": "Tanto una técnica de 3 años (Desarrollo de Software o Diseño Web) como ingeniería de 5 años permiten construir portafolio desde el primer año.",
+      "careerIds": ["C03", "C27", "C30", "C04", "C28"],
+      "ecosistemaPeru": [
+        {
+          "name": "freeCodeCamp en Español",
+          "detail": "Ruta práctica gratuita de desarrollo web, Python y proyectos reales desde cero.",
+          "href": "https://www.freecodecamp.org/espanol/"
+        },
+        {
+          "name": "CONCYTEC — Clubes de Ciencia y EUREKA",
+          "detail": "Espacios escolares en Perú para presentar prototipos tecnológicos e innovación.",
+          "href": "https://www.gob.pe/concytec"
+        }
+      ],
+      "ideaGratuita": "Construye tu primera página web interactiva en una tarde siguiendo la guía práctica gratuita de freeCodeCamp."
+    },
+    {
+      "id": "arte-cine-diseno",
+      "title": "Arte, cine, espacios y comunicación visual",
+      "subtitle": "Diseño, arquitectura, fotografía, audiovisual y marcas",
+      "hook": "Detrás de cada película, edificio, afiche o campaña memorable hay personas que traducen ideas y cultura en experiencias visuales que conectan con el público.",
+      "enOrganizaciones": "Trabajar en estudios de arquitectura, agencias creativas, productoras audiovisuales, medios digitales, museos o equipos de marca.",
+      "porTuCuenta": "Lanzar tu estudio independiente de diseño, fotografía, dirección de arte, creación audiovisual o asesoría creativa para emprendimientos.",
+      "herramientasQueAprendes": [
+        "Composición visual, narrativa y sensibilidad estética",
+        "Herramientas digitales profesionales (Figma, Blender, edición audiovisual)",
+        "Presentar propuestas con criterio y presupuesto real"
+      ],
+      "rutaPosgrado": "Además de carreras universitarias y técnicas en diseño y comunicación, en Perú existe formación pública especializada como la Universidad Nacional Autónoma de Bellas Artes (UNABAP).",
+      "careerIds": ["C25", "C26", "C22", "C39"],
+      "ecosistemaPeru": [
+        {
+          "name": "DAFO — Cine y Audiovisual (Mincul)",
+          "detail": "Proyecciones gratuitas en la Sala Armando Robles Godoy, festivales y convocatorias audiovisuales en Perú.",
+          "href": "https://dafo.cultura.pe/"
+        },
+        {
+          "name": "UNABAP — Bellas Artes del Perú",
+          "detail": "Exposiciones abiertas, conversatorios y formación superior en artes visuales.",
+          "href": "https://www.gob.pe/unabap"
+        },
+        {
+          "name": "Figma Educación y Blender",
+          "detail": "Herramientas estándar gratuitas para experimentar con diseño digital y modelado 3D.",
+          "href": "https://www.figma.com/education/"
+        }
+      ],
+      "ideaGratuita": "Rediseña el afiche de un evento local en Figma o asiste a una proyección o exposición gratuita de DAFO / museos abiertos."
+    },
+    {
+      "id": "naturaleza-ambiente",
+      "title": "Naturaleza, biodiversidad y ciudades sostenibles",
+      "subtitle": "Áreas protegidas, agua, energías limpias y territorio",
+      "hook": "Perú es uno de los países con mayor diversidad biológica y climática del planeta. Proteger ríos, bosques y ecosistemas mientras se construyen ciudades habitables es un reto enorme y real.",
+      "enOrganizaciones": "Participar en gestión ambiental, proyectos de energía y agua, minería responsable, municipalidades, ONGs de conservación o ecoturismo.",
+      "porTuCuenta": "Desarrollar proyectos de educación ambiental, turismo sostenible local, consultoría de impacto o iniciativas comunitarias de reciclaje y reforestación.",
+      "herramientasQueAprendes": [
+        "Ciencias naturales, química básica y análisis territorial",
+        "Diseño de soluciones sostenibles y normativa ambiental",
+        "Trabajo de campo y diálogo con comunidades locales"
+      ],
+      "rutaPosgrado": "Puedes conectar esta vocación desde Ingeniería Ambiental, Ingeniería Civil, Turismo sostenible o carreras de ciencias con especialización en conservación.",
+      "careerIds": ["C09", "C07", "C40", "C10"],
+      "ecosistemaPeru": [
+        {
+          "name": "SERNANP — Guardaparques Voluntarios",
+          "detail": "Convocatorias reales en áreas naturales protegidas del Perú (como Lachay, Pacaya Samiria o Yanachaga).",
+          "href": "https://www.gob.pe/sernanp"
+        },
+        {
+          "name": "SENAMHI — Información Ambiental y Climática",
+          "detail": "Monitoreo de cuencas, lluvias y ecosistemas en costa, sierra y selva.",
+          "href": "https://www.gob.pe/senamhi"
+        }
+      ],
+      "ideaGratuita": "Explora el mapa de Áreas Naturales Protegidas de SERNANP y descubre cuál está más cerca de tu ciudad para investigar qué especies protege."
+    },
+    {
+      "id": "maquinas-construccion",
+      "title": "Armar máquinas, energía e infraestructura",
+      "subtitle": "Robótica, automatización, mecánica, electricidad y obras",
+      "hook": "Si te gusta entender cómo funciona una máquina por dentro, reparar motores o imaginar puentes, fábricas automatizadas y energías limpias, aquí tus ideas cobran forma física.",
+      "enOrganizaciones": "Operar y diseñar sistemas en plantas industriales, energía, automatización, minería, transporte, talleres modernos o constructoras.",
+      "porTuCuenta": "Montar tu propio taller de diagnóstico automotriz, servicios de electricidad e instalaciones seguras, mantenimiento técnico o prototipado electrónico.",
+      "herramientasQueAprendes": [
+        "Electricidad, mecánica, lectura de planos y diagnóstico técnico",
+        "Automatización, controladores y seguridad industrial",
+        "Resolución práctica de fallas con precisión"
+      ],
+      "rutaPosgrado": "Las carreras técnicas de 3 años (Automatización, Electricidad, Mecatrónica) permiten empezar a trabajar rápido y luego convalidar a ingeniería si lo deseas.",
+      "careerIds": ["C31", "C32", "C33", "C08", "C07"],
+      "ecosistemaPeru": [
+        {
+          "name": "Tinkercad — Circuitos y Diseño 3D",
+          "detail": "Simulador gratuito para practicar electrónica, Arduino y modelado mecánico sin comprar equipo.",
+          "href": "https://www.tinkercad.com/"
+        },
+        {
+          "name": "Institutos Licenciados MINEDU",
+          "detail": "Directorio oficial de institutos públicos y privados con talleres técnicos autorizados.",
+          "href": "https://www.gob.pe/7775-licenciamiento-para-instituto-y-escuela-de-educacion-superior-del-minedu"
+        }
+      ],
+      "ideaGratuita": "Arma y simula un semáforo o sensor de luz con Arduino en Tinkercad en menos de 30 minutos."
+    },
+    {
+      "id": "negocios-emprender",
+      "title": "Emprender, mover mercados y crear marcas",
+      "subtitle": "Negocios, comercio exterior, logística, finanzas y marketing",
+      "hook": "Llevar una buena idea desde una libreta hasta clientes reales en tu ciudad o en otro país combina estrategia, números claros, negociación y entender qué necesitan las personas.",
+      "enOrganizaciones": "Liderar áreas comerciales, finanzas, exportación, cadena de suministro, análisis económico o marketing en empresas de todo tamaño.",
+      "porTuCuenta": "Crear y escalar tu propio negocio, marca digital, estudio de asesoría contable/tributaria o agencia de ventas y comercio electrónico.",
+      "herramientasQueAprendes": [
+        "Finanzas, costos, presupuestos y toma de decisiones con datos",
+        "Comunicación comercial, marketing digital y negociación",
+        "Organización de operaciones, proveedores y logística"
+      ],
+      "rutaPosgrado": "Puedes iniciar con administración, contabilidad o logística técnica en 3 años o ir por economía, negocios internacionales o marketing universitario.",
+      "careerIds": ["C16", "C19", "C20", "C18", "C36", "C38"],
+      "ecosistemaPeru": [
+        {
+          "name": "Programa Nacional Tu Empresa (PRODUCE)",
+          "detail": "Asesoría gratuita y guías para formalizar y hacer crecer emprendimientos juveniles en Perú.",
+          "href": "https://www.gob.pe/tuempresa"
+        },
+        {
+          "name": "ProInnóvate — Innovación y Emprendimiento",
+          "detail": "Programas públicos de apoyo y concursos para proyectos innovadores en todas las regiones.",
+          "href": "https://www.gob.pe/proinnovate"
+        },
+        {
+          "name": "Crece con Google",
+          "detail": "Cursos gratuitos de marketing digital, analítica y habilidades comerciales.",
+          "href": "https://grow.google/intl/es-419/"
+        }
+      ],
+      "ideaGratuita": "Calcula los costos reales y el precio de venta de un producto sencillo que podría funcionar en tu colegio o barrio usando una hoja simple."
+    },
+    {
+      "id": "personas-educacion-cultura",
+      "title": "Enseñar, defender derechos y crear experiencias",
+      "subtitle": "Educación, derecho, trabajo social, gastronomía y hospitalidad",
+      "hook": "Cambiar el día de una persona —enseñando en un aula, defendiendo un derecho justo, impulsando un proyecto social o compartiendo nuestra cocina peruana— tiene un impacto directo y visible.",
+      "enOrganizaciones": "Trabajar en colegios, escuelas pedagógicas, municipalidades, estudios jurídicos, ONGs, hoteles, restaurantes o gestión cultural.",
+      "porTuCuenta": "Dar asesoría legal o educativa, crear proyectos comunitarios, lanzar tu propuesta gastronómica o experiencias turísticas locales.",
+      "herramientasQueAprendes": [
+        "Expresión oral y escrita, argumentación y liderazgo cercano",
+        "Diseño de experiencias de aprendizaje, servicio o cocina",
+        "Comprensión social, normativa y organización de proyectos"
+      ],
+      "rutaPosgrado": "Para docencia en Perú existen universidades y también Escuelas de Educación Superior Pedagógica (EESP) licenciadas que otorgan bachiller y licenciatura.",
+      "careerIds": ["C23", "C21", "C24", "C35", "C40"],
+      "ecosistemaPeru": [
+        {
+          "name": "Escuelas Pedagógicas Licenciadas (MINEDU EESP)",
+          "detail": "Directorio oficial por región de escuelas pedagógicas licenciadas para formarte como docente.",
+          "href": "https://www.minedu.gob.pe/superiorpedagogica/escuelas-licenciadas/"
+        },
+        {
+          "name": "SPIJ — Normas Legales del Perú",
+          "detail": "Acceso abierto a leyes y constitución para explorar cómo funciona el marco legal peruano.",
+          "href": "https://spij.minjus.gob.pe/"
+        },
+        {
+          "name": "MINCETUR — Turismo y Gastronomía",
+          "detail": "Panorama oficial del sector turístico y gastronómico en las regiones del Perú.",
+          "href": "https://www.gob.pe/mincetur"
+        }
+      ],
+      "ideaGratuita": "Explica en 3 minutos un tema que domines a un amigo o familiar, o prepara una receta regional investigando su historia y costos."
+    }
+  ]
+}

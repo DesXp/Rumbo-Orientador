@@ -2,18 +2,26 @@
 
 import React, { useState } from "react";
 import {
-  Building2,
+  ArrowRight,
+  Award,
   Calculator,
   CheckCircle2,
+  ClipboardCheck,
+  ExternalLink,
   GraduationCap,
-  HeartHandshake,
-  ShieldCheck,
-  Utensils,
+  Send,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { calculateCareerFamilyBudget } from "@/lib/family-budget";
 import {
-  calculateCareerFamilyBudget,
-} from "@/lib/family-budget";
+  PARENT_GRADE_CHECKLISTS,
+  PERU_EDUCATION_PATHS,
+  type SchoolGradeId,
+} from "@/lib/family-guide-data";
+import {
+  buildParentTopicWhatsappUrl,
+  CURIOSITY_TOPICS,
+} from "@/lib/curiosity-topics";
 
 interface LandingFamilySectionProps {
   publicCareersCount: number;
@@ -21,390 +29,398 @@ interface LandingFamilySectionProps {
   onStartExploration: () => void;
 }
 
-type FamilyScenarioId = "publica_local" | "mudanza_lima" | "tecnica_licenciada";
-const SCENARIO_ORDER: FamilyScenarioId[] = [
-  "publica_local",
-  "mudanza_lima",
-  "tecnica_licenciada",
-];
-const LANDING_BUDGET_PRESETS = [0, 600, 1200, 2000] as const;
-
-const FAMILY_SCENARIOS: Record<
-  FamilyScenarioId,
-  {
-    tabLabel: string;
-    title: string;
-    badge: string;
-    rows: { label: string; sub: string; amount: string; highlight?: boolean }[];
-    totalLabel: string;
-    note: string;
-    careerSample: {
-      pension_mensual_min_soles_ref: number;
-      pension_mensual_max_soles_ref: number;
-    };
-    defaultYears: 3 | 5;
-    usePublicOrBeca: boolean;
-    requiresRelocation: boolean;
-  }
-> = {
-  publica_local: {
-    tabLabel: "Pública en tu ciudad",
-    title: "Universidad o instituto público en tu región",
-    badge: "S/ 0 pensión",
-    rows: [
-      {
-        label: "Pensión mensual",
-        sub: "UNMSM / UNI / UNSA / IESTP público licenciado",
-        amount: "S/ 0 / mes",
-        highlight: true,
-      },
-      {
-        label: "Pasajes, copias y materiales",
-        sub: "Gasto mensual referencial viviendo en casa (10m/año)",
-        amount: "S/ 250 – 380 / mes",
-      },
-      {
-        label: "Verificación clave antes de postular",
-        sub: "Confirmar licenciamiento en TUNI.PE o MINEDU",
-        amount: "Gratis",
-      },
-    ],
-    totalLabel: "Gasto mensual estimado en casa",
-    note: "Ideal si el presupuesto familiar es ajustado y buscan menor riesgo financiero.",
-    careerSample: { pension_mensual_min_soles_ref: 0, pension_mensual_max_soles_ref: 1200 },
-    defaultYears: 5,
-    usePublicOrBeca: true,
-    requiresRelocation: false,
-  },
-  mudanza_lima: {
-    tabLabel: "Mudanza regional",
-    title: "Mudanza a Lima o capital regional (Pública)",
-    badge: "Ref. Beca 18",
-    rows: [
-      {
-        label: "Pensión en institución pública",
-        sub: "UNMSM / UNI / IESTP Público",
-        amount: "S/ 0 / mes",
-        highlight: true,
-      },
-      {
-        label: "Alimentación, alojamiento y movilidad",
-        sub: "Estimación referencial de mudanza (12m/año; varía por ciudad)",
-        amount: "S/ 1,260 / mes",
-      },
-      {
-        label: "Alternativa para reducir riesgo",
-        sub: "Revisar oferta pública local o postular a Beca 18",
-        amount: "Prioritaria",
-      },
-    ],
-    totalLabel: "Manutención referencial total",
-    note: "Aunque la pensión sea S/ 0, mudarse implica manutención mensual los 12 meses del año.",
-    careerSample: { pension_mensual_min_soles_ref: 0, pension_mensual_max_soles_ref: 1200 },
-    defaultYears: 5,
-    usePublicOrBeca: true,
-    requiresRelocation: true,
-  },
-  tecnica_licenciada: {
-    tabLabel: "Técnica 3 años",
-    title: "Programa técnico en instituto licenciado (3 años)",
-    badge: "Retorno más rápido",
-    rows: [
-      {
-        label: "Pensión referencial privada accesible",
-        sub: "Catálogo oficial (también hay IESTP públicos S/ 0)",
-        amount: "S/ 450 – 800 / mes",
-      },
-      {
-        label: "Pasajes y materiales locales",
-        sub: "Estimación mensual viviendo en casa",
-        amount: "S/ 250 – 380 / mes",
-      },
-      {
-        label: "Requisito crítico de calidad",
-        sub: "Elegir instituto licenciado por MINEDU + convenio escrito",
-        amount: "Obligatorio",
-      },
-    ],
-    totalLabel: "Inversión mensual referencial",
-    note: "Especialidades técnicas licenciadas tienen alta demanda y permiten luego convalidar.",
-    careerSample: { pension_mensual_min_soles_ref: 450, pension_mensual_max_soles_ref: 800 },
-    defaultYears: 3,
-    usePublicOrBeca: false,
-    requiresRelocation: false,
-  },
-};
+const GRADES: SchoolGradeId[] = ["3ro", "4to", "5to"];
 
 export function LandingFamilySection({
   publicCareersCount,
   totalCareers,
   onStartExploration,
 }: LandingFamilySectionProps) {
-  const [scenario, setScenario] = useState<FamilyScenarioId>("publica_local");
-  const [sampleBudget, setSampleBudget] = useState<number>(600);
-  const [sampleYears, setSampleYears] = useState<3 | 5>(5);
-  const current = FAMILY_SCENARIOS[scenario];
-  const liveCalc = calculateCareerFamilyBudget(
-    { ...current.careerSample, duracion_anios: sampleYears },
+  const [grade, setGrade] = useState<SchoolGradeId>("4to");
+  const [modality, setModality] = useState<"publica" | "privada">("publica");
+  const [years, setYears] = useState<3 | 5>(5);
+  const [relocation, setRelocation] = useState(false);
+  const [topicId, setTopicId] = useState(CURIOSITY_TOPICS[0].id);
+
+  const activeChecklist = PARENT_GRADE_CHECKLISTS[grade];
+  const activeTopic =
+    CURIOSITY_TOPICS.find((t) => t.id === topicId) ?? CURIOSITY_TOPICS[0];
+
+  const calc = calculateCareerFamilyBudget(
     {
-      monthlyBudget: sampleBudget,
-      usePublicOrBeca: current.usePublicOrBeca,
+      pension_mensual_min_soles_ref: modality === "publica" ? 0 : 650,
+      pension_mensual_max_soles_ref: modality === "publica" ? 1200 : 1400,
+      duracion_anios: years,
+    },
+    {
+      monthlyBudget: 1200,
+      usePublicOrBeca: modality === "publica",
       hasBeca18: false,
-      requiresRelocation: current.requiresRelocation,
+      requiresRelocation: relocation,
     }
   );
-
-  function handleSelectScenario(id: FamilyScenarioId) {
-    setScenario(id);
-    setSampleYears(FAMILY_SCENARIOS[id].defaultYears);
-  }
 
   return (
     <section
       id="para-familias"
-      aria-label="Modo Familia y claridad financiera"
-      className="relative w-full scroll-mt-24 overflow-hidden bg-[#0B1B3A] py-16 text-white sm:py-20"
+      aria-label="Guía práctica para madres, padres y tutores"
+      className="w-full scroll-mt-24 overflow-x-hidden bg-[#F8FAFC] py-10 sm:py-14"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#16A34A]/15 blur-3xl"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mb-10 max-w-3xl">
-          <span className="mb-3 inline-block rounded-full border border-[#16A34A]/40 bg-[#16A34A]/20 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#86EFAC]">
-            Para madres, padres y tutores · Modo Familia
-          </span>
-          <h2 className="mb-3 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
-            Cómo acompañarlo/a y planificar los costos en casa con claridad.
-          </h2>
-          <p className="text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
-            Apoyar el futuro de tu hijo o hija es más sencillo cuando tienen números claros. Compara 3 escenarios referenciales en soles aquí mismo y lleva a casa una guía de 1 página para conversar en alrededor de 15 minutos.
+      <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-8">
+        {/* Encabezado limpio para acción inmediata del adulto */}
+        <header className="rounded-[22px] bg-[#0B1B3A] p-6 text-white sm:p-8">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#86EFAC]">
+            Para madres, padres y tutores · Perú
           </p>
-        </div>
+          <h1 className="mt-2 max-w-3xl text-2xl font-extrabold leading-tight sm:text-4xl">
+            Qué puedes gestionar y revisar desde hoy para acompañar su elección
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+            Hay trámites, becas y alternativas educativas que conviene conocer antes de terminar secundaria. Aquí tienes lo esencial en un solo lugar ({publicCareersCount} de {totalCareers} carreras del catálogo cuentan con modalidad pública sin pensión mensual).
+          </p>
+        </header>
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Izquierda: Foto documental + 3 garantías para padres */}
-          <div className="flex flex-col lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[20px] border border-white/20 shadow-2xl">
-              <img
-                src="/images/stitch/family-table.png"
-                alt="Familia peruana conversando en la mesa de su casa sobre opciones de carrera con una laptop y cuaderno"
-                loading="lazy"
-                decoding="async"
-                className="h-64 w-full object-cover sm:h-72"
-              />
-              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#071228]/95 via-[#071228]/30 to-transparent p-5">
-                <div className="rounded-xl border border-white/15 bg-black/60 p-3.5 backdrop-blur-md">
-                  <p className="text-sm font-medium leading-relaxed text-[#F1F5F9]">
-                    <strong className="text-[#86EFAC]">
-                      {publicCareersCount} de {totalCareers} carreras del catálogo
-                    </strong>{" "}
-                    cuentan con modalidad pública sin pensión mensual (sujeto a vacantes, admisión y gastos propios), y las técnicas de 3 años destacan en demanda formal cuando se elige un instituto licenciado.
-                  </p>
-                  <p className="mt-1.5 text-xs font-bold text-[#86EFAC]">
-                    Fuentes verificadas: INEI · MTPE Mi Carrera · MINEDU · SUNEDU
-                  </p>
-                </div>
-              </div>
+        {/* BLOQUE 1: Checklist previo por grado (trámites que hace el adulto) */}
+        <section className="rounded-[20px] border border-[#E2E8F0] bg-white p-5 sm:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">
+                <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                <span>Acciones previas según el grado</span>
+              </p>
+              <h2 className="mt-1 text-xl font-extrabold text-[#0B1B3A] sm:text-2xl">
+                Trámites y pasos que conviene adelantar
+              </h2>
             </div>
 
-            <div className="mt-4 space-y-2.5">
-              <div className="flex items-start gap-2.5 rounded-xl border border-white/15 bg-white/5 p-3">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
-                <span className="text-xs leading-relaxed font-medium text-[#E2E8F0] sm:text-sm">
-                  <strong>Cero presión comercial:</strong> no vendemos cursos ni llamamos a tu casa.
-                </span>
-              </div>
-              <div className="flex items-start gap-2.5 rounded-xl border border-white/15 bg-white/5 p-3">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
-                <span className="text-xs leading-relaxed font-medium text-[#E2E8F0] sm:text-sm">
-                  <strong>Ten en cuenta el licenciamiento:</strong> te decimos qué verificar en TUNI.PE y MINEDU antes de pagar matrícula.
-                </span>
-              </div>
+            <div
+              role="tablist"
+              aria-label="Grado escolar"
+              className="flex flex-wrap gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+            >
+              {GRADES.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  role="tab"
+                  aria-selected={grade === g}
+                  onClick={() => setGrade(g)}
+                  className={`min-h-10 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+                    grade === g
+                      ? "bg-[#0B1B3A] text-white"
+                      : "text-[#475569] hover:text-[#0B1B3A]"
+                  }`}
+                >
+                  {PARENT_GRADE_CHECKLISTS[g].label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Derecha: Simulador interactivo rápido de 3 escenarios en soles */}
-          <div className="lg:col-span-7">
-            <div className="rounded-[20px] border border-[#E2E8F0] bg-white p-5 text-[#0F172A] shadow-2xl sm:p-7">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
+          <p className="mt-2 text-sm text-[#475569]">{activeChecklist.summary}</p>
+
+          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+            {activeChecklist.items.map((item) => (
+              <div
+                key={item.title}
+                className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+              >
                 <div>
-                  <span className="mb-1 inline-block rounded-full bg-[#EEF2F8] px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-[#0B1B3A]">
-                    Ejemplos ilustrativos en soles
-                  </span>
-                  <h3 className="text-lg font-extrabold text-[#0B1B3A]">
-                    {current.title}
-                  </h3>
+                  <p className="flex items-start gap-2 text-sm font-extrabold text-[#0B1B3A]">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]"
+                      aria-hidden="true"
+                    />
+                    <span>{item.title}</span>
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                    {item.detail}
+                  </p>
                 </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#F25C1F]">
-                  <Calculator className="h-5 w-5" aria-hidden="true" />
-                </span>
+                {item.linkHref && item.linkLabel && (
+                  <a
+                    href={item.linkHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-[#0F766E] hover:underline"
+                  >
+                    <span>{item.linkLabel}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
               </div>
+            ))}
+          </div>
+        </section>
 
-              {/* Selector de 3 escenarios clicables */}
+        {/* BLOQUE 2: Mapa de 4 caminos reales en Perú (incluye EESP y técnico) */}
+        <section className="rounded-[20px] border border-[#E2E8F0] bg-white p-5 sm:p-6">
+          <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+            <GraduationCap className="h-4 w-4" aria-hidden="true" />
+            <span>Rutas formativas en Perú</span>
+          </p>
+          <h2 className="mt-1 text-xl font-extrabold text-[#0B1B3A] sm:text-2xl">
+            Más allá de una sola opción: 4 caminos válidos
+          </h2>
+
+          <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            {PERU_EDUCATION_PATHS.map((path) => (
               <div
-                role="tablist"
-                aria-label="Escenarios de presupuesto familiar"
-                className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3"
+                key={path.id}
+                className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
               >
-                {SCENARIO_ORDER.map((id, idx) => {
-                  const active = scenario === id;
-                  return (
-                    <button
-                      key={id}
-                      id={`family-scenario-tab-${id}`}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      aria-controls={`family-scenario-panel-${id}`}
-                      onClick={() => handleSelectScenario(id)}
-                      onKeyDown={(e) => {
-                        if (e.key === "ArrowRight") {
-                          e.preventDefault();
-                          handleSelectScenario(SCENARIO_ORDER[(idx + 1) % SCENARIO_ORDER.length]);
-                        } else if (e.key === "ArrowLeft") {
-                          e.preventDefault();
-                          handleSelectScenario(
-                            SCENARIO_ORDER[(idx - 1 + SCENARIO_ORDER.length) % SCENARIO_ORDER.length]
-                          );
-                        }
-                      }}
-                      className={`min-h-11 cursor-pointer rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition-all ${
-                        active
-                          ? "border-[#0B1B3A] bg-[#0B1B3A] text-white shadow-xs"
-                          : "border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:border-[#0B1B3A]"
-                      }`}
-                    >
-                      {FAMILY_SCENARIOS[id].tabLabel}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Controles rápidos de presupuesto y duración */}
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 text-xs font-bold text-[#475569]">Presupuesto:</span>
-                  {LANDING_BUDGET_PRESETS.map((amount) => (
-                    <button
-                      key={amount}
-                      type="button"
-                      aria-pressed={sampleBudget === amount}
-                      onClick={() => setSampleBudget(amount)}
-                      className={`min-h-9 cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums transition-colors ${
-                        sampleBudget === amount
-                          ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                          : "border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#0B1B3A]"
-                      }`}
-                    >
-                      S/ {amount.toLocaleString("es-PE")}
-                    </button>
-                  ))}
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="mr-1 text-xs font-bold text-[#475569]">Duración:</span>
-                  {([3, 5] as const).map((yrs) => (
-                    <button
-                      key={yrs}
-                      type="button"
-                      aria-pressed={sampleYears === yrs}
-                      onClick={() => setSampleYears(yrs)}
-                      className={`min-h-9 cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums transition-colors ${
-                        sampleYears === yrs
-                          ? "border-[#15803D] bg-[#15803D] text-white"
-                          : "border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#15803D]"
-                      }`}
-                    >
-                      {yrs} años
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div
-                id={`family-scenario-panel-${scenario}`}
-                role="tabpanel"
-                aria-labelledby={`family-scenario-tab-${scenario}`}
-              >
-                <div className="mb-4 space-y-2.5">
-                  {current.rows.map((row, idx) => (
-                    <div
-                      key={row.label}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#0B1B3A] border border-[#E2E8F0]">
-                          {idx === 0 ? (
-                            <GraduationCap className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
-                          ) : idx === 1 ? (
-                            <Utensils className="h-4 w-4 text-[#475569]" aria-hidden="true" />
-                          ) : (
-                            <Building2 className="h-4 w-4 text-[#475569]" aria-hidden="true" />
-                          )}
-                        </span>
-                        <div>
-                          <p className="text-sm font-bold text-[#0F172A]">{row.label}</p>
-                          <p className="text-xs text-[#475569]">{row.sub}</p>
-                        </div>
-                      </div>
-                      <span
-                        className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold tabular-nums sm:text-sm ${
-                          row.highlight
-                            ? "border border-[#16A34A]/25 bg-[#F0FDF4] text-[#15803D]"
-                            : "text-[#0B1B3A]"
-                        }`}
-                      >
-                        {row.amount}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#0B1B3A]/10 bg-[#EEF2F8] p-4">
-                  <div>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-[#475569]">
-                      {current.totalLabel} ({sampleYears} años)
-                    </span>
-                    <span className="text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
-                      S/ {liveCalc.totalMonthly.toLocaleString("es-PE")}
-                    </span>
-                    <span className="text-sm text-[#475569]"> / mes</span>
-                    <span className="block text-xs font-semibold tabular-nums text-[#475569]">
-                      Total carrera ref.: S/ {liveCalc.totalCareerEstimate.toLocaleString("es-PE")}
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-base font-extrabold text-[#0B1B3A]">
+                      {path.title}
+                    </h3>
+                    <span className="rounded-full bg-[#EEF2F8] px-2.5 py-0.5 text-xs font-bold text-[#0B1B3A]">
+                      {path.duration}
                     </span>
                   </div>
-                  <span
-                    className={`rounded-full border px-3 py-1 text-xs font-extrabold ${
-                      liveCalc.fitsBudget
-                        ? "border-[#16A34A]/30 bg-[#F0FDF4] text-[#15803D]"
-                        : "border-[#F25C1F]/30 bg-[#FFF4EE] text-[#B83B0B]"
-                    }`}
-                  >
-                    {liveCalc.fitsBudget ? "Calza con tu presupuesto" : "Requiere beca o ajuste"}
-                  </span>
+                  <p className="mt-1 text-xs font-bold text-[#0F766E]">
+                    {path.degree}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                    {path.detail}
+                  </p>
                 </div>
+                <a
+                  href={path.verifyHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-[#0B1B3A] hover:text-[#F25C1F]"
+                >
+                  <span>Verificar en {path.verifyLabel}</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
 
-                <p className="mb-2 text-xs leading-relaxed text-[#475569]">
-                  {current.note}
+        {/* BLOQUE 3: Referencia rápida de costos + Becas */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <section className="rounded-[20px] border border-[#E2E8F0] bg-white p-5 sm:p-6 lg:col-span-7">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+                  Referencia ilustrativa en soles
                 </p>
-                <p className="mb-5 text-xs leading-relaxed text-[#475569]">
-                  Escenarios ilustrativos de referencia; los rangos exactos por carrera están en el catálogo y en tus resultados.
-                </p>
+                <h2 className="mt-0.5 text-xl font-extrabold text-[#0B1B3A]">
+                  Estimar gasto mensual y total
+                </h2>
+              </div>
+              <Calculator className="h-5 w-5 text-[#F25C1F]" aria-hidden="true" />
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div>
+                <p className="mb-1.5 text-xs font-bold text-[#475569]">Modalidad</p>
+                <div className="flex gap-1.5">
+                  {(
+                    [
+                      ["publica", "Pública"],
+                      ["privada", "Privada"],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setModality(id)}
+                      className={`min-h-9 flex-1 cursor-pointer rounded-lg border px-2 text-xs font-bold transition-colors ${
+                        modality === id
+                          ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
+                          : "border-[#CBD5E1] bg-white text-[#334155]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <Button
-                variant="primary"
-                size="lg"
-                onClick={onStartExploration}
-                className="h-auto w-full whitespace-normal py-3 text-center"
+              <div>
+                <p className="mb-1.5 text-xs font-bold text-[#475569]">Duración</p>
+                <div className="flex gap-1.5">
+                  {([3, 5] as const).map((yr) => (
+                    <button
+                      key={yr}
+                      type="button"
+                      onClick={() => setYears(yr)}
+                      className={`min-h-9 flex-1 cursor-pointer rounded-lg border px-2 text-xs font-bold transition-colors ${
+                        years === yr
+                          ? "border-[#15803D] bg-[#15803D] text-white"
+                          : "border-[#CBD5E1] bg-white text-[#334155]"
+                      }`}
+                    >
+                      {yr} años
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="mb-1.5 text-xs font-bold text-[#475569]">Ciudad</p>
+                <div className="flex gap-1.5">
+                  {(
+                    [
+                      [false, "En casa"],
+                      [true, "Mudanza"],
+                    ] as const
+                  ).map(([val, label]) => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => setRelocation(val)}
+                      className={`min-h-9 flex-1 cursor-pointer rounded-lg border px-2 text-xs font-bold transition-colors ${
+                        relocation === val
+                          ? "border-[#0F766E] bg-[#0F766E] text-white"
+                          : "border-[#CBD5E1] bg-white text-[#334155]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#EEF2F8] p-4">
+              <div>
+                <span className="block text-xs font-bold uppercase tracking-wider text-[#475569]">
+                  Estimado mensual referencial
+                </span>
+                <span className="text-2xl font-extrabold tabular-nums text-[#0B1B3A]">
+                  S/ {calc.totalMonthly.toLocaleString("es-PE")}
+                </span>
+                <span className="text-sm text-[#475569]"> / mes</span>
+              </div>
+              <div className="text-left sm:text-right">
+                <span className="block text-xs font-semibold text-[#475569]">
+                  Total referencial ({years} años)
+                </span>
+                <span className="text-base font-extrabold tabular-nums text-[#0B1B3A]">
+                  S/ {calc.totalCareerEstimate.toLocaleString("es-PE")}
+                </span>
+              </div>
+            </div>
+
+            <p className="mt-3 text-xs leading-relaxed text-[#475569]">
+              Incluye referencia de pasajes/materiales (o manutención mensual si implica mudanza). Los costos exactos dependen de cada institución y sede; en públicas no hay pensión mensual, pero sí gastos de postulación, matrícula y materiales.
+            </p>
+          </section>
+
+          <section className="flex flex-col justify-between rounded-[20px] border border-[#E2E8F0] bg-white p-5 sm:p-6 lg:col-span-5">
+            <div>
+              <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#15803D]">
+                <Award className="h-4 w-4" aria-hidden="true" />
+                <span>Becas y financiamiento público</span>
+              </p>
+              <h2 className="mt-1 text-xl font-extrabold text-[#0B1B3A]">
+                Portales clave de apoyo
+              </h2>
+              <div className="mt-3 space-y-2.5">
+                {[
+                  {
+                    title: "Beca 18 (PRONABEC)",
+                    desc: "Cubre estudios y manutención en universidades e institutos elegibles.",
+                    href: "https://www.pronabec.gob.pe/beca-18/",
+                  },
+                  {
+                    title: "Consulta Mi Hogar (SISFOH)",
+                    desc: "Revisa si tu hogar ya tiene Clasificación Socioeconómica vigente.",
+                    href: "https://focalizacion.sisfoh.gob.pe/",
+                  },
+                  {
+                    title: "Beca Permanencia y Crédito Talento",
+                    desc: "Opciones de respaldo económico para universitarios y financiamiento educativo.",
+                    href: "https://www.pronabec.gob.pe/",
+                  },
+                ].map((link) => (
+                  <a
+                    key={link.title}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 transition-colors hover:border-[#0B1B3A] hover:bg-white"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-extrabold text-[#0B1B3A] group-hover:text-[#F25C1F]">
+                        {link.title}
+                      </span>
+                      <ExternalLink className="h-3.5 w-3.5 text-[#475569]" aria-hidden="true" />
+                    </div>
+                    <p className="mt-0.5 text-xs text-[#475569]">{link.desc}</p>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* BLOQUE 4: Compartir una chispa de curiosidad hoy mismo por WhatsApp */}
+        <section className="rounded-[20px] border border-[#E2E8F0] bg-white p-5 sm:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">
+                Acción rápida hoy
+              </p>
+              <h2 className="mt-1 text-xl font-extrabold text-[#0B1B3A]">
+                ¿Qué tema le llama la atención a tu hijo/a? Envíale una idea gratis
+              </h2>
+            </div>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {CURIOSITY_TOPICS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTopicId(t.id)}
+                className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
+                  topicId === t.id
+                    ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
+                    : "border-[#CBD5E1] bg-[#F8FAFC] text-[#334155] hover:border-[#0B1B3A]"
+                }`}
               >
-                <HeartHandshake className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span>Armar nuestra guía familiar en 4–5 min (WhatsApp / PDF)</span>
+                {t.title}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <p className="text-sm font-extrabold text-[#0B1B3A]">
+                {activeTopic.title}
+              </p>
+              <p className="text-xs leading-relaxed text-[#334155]">
+                {activeTopic.ideaGratuita}
+              </p>
+              {activeTopic.ecosistemaPeru[0] && (
+                <p className="text-xs font-semibold text-[#0F766E]">
+                  En Perú: {activeTopic.ecosistemaPeru[0].name}
+                </p>
+              )}
+            </div>
+
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <a
+                href={buildParentTopicWhatsappUrl(activeTopic)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#15803D] px-4 py-2 text-sm font-extrabold text-white transition-colors hover:bg-[#16A34A]"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+                <span>Enviar por WhatsApp</span>
+              </a>
+              <Button variant="outline" onClick={onStartExploration}>
+                <span>Ir al orientador</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
   );

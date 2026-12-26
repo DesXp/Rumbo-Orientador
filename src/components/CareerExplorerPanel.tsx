@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
+  Compass,
   LayoutGrid,
   RotateCcw,
   Scale,
@@ -16,6 +17,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { CatalogCareerCard } from "@/components/rumbo/CatalogCareerCard";
 import { CatalogCareerDetail } from "@/components/rumbo/CatalogCareerDetail";
 import { CatalogCompareGrid } from "@/components/rumbo/CatalogCompareGrid";
+import { CuriosityExplorer } from "@/components/rumbo/CuriosityExplorer";
 import { SETPOINT_INTERESTS } from "@/lib/sjt-content";
 import { getStudentMemoryChips, hasStudentMemorySignals } from "@/lib/student-memory";
 import { normalizeText } from "@/lib/utils";
@@ -40,7 +42,7 @@ interface CareerExplorerPanelProps {
 }
 
 type TypeFilter = "todas" | "tecnica" | "universitaria" | "publica";
-type CatalogTab = "explorar" | "comparar";
+type CatalogTab = "explorar" | "curiosidad" | "comparar";
 
 const SEMANTIC_ALIASES: Record<string, string[]> = {
   programacion: ["software", "sistemas", "computacion", "datos", "informatica", "web", "redes"],
@@ -229,7 +231,7 @@ export function CareerExplorerPanel({
         <div
           role="tablist"
           aria-label="Modo del catálogo"
-          className="inline-flex gap-1 rounded-2xl border border-[#CBD5E1] bg-white p-1 shadow-xs"
+          className="inline-flex flex-wrap gap-1 rounded-2xl border border-[#CBD5E1] bg-white p-1 shadow-xs"
         >
           <button
             id="catalog-tab-explorar"
@@ -238,13 +240,7 @@ export function CareerExplorerPanel({
             aria-selected={tab === "explorar"}
             aria-controls="catalog-panel-explorar"
             onClick={() => setTab("explorar")}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-                e.preventDefault();
-                setTab("comparar");
-              }
-            }}
-            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold transition-all ${
+            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-bold transition-all ${
               tab === "explorar"
                 ? "border-[#0B1B3A] bg-[#0B1B3A] text-white shadow-xs"
                 : "border-transparent text-[#475569] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] hover:text-[#0B1B3A]"
@@ -254,19 +250,29 @@ export function CareerExplorerPanel({
             <span>Explorar ({filtered.length})</span>
           </button>
           <button
+            id="catalog-tab-curiosidad"
+            type="button"
+            role="tab"
+            aria-selected={tab === "curiosidad"}
+            aria-controls="catalog-panel-curiosidad"
+            onClick={() => setTab("curiosidad")}
+            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-bold transition-all ${
+              tab === "curiosidad"
+                ? "border-[#0F766E] bg-[#0F766E] text-white shadow-xs"
+                : "border-transparent text-[#475569] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] hover:text-[#0B1B3A]"
+            }`}
+          >
+            <Compass className="h-4 w-4" aria-hidden="true" />
+            <span>Por curiosidad</span>
+          </button>
+          <button
             id="catalog-tab-comparar"
             type="button"
             role="tab"
             aria-selected={tab === "comparar"}
             aria-controls="catalog-panel-comparar"
             onClick={() => setTab("comparar")}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-                e.preventDefault();
-                setTab("explorar");
-              }
-            }}
-            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold transition-all ${
+            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-bold transition-all ${
               tab === "comparar"
                 ? "border-[#B83B0B] bg-[#F25C1F] text-white shadow-xs"
                 : "border-transparent text-[#475569] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] hover:text-[#0B1B3A]"
@@ -487,7 +493,18 @@ export function CareerExplorerPanel({
         </div>
       )}
 
-      {/* VISTA 2: COMPARADOR LADO A LADO — 3 CARDS AL MISMO NIVEL */}
+      {/* VISTA 2: EXPLORAR POR CURIOSIDAD (8 TEMAS PUENTE) */}
+      {tab === "curiosidad" && (
+        <div
+          id="catalog-panel-curiosidad"
+          role="tabpanel"
+          aria-labelledby="catalog-tab-curiosidad"
+        >
+          <CuriosityExplorer items={items} onOpenDetail={openDetail} />
+        </div>
+      )}
+
+      {/* VISTA 3: COMPARADOR LADO A LADO — 3 CARDS AL MISMO NIVEL */}
       {tab === "comparar" && (
         <div id="catalog-panel-comparar" role="tabpanel" aria-labelledby="catalog-tab-comparar">
           <CatalogCompareGrid

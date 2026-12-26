@@ -139,4 +139,27 @@ describe("integridad de datos oficiales y capa complementaria", () => {
     expect(src).not.toContain("S/ 2,052");
     expect(src).not.toContain("Beca 18 cubre solo ~2.4%");
   });
+
+  it("curiosity-topics.json solo referencia carreras oficiales C01–C40 y URLs HTTPS", () => {
+    const validIds = new Set<string>(loadOfficialCareers().map((c) => c.id));
+    const parsed = JSON.parse(
+      readFileSync(join(ROOT, "data/curated/curiosity-topics.json"), "utf8")
+    ) as {
+      topics: Array<{
+        id: string;
+        careerIds: string[];
+        ecosistemaPeru: Array<{ href: string }>;
+      }>;
+    };
+    expect(parsed.topics.length).toBeGreaterThanOrEqual(8);
+    for (const topic of parsed.topics) {
+      expect(topic.careerIds.length).toBeGreaterThanOrEqual(3);
+      for (const cid of topic.careerIds) {
+        expect(validIds.has(cid)).toBe(true);
+      }
+      for (const entity of topic.ecosistemaPeru) {
+        expect(entity.href).toMatch(/^https:\/\//);
+      }
+    }
+  });
 });
