@@ -72,17 +72,17 @@ export function ExportableRoiSheet({
   }
 
   return (
-    <div className="print-only-clean space-y-6 rounded-[20px] border border-[#E2E8F0] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,27,58,0.08)] sm:p-8">
+    <div className="print-only-clean space-y-6 rounded-[20px] border border-[#E2DBD0] bg-[#FDFBF7] p-6 shadow-[0_6px_24px_-8px_rgba(14,17,23,0.08)] sm:p-8">
       {/* Cabecera de la ficha exportable (Stitch #29) */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DBD0] pb-5">
         <div>
-          <span className="inline-block rounded-full border border-[#16A34A]/25 bg-[#F0FDF4] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#15803D]">
+          <span className="inline-block rounded-full border border-[#157A4B]/25 bg-[#EAF7F0] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0F5936]">
             Ficha Exportable · Retorno e Inversión en Soles
           </span>
-          <h3 className="mt-2 text-2xl font-extrabold text-[#0B1B3A]">
+          <h3 className="mt-2 text-2xl font-extrabold text-[#0E1117]">
             Comparativa de Inversión y Línea de Tiempo (Años 1 al {maxYears + 1})
           </h3>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-[#4E5563]">
             Cifras referenciales en soles (S/) para conversar en casa con claridad.
           </p>
         </div>
@@ -101,9 +101,9 @@ export function ExportableRoiSheet({
 
       {/* Destacado de aceleración técnica si existe ruta de 3 años */}
       {techRoute && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#0B1B3A] p-5 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#0E1117] p-5 text-white">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16A34A]/25 text-[#86EFAC]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#157A4B]/25 text-[#8FE0B7]">
               <TrendingUp className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
@@ -111,16 +111,16 @@ export function ExportableRoiSheet({
                 Ventaja de ingreso temprano con {techRoute.datosOficialesCsv.nombre} (
                 {techRoute.datosOficialesCsv.duracion_anios} años)
               </p>
-              <p className="mt-0.5 text-sm text-[#CBD5E1]">
+              <p className="mt-0.5 text-sm text-[#D6D0C4]">
                 Permite trabajar antes, generar ingresos propios y luego convalidar la universidad si deseas continuar.
               </p>
             </div>
           </div>
           <div className="rounded-xl bg-white/15 px-4 py-2 text-center">
-            <span className="block text-xs font-bold text-[#CBD5E1]">
+            <span className="block text-xs font-bold text-[#D6D0C4]">
               Aceleración laboral
             </span>
-            <span className="text-lg font-extrabold tabular-nums text-[#86EFAC]">
+            <span className="text-lg font-extrabold tabular-nums text-[#8FE0B7]">
               +{(maxYears - techRoute.datosOficialesCsv.duracion_anios) * 12} meses
             </span>
           </div>
@@ -146,12 +146,12 @@ export function ExportableRoiSheet({
               key={ruta.carreraId}
               className={`relative flex flex-col justify-between rounded-2xl p-5 ${
                 isTech
-                  ? "border-2 border-[#16A34A] bg-white shadow-md"
-                  : `border border-[#E2E8F0] ${theme.softBg}`
+                  ? "border-2 border-[#157A4B] bg-[#FDFBF7] shadow-md"
+                  : `border border-[#E2DBD0] ${theme.softBg}`
               }`}
             >
               {isTech && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#16A34A] px-3 py-0.5 text-xs font-extrabold text-white shadow-sm">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#157A4B] px-3 py-0.5 text-xs font-extrabold text-white shadow-sm">
                   Ingreso laboral más ágil
                 </span>
               )}
@@ -163,51 +163,51 @@ export function ExportableRoiSheet({
                   >
                     Plan {planKey}
                   </span>
-                  <span className="text-xs font-bold tabular-nums text-[#475569]">
+                  <span className="text-xs font-bold tabular-nums text-[#4E5563]">
                     {csv.duracion_anios} años
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="text-lg font-extrabold leading-tight text-[#0B1B3A]">
+                  <h4 className="text-lg font-extrabold leading-tight text-[#0E1117]">
                     {csv.nombre}
                   </h4>
-                  <p className="mt-0.5 text-xs font-semibold text-[#475569]">
+                  <p className="mt-0.5 text-xs font-semibold text-[#4E5563]">
                     {csv.tipo} · {csv.area}
                   </p>
                 </div>
 
-                <div className="space-y-2 rounded-xl border border-[#E2E8F0] bg-white p-3.5 text-sm">
+                <div className="space-y-2 rounded-xl border border-[#E2DBD0] bg-[#FDFBF7] p-3.5 text-sm">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[#475569]">Opción pública:</span>
+                    <span className="text-[#4E5563]">Opción pública:</span>
                     <span
                       className={`font-extrabold tabular-nums ${
-                        cost.hasPublic ? "text-[#15803D]" : "text-[#475569]"
+                        cost.hasPublic ? "text-[#0F5936]" : "text-[#4E5563]"
                       }`}
                     >
                       {cost.hasPublic ? "S/ 0 pensión" : "Solo privada"}
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[#475569]">Total estimado:</span>
-                    <span className="font-bold tabular-nums text-[#0F172A]">
+                    <span className="text-[#4E5563]">Total estimado:</span>
+                    <span className="font-bold tabular-nums text-[#14181F]">
                       S/ {budget.totalCareerEstimate.toLocaleString("es-PE")}
                     </span>
                   </div>
-                  <div className="flex items-baseline justify-between gap-2 border-t border-[#E2E8F0] pt-2">
-                    <span className="inline-flex items-center gap-1 text-[#475569]">
+                  <div className="flex items-baseline justify-between gap-2 border-t border-[#E2DBD0] pt-2">
+                    <span className="inline-flex items-center gap-1 text-[#4E5563]">
                       <span>Ingreso inicial ref.</span>
                       <SalaryRefHint />
                     </span>
-                    <span className="text-right font-extrabold tabular-nums text-[#0B1B3A]">
+                    <span className="text-right font-extrabold tabular-nums text-[#0E1117]">
                       {salary.label}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <p className="mt-4 border-t border-[#E2E8F0] pt-3 text-xs leading-relaxed text-[#475569]">
-                <strong className="text-[#0F172A]">Clave familiar:</strong>{" "}
+              <p className="mt-4 border-t border-[#E2DBD0] pt-3 text-xs leading-relaxed text-[#4E5563]">
+                <strong className="text-[#14181F]">Clave familiar:</strong>{" "}
                 {isTech
                   ? "Menor tiempo de estudio y posibilidad de trabajar mientras convalida universidad."
                   : cost.hasPublic
@@ -220,12 +220,12 @@ export function ExportableRoiSheet({
       </div>
 
       {/* 2. Línea de tiempo visual: ¿Cuándo empieza a ingresar dinero al hogar? */}
-      <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+      <div className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-base font-extrabold text-[#0B1B3A]">
+          <h4 className="text-base font-extrabold text-[#0E1117]">
             Línea de tiempo: ¿Cuándo empieza a generar ingresos?
           </h4>
-          <span className="text-xs font-semibold text-[#475569]">
+          <span className="text-xs font-semibold text-[#4E5563]">
             Horizonte comparativo de {maxYears + 1} años
           </span>
         </div>
@@ -242,18 +242,18 @@ export function ExportableRoiSheet({
             return (
               <div key={ruta.carreraId} className="space-y-1">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <span className="font-bold text-[#0F172A]">
+                  <span className="font-bold text-[#14181F]">
                     Plan {planKey} · {csv.nombre}
                   </span>
-                  <span className="text-xs font-bold tabular-nums text-[#475569]">
+                  <span className="text-xs font-bold tabular-nums text-[#4E5563]">
                     Estudio: {csv.duracion_anios} años · Egreso en año{" "}
                     {csv.duracion_anios + 1}
                   </span>
                 </div>
-                <div className="flex h-8 w-full overflow-hidden rounded-xl bg-[#E2E8F0]">
+                <div className="flex h-8 w-full overflow-hidden rounded-xl bg-[#E2DBD0]">
                   <div
                     style={{ width: `${studyPct}%` }}
-                    className="flex items-center justify-center bg-[#0B1B3A]/20 px-2 text-xs font-bold text-[#0B1B3A]"
+                    className="flex items-center justify-center bg-[#0E1117]/20 px-2 text-xs font-bold text-[#0E1117]"
                   >
                     Estudio ({csv.duracion_anios}a)
                   </div>
@@ -274,7 +274,7 @@ export function ExportableRoiSheet({
         </div>
       </div>
 
-      <p className="border-t border-[#E2E8F0] pt-3 text-xs leading-relaxed text-[#475569]">
+      <p className="border-t border-[#E2DBD0] pt-3 text-xs leading-relaxed text-[#4E5563]">
         <strong>Cómo se estima el total:</strong> pensión (10 meses/año) más gastos locales (10 meses/año) o mudanza (12 meses/año). Si desactivas la opción pública en una carrera que la ofrece, se usa el 50% del tope privado del catálogo como escala intermedia referencial. *{SALARY_REF_METADATA.notaCorta}
       </p>
     </div>

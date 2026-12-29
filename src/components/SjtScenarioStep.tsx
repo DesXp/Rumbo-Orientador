@@ -86,35 +86,35 @@ export function SjtScenarioStep<T extends string>({
       : "done";
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="space-y-1">
-        <p className="text-xs font-extrabold uppercase tracking-wider text-[#15803D]">
+        <p className="font-data text-xs font-bold uppercase tracking-wider text-[#157A4B]">
           {eyebrow}
         </p>
-        <h3 className="text-base font-extrabold text-[#0B1B3A] sm:text-lg">
+        <h3 className="font-display text-lg font-extrabold text-[#0E1117] sm:text-xl">
           {heading}
         </h3>
-        <p className="text-xs leading-relaxed text-[#475569] sm:text-sm">
+        <p className="max-w-3xl text-sm leading-relaxed text-[#4E5563]">
           {contexto}
         </p>
       </div>
 
-      {/* Barra de fase compacta A -> B con transición elástica */}
+      {/* Barra de fase compacta A -> B */}
       <motion.div
         key={skipped ? "skipped" : phase}
         initial={reduceMotion ? false : { opacity: 0.7, y: -4 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.18, ease: [0.19, 1, 0.22, 1] }}
+        transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
         role="status"
         aria-live="polite"
         className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${
           skipped
-            ? "border-[#CBD5E1] bg-[#F8FAFC] text-[#334155]"
+            ? "border-[#CBC2B3] bg-[#FDFBF7] text-[#4E5563]"
             : phase === "pick_best"
-              ? "border-[#16A34A]/35 bg-[#F0FDF4] text-[#15803D]"
+              ? "border-[#157A4B]/30 bg-[#EAF7F0] text-[#0F5936]"
               : phase === "pick_worst"
-                ? "border-[#0B1B3A]/25 bg-[#EEF2F8] text-[#0B1B3A]"
-                : "border-[#16A34A] bg-[#F0FDF4] text-[#15803D]"
+                ? "border-[#0E1117]/20 bg-[#EFEAE0] text-[#0E1117]"
+                : "border-[#157A4B] bg-[#EAF7F0] text-[#0F5936]"
         }`}
       >
         <div className="flex items-center gap-2">
@@ -126,10 +126,10 @@ export function SjtScenarioStep<T extends string>({
             <>
               {phase === "pick_best" && (
                 <>
-                  <Flame className="h-4 w-4 shrink-0 text-[#F25C1F]" aria-hidden="true" />
+                  <Flame className="h-4 w-4 shrink-0 text-[#D94B1E]" aria-hidden="true" />
                   <span>
                     <strong>1 de 2:</strong> Elige primero la carta que{" "}
-                    <strong className="underline decoration-[#16A34A] underline-offset-2">
+                    <strong className="underline decoration-[#157A4B] underline-offset-2">
                       más energía te daría
                     </strong>
                     .
@@ -138,10 +138,10 @@ export function SjtScenarioStep<T extends string>({
               )}
               {phase === "pick_worst" && (
                 <>
-                  <MinusCircle className="h-4 w-4 shrink-0 text-[#0B1B3A]" aria-hidden="true" />
+                  <MinusCircle className="h-4 w-4 shrink-0 text-[#0E1117]" aria-hidden="true" />
                   <span>
                     <strong>2 de 2:</strong> Ahora elige cuál de las otras 2{" "}
-                    <strong className="underline decoration-[#0B1B3A] underline-offset-2">
+                    <strong className="underline decoration-[#0E1117] underline-offset-2">
                       preferirías delegar
                     </strong>
                     .
@@ -150,7 +150,7 @@ export function SjtScenarioStep<T extends string>({
               )}
               {phase === "done" && (
                 <>
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#157A4B]" aria-hidden="true" />
                   <span>
                     ¡Listo! Pulsa <strong>Continuar</strong> o cambia cualquier carta.
                   </span>
@@ -167,7 +167,7 @@ export function SjtScenarioStep<T extends string>({
               onResetSelection("best");
               onResetSelection("worst");
             }}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-[#475569] shadow-xs hover:text-[#0B1B3A]"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#E2DBD0] bg-[#FDFBF7] px-2.5 py-1 text-xs font-bold text-[#4E5563] hover:text-[#0E1117]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reiniciar</span>
@@ -180,14 +180,14 @@ export function SjtScenarioStep<T extends string>({
           <button
             type="button"
             onClick={onSkipScenario}
-            className="cursor-pointer rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-bold text-[#475569] transition-colors hover:border-[#0B1B3A] hover:text-[#0B1B3A]"
+            className="cursor-pointer rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3.5 py-2 text-xs font-bold text-[#4E5563] transition-colors hover:border-[#0E1117] hover:text-[#0E1117]"
           >
             Ninguna me convence aún / no lo he probado todavía
           </button>
         </div>
       )}
 
-      {/* Grid ancho de 3 tarjetas con hover táctil claro y pista referencial */}
+      {/* 3 cartas fotográficas full-bleed con progressive blur */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {opciones.map((op, index) => {
           const isBest = best === op.polo;
@@ -204,63 +204,79 @@ export function SjtScenarioStep<T extends string>({
                 scale: !reduceMotion && isBest ? 1.015 : 1,
               }}
               transition={{
-                duration: 0.22,
+                duration: 0.24,
                 delay: reduceMotion ? 0 : index * 0.05,
-                ease: [0.19, 1, 0.22, 1],
+                ease: [0.23, 1, 0.32, 1],
               }}
-              className={`group flex flex-col overflow-hidden rounded-[20px] border-2 border-b-4 transition-colors duration-150 ${
+              className={`group relative h-[350px] overflow-hidden rounded-[22px] border-2 bg-[#0E1117] transition-[border-color,box-shadow,transform] duration-200 sm:h-[385px] ${
                 isBest
-                  ? "border-[#16A34A] border-b-[#15803D] bg-[#F0FDF4]/60 shadow-md ring-2 ring-[#16A34A]/20"
+                  ? "border-[#198754] shadow-[0_14px_32px_-12px_rgba(21,122,75,0.45)] ring-2 ring-[#198754]/25"
                   : isWorst
-                    ? "border-[#0B1B3A] border-b-[#071228] bg-[#EEF2F8]/65 shadow-sm ring-2 ring-[#0B1B3A]/15"
-                    : "border-[#E2E8F0] border-b-[#CBD5E1] bg-white hover:-translate-y-1 hover:border-[#0B1B3A] hover:border-b-[#071228] hover:shadow-lg hover:ring-2 hover:ring-[#0B1B3A]/10"
+                    ? "border-[#0E1117] ring-2 ring-[#0E1117]/30"
+                    : "border-[#E2DBD0] hover:border-[#0E1117] hover:shadow-[0_18px_36px_-14px_rgba(14,17,23,0.3)]"
               }`}
             >
               {meta && (
-                <div className="relative h-44 w-full overflow-hidden bg-[#0B1B3A]/10 sm:h-52">
-                  <img
-                    src={meta.src}
-                    alt={meta.alt}
-                    className={`h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105 ${
-                      isWorst ? "opacity-80 grayscale-[20%]" : ""
-                    }`}
-                  />
-                  <span className="absolute top-2.5 left-2.5 flex h-6 w-6 items-center justify-center rounded-md bg-[#0B1B3A]/85 text-xs font-extrabold text-white backdrop-blur-sm">
-                    {index + 1}
-                  </span>
-                  <span className="absolute bottom-2 left-2.5 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-extrabold text-[#0B1B3A] shadow-xs transition-colors group-hover:bg-[#0B1B3A] group-hover:text-white">
-                    {meta.hint}
-                  </span>
-                  {isBest && (
-                    <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-[#16A34A] px-2.5 py-0.5 text-xs font-extrabold text-white shadow-sm">
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      Te da energía
-                    </span>
-                  )}
-                  {isWorst && (
-                    <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-[#0B1B3A] px-2.5 py-0.5 text-xs font-extrabold text-white shadow-sm">
-                      Delegarías
-                    </span>
-                  )}
-                </div>
+                <img
+                  src={meta.src}
+                  alt={meta.alt}
+                  className={`absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${
+                    isWorst ? "opacity-55 grayscale-[30%]" : "opacity-95"
+                  }`}
+                />
               )}
 
-              <div className="flex flex-1 flex-col justify-between p-4">
+              {/* Progressive Blur + gradient oscuro para contraste AAA */}
+              <div
+                aria-hidden="true"
+                className="progressive-blur-bottom absolute inset-x-0 bottom-0 h-[62%]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#0E1117] via-[#0E1117]/78 to-[#0E1117]/15"
+              />
+
+              {/* Badges superiores */}
+              <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+                <span className="font-data flex h-7 w-7 items-center justify-center rounded-lg bg-[#0E1117]/80 text-xs font-bold text-[#FDFBF7] backdrop-blur-md">
+                  0{index + 1}
+                </span>
+
+                {isBest && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#157A4B] px-2.5 py-1 text-xs font-bold text-[#FDFBF7]">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    Te da energía
+                  </span>
+                )}
+                {isWorst && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#0E1117]/90 px-2.5 py-1 text-xs font-bold text-[#FDFBF7] ring-1 ring-white/25">
+                    Delegarías
+                  </span>
+                )}
+              </div>
+
+              {/* Contenido superpuesto en base */}
+              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-4 sm:p-5">
                 <div>
-                  <p className="text-base font-extrabold leading-snug text-[#0B1B3A]">
+                  {meta && (
+                    <p className="font-data text-xs font-semibold text-[#D6D0C4]">
+                      {meta.hint}
+                    </p>
+                  )}
+                  <p className="mt-1 font-display text-lg font-extrabold leading-snug text-[#FDFBF7]">
                     {op.etiqueta}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#475569] sm:text-sm">
+                  <p className="mt-1 text-xs leading-relaxed text-[#E6E1D6]">
                     {op.descripcion}
                   </p>
                 </div>
 
-                <div className="mt-3.5">
+                <div>
                   {phase === "pick_best" && (
                     <button
                       type="button"
                       onClick={() => onSelect(op.polo, "best")}
-                      className="min-h-10 w-full cursor-pointer rounded-xl border-b-[3px] border-[#15803D] bg-[#16A34A] px-3 py-2 text-sm font-bold text-white transition-all hover:bg-[#15803D] active:translate-y-[1px]"
+                      className="min-h-10 w-full cursor-pointer rounded-xl border-b-[3px] border-[#0F5936] bg-[#157A4B] px-3 py-2 text-sm font-bold text-[#FDFBF7] transition-[background-color,transform] duration-150 hover:bg-[#0F5936] active:translate-y-[1px]"
                     >
                       + Esta me da más energía
                     </button>
@@ -270,7 +286,7 @@ export function SjtScenarioStep<T extends string>({
                     <button
                       type="button"
                       onClick={() => onResetSelection?.("best")}
-                      className="min-h-10 w-full cursor-pointer rounded-xl border border-[#16A34A]/35 bg-white px-3 py-2 text-sm font-bold text-[#15803D] transition-colors hover:bg-[#F0FDF4]"
+                      className="min-h-10 w-full cursor-pointer rounded-xl border border-[#8FE0B7]/50 bg-[#0E1117]/75 px-3 py-2 text-sm font-bold text-[#8FE0B7] backdrop-blur-md transition-colors hover:bg-[#0E1117]"
                     >
                       ✓ Elegida (cambiar)
                     </button>
@@ -280,7 +296,7 @@ export function SjtScenarioStep<T extends string>({
                     <button
                       type="button"
                       onClick={() => onResetSelection?.("worst")}
-                      className="min-h-10 w-full cursor-pointer rounded-xl border border-[#0B1B3A]/25 bg-white px-3 py-2 text-sm font-bold text-[#0B1B3A] transition-colors hover:bg-[#EEF2F8]"
+                      className="min-h-10 w-full cursor-pointer rounded-xl border border-white/30 bg-[#0E1117]/75 px-3 py-2 text-sm font-bold text-[#FDFBF7] backdrop-blur-md transition-colors hover:bg-[#0E1117]"
                     >
                       ✓ Delegarías esta (cambiar)
                     </button>
@@ -290,14 +306,14 @@ export function SjtScenarioStep<T extends string>({
                     <button
                       type="button"
                       onClick={() => onSelect(op.polo, "worst")}
-                      className="min-h-10 w-full cursor-pointer rounded-xl border-b-[3px] border-[#071228] bg-[#0B1B3A] px-3 py-2 text-sm font-bold text-white transition-all hover:bg-[#162C59] active:translate-y-[1px]"
+                      className="min-h-10 w-full cursor-pointer rounded-xl border border-white/25 bg-white/14 px-3 py-2 text-sm font-bold text-[#FDFBF7] backdrop-blur-md transition-colors hover:bg-[#FDFBF7] hover:text-[#0E1117]"
                     >
                       − Preferiría delegar esta
                     </button>
                   )}
 
                   {phase === "done" && !isBest && !isWorst && (
-                    <p className="py-2 text-center text-xs font-semibold text-[#475569]">
+                    <p className="py-2 text-center text-xs font-semibold text-[#D6D0C4]">
                       Punto medio (neutral)
                     </p>
                   )}
@@ -311,11 +327,11 @@ export function SjtScenarioStep<T extends string>({
       <AnimatePresence>
         {liveConfirmationText && (
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] px-4 py-3 text-sm text-[#0F172A]"
+            className="rounded-xl border border-[#157A4B]/30 bg-[#EAF7F0] px-4 py-3 text-sm text-[#14181F]"
           >
             {liveConfirmationText}
           </motion.div>

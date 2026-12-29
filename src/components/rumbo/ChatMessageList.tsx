@@ -53,12 +53,12 @@ function getMotorBadgeLabel(motor: NonNullable<ChatMessage["motor"]>): string {
 
 function getMotorBadgeClass(motor: NonNullable<ChatMessage["motor"]>): string {
   if (motor === "gemini" || motor === "openrouter") {
-    return "bg-[#E6F5F2] text-[#115E59]";
+    return "bg-[#EFEAE0] text-[#0E1117]";
   }
   if (motor === "circuit_breaker") {
-    return "bg-[#FFF4EE] text-[#B83B0B]";
+    return "bg-[#FFF1EB] text-[#8F2A09]";
   }
-  return "bg-[#F8FAFC] text-[#475569] ring-1 ring-[#CBD5E1]";
+  return "bg-[#F6F3EC] text-[#4E5563] ring-1 ring-[#E2DBD0]";
 }
 
 function renderInlineFormatted(
@@ -79,7 +79,7 @@ function renderInlineFormatted(
     if (!careerRegex || !onOpenCatalogCareer) {
       nodes.push(
         isBold ? (
-          <strong key={`b-${bIdx}`} className="font-bold text-[#0B1B3A]">
+          <strong key={`b-${bIdx}`} className="font-bold text-[#0E1117]">
             {clean}
           </strong>
         ) : (
@@ -100,7 +100,7 @@ function renderInlineFormatted(
             type="button"
             onClick={() => onOpenCatalogCareer(hit.id)}
             title={`Ver ${hit.nombre} en el catálogo`}
-            className="inline cursor-pointer font-bold text-[#0F5E59] underline decoration-[#0F766E]/45 underline-offset-2 transition-colors hover:text-[#0F766E] hover:decoration-[#0F766E]"
+            className="inline cursor-pointer font-bold text-[#B83B12] underline decoration-[#D94B1E]/45 underline-offset-2 transition-colors hover:text-[#8F2A09] hover:decoration-[#8F2A09]"
           >
             {seg}
           </button>
@@ -108,7 +108,7 @@ function renderInlineFormatted(
       } else if (seg) {
         nodes.push(
           isBold ? (
-            <strong key={`b-${bIdx}-${sIdx}`} className="font-bold text-[#0B1B3A]">
+            <strong key={`b-${bIdx}-${sIdx}`} className="font-bold text-[#0E1117]">
               {seg}
             </strong>
           ) : (
@@ -146,15 +146,15 @@ function renderCompactCareerDetails(
         type="button"
         onClick={() => onOpenCatalogCareer(career.id)}
         title={`Ver ${career.nombre} en el catálogo`}
-        className="block max-w-full cursor-pointer text-left font-bold leading-snug text-[#0F5E59] underline decoration-[#0F766E]/45 underline-offset-2 hover:text-[#0F766E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+        className="block max-w-full cursor-pointer text-left font-bold leading-snug text-[#B83B12] underline decoration-[#D94B1E]/45 underline-offset-2 hover:text-[#8F2A09] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E]"
       >
         {career.nombre}
       </button>
-      <p className="mt-0.5 text-xs leading-snug text-[#475569]">
+      <p className="font-data mt-0.5 text-xs leading-snug text-[#4E5563]">
         {[typeLabel, career.duracionAnios ? `${career.duracionAnios} años` : null, costLabel].filter(Boolean).join(" · ")}
       </p>
       {explanation && (
-        <p className="mt-0.5 text-xs leading-snug text-[#334155]">
+        <p className="mt-0.5 text-xs leading-snug text-[#14181F]">
           {explanation}
         </p>
       )}
@@ -195,7 +195,7 @@ function AgentMessageBubble({
     if (compactCareer) {
       return (
         <div key={idx} className="flex min-w-0 items-start gap-2 text-left">
-          {bulletMatch && <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />}
+          {bulletMatch && <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D94B1E]" aria-hidden="true" />}
           <div className="min-w-0 flex-1">{compactCareer}</div>
         </div>
       );
@@ -209,7 +209,7 @@ function AgentMessageBubble({
     if (bulletMatch) {
       return (
         <div key={idx} className="flex items-start gap-2 leading-snug">
-          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
+          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D94B1E]" aria-hidden="true" />
           <span>{nodes}</span>
         </div>
       );
@@ -222,7 +222,7 @@ function AgentMessageBubble({
   });
 
   return (
-    <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-[#B7E4DC] bg-white px-3.5 py-2.5 text-[13.5px] text-[#0F172A] shadow-[0_1px_2px_rgba(15,118,110,0.05)]">
+    <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-[#E2DBD0] bg-[#FDFBF7] px-3.5 py-2.5 text-[13.5px] text-[#14181F]">
       {message.motor === "circuit_breaker" && (
         <div className="mb-1.5">
           <span
@@ -238,22 +238,22 @@ function AgentMessageBubble({
       <div className="space-y-1.5">{renderedBlocks}</div>
 
       {hasTrace && sourcesCount > 0 && (
-        <div className="mt-2 border-t border-[#E2E8F0]/80 pt-1.5">
+        <div className="mt-2 border-t border-[#E2DBD0] pt-1.5">
           <button
             type="button"
             onClick={() => setTraceOpen((prev) => !prev)}
             aria-expanded={traceOpen}
             aria-label={`Ver fuentes y verificación (${sourcesCount})`}
-            className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#475569] transition-colors hover:text-[#0F5E59] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0F766E]"
+            className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#4E5563] transition-colors hover:text-[#0E1117] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D94B1E]"
           >
-            <ShieldCheck className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 text-[#157A4B]" aria-hidden="true" />
             <span>
               {traceOpen ? "Ocultar fuentes" : `Fuentes (${sourcesCount})`}
             </span>
           </button>
 
           {traceOpen && message.trace && (
-            <div className="mt-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs">
+            <div className="mt-2 rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] px-3 py-2 text-xs">
               <TraceDetails
                 steps={message.trace.steps}
                 sources={message.trace.sources}
@@ -312,14 +312,12 @@ export function ChatMessageList({
     [scrollRef]
   );
 
-  // Al enviar o recibir un mensaje nuevo, mantiene el scroll abajo suavemente
   useLayoutEffect(() => {
     stickToBottomRef.current = true;
     setShowJumpDown(false);
     scrollToBottom(false);
   }, [messages.length, loading, scrollToBottom]);
 
-  // Acompaña cambios de altura (ej. abrir fuentes y verificación) sin saltos bruscos
   useEffect(() => {
     const contentEl = contentRef.current;
     if (!contentEl || typeof ResizeObserver === "undefined") return;
@@ -342,7 +340,7 @@ export function ChatMessageList({
   }
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col">
+    <div className="relative flex min-h-0 flex-1 flex-col bg-[#F6F3EC]">
       <div
         ref={scrollRef}
         onScroll={handleScroll}
@@ -350,13 +348,12 @@ export function ChatMessageList({
         className="flex-1 overflow-y-auto px-5 py-3 text-sm"
       >
         <div ref={contentRef} className="space-y-3.5 pb-1">
-          {/* Burbuja guía reactiva con entrada suave (sin efecto de letras rápido) */}
           <motion.div
             key={greetingText}
             initial={reduceMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.22, ease: [0.19, 1, 0.22, 1] }}
-            className="rounded-2xl rounded-tl-sm border border-[#B7E4DC] bg-white px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#1E293B] shadow-[0_1px_2px_rgba(15,118,110,0.06)]"
+            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+            className="rounded-2xl rounded-tl-sm border border-[#E2DBD0] bg-[#FDFBF7] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#14181F]"
           >
             <p>{greetingText}</p>
           </motion.div>
@@ -374,11 +371,11 @@ export function ChatMessageList({
                     : false
                 }
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.26, ease: [0.19, 1, 0.22, 1] }}
+                transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
                 className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
               >
                 {m.role === "user" ? (
-                  <div className="max-w-[92%] whitespace-pre-line rounded-2xl rounded-br-sm bg-[#115E59] px-3.5 py-2.5 text-[13.5px] font-medium leading-relaxed text-white">
+                  <div className="max-w-[92%] whitespace-pre-line rounded-2xl rounded-br-sm bg-[#0E1117] px-3.5 py-2.5 text-[13.5px] font-medium leading-relaxed text-[#FDFBF7]">
                     <p>{m.text}</p>
                   </div>
                 ) : (
@@ -399,13 +396,13 @@ export function ChatMessageList({
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.18, ease: [0.19, 1, 0.22, 1] }}
-              className="inline-flex items-center gap-2.5 rounded-2xl rounded-bl-sm border border-[#B7E4DC] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#115E59] shadow-[0_1px_2px_rgba(15,118,110,0.05)]"
+              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+              className="inline-flex items-center gap-2.5 rounded-2xl rounded-bl-sm border border-[#E2DBD0] bg-[#FDFBF7] px-3.5 py-2.5 text-xs font-semibold text-[#0E1117]"
             >
               <span className="inline-flex items-center gap-1" aria-hidden="true">
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0F766E]" />
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0F766E] [animation-delay:140ms]" />
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0F766E] [animation-delay:280ms]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#D94B1E]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#D94B1E] [animation-delay:140ms]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#D94B1E] [animation-delay:280ms]" />
               </span>
               <span>Rumbo está escribiendo…</span>
             </motion.div>
@@ -421,7 +418,7 @@ export function ChatMessageList({
             setShowJumpDown(false);
             scrollToBottom(true);
           }}
-          className="absolute right-4 bottom-2.5 inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#0F766E]/35 bg-[#0F5E59] px-3 py-1 text-xs font-bold text-white shadow-md transition-transform hover:scale-[1.03]"
+          className="absolute right-4 bottom-2.5 inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#0E1117] px-3 py-1 text-xs font-bold text-[#FDFBF7] shadow-md transition-transform hover:scale-[1.03]"
         >
           <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Ir al final</span>

@@ -36,19 +36,19 @@ const LANDING_MOBILE_ITEMS: ReadonlyArray<{
 ];
 
 const MOBILE_ACTION_BASE =
-  "flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-[background-color,transform] duration-150 ease-out active:scale-[0.97] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F25C1F]";
+  "flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-[background-color,transform] duration-150 ease-out active:scale-[0.97] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E]";
 
-function mobileNavItemClass(active: boolean, tone: "navy" | "green" = "navy") {
+function mobileNavItemClass(active: boolean, tone: "obsidian" | "green" = "obsidian") {
   const base =
-    "flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F25C1F]";
+    "flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E]";
   if (tone === "green") {
     return active
-      ? `${base} bg-[#15803D] font-bold text-white shadow-[0_2px_8px_-2px_rgba(21,128,61,0.35)]`
-      : `${base} bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7]`;
+      ? `${base} bg-[#157A4B] font-bold text-white shadow-[0_2px_8px_-2px_rgba(21,122,75,0.35)]`
+      : `${base} bg-[#EAF7F0] text-[#0F5936] hover:bg-[#D7EFE2]`;
   }
   return active
-    ? `${base} bg-[#0B1B3A] font-bold text-white shadow-[0_2px_8px_-2px_rgba(11,27,58,0.28)]`
-    : `${base} text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0B1B3A]`;
+    ? `${base} bg-[#0E1117] font-bold text-[#FDFBF7] shadow-[0_2px_8px_-2px_rgba(14,17,23,0.28)]`
+    : `${base} text-[#14181F] hover:bg-[#EFEAE0] hover:text-[#0E1117]`;
 }
 
 interface SiteNavbarMobileSheetProps {
@@ -96,14 +96,14 @@ export function SiteNavbarMobileSheet({
         <button
           type="button"
           aria-label="Abrir menú de navegación"
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-[#0B1B3A] transition-[background-color,border-color,transform] duration-150 ease-out hover:border-[#0B1B3A] hover:bg-[#F8FAFC] active:scale-[0.97] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F25C1F] lg:hidden"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] text-[#0E1117] transition-[background-color,border-color,transform] duration-150 ease-out hover:border-[#0E1117] hover:bg-[#F6F3EC] active:scale-[0.97] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E] lg:hidden"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
       </SheetTrigger>
       <SheetContent side="right" className="overflow-y-auto">
         <SheetTitle className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B1B3A] text-[#F25C1F]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0E1117] text-[#D94B1E]">
             <Compass className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>Rumbo Perú</span>
@@ -112,7 +112,7 @@ export function SiteNavbarMobileSheet({
         <div className="mt-6 flex flex-col gap-4">
           {/* Grupo 1: Secciones */}
           <div className="space-y-1">
-            <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#475569]">
+            <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4E5563]">
               Secciones
             </p>
             {LANDING_MOBILE_ITEMS.map(({ id, label, Icon }) => {
@@ -131,14 +131,14 @@ export function SiteNavbarMobileSheet({
                   <span className="inline-flex items-center gap-2.5">
                     <Icon
                       className={`h-4 w-4 ${
-                        isActive ? "text-[#FDBA74]" : "text-[#475569]"
+                        isActive ? "text-[#F28C63]" : "text-[#4E5563]"
                       }`}
                       aria-hidden="true"
                     />
                     <span>{label}</span>
                   </span>
                   {isActive && (
-                    <span className="h-2 w-2 rounded-full bg-[#F25C1F]" aria-hidden="true" />
+                    <span className="h-2 w-2 rounded-full bg-[#D94B1E]" aria-hidden="true" />
                   )}
                 </button>
               );
@@ -149,15 +149,15 @@ export function SiteNavbarMobileSheet({
               className={mobileNavItemClass(false)}
             >
               <span className="inline-flex items-center gap-2.5">
-                <HelpCircle className="h-4 w-4 text-[#475569]" aria-hidden="true" />
+                <HelpCircle className="h-4 w-4 text-[#4E5563]" aria-hidden="true" />
                 <span>Preguntas frecuentes</span>
               </span>
             </button>
           </div>
 
           {/* Grupo 2: Herramientas interactivas */}
-          <div className="space-y-1 border-t border-[#E2E8F0] pt-3">
-            <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#475569]">
+          <div className="space-y-1 border-t border-[#E2DBD0] pt-3">
+            <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4E5563]">
               Herramientas
             </p>
             <button
@@ -169,14 +169,14 @@ export function SiteNavbarMobileSheet({
               <span className="inline-flex items-center gap-2.5">
                 <LayoutGrid
                   className={`h-4 w-4 ${
-                    viewMode === "catalog" ? "text-[#FDBA74]" : "text-[#0B1B3A]"
+                    viewMode === "catalog" ? "text-[#F28C63]" : "text-[#0E1117]"
                   }`}
                   aria-hidden="true"
                 />
                 <span>Catálogo ({totalCareers} carreras)</span>
               </span>
               {viewMode === "catalog" && (
-                <span className="h-2 w-2 rounded-full bg-[#F25C1F]" aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full bg-[#D94B1E]" aria-hidden="true" />
               )}
             </button>
             <button
@@ -188,14 +188,14 @@ export function SiteNavbarMobileSheet({
               <span className="inline-flex items-center gap-2.5">
                 <MessageCircle
                   className={`h-4 w-4 ${
-                    viewMode === "chat" ? "text-[#FDBA74]" : "text-[#0F766E]"
+                    viewMode === "chat" ? "text-[#F28C63]" : "text-[#D94B1E]"
                   }`}
                   aria-hidden="true"
                 />
                 <span>Conversar con Rumbo</span>
               </span>
               {viewMode === "chat" && (
-                <span className="h-2 w-2 rounded-full bg-[#F25C1F]" aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full bg-[#D94B1E]" aria-hidden="true" />
               )}
             </button>
 
@@ -209,7 +209,7 @@ export function SiteNavbarMobileSheet({
                 <span className="inline-flex items-center gap-2.5">
                   <ListChecks
                     className={`h-4 w-4 ${
-                      viewMode === "results" ? "text-[#86EFAC]" : "text-[#16A34A]"
+                      viewMode === "results" ? "text-[#8FE0B7]" : "text-[#157A4B]"
                     }`}
                     aria-hidden="true"
                   />
@@ -225,18 +225,18 @@ export function SiteNavbarMobileSheet({
               className={mobileNavItemClass(viewMode === "focus")}
             >
               <span className="inline-flex items-center gap-2.5">
-                <Compass className="h-4 w-4 text-[#F25C1F]" aria-hidden="true" />
+                <Compass className="h-4 w-4 text-[#D94B1E]" aria-hidden="true" />
                 <span>
                   {viewMode === "focus" ? "Test en curso" : "Empezar exploración (4–5 min)"}
                 </span>
               </span>
-              <ArrowRight className="h-4 w-4 text-[#F25C1F]" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-[#D94B1E]" aria-hidden="true" />
             </button>
           </div>
 
           {/* Grupo 3: Sesión y privacidad */}
-          <div className="space-y-1 border-t border-[#E2E8F0] pt-3">
-            <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#475569]">
+          <div className="space-y-1 border-t border-[#E2DBD0] pt-3">
+            <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4E5563]">
               Mi sesión y privacidad
             </p>
             <button
@@ -245,9 +245,9 @@ export function SiteNavbarMobileSheet({
                 onOpenChange(false);
                 onOpenRecoverCode();
               }}
-              className={`${MOBILE_ACTION_BASE} text-[#0F172A] hover:bg-[#F8FAFC]`}
+              className={`${MOBILE_ACTION_BASE} text-[#14181F] hover:bg-[#F6F3EC]`}
             >
-              <KeyRound className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
+              <KeyRound className="h-4 w-4 text-[#0F5936]" aria-hidden="true" />
               <span>Recuperar con código</span>
             </button>
             {hasResult && (
@@ -257,9 +257,9 @@ export function SiteNavbarMobileSheet({
                   onOpenChange(false);
                   onExportJson();
                 }}
-                className={`${MOBILE_ACTION_BASE} text-[#0F172A] hover:bg-[#F8FAFC]`}
+                className={`${MOBILE_ACTION_BASE} text-[#14181F] hover:bg-[#F6F3EC]`}
               >
-                <Download className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
+                <Download className="h-4 w-4 text-[#0E1117]" aria-hidden="true" />
                 <span>Guardar respaldo local</span>
               </button>
             )}
@@ -269,9 +269,9 @@ export function SiteNavbarMobileSheet({
                 onOpenChange(false);
                 onTriggerImport();
               }}
-              className={`${MOBILE_ACTION_BASE} text-[#0F172A] hover:bg-[#F8FAFC]`}
+              className={`${MOBILE_ACTION_BASE} text-[#14181F] hover:bg-[#F6F3EC]`}
             >
-              <Upload className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
+              <Upload className="h-4 w-4 text-[#0E1117]" aria-hidden="true" />
               <span>Importar avance</span>
             </button>
             <button
@@ -280,12 +280,12 @@ export function SiteNavbarMobileSheet({
                 onOpenChange(false);
                 onClearSession();
               }}
-              className={`${MOBILE_ACTION_BASE} text-[#B83B0B] hover:bg-[#FFF4EE]`}
+              className={`${MOBILE_ACTION_BASE} text-[#B83B12] hover:bg-[#FFF1EB]`}
             >
               <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Salir y borrar de esta PC</span>
             </button>
-            <p className="px-3.5 pt-1 text-xs text-[#475569]">
+            <p className="px-3.5 pt-1 text-xs text-[#4E5563]">
               En PC compartida, pulsa salir al terminar. Tu avance local caduca en 24 h.
             </p>
           </div>

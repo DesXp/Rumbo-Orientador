@@ -67,21 +67,21 @@ export function ChatFamilyBoard({
 
   return (
     <div className="flex h-full flex-col gap-4 overflow-y-auto pr-0.5">
-      <section className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+      <section className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">
+            <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0F5936]">
               <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
               <span>Pizarra para familias</span>
             </p>
-            <h2 className="mt-0.5 text-base font-extrabold text-[#0B1B3A]">
+            <h2 className="font-display mt-0.5 text-base font-extrabold text-[#0E1117]">
               Trámites y consultas clave por grado
             </h2>
           </div>
           <button
             type="button"
             onClick={onOpenFamilies}
-            className="cursor-pointer rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#0B1B3A] hover:border-[#0B1B3A]"
+            className="cursor-pointer rounded-xl border border-[#CBC2B3] bg-[#F6F3EC] px-3 py-1.5 text-xs font-bold text-[#0E1117] hover:border-[#0E1117]"
           >
             Guía completa →
           </button>
@@ -97,8 +97,8 @@ export function ChatFamilyBoard({
               onClick={() => setGrade(g)}
               className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
                 grade === g
-                  ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                  : "border-[#CBD5E1] bg-[#F8FAFC] text-[#475569] hover:border-[#0B1B3A]"
+                  ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
+                  : "border-[#CBC2B3] bg-[#F6F3EC] text-[#4E5563] hover:border-[#0E1117]"
               }`}
             >
               {PARENT_GRADE_CHECKLISTS[g].label}
@@ -110,13 +110,13 @@ export function ChatFamilyBoard({
           {checklist.items.map((item) => (
             <div
               key={item.title}
-              className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3"
+              className="rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3"
             >
-              <p className="flex items-start gap-1.5 text-xs font-extrabold text-[#0B1B3A]">
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#16A34A]" aria-hidden="true" />
+              <p className="flex items-start gap-1.5 text-xs font-extrabold text-[#0E1117]">
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#157A4B]" aria-hidden="true" />
                 <span>{item.title}</span>
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+              <p className="mt-1 text-xs leading-relaxed text-[#4E5563]">
                 {item.detail}
               </p>
               {item.linkHref && item.linkLabel && (
@@ -124,7 +124,7 @@ export function ChatFamilyBoard({
                   href={item.linkHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-extrabold text-[#0F766E] hover:underline"
+                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-extrabold text-[#0F5936] hover:underline"
                 >
                   <span>{item.linkLabel}</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -135,8 +135,8 @@ export function ChatFamilyBoard({
         </div>
       </section>
 
-      <section className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
-        <h3 className="text-sm font-extrabold text-[#0B1B3A]">
+      <section className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 shadow-xs">
+        <h3 className="font-display text-sm font-extrabold text-[#0E1117]">
           Preguntas frecuentes para consultar ahora
         </h3>
         <div className="mt-2.5 space-y-2">
@@ -146,23 +146,23 @@ export function ChatFamilyBoard({
               type="button"
               disabled={loading}
               onClick={() => onAskQuestion(q)}
-              className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-left text-xs font-bold text-[#0F172A] transition-colors hover:border-[#0F766E] hover:bg-[#EDF8F5] disabled:opacity-50"
+              className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] px-3 py-2.5 text-left text-xs font-bold text-[#14181F] transition-colors hover:border-[#157A4B] hover:bg-[#EAF7F0] disabled:opacity-50"
             >
               <span>{q}</span>
-              <MessageSquarePlus className="h-4 w-4 shrink-0 text-[#0F766E]" aria-hidden="true" />
+              <MessageSquarePlus className="h-4 w-4 shrink-0 text-[#157A4B]" aria-hidden="true" />
             </button>
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">
-          <span className="text-xs font-semibold text-[#475569]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2DBD0] pt-3">
+          <span className="text-xs font-semibold text-[#4E5563]">
             Guarda o envía este checklist a tu familia:
           </span>
           <a
             href={whatsappSummaryUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-[#15803D] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#16A34A]"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-[#157A4B] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#0F5936]"
           >
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Enviar por WhatsApp</span>

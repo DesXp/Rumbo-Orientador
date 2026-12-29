@@ -146,23 +146,23 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
 
   return (
     <div
-      className={`min-h-screen bg-[#F8FAFC] transition-[padding] duration-300 ${agentOpen ? "lg:pr-[376px]" : ""}`}
+      className={`min-h-screen bg-[#F6F3EC] transition-[padding] duration-300 ${agentOpen ? "lg:pr-[376px]" : ""}`}
     >
       <Toaster position="bottom-left" richColors closeButton />
 
-      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white">
+      <header className="sticky top-0 z-30 border-b border-[#E2DBD0] bg-[#FDFBF7]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1B3A] text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E1117] text-white">
               <Compass className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="text-lg font-extrabold text-[#0B1B3A]">Rumbo</span>
+            <span className="text-lg font-extrabold text-[#0E1117]">Rumbo</span>
           </Link>
 
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-sm font-bold text-[#0F172A] transition-colors hover:border-[#0B1B3A]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3 py-2 text-sm font-bold text-[#14181F] transition-colors hover:border-[#0E1117]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Volver al inicio</span>
@@ -170,7 +170,7 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
             <button
               type="button"
               onClick={() => setAgentOpen(true)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0B1B3A] px-3 py-2 text-sm font-bold text-white transition-colors hover:bg-[#162C59]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0E1117] px-3 py-2 text-sm font-bold text-white transition-colors hover:bg-[#1F2937]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Preguntar a Rumbo</span>
@@ -182,10 +182,10 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
 
       <main className="mx-auto max-w-6xl space-y-8 px-5 py-10 sm:px-8">
         <div className="max-w-2xl">
-          <h1 className="text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+          <h1 className="text-3xl font-extrabold text-[#14181F] sm:text-4xl">
             Casos de ejemplo para evaluación
           </h1>
-          <p className="mt-2 text-base text-[#475569]">
+          <p className="mt-2 text-base text-[#4E5563]">
             Selecciona cualquiera de los 10 perfiles ficticios oficiales del CSV
             de apoyo (sin exigir variables adicionales) o prueba nuestros 3
             casos sintéticos propios de estrés y seguridad.
@@ -194,7 +194,7 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
 
         <Card>
           <CardContent className="p-6">
-            <div className="flex items-center gap-2 text-base font-bold text-[#0B1B3A]">
+            <div className="flex items-center gap-2 text-base font-bold text-[#0E1117]">
               <Users className="h-5 w-5" aria-hidden="true" />
               <span>
                 10 perfiles ficticios oficiales (CSV de apoyo · P01–P10)
@@ -228,7 +228,7 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
                     </span>
                     <span
                       className={`text-xs font-semibold tabular-nums ${
-                        active ? "text-[#CBD5E1]" : "text-[#475569]"
+                        active ? "text-[#D6D0C4]" : "text-[#4E5563]"
                       }`}
                     >
                       {loadingThis
@@ -237,7 +237,7 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
                     </span>
                     <span
                       className={`line-clamp-1 text-xs ${
-                        active ? "text-[#E2E8F0]" : "text-[#475569]"
+                        active ? "text-[#D6D0C4]" : "text-[#4E5563]"
                       }`}
                     >
                       {p.intereses.slice(0, 2).join(", ")}
@@ -252,7 +252,7 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
         <Card>
           <CardContent className="p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-base font-bold text-[#0B1B3A]">
+              <div className="flex items-center gap-2 text-base font-bold text-[#0E1117]">
                 <FlaskConical className="h-5 w-5" aria-hidden="true" />
                 <span>
                   Perfiles sintéticos propios (pruebas de estrés y casos borde)
@@ -276,17 +276,17 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
                     onClick={() => handleRunSynthetic(sp)}
                     className={`cursor-pointer rounded-2xl border-2 p-4 text-left transition-all disabled:opacity-50 ${
                       active
-                        ? "border-[#0B1B3A] bg-[#EEF2F8]/80"
-                        : "border-[#E2E8F0] bg-white hover:border-[#0B1B3A]"
+                        ? "border-[#0E1117] bg-[#EFEAE0]/80"
+                        : "border-[#E2DBD0] bg-[#FDFBF7] hover:border-[#0E1117]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-extrabold text-[#0B1B3A]">
+                      <p className="text-sm font-extrabold text-[#0E1117]">
                         {sp.etiqueta}
                       </p>
                       {loadingThis && (
                         <Loader2
-                          className="h-4 w-4 shrink-0 animate-spin text-[#0B1B3A]"
+                          className="h-4 w-4 shrink-0 animate-spin text-[#0E1117]"
                           aria-hidden="true"
                         />
                       )}
@@ -296,7 +296,7 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
                         ? "Ejecutando prueba de estrés…"
                         : sp.escenario}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#4E5563]">
                       {sp.descripcion}
                     </p>
                   </button>
@@ -309,7 +309,7 @@ export function DemoProfilesView({ demoProfiles }: DemoProfilesViewProps) {
         {errorMsg && (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#F25C1F]/35 bg-[#FFF4EE] px-5 py-4 text-sm font-semibold text-[#B83B0B]"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#D94B1E]/35 bg-[#FFF1EB] px-5 py-4 text-sm font-semibold text-[#8F2A09]"
           >
             <div className="flex items-center gap-2.5">
               <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />

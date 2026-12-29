@@ -77,25 +77,25 @@ function desktopNavItemClass(
   compact = false,
   useFallbackPill = true
 ) {
-  const base = `relative z-10 inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F25C1F] ${
+  const base = `relative z-10 inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full font-bold transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E] ${
     compact ? "px-2 py-1.5 text-xs" : "px-2.5 py-1.5 text-xs 2xl:px-3.5 2xl:text-sm"
   }`;
 
   if (tone === "green") {
     const fallbackBg = useFallbackPill
-      ? " bg-[#15803D] shadow-[0_2px_8px_-2px_rgba(21,128,61,0.35)]"
+      ? " bg-[#157A4B] shadow-[0_2px_8px_-2px_rgba(21,122,75,0.32)]"
       : " bg-transparent";
     return active
-      ? `${base} text-white${fallbackBg}`
-      : `${base} text-[#15803D] hover:bg-[#DCFCE7]/85 hover:text-[#166534]`;
+      ? `${base} text-[#FDFBF7]${fallbackBg}`
+      : `${base} text-[#0F5936] hover:bg-[#EAF7F0] hover:text-[#0F5936]`;
   }
 
   const fallbackBg = useFallbackPill
-    ? " bg-[#0B1B3A] shadow-[0_2px_8px_-2px_rgba(11,27,58,0.28)]"
+    ? " bg-[#0E1117] shadow-[0_2px_8px_-2px_rgba(14,17,23,0.28)]"
     : " bg-transparent";
   return active
-    ? `${base} text-white${fallbackBg}`
-    : `${base} text-[#475569] hover:bg-white/90 hover:text-[#0B1B3A]`;
+    ? `${base} text-[#FDFBF7]${fallbackBg}`
+    : `${base} text-[#4E5563] hover:bg-[#FDFBF7] hover:text-[#0E1117]`;
 }
 
 export function SiteNavbar({
@@ -218,7 +218,7 @@ export function SiteNavbar({
   }, [syncIndicator, activeDesktopKey]);
 
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-30 border-b border-[#E2DBD0] bg-[#F6F3EC]/88 backdrop-blur-xl">
       <nav
         aria-label="Navegación principal"
         className={`mx-auto flex max-w-[1440px] items-center justify-between py-3 ${
@@ -230,17 +230,17 @@ export function SiteNavbar({
           <button
             type="button"
             onClick={() => onJumpToSection("inicio")}
-            className="group flex min-h-10 cursor-pointer items-center gap-2.5 rounded-xl text-left transition-transform duration-150 ease-out active:scale-[0.97] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F25C1F]"
+            className="group flex min-h-10 cursor-pointer items-center gap-2.5 rounded-xl text-left transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E]"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B1B3A] text-[#F25C1F] shadow-xs transition-transform duration-200 group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0E1117] text-[#F28C63] transition-transform duration-200 group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0">
               <Compass className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="text-xl font-extrabold tracking-tight text-[#0B1B3A]">
+            <span className="font-display text-xl font-extrabold tracking-tight text-[#0E1117]">
               Rumbo
             </span>
           </button>
           {!compact && (
-            <span className="hidden rounded-full border border-[#16A34A]/25 bg-[#F0FDF4] px-2.5 py-0.5 text-xs font-bold text-[#15803D] sm:inline-block">
+            <span className="hidden rounded-full border border-[#157A4B]/25 bg-[#EAF7F0] px-2.5 py-0.5 text-xs font-bold text-[#0F5936] sm:inline-block">
               Perú
             </span>
           )}
@@ -249,7 +249,7 @@ export function SiteNavbar({
         {/* Enlaces centrales consistentes en escritorio (>= 1024px) */}
         <div
           ref={desktopNavRef}
-          className={`relative hidden items-center rounded-full bg-[#F1F5F9]/90 p-1 ring-1 ring-[#E2E8F0] lg:flex ${
+          className={`relative hidden items-center rounded-full bg-[#EFEAE0]/90 p-1 ring-1 ring-[#E2DBD0] lg:flex ${
             compact ? "gap-0.5" : "gap-1"
           }`}
         >
@@ -257,11 +257,11 @@ export function SiteNavbar({
             aria-hidden="true"
             className={`pointer-events-none absolute inset-y-1 left-0 z-0 rounded-full motion-reduce:transition-none ${
               activeDesktopKey === "results"
-                ? "bg-[#15803D] shadow-[0_2px_8px_-2px_rgba(21,128,61,0.35)]"
-                : "bg-[#0B1B3A] shadow-[0_2px_8px_-2px_rgba(11,27,58,0.28)]"
+                ? "bg-[#157A4B] shadow-[0_2px_8px_-2px_rgba(21,122,75,0.32)]"
+                : "bg-[#0E1117] shadow-[0_2px_8px_-2px_rgba(14,17,23,0.28)]"
             } ${
               indicator.animate
-                ? "transition-[transform,width,opacity,background-color] duration-200 ease-[cubic-bezier(0.19,1,0.22,1)]"
+                ? "transition-[transform,width,opacity,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
                 : "transition-[opacity,background-color] duration-150 ease-out"
             } ${indicator.visible && indicator.ready ? "opacity-100" : "opacity-0"}`}
             style={{
@@ -298,7 +298,7 @@ export function SiteNavbar({
 
           <span
             aria-hidden="true"
-            className={`relative z-10 h-4 w-px bg-[#CBD5E1] ${compact ? "mx-1" : "mx-1.5"}`}
+            className={`relative z-10 h-4 w-px bg-[#CBC2B3] ${compact ? "mx-1" : "mx-1.5"}`}
           />
 
           <button
@@ -367,13 +367,13 @@ export function SiteNavbar({
             onClick={() => onNavigate("focus")}
             className={
               viewMode === "focus"
-                ? "ring-2 ring-[#F25C1F]/40 ring-offset-2"
+                ? "ring-2 ring-[#D94B1E]/40 ring-offset-2 ring-offset-[#F6F3EC]"
                 : "group"
             }
           >
             {viewMode === "focus" ? (
               <>
-                <Compass className="h-4 w-4 text-[#F25C1F]" aria-hidden="true" />
+                <Compass className="h-4 w-4 text-[#F28C63]" aria-hidden="true" />
                 <span className="hidden 2xl:inline">Test en curso</span>
                 <span className="2xl:hidden">En curso</span>
               </>
@@ -382,7 +382,7 @@ export function SiteNavbar({
                 <span className="hidden 2xl:inline">Empezar (4–5 min)</span>
                 <span className="2xl:hidden">Empezar</span>
                 <ArrowRight
-                  className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                  className="h-4 w-4 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
                   aria-hidden="true"
                 />
               </>
@@ -396,7 +396,7 @@ export function SiteNavbar({
               aria-label="Salir y borrar de esta PC"
               title="Salir y borrar de esta PC"
               onClick={onClearSession}
-              className="text-[#B83B0B] hover:border-[#B83B0B] hover:bg-[#FFF4EE]"
+              className="text-[#8F2A09] hover:border-[#B83B12] hover:bg-[#FFF1EB]"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
             </Button>

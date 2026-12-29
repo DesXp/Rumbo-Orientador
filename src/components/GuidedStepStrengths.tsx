@@ -36,17 +36,17 @@ export function GuidedStepStrengths({
   return (
     <div className="space-y-5">
       {/* 1. Protagonista: Fortalezas aplicadas (habilidades concretas que ya usas o entrenas) */}
-      <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+      <div className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
         <div className="mb-3 flex items-start justify-between gap-2">
           <div>
-            <p className="text-sm font-extrabold text-[#0B1B3A]">
+            <p className="text-sm font-extrabold text-[#0E1117]">
               ¿En qué habilidades sientes que destacas más? (Elige hasta 3)
             </p>
-            <p className="mt-0.5 text-xs text-[#475569]">
+            <p className="mt-0.5 text-xs text-[#4E5563]">
               Piensa en lo que te sale más natural en el colegio, proyectos o en casa. Las habilidades se entrenan; no necesitas ser experto/a hoy.
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-[#0B1B3A] border border-[#E2E8F0]">
+          <span className="font-data shrink-0 rounded-full border border-[#E2DBD0] bg-[#FDFBF7] px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-[#0E1117]">
             {fortalezasSeleccionadas.length}/3
           </span>
         </div>
@@ -64,29 +64,29 @@ export function GuidedStepStrengths({
                 onClick={() => onToggleFortaleza(item.etiqueta)}
                 className={`flex cursor-pointer items-start justify-between gap-2.5 rounded-xl border-2 p-3 text-left transition-all ${
                   active
-                    ? "border-[#16A34A] bg-[#F0FDF4]"
+                    ? "border-[#157A4B] bg-[#EAF7F0]"
                     : limitReached
-                      ? "cursor-not-allowed border-[#E2E8F0] bg-white/70 opacity-60"
-                      : "border-[#E2E8F0] bg-white hover:border-[#0B1B3A]"
+                      ? "cursor-not-allowed border-[#E2DBD0] bg-[#FDFBF7]/70 opacity-60"
+                      : "border-[#E2DBD0] bg-[#FDFBF7] hover:border-[#0E1117]"
                 }`}
               >
                 <div className="min-w-0">
                   <p
                     className={`text-xs font-extrabold sm:text-sm ${
-                      active ? "text-[#15803D]" : "text-[#0B1B3A]"
+                      active ? "text-[#0F5936]" : "text-[#0E1117]"
                     }`}
                   >
                     {item.etiqueta}
                   </p>
-                  <p className="mt-0.5 text-xs leading-snug text-[#475569]">
+                  <p className="mt-0.5 text-xs leading-snug text-[#4E5563]">
                     {item.ejemplo}
                   </p>
                 </div>
                 <span
                   className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                     active
-                      ? "border-[#16A34A] bg-[#16A34A] text-white"
-                      : "border-[#CBD5E1] bg-white"
+                      ? "border-[#157A4B] bg-[#157A4B] text-white"
+                      : "border-[#CBC2B3] bg-[#FDFBF7]"
                   }`}
                 >
                   {active && <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -99,12 +99,12 @@ export function GuidedStepStrengths({
 
       {/* 2. Sonda anti-descarte por falta de exposición */}
       {delegatedCandidates.length === 0 ? (
-        <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs leading-relaxed text-[#475569] sm:text-sm">
+        <div className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] px-4 py-3 text-xs leading-relaxed text-[#4E5563] sm:text-sm">
           Omitiste los escenarios anteriores, así que no descartaremos ningún área por defecto: tus fortalezas e intereses del siguiente paso guiarán tus 3 rutas.
         </div>
       ) : (
         <div className="space-y-2.5">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
             Sobre el rol que delegaste en los escenarios anteriores (opcional)
           </p>
 
@@ -120,8 +120,8 @@ export function GuidedStepStrengths({
                     onClick={() => onSelectSondaPole(pole)}
                     className={`cursor-pointer rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition-colors ${
                       active
-                        ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                        : "border-[#CBD5E1] bg-white text-[#0B1B3A] hover:border-[#0B1B3A]"
+                        ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
+                        : "border-[#CBC2B3] bg-[#FDFBF7] text-[#0E1117] hover:border-[#0E1117]"
                     }`}
                   >
                     {RIASEC_LABELS[pole].nombre}
@@ -143,21 +143,21 @@ export function GuidedStepStrengths({
                   onClick={() => onChangeSondaMotivo(op.id)}
                   className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 p-3.5 text-left transition-all ${
                     selected
-                      ? "border-[#0B1B3A] bg-[#EEF2F8]/75"
-                      : "border-[#E2E8F0] bg-white hover:border-[#94A3B8]"
+                      ? "border-[#0E1117] bg-[#EFEAE0]/80"
+                      : "border-[#E2DBD0] bg-[#FDFBF7] hover:border-[#CBC2B3]"
                   }`}
                 >
                   <div>
-                    <p className="text-sm font-extrabold text-[#0B1B3A] sm:text-base">
+                    <p className="text-sm font-extrabold text-[#0E1117] sm:text-base">
                       {op.etiqueta}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#475569] sm:text-sm">{op.efecto}</p>
+                    <p className="mt-0.5 text-xs text-[#4E5563] sm:text-sm">{op.efecto}</p>
                   </div>
                   <span
                     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
                       selected
-                        ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                        : "border-[#CBD5E1] bg-white"
+                        ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
+                        : "border-[#CBC2B3] bg-[#FDFBF7]"
                     }`}
                   >
                     {selected && <CheckCircle2 className="h-4 w-4" />}
@@ -168,7 +168,7 @@ export function GuidedStepStrengths({
           </div>
 
           {sondaMotivo === "falta_exposicion" && (
-            <div className="flex items-center gap-3 rounded-2xl border border-[#16A34A]/30 bg-[#F0FDF4] px-4 py-3 text-sm font-bold text-[#15803D]">
+            <div className="flex items-center gap-3 rounded-2xl border border-[#157A4B]/30 bg-[#EAF7F0] px-4 py-3 text-sm font-bold text-[#0F5936]">
               <img
                 src="/images/noto/plant.webp"
                 alt="Opción abierta"
@@ -183,8 +183,8 @@ export function GuidedStepStrengths({
       )}
 
       {/* 3. Ajuste opcional de confianza para aprender */}
-      <details className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-        <summary className="cursor-pointer text-sm font-extrabold text-[#0B1B3A]">
+      <details className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+        <summary className="cursor-pointer text-sm font-extrabold text-[#0E1117]">
           ¿Quieres afinar tu nivel de confianza para aprender nuevas habilidades? (Opcional)
         </summary>
         <div className="mt-4">

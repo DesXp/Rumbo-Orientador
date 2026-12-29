@@ -94,14 +94,14 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
   return (
     <section
       aria-label="Mapa visual de la carrera"
-      className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5"
+      className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+          <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#0E1117]">
             Mapa visual de la carrera
           </h3>
-          <p className="mt-0.5 text-xs text-[#475569]">
+          <p className="mt-0.5 text-xs text-[#4E5563]">
             Toca cualquier eje para ver qué significa en la práctica.
           </p>
         </div>
@@ -109,7 +109,7 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
         <div
           role="tablist"
           aria-label="Tipo de gráfico"
-          className="inline-flex rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+          className="inline-flex rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-1"
         >
           <button
             type="button"
@@ -121,8 +121,8 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
             }}
             className={`min-h-9 cursor-pointer rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
               mode === "realidad"
-                ? "bg-[#0B1B3A] text-white"
-                : "text-[#475569] hover:text-[#0B1B3A]"
+                ? "bg-[#0E1117] text-white"
+                : "text-[#4E5563] hover:text-[#0E1117]"
             }`}
           >
             Realidad laboral
@@ -137,8 +137,8 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
             }}
             className={`min-h-9 cursor-pointer rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
               mode === "perfil"
-                ? "bg-[#0B1B3A] text-white"
-                : "text-[#475569] hover:text-[#0B1B3A]"
+                ? "bg-[#0E1117] text-white"
+                : "text-[#4E5563] hover:text-[#0E1117]"
             }`}
           >
             Perfil que pide
@@ -165,8 +165,8 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
                 <polygon
                   key={lvl}
                   points={ring}
-                  fill={lvl === 5 ? "#F8FAFC" : "none"}
-                  stroke="#CBD5E1"
+                  fill={lvl === 5 ? "#F6F3EC" : "none"}
+                  stroke="#CBC2B3"
                   strokeWidth={lvl === 5 ? 1.2 : 0.8}
                   strokeDasharray={lvl === 5 ? undefined : "3 3"}
                 />
@@ -183,7 +183,7 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
                   y1={cy}
                   x2={outer.x}
                   y2={outer.y}
-                  stroke={isSelected ? accentHex : "#CBD5E1"}
+                  stroke={isSelected ? accentHex : "#CBC2B3"}
                   strokeWidth={isSelected ? 1.6 : 0.9}
                 />
               );
@@ -217,7 +217,7 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
                     cx={p.x}
                     cy={p.y}
                     r={isSelected ? 6 : 4.2}
-                    fill={isSelected ? accentHex : "#FFFFFF"}
+                    fill={isSelected ? accentHex : "#FDFBF7"}
                     stroke={accentHex}
                     strokeWidth={2.2}
                   />
@@ -226,7 +226,7 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
                     y={p.labelY + 4}
                     textAnchor={anchor}
                     className="select-none text-xs font-bold"
-                    fill={isSelected ? "#0B1B3A" : "#475569"}
+                    fill={isSelected ? "#0E1117" : "#4E5563"}
                   >
                     {p.eje}
                   </text>
@@ -237,9 +237,9 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
         </div>
 
         <div className="space-y-3 md:col-span-5">
-          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+          <div className="rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-extrabold text-[#0B1B3A]">
+              <span className="text-sm font-extrabold text-[#0E1117]">
                 {activePoint.eje}
               </span>
               <span
@@ -249,7 +249,7 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
                 {levelLabel}
               </span>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#334155]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#14181F]">
               {plainDesc}
             </p>
           </div>
@@ -264,8 +264,8 @@ export function CareerSpiderChart({ item, accentHex }: CareerSpiderChartProps) {
                   onClick={() => setSelectedIndex(idx)}
                   className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors ${
                     isSelected
-                      ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                      : "border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0B1B3A] hover:text-[#0B1B3A]"
+                      ? "border-[#0E1117] bg-[#0E1117] text-white"
+                      : "border-[#E2DBD0] bg-[#FDFBF7] text-[#4E5563] hover:border-[#0E1117] hover:text-[#0E1117]"
                   }`}
                 >
                   {p.eje}

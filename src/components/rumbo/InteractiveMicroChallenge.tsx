@@ -46,19 +46,19 @@ const MOOD_OPTIONS: {
     id: "subio",
     label: "Subió mi interés",
     sublabel: "Me dio energía, quiero explorar más",
-    activeClass: "border-[#16A34A] bg-[#F0FDF4] text-[#15803D]",
+    activeClass: "border-[#157A4B] bg-[#EAF7F0] text-[#0F5936]",
   },
   {
     id: "igual",
     label: "Se mantuvo igual",
     sublabel: "Necesito contrastar un poco más",
-    activeClass: "border-[#0B1B3A] bg-[#EEF2F8] text-[#0B1B3A]",
+    activeClass: "border-[#0E1117] bg-[#EFEAE0] text-[#0E1117]",
   },
   {
     id: "bajo",
     label: "Bajó mi interés",
     sublabel: "Me sirvió para descartar con datos",
-    activeClass: "border-[#F25C1F] bg-[#FFF4EE] text-[#B83B0B]",
+    activeClass: "border-[#D94B1E] bg-[#FFF1EB] text-[#B83B12]",
   },
 ];
 
@@ -141,26 +141,26 @@ export function InteractiveMicroChallenge({
       : null;
 
   return (
-    <div className="space-y-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+    <div className="space-y-3 rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[#15803D]">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#0F5936]">
             Reto gratis ({duracionHoras}) · Sin rankings ni cuentas
           </p>
-          <p className="mt-0.5 text-sm font-extrabold text-[#0B1B3A] sm:text-base">
+          <p className="mt-0.5 text-sm font-extrabold text-[#0E1117] sm:text-base">
             {titulo}
           </p>
         </div>
 
         {alreadyTried && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#F0FDF4] px-2.5 py-1 text-xs font-bold text-[#15803D] ring-1 ring-[#16A34A]/25">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF7F0] px-2.5 py-1 text-xs font-bold text-[#0F5936] ring-1 ring-[#157A4B]/25">
             <Award className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Tarde probada</span>
           </span>
         )}
       </div>
 
-      <p className="text-sm leading-relaxed text-[#334155]">
+      <p className="text-sm leading-relaxed text-[#14181F]">
         {cleanUiCopy(pasos)}
       </p>
 
@@ -188,7 +188,7 @@ export function InteractiveMicroChallenge({
         </button>
 
         {!openSim && (
-          <span className="text-xs font-medium text-[#475569]">
+          <span className="text-xs font-medium text-[#4E5563]">
             3 micro-decisiones para sentir el oficio real y guardar tu claridad.
           </span>
         )}
@@ -203,11 +203,11 @@ export function InteractiveMicroChallenge({
             transition={{ duration: 0.22 }}
             className="overflow-hidden"
           >
-            <div className="mt-3 space-y-4 rounded-2xl border border-[#0B1B3A]/15 bg-white p-4 shadow-xs">
+            <div className="mt-3 space-y-4 rounded-2xl border border-[#0E1117]/15 bg-[#FDFBF7] p-4 shadow-xs">
               {/* Progreso limpio de 3 escenas */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
-                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
-                  <Cpu className="h-3.5 w-3.5 text-[#F25C1F]" aria-hidden="true" />
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DBD0] pb-2.5">
+                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
+                  <Cpu className="h-3.5 w-3.5 text-[#D94B1E]" aria-hidden="true" />
                   <span>{sim.badge}</span>
                 </p>
                 <div className="flex items-center gap-1.5" aria-label="Progreso de la simulación">
@@ -216,10 +216,10 @@ export function InteractiveMicroChallenge({
                       key={idx}
                       className={`h-2 w-7 rounded-full transition-colors ${
                         savedOutcome || idx < stepIdx
-                          ? "bg-[#16A34A]"
+                          ? "bg-[#157A4B]"
                           : idx === stepIdx
-                            ? "bg-[#F25C1F]"
-                            : "bg-[#E2E8F0]"
+                            ? "bg-[#D94B1E]"
+                            : "bg-[#E2DBD0]"
                       }`}
                     />
                   ))}
@@ -227,14 +227,14 @@ export function InteractiveMicroChallenge({
               </div>
 
               {savedOutcome ? (
-                <div className="space-y-3 rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] p-4">
+                <div className="space-y-3 rounded-xl border border-[#157A4B]/30 bg-[#EAF7F0] p-4">
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#16A34A]" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#157A4B]" aria-hidden="true" />
                     <div className="space-y-1">
-                      <p className="text-sm font-extrabold text-[#15803D]">
+                      <p className="text-sm font-extrabold text-[#0F5936]">
                         Claridad guardada en tu Pasaporte de Exploración
                       </p>
-                      <p className="text-xs leading-relaxed text-[#0F172A] sm:text-sm">
+                      <p className="text-xs leading-relaxed text-[#14181F] sm:text-sm">
                         {savedOutcome.mood === "bajo"
                           ? "Descubrir que una carrera no encaja contigo con una prueba de 3 minutos también es avanzar: te ahorra tiempo y dinero."
                           : savedOutcome.mood === "subio"
@@ -242,7 +242,7 @@ export function InteractiveMicroChallenge({
                             : "Es completamente válido quedar en punto medio. Revisa los primeros 2 ciclos o prueba una segunda tarde simulada en otro camino para comparar."}
                       </p>
                       {savedOutcome.reflection && (
-                        <p className="text-xs font-semibold text-[#334155]">
+                        <p className="text-xs font-semibold text-[#14181F]">
                           Tu nota: «{savedOutcome.reflection}»
                         </p>
                       )}
@@ -251,7 +251,7 @@ export function InteractiveMicroChallenge({
                   <button
                     type="button"
                     onClick={startOrRestart}
-                    className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#16A34A]/40 bg-white px-3 py-1.5 text-xs font-bold text-[#15803D] hover:bg-[#DCFCE7]"
+                    className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#157A4B]/40 bg-[#FDFBF7] px-3 py-1.5 text-xs font-bold text-[#0F5936] hover:bg-[#EAF7F0]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Volver a jugar</span>
@@ -260,13 +260,13 @@ export function InteractiveMicroChallenge({
               ) : currentStep ? (
                 <div className="space-y-3">
                   <div>
-                    <p className="text-xs font-bold text-[#15803D]">
+                    <p className="text-xs font-bold text-[#0F5936]">
                       {currentStep.stepLabel}
                     </p>
-                    <p className="mt-0.5 text-sm font-extrabold text-[#0B1B3A] sm:text-base">
+                    <p className="mt-0.5 text-sm font-extrabold text-[#0E1117] sm:text-base">
                       {currentStep.title}
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#334155]">
+                    <p className="mt-1 text-sm leading-relaxed text-[#14181F]">
                       {currentStep.situation}
                     </p>
                   </div>
@@ -285,18 +285,18 @@ export function InteractiveMicroChallenge({
                           className={`flex min-h-11 w-full cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-left text-xs font-bold transition-all sm:text-sm ${
                             active
                               ? opt.signal === "riesgo"
-                                ? "border-[#F25C1F] bg-[#FFF4EE] text-[#B83B0B]"
-                                : "border-[#16A34A] bg-[#F0FDF4] text-[#15803D]"
-                              : "border-[#CBD5E1] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0B1B3A] hover:bg-[#EEF2F8]/60"
+                                ? "border-[#D94B1E] bg-[#FFF1EB] text-[#B83B12]"
+                                : "border-[#157A4B] bg-[#EAF7F0] text-[#0F5936]"
+                              : "border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F] hover:border-[#0E1117] hover:bg-[#EFEAE0]/60"
                           }`}
                         >
                           <span
                             className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${
                               active
                                 ? opt.signal === "riesgo"
-                                  ? "bg-[#F25C1F]"
-                                  : "bg-[#16A34A]"
-                                : "bg-[#CBD5E1]"
+                                  ? "bg-[#D94B1E]"
+                                  : "bg-[#157A4B]"
+                                : "bg-[#CBC2B3]"
                             }`}
                             aria-hidden="true"
                           />
@@ -307,14 +307,14 @@ export function InteractiveMicroChallenge({
                   </div>
 
                   {selectedOpt && (
-                    <div className="space-y-3 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] p-3.5">
-                      <p className="text-xs leading-relaxed text-[#0F172A] sm:text-sm">
+                    <div className="space-y-3 rounded-xl border border-[#CBC2B3] bg-[#F6F3EC] p-3.5">
+                      <p className="text-xs leading-relaxed text-[#14181F] sm:text-sm">
                         {selectedOpt.feedback}
                       </p>
                       <button
                         type="button"
                         onClick={() => setStepIdx(stepIdx === 0 ? 1 : 2)}
-                        className="btn-tactile-surface inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-[#0B1B3A] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#162C59]"
+                        className="btn-tactile-surface inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-[#0E1117] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#1F2937]"
                       >
                         <span>
                           {stepIdx === 0
@@ -329,13 +329,13 @@ export function InteractiveMicroChallenge({
               ) : (
                 <div className="space-y-3">
                   <div>
-                    <p className="text-xs font-bold text-[#15803D]">
+                    <p className="text-xs font-bold text-[#0F5936]">
                       {sim.closingPrompt.stepLabel}
                     </p>
-                    <p className="mt-0.5 text-sm font-extrabold text-[#0B1B3A] sm:text-base">
+                    <p className="mt-0.5 text-sm font-extrabold text-[#0E1117] sm:text-base">
                       {sim.closingPrompt.title}
                     </p>
-                    <p className="mt-1 rounded-xl bg-[#EEF2F8] px-3 py-2 text-xs leading-relaxed text-[#0B1B3A]">
+                    <p className="mt-1 rounded-xl bg-[#EFEAE0] px-3 py-2 text-xs leading-relaxed text-[#0E1117]">
                       <strong>Señal para fijarte:</strong> {sim.closingPrompt.signalHint}
                     </p>
                   </div>
@@ -352,7 +352,7 @@ export function InteractiveMicroChallenge({
                           className={`flex min-h-11 cursor-pointer flex-col items-start rounded-xl border p-3 text-left transition-all ${
                             active
                               ? opt.activeClass
-                              : "border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#0B1B3A]"
+                              : "border-[#CBC2B3] bg-[#FDFBF7] text-[#14181F] hover:border-[#0E1117]"
                           }`}
                         >
                           <span className="text-xs font-extrabold sm:text-sm">
@@ -369,7 +369,7 @@ export function InteractiveMicroChallenge({
                   <div className="space-y-1">
                     <label
                       htmlFor={`sim-reflection-${carreraId}`}
-                      className="block text-xs font-bold text-[#0B1B3A]"
+                      className="block text-xs font-bold text-[#0E1117]"
                     >
                       En 1 frase opcional: ¿qué te gustó o no te gustó? (sin datos personales)
                     </label>
@@ -380,7 +380,7 @@ export function InteractiveMicroChallenge({
                       value={reflection}
                       onChange={(e) => setReflection(e.target.value)}
                       placeholder="Ej. Me gustó resolver el caso, pero no me imagino atendiendo todo el día."
-                      className="min-h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs text-[#0F172A] placeholder:text-[#475569] focus:border-[#0B1B3A] focus:outline-none sm:text-sm"
+                      className="min-h-11 w-full rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3 py-2 text-xs text-[#14181F] placeholder:text-[#4E5563] focus:border-[#0E1117] focus:outline-none sm:text-sm"
                     />
                   </div>
 
@@ -397,7 +397,7 @@ export function InteractiveMicroChallenge({
                     <button
                       type="button"
                       onClick={() => setStepIdx(1)}
-                      className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-bold text-[#475569] hover:border-[#0B1B3A] hover:text-[#0B1B3A]"
+                      className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3 py-2 text-xs font-bold text-[#4E5563] hover:border-[#0E1117] hover:text-[#0E1117]"
                     >
                       Volver atrás
                     </button>

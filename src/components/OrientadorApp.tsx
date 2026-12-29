@@ -263,7 +263,7 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
 
   return (
     <RumboChatProvider viewMode={viewMode} audience={audience} result={result}>
-      <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
+      <div className="flex min-h-screen flex-col bg-[#F6F3EC]">
         <Toaster position="bottom-left" richColors closeButton />
         <input
           ref={fileInputRef}

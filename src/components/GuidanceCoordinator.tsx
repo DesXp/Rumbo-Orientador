@@ -65,7 +65,7 @@ export function GuidanceCoordinator({
       <main className="flex-1">
         {errorMsg && (
           <div role="alert" className="mx-auto mt-6 max-w-6xl px-5 sm:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F25C1F]/30 bg-[#FFF4EE] px-5 py-4 text-base font-medium text-[#B83B0B]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D94B1E]/30 bg-[#FFF1EB] px-5 py-4 text-base font-medium text-[#8F2A09]">
               <span>{errorMsg}</span>
               <Button variant="outline" size="sm" onClick={onClearError}>
                 Cerrar
@@ -105,7 +105,7 @@ export function GuidanceCoordinator({
     <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-10">
       {viewMode !== "focus" && errorMsg && (
         <div role="alert" className="mb-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F25C1F]/30 bg-[#FFF4EE] px-5 py-4 text-base font-medium text-[#B83B0B]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D94B1E]/30 bg-[#FFF1EB] px-5 py-4 text-base font-medium text-[#8F2A09]">
             <span>{errorMsg}</span>
             <Button variant="outline" size="sm" onClick={onClearError}>
               Cerrar

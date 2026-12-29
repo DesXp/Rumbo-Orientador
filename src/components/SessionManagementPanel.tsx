@@ -59,7 +59,7 @@ export function SessionManagementPanel({
       {menuOpen && (
         <div
           role="menu"
-          className="absolute top-12 right-0 z-40 w-56 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-xl"
+          className="absolute top-12 right-0 z-40 w-56 rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-2 shadow-xl"
         >
           <button
             type="button"
@@ -68,9 +68,9 @@ export function SessionManagementPanel({
               setMenuOpen(false);
               onOpenRecoverCode();
             }}
-            className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
+            className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#14181F] hover:bg-[#F6F3EC]"
           >
-            <KeyRound className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
+            <KeyRound className="h-4 w-4 text-[#157A4B]" aria-hidden="true" />
             <span>Recuperar con código</span>
           </button>
 
@@ -81,9 +81,9 @@ export function SessionManagementPanel({
               setMenuOpen(false);
               onOpenCatalog();
             }}
-            className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
+            className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#14181F] hover:bg-[#F6F3EC]"
           >
-            <Compass className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
+            <Compass className="h-4 w-4 text-[#0E1117]" aria-hidden="true" />
             <span>Explorar catálogo ({totalCareers})</span>
           </button>
 
@@ -95,9 +95,9 @@ export function SessionManagementPanel({
                 setMenuOpen(false);
                 onExportJson();
               }}
-              className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#14181F] hover:bg-[#F6F3EC]"
             >
-              <Download className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
+              <Download className="h-4 w-4 text-[#0E1117]" aria-hidden="true" />
               <span>Guardar respaldo local</span>
             </button>
           )}
@@ -109,9 +109,9 @@ export function SessionManagementPanel({
               setMenuOpen(false);
               onTriggerImport();
             }}
-            className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
+            className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#14181F] hover:bg-[#F6F3EC]"
           >
-            <Upload className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
+            <Upload className="h-4 w-4 text-[#0E1117]" aria-hidden="true" />
             <span>Importar avance</span>
           </button>
 
@@ -122,13 +122,13 @@ export function SessionManagementPanel({
               setMenuOpen(false);
               onClearSession();
             }}
-            className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#B83B0B] hover:bg-[#FFF4EE]"
+            className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#8F2A09] hover:bg-[#FFF1EB]"
           >
             <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Salir y borrar de esta PC</span>
           </button>
 
-          <p className="mt-1 border-t border-[#E2E8F0] px-3 pt-2 pb-1 text-xs leading-snug text-[#475569]">
+          <p className="mt-1 border-t border-[#E2DBD0] px-3 pt-2 pb-1 text-xs leading-snug text-[#4E5563]">
             En PC compartida, pulsa salir al terminar. Tu avance local expira solo en 24 h.
           </p>
         </div>

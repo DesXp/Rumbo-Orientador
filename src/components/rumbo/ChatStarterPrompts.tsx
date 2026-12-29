@@ -246,13 +246,13 @@ export function ChatStarterPrompts({
   return (
     <section aria-label="Ideas para iniciar una consulta" className="space-y-2">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-bold text-[#115E59]">
+        <p className="text-xs font-bold text-[#0E1117]">
           Situaciones para empezar
         </p>
         <button
           type="button"
           onClick={onDismiss}
-          className="cursor-pointer rounded-md px-2 py-1 text-xs font-semibold text-[#475569] hover:bg-[#CCFBF1]/60 hover:text-[#115E59] focus-visible:outline-2 focus-visible:outline-[#0F766E]"
+          className="cursor-pointer rounded-md px-2 py-1 text-xs font-semibold text-[#4E5563] hover:bg-[#EFEAE0] hover:text-[#0E1117] focus-visible:outline-2 focus-visible:outline-[#D94B1E]"
         >
           Ocultar
         </button>
@@ -263,7 +263,7 @@ export function ChatStarterPrompts({
             key={question}
             type="button"
             onClick={() => onSelect(question)}
-            className="w-full cursor-pointer rounded-xl border border-[#99E2D8] bg-white px-3 py-2 text-left text-xs font-semibold leading-snug text-[#134E4A] shadow-[0_1px_2px_rgba(15,118,110,0.06)] transition-colors hover:border-[#0F766E] hover:bg-[#E6F5F2] hover:text-[#0F5E59] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0F766E] active:bg-[#CCFBF1]"
+            className="w-full cursor-pointer rounded-xl border border-[#E2DBD0] bg-[#FDFBF7] px-3 py-2 text-left text-xs font-semibold leading-snug text-[#14181F] transition-colors hover:border-[#0E1117] hover:bg-[#EFEAE0] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D94B1E]"
           >
             {question}
           </button>

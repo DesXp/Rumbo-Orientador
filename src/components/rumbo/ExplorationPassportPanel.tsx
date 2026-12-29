@@ -52,13 +52,13 @@ const MOOD_OPTIONS: {
   {
     id: "subio",
     label: "Subió",
-    activeClass: "border-[#15803D] bg-[#F0FDF4] text-[#15803D]",
+    activeClass: "border-[#0F5936] bg-[#EAF7F0] text-[#0F5936]",
     icon: <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />,
   },
   {
     id: "igual",
     label: "Se mantuvo",
-    activeClass: "border-[#0B1B3A] bg-[#EEF2F8] text-[#0B1B3A]",
+    activeClass: "border-[#0E1117] bg-[#EFEAE0] text-[#0E1117]",
     icon: <Minus className="h-3.5 w-3.5" aria-hidden="true" />,
   },
   {
@@ -145,18 +145,18 @@ export function ExplorationPassportPanel({
   }
 
   return (
-    <Card className="border-[#E2E8F0] bg-white">
+    <Card className="border-[#E2DBD0] bg-[#FDFBF7]">
       <CardContent className="space-y-5 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#15803D]">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#0F5936]">
               Pasaporte de exploración
             </p>
-            <h2 className="text-lg font-extrabold text-[#0B1B3A] sm:text-xl">
+            <h2 className="text-lg font-extrabold text-[#0E1117] sm:text-xl">
               Convierte tus dudas en pruebas reales ({summary.completedMilestones}/
               {summary.totalMilestones})
             </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#475569]">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#4E5563]">
               {summary.summaryLine}
             </p>
           </div>
@@ -187,7 +187,7 @@ export function ExplorationPassportPanel({
 
         <div className="space-y-2">
           <div
-            className="h-2.5 w-full overflow-hidden rounded-full bg-[#EEF2F8]"
+            className="h-2.5 w-full overflow-hidden rounded-full bg-[#EFEAE0]"
             role="progressbar"
             aria-valuenow={progressPct}
             aria-valuemin={0}
@@ -195,14 +195,14 @@ export function ExplorationPassportPanel({
             aria-label="Progreso del pasaporte de exploración"
           >
             <div
-              className="h-full rounded-full bg-[#15803D] transition-all duration-300"
+              className="h-full rounded-full bg-[#0F5936] transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F8FAFC] px-3.5 py-2.5">
-            <p className="flex items-center gap-1.5 text-xs font-medium text-[#334155]">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F6F3EC] px-3.5 py-2.5">
+            <p className="flex items-center gap-1.5 text-xs font-medium text-[#14181F]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#0F5936]" aria-hidden="true" />
               <span>Sin registro ni nube: se guarda solo en este navegador.</span>
             </p>
             <div
@@ -216,8 +216,8 @@ export function ExplorationPassportPanel({
                 onClick={() => handleScopeChange("shared_24h")}
                 className={`min-h-11 cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
                   passport.storageScope === "shared_24h"
-                    ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                    : "border-[#CBD5E1] bg-white text-[#334155] hover:bg-[#EEF2F8]"
+                    ? "border-[#0E1117] bg-[#0E1117] text-white"
+                    : "border-[#CBC2B3] bg-[#FDFBF7] text-[#14181F] hover:bg-[#EFEAE0]"
                 }`}
               >
                 PC compartida (24 h)
@@ -228,8 +228,8 @@ export function ExplorationPassportPanel({
                 onClick={() => handleScopeChange("personal_14d")}
                 className={`min-h-11 cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
                   passport.storageScope === "personal_14d"
-                    ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                    : "border-[#CBD5E1] bg-white text-[#334155] hover:bg-[#EEF2F8]"
+                    ? "border-[#0E1117] bg-[#0E1117] text-white"
+                    : "border-[#CBC2B3] bg-[#FDFBF7] text-[#14181F] hover:bg-[#EFEAE0]"
                 }`}
               >
                 Mi dispositivo personal (14 días)
@@ -254,19 +254,19 @@ export function ExplorationPassportPanel({
             return (
               <div
                 key={ruta.carreraId}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#475569]">
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
                         {ruta.rol}
                       </p>
-                      <h3 className="text-sm font-extrabold text-[#0B1B3A]">
+                      <h3 className="text-sm font-extrabold text-[#0E1117]">
                         {ruta.datosOficialesCsv.nombre}
                       </h3>
                     </div>
-                    <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-[#0B1B3A] ring-1 ring-[#E2E8F0]">
+                    <span className="shrink-0 rounded-full bg-[#FDFBF7] px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-[#0E1117] ring-1 ring-[#E2DBD0]">
                       {routeDone}/4
                     </span>
                   </div>
@@ -286,14 +286,14 @@ export function ExplorationPassportPanel({
                             }
                             className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors ${
                               done
-                                ? "border-[#16A34A]/35 bg-[#F0FDF4] text-[#15803D]"
-                                : "border-[#E2E8F0] bg-white text-[#334155] hover:bg-[#EEF2F8]"
+                                ? "border-[#157A4B]/35 bg-[#EAF7F0] text-[#0F5936]"
+                                : "border-[#E2DBD0] bg-[#FDFBF7] text-[#14181F] hover:bg-[#EFEAE0]"
                             }`}
                           >
                             {done ? (
                               <CheckSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
                             ) : (
-                              <Square className="h-4 w-4 shrink-0 text-[#475569]" aria-hidden="true" />
+                              <Square className="h-4 w-4 shrink-0 text-[#4E5563]" aria-hidden="true" />
                             )}
                             <span>{item.label}</span>
                           </button>
@@ -316,8 +316,8 @@ export function ExplorationPassportPanel({
                   )}
                 </div>
 
-                <div className="space-y-2.5 border-t border-[#E2E8F0] pt-3">
-                  <p className="text-xs font-extrabold text-[#0B1B3A]">
+                <div className="space-y-2.5 border-t border-[#E2DBD0] pt-3">
+                  <p className="text-xs font-extrabold text-[#0E1117]">
                     Termómetro: antes vs. después
                   </p>
                   <div
@@ -339,7 +339,7 @@ export function ExplorationPassportPanel({
                           className={`flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-colors ${
                             active
                               ? opt.activeClass
-                              : "border-[#CBD5E1] bg-white text-[#334155] hover:bg-[#EEF2F8]"
+                              : "border-[#CBC2B3] bg-[#FDFBF7] text-[#14181F] hover:bg-[#EFEAE0]"
                           }`}
                         >
                           {opt.icon}
@@ -352,7 +352,7 @@ export function ExplorationPassportPanel({
                   <div className="space-y-1">
                     <label
                       htmlFor={reflectionId}
-                      className="block text-xs font-semibold text-[#475569]"
+                      className="block text-xs font-semibold text-[#4E5563]"
                     >
                       Mi reflexión en 1 línea (sin nombres ni teléfonos)
                     </label>
@@ -369,7 +369,7 @@ export function ExplorationPassportPanel({
                       }
                       onBlur={() => commitReflection(ruta, currentShift)}
                       placeholder="Ej.: Me gustó investigar datos, pero no tanto el trato diario."
-                      className="min-h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs text-[#0F172A] placeholder:text-[#475569]/70 focus:border-[#0B1B3A] focus:outline-none focus:ring-2 focus:ring-[#0B1B3A]/15"
+                      className="min-h-11 w-full rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3 py-2 text-xs text-[#14181F] placeholder:text-[#4E5563]/70 focus:border-[#0E1117] focus:outline-none focus:ring-2 focus:ring-[#0E1117]/15"
                     />
                   </div>
                 </div>

@@ -136,11 +136,11 @@ export function RouteDetailDialog({
         </div>
 
         {/* Por qué encaja */}
-        <div className="rounded-2xl bg-[#F8FAFC] p-5">
-          <h3 className="text-base font-extrabold text-[#0B1B3A]">
+        <div className="rounded-2xl bg-[#F6F3EC] p-5">
+          <h3 className="text-base font-extrabold text-[#0E1117]">
             ¿Por qué te sugerimos esta ruta?
           </h3>
-          <p className="mt-2 text-base leading-relaxed text-[#0F172A]">
+          <p className="mt-2 text-base leading-relaxed text-[#14181F]">
             {cleanUiCopy(ruta.porQueEncaja)}
           </p>
         </div>
@@ -157,11 +157,11 @@ export function RouteDetailDialog({
         )}
 
         {/* Tu primer paso esta semana */}
-        <div className="rounded-2xl bg-[#F0FDF4] p-5">
-          <h3 className="text-base font-extrabold text-[#15803D]">
+        <div className="rounded-2xl bg-[#EAF7F0] p-5">
+          <h3 className="text-base font-extrabold text-[#0F5936]">
             Tu primer paso esta semana
           </h3>
-          <p className="mt-1.5 text-base leading-relaxed text-[#0F172A]">
+          <p className="mt-1.5 text-base leading-relaxed text-[#14181F]">
             {cleanUiCopy(ruta.pasoWoop)}
           </p>
         </div>
@@ -176,19 +176,19 @@ export function RouteDetailDialog({
           <AccordionItem value="dia">
             <AccordionTrigger>Un martes típico y salidas laborales</AccordionTrigger>
             <AccordionContent className="space-y-3">
-              <p className="leading-relaxed text-[#0F172A]">
+              <p className="leading-relaxed text-[#14181F]">
                 <strong>Cómo es el día a día:</strong> {ruta.diaReal}
               </p>
               <p className="leading-relaxed">
-                <strong className="text-[#0F172A]">En qué trabajarías:</strong>{" "}
+                <strong className="text-[#14181F]">En qué trabajarías:</strong>{" "}
                 {c.salidas_laborales.join(" · ")}
               </p>
               <p className="leading-relaxed">
-                <strong className="text-[#0F172A]">Qué te piden al postular:</strong>{" "}
+                <strong className="text-[#14181F]">Qué te piden al postular:</strong>{" "}
                 {c.requisitos}
               </p>
               <p className="leading-relaxed">
-                <strong className="text-[#0F172A]">Para tener en cuenta:</strong>{" "}
+                <strong className="text-[#14181F]">Para tener en cuenta:</strong>{" "}
                 {cleanUiCopy(ruta.alertaRealidad)}
               </p>
             </AccordionContent>
@@ -197,41 +197,41 @@ export function RouteDetailDialog({
           <AccordionItem value="profundo">
             <AccordionTrigger>
               <span className="inline-flex items-center gap-2">
-                <Layers className="h-5 w-5 text-[#15803D]" aria-hidden="true" />
+                <Layers className="h-5 w-5 text-[#0F5936]" aria-hidden="true" />
                 Sin filtro: primeros 2 ciclos, financiamiento y entrada laboral
               </span>
             </AccordionTrigger>
             <AccordionContent className="space-y-4">
-              <div className="space-y-2 rounded-xl bg-[#F8FAFC] p-4">
-                <p className="text-sm font-extrabold text-[#0B1B3A]">
+              <div className="space-y-2 rounded-xl bg-[#F6F3EC] p-4">
+                <p className="text-sm font-extrabold text-[#0E1117]">
                   Primeros 2 ciclos (qué se lleva y qué frustra)
                 </p>
-                <ul className="list-disc space-y-1 pl-5 text-sm text-[#0F172A]">
+                <ul className="list-disc space-y-1 pl-5 text-sm text-[#14181F]">
                   {deepDive.primerosDosCiclos.cursosBase.map((curso) => (
                     <li key={curso}>{curso}</li>
                   ))}
                 </ul>
-                <p className="text-xs text-[#475569]">
+                <p className="text-xs text-[#4E5563]">
                   <strong>Base del colegio que ayuda:</strong>{" "}
                   {deepDive.primerosDosCiclos.cursosMineduRelacionados.join(", ")}.
                 </p>
-                <p className="text-sm leading-relaxed text-[#334155]">
+                <p className="text-sm leading-relaxed text-[#14181F]">
                   <strong>Choque típico al inicio:</strong>{" "}
                   {deepDive.primerosDosCiclos.queFrustraAlInicio}
                 </p>
               </div>
 
-              <div className="space-y-2 rounded-xl bg-[#F0FDF4] p-4">
-                <p className="text-sm font-extrabold text-[#15803D]">
+              <div className="space-y-2 rounded-xl bg-[#EAF7F0] p-4">
+                <p className="text-sm font-extrabold text-[#0F5936]">
                   Financiamiento real y puentes en Perú
                 </p>
-                <p className="text-sm leading-relaxed text-[#0F172A]">
+                <p className="text-sm leading-relaxed text-[#14181F]">
                   {deepDive.financiamientoPeru.rutaPublica}
                 </p>
-                <p className="text-xs leading-relaxed text-[#334155]">
+                <p className="text-xs leading-relaxed text-[#14181F]">
                   <strong>Beca 18:</strong> {deepDive.financiamientoPeru.beca18Tip}
                 </p>
-                <p className="text-xs leading-relaxed text-[#334155]">
+                <p className="text-xs leading-relaxed text-[#14181F]">
                   <strong>Puente modular:</strong> {deepDive.financiamientoPeru.puenteModular}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
@@ -241,7 +241,7 @@ export function RouteDetailDialog({
                       href={lnk.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[#16A34A]/30 bg-white px-2.5 py-1 text-xs font-bold text-[#0B1B3A] hover:border-[#0B1B3A]"
+                      className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[#157A4B]/30 bg-[#FDFBF7] px-2.5 py-1 text-xs font-bold text-[#0E1117] hover:border-[#0E1117]"
                     >
                       <span>{lnk.label}</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -250,16 +250,16 @@ export function RouteDetailDialog({
                 </div>
               </div>
 
-              <div className="space-y-1.5 rounded-xl bg-[#EEF2F8] p-4 text-sm text-[#0F172A]">
-                <p className="font-extrabold text-[#0B1B3A]">Realidad laboral al egresar</p>
+              <div className="space-y-1.5 rounded-xl bg-[#EFEAE0] p-4 text-sm text-[#14181F]">
+                <p className="font-extrabold text-[#0E1117]">Realidad laboral al egresar</p>
                 <p>{deepDive.realidadLaboral.primerRolTipico}</p>
-                <p className="text-xs text-[#334155]">
+                <p className="text-xs text-[#14181F]">
                   <strong>Mientras estudias:</strong> {deepDive.realidadLaboral.mientrasEstudias}
                 </p>
-                <p className="text-xs text-[#334155]">
+                <p className="text-xs text-[#14181F]">
                   {deepDive.realidadLaboral.independenciaYRemoto}
                 </p>
-                <p className="text-xs text-[#0B1B3A]">
+                <p className="text-xs text-[#0E1117]">
                   <strong>IA vs. criterio humano:</strong> La IA apoya con{" "}
                   {deepDive.realidadLaboral.iaVsHumano.automatiza.toLowerCase()}; tu ventaja humana
                   está en {deepDive.realidadLaboral.iaVsHumano.ventajaHumana.toLowerCase()}.
@@ -271,20 +271,20 @@ export function RouteDetailDialog({
           <AccordionItem value="ia">
             <AccordionTrigger>
               <span className="inline-flex items-center gap-2">
-                <Cpu className="h-5 w-5 text-[#0B1B3A]" aria-hidden="true" />
+                <Cpu className="h-5 w-5 text-[#0E1117]" aria-hidden="true" />
                 Cómo cambia con la IA y tarde simulada (3 min)
               </span>
             </AccordionTrigger>
             <AccordionContent className="space-y-4">
               <div>
-                <p className="font-bold text-[#0F172A]">
+                <p className="font-bold text-[#14181F]">
                   Habilidades humanas que ganan valor:
                 </p>
                 <ul className="mt-2 space-y-2">
                   {ruta.radarIa.habilidadesHumanas.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-[#0F172A]">
+                    <li key={h} className="flex items-start gap-2 text-[#14181F]">
                       <CheckCircle2
-                        className="mt-1 h-4 w-4 shrink-0 text-[#16A34A]"
+                        className="mt-1 h-4 w-4 shrink-0 text-[#157A4B]"
                         aria-hidden="true"
                       />
                       <span>{h}</span>
@@ -294,7 +294,7 @@ export function RouteDetailDialog({
               </div>
 
               <div>
-                <p className="font-bold text-[#0F172A]">
+                <p className="font-bold text-[#14181F]">
                   Tareas que hoy apoya o automatiza la IA:
                 </p>
                 <ul className="mt-1.5 list-disc space-y-1 pl-5">
@@ -308,7 +308,7 @@ export function RouteDetailDialog({
                 ref={challengeSectionRef}
                 className={
                   initialFocus === "challenge"
-                    ? "rounded-2xl ring-2 ring-[#F25C1F]/40 ring-offset-2"
+                    ? "rounded-2xl ring-2 ring-[#D94B1E]/40 ring-offset-2"
                     : undefined
                 }
               >
@@ -332,7 +332,7 @@ export function RouteDetailDialog({
           <AccordionItem value="porque">
             <AccordionTrigger>
               <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-[#16A34A]" aria-hidden="true" />
+                <ShieldCheck className="h-5 w-5 text-[#157A4B]" aria-hidden="true" />
                 Cómo verificamos esta información
               </span>
             </AccordionTrigger>
@@ -343,13 +343,13 @@ export function RouteDetailDialog({
                 ))}
               </ul>
               {ruta.rutaModular.carreraRelacionadaNombre && (
-                <p className="rounded-xl bg-[#EEF2F8] p-3.5 text-sm text-[#0B1B3A]">
+                <p className="rounded-xl bg-[#EFEAE0] p-3.5 text-sm text-[#0E1117]">
                   <strong>Opción de convalidación relacionada:</strong>{" "}
                   {ruta.rutaModular.carreraRelacionadaNombre}.{" "}
                   {cleanUiCopy(ruta.rutaModular.notaHonesta)}
                 </p>
               )}
-              <p className="text-sm text-[#475569]">
+              <p className="text-sm text-[#4E5563]">
                 Antes de matricularte, verifica siempre el licenciamiento vigente de la universidad o instituto en SUNEDU o MINEDU. Los sueldos mostrados son una estimación referencial inicial (contrastar en Mi Carrera · MTPE).
               </p>
             </AccordionContent>
@@ -357,8 +357,8 @@ export function RouteDetailDialog({
         </Accordion>
 
         {/* Puente práctico directo al Agente IA con esta carrera */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0B1B3A]/15 bg-[#EEF2F8]/70 p-4">
-          <p className="text-sm font-bold text-[#0B1B3A]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0E1117]/15 bg-[#EFEAE0]/70 p-4">
+          <p className="text-sm font-bold text-[#0E1117]">
             ¿Tienes dudas específicas sobre {c.nombre}?
           </p>
           <Button

@@ -22,16 +22,16 @@ export function ChatHeaderBar({
   onClose,
 }: ChatHeaderBarProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0D4F4B] bg-[#0F5E59] px-3.5 py-2.5 text-white md:px-4">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0E1117] px-3.5 py-2.5 text-[#FDFBF7] md:px-4">
       <div className="flex min-w-0 items-center gap-2">
-        <p className="flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-white">
+        <p className="flex items-center gap-1.5 font-display text-sm font-extrabold tracking-tight text-[#FDFBF7]">
           <span>Rumbo</span>
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#4ADE80]" aria-hidden="true" />
         </p>
         <div
           role="group"
           aria-label="Cambiar rol del chat"
-          className="inline-flex rounded-full border border-white/25 bg-white/10 p-0.5"
+          className="inline-flex rounded-full border border-white/20 bg-white/8 p-0.5"
         >
           <button
             type="button"
@@ -39,8 +39,8 @@ export function ChatHeaderBar({
             aria-pressed={audience === "estudiante"}
             className={`cursor-pointer rounded-full px-2 py-0.5 text-xs font-bold transition-colors ${
               audience === "estudiante"
-                ? "bg-white text-[#0F5E59]"
-                : "text-[#CCFBF1] hover:bg-white/15"
+                ? "bg-[#FDFBF7] text-[#0E1117]"
+                : "text-[#D6D0C4] hover:bg-white/12"
             }`}
           >
             Estudiante
@@ -51,8 +51,8 @@ export function ChatHeaderBar({
             aria-pressed={audience === "familia"}
             className={`cursor-pointer rounded-full px-2 py-0.5 text-xs font-bold transition-colors ${
               audience === "familia"
-                ? "bg-white text-[#0F5E59]"
-                : "text-[#CCFBF1] hover:bg-white/15"
+                ? "bg-[#FDFBF7] text-[#0E1117]"
+                : "text-[#D6D0C4] hover:bg-white/12"
             }`}
           >
             Familia
@@ -67,7 +67,7 @@ export function ChatHeaderBar({
             aria-label="Abrir vista completa con pizarra interactiva"
             title="Expandir con pizarra interactiva"
             onClick={onExpandToWorkspace}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/8 text-[#FDFBF7] transition-colors hover:bg-white/18"
           >
             <Maximize2 className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -78,7 +78,7 @@ export function ChatHeaderBar({
             aria-label="Borrar historial del chat"
             title="Borrar historial"
             onClick={onClearChat}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/8 text-[#FDFBF7] transition-colors hover:bg-white/18"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -88,7 +88,7 @@ export function ChatHeaderBar({
           aria-label="Cerrar asistente Rumbo"
           title="Cerrar"
           onClick={onClose}
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/8 text-[#FDFBF7] transition-colors hover:bg-white/18"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

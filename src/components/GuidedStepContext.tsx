@@ -60,14 +60,14 @@ export function GuidedStep5({
         <div>
           <div className="mb-2 flex items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                 ¿Qué mundos o temas te despiertan más interés? (Elige hasta 3)
               </p>
-              <p className="mt-0.5 text-xs text-[#475569]">
+              <p className="mt-0.5 text-xs text-[#4E5563]">
                 Cruza estas áreas con tus fortalezas para encontrar rutas reales en Perú.
               </p>
             </div>
-            <span className="shrink-0 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-[#0B1B3A]">
+            <span className="font-data shrink-0 rounded-full border border-[#E2DBD0] bg-[#F6F3EC] px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-[#0E1117]">
               {interesesSeleccionados.length}/3
             </span>
           </div>
@@ -84,29 +84,29 @@ export function GuidedStep5({
                   onClick={() => onToggleInteres(item.etiqueta)}
                   className={`flex cursor-pointer items-start justify-between gap-2 rounded-xl border-2 p-2.5 text-left transition-all ${
                     active
-                      ? "border-[#16A34A] bg-[#F0FDF4]"
+                      ? "border-[#157A4B] bg-[#EAF7F0]"
                       : limitReached
-                        ? "cursor-not-allowed border-[#E2E8F0] bg-[#F8FAFC] opacity-60"
-                        : "border-[#E2E8F0] bg-white hover:border-[#0B1B3A]"
+                        ? "cursor-not-allowed border-[#E2DBD0] bg-[#F6F3EC] opacity-60"
+                        : "border-[#E2DBD0] bg-[#FDFBF7] hover:border-[#0E1117]"
                   }`}
                 >
                   <div className="min-w-0">
                     <p
                       className={`text-xs font-extrabold sm:text-sm ${
-                        active ? "text-[#15803D]" : "text-[#0B1B3A]"
+                        active ? "text-[#0F5936]" : "text-[#0E1117]"
                       }`}
                     >
                       {item.etiqueta}
                     </p>
-                    <p className="mt-0.5 text-xs leading-snug text-[#475569]">
+                    <p className="mt-0.5 text-xs leading-snug text-[#4E5563]">
                       {item.ejemplo}
                     </p>
                   </div>
                   <span
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                       active
-                        ? "border-[#16A34A] bg-[#16A34A] text-white"
-                        : "border-[#CBD5E1] bg-white"
+                        ? "border-[#157A4B] bg-[#157A4B] text-white"
+                        : "border-[#CBC2B3] bg-[#FDFBF7]"
                     }`}
                   >
                     {active && <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -118,7 +118,7 @@ export function GuidedStep5({
         </div>
 
         <div>
-          <p className="mb-2 text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+          <p className="mb-2 text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
             Imagina un martes dentro de 2 años: ¿qué te gustaría estar haciendo?
           </p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -131,8 +131,8 @@ export function GuidedStep5({
                   onClick={() => onChangeHorizonte(chip)}
                   className={`cursor-pointer rounded-xl border-2 px-3 py-2 text-left text-xs font-bold leading-snug transition-all sm:text-sm ${
                     active
-                      ? "border-[#0B1B3A] bg-[#0B1B3A] text-white shadow-xs"
-                      : "border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0B1B3A] hover:bg-[#EEF2F8]/50"
+                      ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7] shadow-xs"
+                      : "border-[#E2DBD0] bg-[#FDFBF7] text-[#14181F] hover:border-[#0E1117] hover:bg-[#EFEAE0]/60"
                   }`}
                 >
                   {chip}
@@ -156,14 +156,14 @@ export function GuidedStep5({
             value={horizonte2Anios}
             onChange={(e) => onChangeHorizonte(e.target.value)}
             placeholder="O escribe con tus palabras (ej. diseñar apps, trabajar en laboratorio, crear un negocio...)"
-            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#475569] focus:border-[#0B1B3A] focus:outline-none focus:ring-2 focus:ring-[#0B1B3A]/15"
+            className="w-full rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3.5 py-2.5 text-sm text-[#14181F] placeholder:text-[#4E5563] focus:border-[#0E1117] focus:outline-none focus:ring-2 focus:ring-[#0E1117]/15"
           />
           <div className="mt-1 flex items-center justify-between text-xs">
-            <span className="inline-flex items-center gap-1 font-semibold text-[#15803D]">
+            <span className="inline-flex items-center gap-1 font-semibold text-[#0F5936]">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Sin registro · No escribas tu nombre, DNI ni colegio
             </span>
-            <span className="tabular-nums text-[#475569]">
+            <span className="font-data tabular-nums text-[#4E5563]">
               {horizonte2Anios.length}/300
             </span>
           </div>
@@ -171,7 +171,7 @@ export function GuidedStep5({
           {possiblePii && (
             <div
               role="status"
-              className="mt-1.5 flex items-start gap-2 rounded-xl border border-[#F25C1F]/35 bg-[#FFF4EE] px-3 py-2 text-xs text-[#B83B0B]"
+              className="mt-1.5 flex items-start gap-2 rounded-xl border border-[#D94B1E]/35 bg-[#FFF1EB] px-3 py-2 text-xs text-[#B83B12]"
             >
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>
@@ -182,7 +182,7 @@ export function GuidedStep5({
         </div>
 
         <div>
-          <p className="mb-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+          <p className="mb-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
             ¿Qué valoras más al trabajar? (Opcional)
           </p>
           <div
@@ -203,11 +203,11 @@ export function GuidedStep5({
                   }
                   className={`cursor-pointer rounded-xl border-2 px-3 py-2 text-left transition-all ${
                     active
-                      ? "border-[#0B1B3A] bg-[#EEF2F8]/80"
-                      : "border-[#E2E8F0] bg-white hover:border-[#0B1B3A]/50"
+                      ? "border-[#0E1117] bg-[#EFEAE0]/80"
+                      : "border-[#E2DBD0] bg-[#FDFBF7] hover:border-[#0E1117]/50"
                   }`}
                 >
-                  <p className="text-xs font-extrabold text-[#0B1B3A] sm:text-sm">
+                  <p className="text-xs font-extrabold text-[#0E1117] sm:text-sm">
                     {op.titulo}
                   </p>
                 </button>
@@ -218,12 +218,12 @@ export function GuidedStep5({
       </div>
 
       {/* Columna derecha: Notas MINEDU (opcionales, sin pre-marcar falso) */}
-      <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 lg:col-span-5">
+      <div className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4 lg:col-span-5">
         <div className="mb-3">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
             Tus notas del colegio (MINEDU · Opcional)
           </p>
-          <p className="mt-0.5 text-xs text-[#475569]">
+          <p className="mt-0.5 text-xs text-[#4E5563]">
             Marca solo los cursos que quieras considerar para afinar tus 3 rutas.
           </p>
         </div>
@@ -234,9 +234,9 @@ export function GuidedStep5({
             return (
               <div
                 key={course}
-                className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5"
+                className="flex items-center justify-between gap-2 rounded-xl border border-[#E2DBD0] bg-[#FDFBF7] px-3 py-1.5"
               >
-                <span className="text-xs font-bold text-[#0F172A] sm:text-sm">
+                <span className="text-xs font-bold text-[#14181F] sm:text-sm">
                   {course}
                 </span>
                 <div
@@ -252,12 +252,12 @@ export function GuidedStep5({
                         type="button"
                         aria-pressed={active}
                         onClick={() => onChangeNota(course, g.valor)}
-                        className={`h-8 min-w-8 cursor-pointer rounded-lg px-1.5 text-xs font-extrabold transition-all ${
+                        className={`font-data h-8 min-w-8 cursor-pointer rounded-lg px-1.5 text-xs font-extrabold transition-all ${
                           active
                             ? g.valor === "AD" || g.valor === "A"
-                              ? "bg-[#16A34A] text-white shadow-xs"
-                              : "bg-[#0B1B3A] text-white shadow-xs"
-                            : "border border-[#CBD5E1] bg-[#F8FAFC] text-[#475569] hover:border-[#0B1B3A] hover:bg-white"
+                              ? "bg-[#157A4B] text-white shadow-xs"
+                              : "bg-[#0E1117] text-[#FDFBF7] shadow-xs"
+                            : "border border-[#CBC2B3] bg-[#F6F3EC] text-[#4E5563] hover:border-[#0E1117] hover:bg-[#FDFBF7]"
                         }`}
                       >
                         {g.label}
@@ -307,10 +307,10 @@ export function GuidedStep6({
       <div className="space-y-4 lg:col-span-6">
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
               Presupuesto mensual aproximado
             </span>
-            <span className="rounded-full bg-[#F0FDF4] px-3 py-0.5 text-sm font-extrabold tabular-nums text-[#15803D]">
+            <span className="font-data rounded-full bg-[#EAF7F0] px-3 py-0.5 text-sm font-extrabold tabular-nums text-[#0F5936]">
               {presupuestoMensual === null
                 ? "Por definir"
                 : `S/ ${presupuestoMensual.toLocaleString("es-PE")}/mes`}
@@ -328,14 +328,14 @@ export function GuidedStep6({
                   onClick={() => onChangePresupuesto(preset.value)}
                   className={`cursor-pointer rounded-xl border-2 p-2.5 text-left transition-all ${
                     active
-                      ? "border-[#16A34A] bg-[#F0FDF4] shadow-xs"
-                      : "border-[#E2E8F0] bg-white hover:border-[#0B1B3A]"
+                      ? "border-[#157A4B] bg-[#EAF7F0] shadow-xs"
+                      : "border-[#E2DBD0] bg-[#FDFBF7] hover:border-[#0E1117]"
                   }`}
                 >
-                  <p className="text-sm font-extrabold tabular-nums text-[#0B1B3A]">
+                  <p className="font-data text-sm font-extrabold tabular-nums text-[#0E1117]">
                     {preset.label}
                   </p>
-                  <p className="text-xs font-semibold text-[#475569]">{preset.sub}</p>
+                  <p className="text-xs font-semibold text-[#4E5563]">{preset.sub}</p>
                 </button>
               );
             })}
@@ -350,10 +350,10 @@ export function GuidedStep6({
             step={100}
             value={presupuestoMensual ?? 800}
             onChange={(e) => onChangePresupuesto(Number(e.target.value))}
-            className="mt-3 w-full accent-[#16A34A]"
+            className="mt-3 w-full accent-[#157A4B]"
           />
           {presupuestoMensual === null && (
-            <p className="mt-1 text-xs text-[#475569]">
+            <p className="mt-1 text-xs text-[#4E5563]">
               Opcional: elige un rango o mueve la barra; si lo dejas por definir priorizaremos opciones públicas sin pensión.
             </p>
           )}
@@ -362,7 +362,7 @@ export function GuidedStep6({
         <div>
           <label
             htmlFor="ciudad-select"
-            className="block text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]"
+            className="block text-xs font-extrabold uppercase tracking-wider text-[#0E1117]"
           >
             Tu ciudad o región
           </label>
@@ -370,7 +370,7 @@ export function GuidedStep6({
             id="ciudad-select"
             value={ciudad}
             onChange={(e) => onChangeCiudad(e.target.value)}
-            className="mt-1.5 min-h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-semibold text-[#0F172A] focus:border-[#0B1B3A] focus:outline-none"
+            className="mt-1.5 min-h-10 w-full rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3.5 py-2 text-sm font-semibold text-[#14181F] focus:border-[#0E1117] focus:outline-none"
           >
             <option value="">Por definir (comparar sin asumir Lima)</option>
             {CIUDADES_PERU.map((c) => (
@@ -382,7 +382,7 @@ export function GuidedStep6({
         </div>
 
         {isOutsideLima && (
-          <div className="rounded-xl border border-[#F25C1F]/30 bg-[#FFF4EE] px-3.5 py-2 text-xs text-[#B83B0B]">
+          <div className="rounded-xl border border-[#D94B1E]/30 bg-[#FFF1EB] px-3.5 py-2 text-xs text-[#B83B12]">
             <strong>{ciudad}:</strong> incluiremos referencia de mudanza (~S/ 1,260/mes) y opciones locales en tu Modo Familia.
           </div>
         )}
@@ -393,7 +393,7 @@ export function GuidedStep6({
         <div>
           <label
             htmlFor="preocupacion-select"
-            className="block text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]"
+            className="block text-xs font-extrabold uppercase tracking-wider text-[#0E1117]"
           >
             Tu mayor duda al elegir
           </label>
@@ -401,7 +401,7 @@ export function GuidedStep6({
             id="preocupacion-select"
             value={preocupacion}
             onChange={(e) => onChangePreocupacion(e.target.value)}
-            className="mt-1.5 min-h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-semibold text-[#0F172A] focus:border-[#0B1B3A] focus:outline-none"
+            className="mt-1.5 min-h-10 w-full rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3.5 py-2 text-sm font-semibold text-[#14181F] focus:border-[#0E1117] focus:outline-none"
           >
             <option value="">Sin especificar / prefiero explorar primero</option>
             {PREOCUPACIONES_CHIPS.map((p) => (
@@ -413,7 +413,7 @@ export function GuidedStep6({
         </div>
 
         <div>
-          <p className="mb-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+          <p className="mb-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
             ¿Qué prioridad pesa más hoy?
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -426,8 +426,8 @@ export function GuidedStep6({
                   onClick={() => onChangePreferencia(chip)}
                   className={`cursor-pointer rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition-all ${
                     active
-                      ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                      : "border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0B1B3A]"
+                      ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
+                      : "border-[#E2DBD0] bg-[#FDFBF7] text-[#14181F] hover:border-[#0E1117]"
                   }`}
                 >
                   {chip}
@@ -439,16 +439,16 @@ export function GuidedStep6({
 
         <label
           htmlFor="presion-familiar-check"
-          className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 hover:border-[#0B1B3A]/40"
+          className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5 hover:border-[#0E1117]/40"
         >
           <input
             id="presion-familiar-check"
             type="checkbox"
             checked={presionFamiliar}
             onChange={(e) => onChangePresionFamiliar(e.target.checked)}
-            className="mt-0.5 h-5 w-5 rounded accent-[#0B1B3A]"
+            className="mt-0.5 h-5 w-5 rounded accent-[#0E1117]"
           />
-          <span className="text-xs font-medium leading-snug text-[#0F172A] sm:text-sm">
+          <span className="text-xs font-medium leading-snug text-[#14181F] sm:text-sm">
             En casa esperan una carrera específica y quiero preparar una guía clara para conversarlo juntos (<strong>Modo Familia</strong>).
           </span>
         </label>

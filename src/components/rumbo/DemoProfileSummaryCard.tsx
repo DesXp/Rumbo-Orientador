@@ -28,25 +28,25 @@ export function DemoProfileSummaryCard({
     return (
       <section
         aria-label={`Resumen del perfil ficticio ${profile.id}`}
-        className="mb-6 rounded-[20px] border border-[#0B1B3A]/20 bg-white p-5 shadow-xs sm:p-6"
+        className="mb-6 rounded-[20px] border border-[#0E1117]/20 bg-[#FDFBF7] p-5 shadow-xs sm:p-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DBD0] pb-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1B3A] px-3 py-1 text-xs font-extrabold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E1117] px-3 py-1 text-xs font-extrabold text-white">
               <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Perfil ficticio oficial · {profile.id}</span>
             </span>
-            <span className="text-sm font-bold text-[#0F172A]">
+            <span className="text-sm font-bold text-[#14181F]">
               {profile.edad} años · {profile.grado}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF2F8] px-3 py-1 text-[#0B1B3A]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#EFEAE0] px-3 py-1 text-[#0E1117]">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               {profile.ciudad}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#F0FDF4] px-3 py-1 tabular-nums text-[#15803D]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF7F0] px-3 py-1 tabular-nums text-[#0F5936]">
               <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
               Presupuesto S/ {profile.presupuesto_mensual_soles.toLocaleString("es-PE")}/mes
             </span>
@@ -54,45 +54,45 @@ export function DemoProfileSummaryCard({
         </div>
 
         <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl bg-[#F8FAFC] p-3">
-            <dt className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#475569]">
-              <Compass className="h-3.5 w-3.5 text-[#F25C1F]" aria-hidden="true" />
+          <div className="rounded-xl bg-[#F6F3EC] p-3">
+            <dt className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
+              <Compass className="h-3.5 w-3.5 text-[#D94B1E]" aria-hidden="true" />
               <span>Intereses declarados</span>
             </dt>
-            <dd className="mt-1 text-sm font-semibold text-[#0F172A]">
+            <dd className="mt-1 text-sm font-semibold text-[#14181F]">
               {profile.intereses.join(" · ")}
             </dd>
           </div>
 
-          <div className="rounded-xl bg-[#F8FAFC] p-3">
-            <dt className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#475569]">
-              <Award className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden="true" />
+          <div className="rounded-xl bg-[#F6F3EC] p-3">
+            <dt className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
+              <Award className="h-3.5 w-3.5 text-[#157A4B]" aria-hidden="true" />
               <span>Fortalezas</span>
             </dt>
-            <dd className="mt-1 text-sm font-semibold text-[#0F172A]">
+            <dd className="mt-1 text-sm font-semibold text-[#14181F]">
               {profile.fortalezas.join(" · ")}
             </dd>
           </div>
 
-          <div className="rounded-xl bg-[#F8FAFC] p-3">
-            <dt className="text-xs font-extrabold uppercase tracking-wider text-[#475569]">
+          <div className="rounded-xl bg-[#F6F3EC] p-3">
+            <dt className="text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
               Cursos destacados (AD / A)
             </dt>
-            <dd className="mt-1 text-sm font-semibold text-[#0F172A]">
+            <dd className="mt-1 text-sm font-semibold text-[#14181F]">
               {topCourses.length > 0
                 ? topCourses.join(" · ")
                 : "Rendimiento equilibrado (B)"}
             </dd>
           </div>
 
-          <div className="rounded-xl bg-[#FFF4EE]/70 p-3">
-            <dt className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#B83B0B]">
+          <div className="rounded-xl bg-[#FFF1EB]/70 p-3">
+            <dt className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#8F2A09]">
               <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Meta y preocupación</span>
             </dt>
-            <dd className="mt-1 text-sm text-[#0F172A]">
+            <dd className="mt-1 text-sm text-[#14181F]">
               <strong className="font-semibold">{profile.preferencia}</strong>
-              <span className="block text-xs text-[#475569]">
+              <span className="block text-xs text-[#4E5563]">
                 Preocupación: {profile.preocupacion}
               </span>
             </dd>
@@ -100,7 +100,7 @@ export function DemoProfileSummaryCard({
         </dl>
 
         {onAskAgentAsProfile && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2DBD0] pt-4">
             <div className="flex w-full min-w-0 flex-wrap items-center gap-2">
               <Button
                 type="button"
@@ -119,7 +119,7 @@ export function DemoProfileSummaryCard({
                     `Soy de ${profile.ciudad}, mi presupuesto es S/ ${profile.presupuesto_mensual_soles}/mes y me preocupa "${profile.preocupacion}". ¿Cómo puedo explicarle estas 3 rutas a mi familia en lenguaje simple?`
                   )
                 }
-                className="min-h-9 max-w-full cursor-pointer rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-left text-xs font-bold text-[#0B1B3A] transition-colors hover:border-[#0B1B3A] hover:bg-[#EEF2F8]"
+                className="min-h-9 max-w-full cursor-pointer rounded-full border border-[#CBC2B3] bg-[#F6F3EC] px-3 py-1.5 text-left text-xs font-bold text-[#0E1117] transition-colors hover:border-[#0E1117] hover:bg-[#EFEAE0]"
               >
                 Probar repregunta familiar en vivo
               </button>
@@ -130,7 +130,7 @@ export function DemoProfileSummaryCard({
                     `Con mis fortalezas (${profile.fortalezas.slice(0, 2).join(", ")}) y presupuesto de S/ ${profile.presupuesto_mensual_soles}/mes en ${profile.ciudad}, ¿qué diferencia real hay entre empezar por la opción técnica de 3 años o ir directo a universidad?`
                   )
                 }
-                className="min-h-9 max-w-full cursor-pointer rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-left text-xs font-bold text-[#0B1B3A] transition-colors hover:border-[#16A34A] hover:bg-[#F0FDF4]"
+                className="min-h-9 max-w-full cursor-pointer rounded-full border border-[#CBC2B3] bg-[#F6F3EC] px-3 py-1.5 text-left text-xs font-bold text-[#0E1117] transition-colors hover:border-[#157A4B] hover:bg-[#EAF7F0]"
               >
                 Comparar técnico vs. universidad
               </button>
@@ -146,7 +146,7 @@ export function DemoProfileSummaryCard({
   return (
     <section
       aria-label={`Resumen del caso sintético ${synthetic.id}`}
-      className="mb-6 rounded-[20px] border border-[#D97706]/35 bg-white p-5 shadow-xs sm:p-6"
+      className="mb-6 rounded-[20px] border border-[#D97706]/35 bg-[#FDFBF7] p-5 shadow-xs sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -154,22 +154,22 @@ export function DemoProfileSummaryCard({
             <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Caso sintético propio · Prueba de estrés</span>
           </span>
-          <h2 className="text-base font-extrabold text-[#0B1B3A]">
+          <h2 className="text-base font-extrabold text-[#0E1117]">
             {synthetic.etiqueta}
           </h2>
         </div>
 
-        <span className="rounded-full bg-[#EEF2F8] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+        <span className="rounded-full bg-[#EFEAE0] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
           {synthetic.escenario}
         </span>
       </div>
 
-      <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
+      <p className="mt-2.5 text-sm leading-relaxed text-[#4E5563]">
         {synthetic.descripcion}
       </p>
 
       {onAskAgentAsProfile && (
-        <div className="mt-4 border-t border-[#E2E8F0] pt-3.5">
+        <div className="mt-4 border-t border-[#E2DBD0] pt-3.5">
           <Button
             type="button"
             variant="secondary"

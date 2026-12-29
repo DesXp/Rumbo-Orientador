@@ -5,26 +5,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F25C1F] disabled:pointer-events-none disabled:opacity-45 cursor-pointer select-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E] disabled:pointer-events-none disabled:opacity-45 cursor-pointer select-none",
   {
     variants: {
       variant: {
         default:
-          "bg-[#C8400D] text-white border-b-4 border-[#8C2A06] hover:bg-[#A83308] active:translate-y-[2px] active:border-b-0",
+          "bg-[#D94B1E] text-[#FDFBF7] border-b-4 border-[#8F2A09] hover:bg-[#B83B12] active:translate-y-[2px] active:scale-[0.985] active:border-b-0",
         primary:
-          "bg-[#C8400D] text-white border-b-4 border-[#8C2A06] hover:bg-[#A83308] active:translate-y-[2px] active:border-b-0",
+          "bg-[#D94B1E] text-[#FDFBF7] border-b-4 border-[#8F2A09] hover:bg-[#B83B12] active:translate-y-[2px] active:scale-[0.985] active:border-b-0",
         secondary:
-          "bg-[#0B1B3A] text-white border-b-4 border-[#071228] hover:bg-[#162C59] active:translate-y-[2px] active:border-b-0",
+          "bg-[#0E1117] text-[#FDFBF7] border-b-4 border-[#090C11] hover:bg-[#1F2937] active:translate-y-[2px] active:scale-[0.985] active:border-b-0",
         success:
-          "bg-[#15803D] text-white border-b-4 border-[#166534] hover:bg-[#166534] active:translate-y-[2px] active:border-b-0",
+          "bg-[#157A4B] text-[#FDFBF7] border-b-4 border-[#0F5936] hover:bg-[#0F5936] active:translate-y-[2px] active:scale-[0.985] active:border-b-0",
         outline:
-          "bg-white text-[#0F172A] border border-[#CBD5E1] border-b-4 border-b-[#94A3B8] hover:bg-[#F8FAFC] hover:border-[#0B1B3A] active:translate-y-[2px] active:border-b-2",
+          "bg-[#FDFBF7] text-[#14181F] border border-[#CBC2B3] border-b-[3px] border-b-[#ABA190] hover:bg-[#EFEAE0] hover:border-[#0E1117] active:translate-y-[2px] active:scale-[0.985] active:border-b",
         outlineDark:
-          "bg-transparent text-white border border-white/30 border-b-4 border-b-white/20 hover:bg-white/10 active:translate-y-[2px] active:border-b-2",
+          "bg-white/6 text-[#FDFBF7] border border-white/25 border-b-[3px] border-b-white/15 hover:bg-white/14 active:translate-y-[2px] active:scale-[0.985] active:border-b",
         ghost:
-          "bg-transparent text-[#0F172A] hover:bg-[#F1F5F9]",
+          "bg-transparent text-[#14181F] hover:bg-[#EFEAE0]",
         link:
-          "bg-transparent text-[#0B1B3A] underline-offset-4 hover:underline hover:text-[#F25C1F] p-0 min-h-0",
+          "bg-transparent text-[#0E1117] underline-offset-4 hover:underline hover:text-[#B83B12] p-0 min-h-0",
       },
       size: {
         default: "min-h-12 px-5 py-3 text-base",

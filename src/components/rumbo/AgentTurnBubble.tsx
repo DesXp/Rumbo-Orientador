@@ -17,10 +17,6 @@ interface AgentTurnBubbleProps {
   asHeading?: boolean;
 }
 
-/**
- * Burbuja del guía conversacional: 1–2 líneas cortas por turno.
- * El guía conversa; el motor determinista es quien puntúa.
- */
 export function AgentTurnBubble({
   turnKey,
   message,
@@ -31,38 +27,38 @@ export function AgentTurnBubble({
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="mb-6 space-y-2.5">
+    <div className="mb-7 space-y-3">
       <AnimatePresence mode="wait">
         <motion.div
           key={turnKey}
-          initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.99 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.99 }}
-          transition={{ duration: 0.18, ease: [0.19, 1, 0.22, 1] }}
-          className="flex items-start gap-3"
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+          className="flex items-start gap-3.5"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#CBD5E1] bg-[#EEF2F8] p-1.5 text-[#0B1B3A] shadow-xs">
+          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2DBD0] bg-[#FDFBF7] p-1.5 text-[#0E1117]">
             {imgError ? (
-              <Compass className="h-6 w-6 text-[#0B1B3A]" aria-hidden="true" />
+              <Compass className="h-5 w-5 text-[#0E1117]" aria-hidden="true" />
             ) : (
               <img
                 src="/images/noto/target.webp"
                 alt="Guía Rumbo"
-                width={32}
-                height={32}
+                width={28}
+                height={28}
                 loading="eager"
                 decoding="async"
                 onError={() => setImgError(true)}
-                className="h-8 w-8 object-contain"
+                className="h-7 w-7 object-contain"
               />
             )}
           </span>
           {asHeading ? (
-            <h1 className="rounded-2xl rounded-tl-sm bg-[#EEF2F8] px-4 py-3 text-base font-bold leading-snug text-[#0B1B3A] sm:text-lg">
+            <h1 className="max-w-3xl font-display text-2xl font-extrabold leading-[1.15] tracking-tight text-[#0E1117] sm:text-3xl">
               {message}
             </h1>
           ) : (
-            <div className="rounded-2xl rounded-tl-sm bg-[#EEF2F8] px-4 py-3 text-base font-bold leading-snug text-[#0B1B3A] sm:text-lg">
+            <div className="max-w-3xl font-display text-xl font-extrabold leading-snug text-[#0E1117] sm:text-2xl">
               {message}
             </div>
           )}
@@ -73,11 +69,11 @@ export function AgentTurnBubble({
         {discovery && (
           <motion.div
             key={`d-${discovery.text}`}
-            initial={reduceMotion ? false : { opacity: 0, y: 6, scale: 0.96 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
-            className="ml-14 inline-flex items-center gap-2 rounded-full border border-[#16A34A]/25 bg-[#F0FDF4] px-3.5 py-1 text-sm font-bold text-[#15803D] shadow-xs"
+            className="ml-13 inline-flex items-center gap-2 rounded-full border border-[#157A4B]/25 bg-[#EAF7F0] px-3.5 py-1 text-sm font-bold text-[#0F5936]"
           >
             <img
               src={discovery.notoSrc}
@@ -126,9 +122,9 @@ export function TurnDots({
               onClick={() => onStepClick?.(target)}
               title={`Volver al paso ${target}`}
               aria-label={`Volver al paso ${target}`}
-              className="relative h-3 flex-1 cursor-pointer overflow-hidden rounded-full bg-[#E2E8F0] transition-transform duration-150 hover:scale-y-125"
+              className="relative h-2.5 flex-1 cursor-pointer overflow-hidden rounded-full bg-[#E2DBD0] transition-transform duration-150 hover:scale-y-125"
             >
-              <span className="block h-full w-full rounded-full bg-[#16A34A] hover:bg-[#15803D]" />
+              <span className="block h-full w-full rounded-full bg-[#157A4B] hover:bg-[#0F5936]" />
             </button>
           );
         }
@@ -136,16 +132,16 @@ export function TurnDots({
         return (
           <span
             key={target}
-            className="relative h-3 flex-1 overflow-hidden rounded-full bg-[#E2E8F0]"
+            className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[#E2DBD0]"
           >
             {(isDone || isCurrent) && (
               <motion.span
                 initial={reduceMotion ? false : { scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 0.28, ease: [0.19, 1, 0.22, 1] }}
+                transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
                 style={{ transformOrigin: "left center" }}
                 className={`block h-full w-full rounded-full ${
-                  isCurrent ? "bg-[#F25C1F]" : "bg-[#16A34A]"
+                  isCurrent ? "bg-[#D94B1E]" : "bg-[#157A4B]"
                 }`}
               />
             )}

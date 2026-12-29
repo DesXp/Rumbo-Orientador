@@ -105,19 +105,19 @@ export const AI_LEVEL_LABELS: Record<
 > = {
   alta: {
     short: "Alta transformación IA",
-    badgeClass: "border-[#F25C1F]/30 bg-[#FFF4EE] text-[#B83B0B]",
+    badgeClass: "border-[#D94B1E]/30 bg-[#FFF1EB] text-[#B83B12]",
   },
   "media-alta": {
     short: "Transformación media-alta",
-    badgeClass: "border-[#0B1B3A]/20 bg-[#EEF2F8] text-[#0B1B3A]",
+    badgeClass: "border-[#0E1117]/20 bg-[#EFEAE0] text-[#0E1117]",
   },
   media: {
     short: "Transformación moderada",
-    badgeClass: "border-[#16A34A]/25 bg-[#F0FDF4] text-[#15803D]",
+    badgeClass: "border-[#157A4B]/25 bg-[#EAF7F0] text-[#0F5936]",
   },
   "baja-media": {
     short: "Alta ventaja presencial",
-    badgeClass: "border-[#16A34A]/30 bg-[#F0FDF4] text-[#15803D]",
+    badgeClass: "border-[#157A4B]/30 bg-[#EAF7F0] text-[#0F5936]",
   },
 };
 

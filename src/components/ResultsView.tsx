@@ -35,6 +35,7 @@ import { ExportableRoiSheet } from "@/components/rumbo/ExportableRoiSheet";
 import { ComplementaryCareersView } from "@/components/rumbo/ComplementaryCareersView";
 import { ResultsComparePanel } from "@/components/rumbo/ResultsComparePanel";
 import { ResultsFuturePanel } from "@/components/rumbo/ResultsFuturePanel";
+import { ResultsBentoOverview } from "@/components/rumbo/ResultsBentoOverview";
 import { PostGuidanceHub } from "@/components/rumbo/PostGuidanceHub";
 import { ResultsHeaderBanner } from "@/components/rumbo/ResultsHeaderBanner";
 import {
@@ -43,7 +44,12 @@ import {
   ResultsPrintSummary,
   ScctSelfEfficacyNotice,
 } from "@/components/rumbo/ResultsGuidanceBlocks";
-import { ResultsWhatIfBar, orderRoutesWithWhatIf, type WhatIfBudget, type WhatIfPriority } from "@/components/rumbo/ResultsWhatIfBar";
+import {
+  ResultsWhatIfBar,
+  orderRoutesWithWhatIf,
+  type WhatIfBudget,
+  type WhatIfPriority,
+} from "@/components/rumbo/ResultsWhatIfBar";
 import { RiasecRadarChart, RoiTimelineChart } from "@/components/rumbo/ResultsCharts";
 import { RouteCard } from "./RouteCard";
 import { FamilySimulator } from "./FamilySimulator";
@@ -209,14 +215,18 @@ export function ResultsView({
     },
   ];
 
+  const featuredRoute = orderedRoutes[0];
+  const secondaryRoutes = orderedRoutes.slice(1);
+
   return (
-    <section aria-label="Panel de resultados vocacionales" className="space-y-8">
+    <section aria-label="Panel de resultados vocacionales" className="space-y-6">
       {audience === "familia" && (
-        <p className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm leading-relaxed text-[#334155]">
-          <span className="font-bold text-[#0B1B3A]">Recorrido en familia.</span>{" "}
+        <p className="rounded-xl border border-[#E2DBD0] bg-[#FDFBF7] px-4 py-3 text-sm leading-relaxed text-[#4E5563]">
+          <span className="font-bold text-[#0E1117]">Recorrido en familia.</span>{" "}
           Estas rutas parten de las respuestas del estudiante; úsenlas para conversar y explorar opciones juntos.
         </p>
       )}
+
       <ResultsHeaderBanner
         result={result}
         savedLocally={savedLocally}
@@ -231,35 +241,53 @@ export function ResultsView({
         <CalmModeResultsView
           result={result}
           routesGrid={
-            <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {orderedRoutes.map(({ ruta, badge, isHighlighted }, idx) => (
-                <div key={ruta.carreraId} className="flex min-w-0">
-                  <RouteCard
-                    ruta={ruta}
-                    index={idx}
-                    whatIfBadge={badge}
-                    isHighlighted={isHighlighted}
-                    challengeCompleted={
-                      Boolean(passport.routes[ruta.carreraId]?.milestones.simulador) ||
-                      triedChallengeIds.includes(ruta.carreraId)
-                    }
-                    onViewRoute={handleOpenRoute}
-                    onTryChallenge={handleTryRouteChallenge}
-                  />
-                </div>
-              ))}
+            <div className="space-y-5">
+              {featuredRoute && (
+                <RouteCard
+                  ruta={featuredRoute.ruta}
+                  index={0}
+                  featured
+                  whatIfBadge={featuredRoute.badge}
+                  isHighlighted={featuredRoute.isHighlighted}
+                  challengeCompleted={
+                    Boolean(passport.routes[featuredRoute.ruta.carreraId]?.milestones.simulador) ||
+                    triedChallengeIds.includes(featuredRoute.ruta.carreraId)
+                  }
+                  onViewRoute={handleOpenRoute}
+                  onTryChallenge={handleTryRouteChallenge}
+                />
+              )}
+              <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+                {secondaryRoutes.map(({ ruta, badge, isHighlighted }, idx) => (
+                  <div key={ruta.carreraId} className="flex min-w-0">
+                    <RouteCard
+                      ruta={ruta}
+                      index={idx + 1}
+                      whatIfBadge={badge}
+                      isHighlighted={isHighlighted}
+                      challengeCompleted={
+                        Boolean(passport.routes[ruta.carreraId]?.milestones.simulador) ||
+                        triedChallengeIds.includes(ruta.carreraId)
+                      }
+                      onViewRoute={handleOpenRoute}
+                      onTryChallenge={handleTryRouteChallenge}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           }
           onShowAllTools={() => setShowFullToolsInCalm(true)}
           onOpenMethodology={() => setMethodologyOpen(true)}
         />
       ) : (
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <aside className="no-print min-w-0 lg:col-span-3">
+        <div className="space-y-6">
+          {/* Barra horizontal editorial sticky (libera las 12 columnas completas) */}
+          <div className="no-print sticky top-[68px] z-20 -mx-1 border-b border-[#E2DBD0] bg-[#F6F3EC]/92 px-1 py-2.5 backdrop-blur-md">
             <div
               role="tablist"
               aria-label="Secciones de tus resultados"
-              className="flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-24 lg:flex-col lg:overflow-visible lg:rounded-2xl lg:border lg:border-[#E2E8F0] lg:bg-white lg:p-3 lg:shadow-xs"
+              className="flex gap-2 overflow-x-auto no-scrollbar"
             >
               {navItems.map((item, idx) => {
                 const active = activeSection === item.id;
@@ -274,8 +302,10 @@ export function ResultsView({
                     onClick={() => setActiveSection(item.id)}
                     onKeyDown={(e) => {
                       let nextIdx = -1;
-                      if (e.key === "ArrowRight" || e.key === "ArrowDown") nextIdx = (idx + 1) % navItems.length;
-                      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") nextIdx = (idx - 1 + navItems.length) % navItems.length;
+                      if (e.key === "ArrowRight" || e.key === "ArrowDown")
+                        nextIdx = (idx + 1) % navItems.length;
+                      else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+                        nextIdx = (idx - 1 + navItems.length) % navItems.length;
                       else if (e.key === "Home") nextIdx = 0;
                       else if (e.key === "End") nextIdx = navItems.length - 1;
                       if (nextIdx >= 0) {
@@ -285,28 +315,34 @@ export function ResultsView({
                         document.getElementById(`results-tab-${nextItem.id}`)?.focus();
                       }
                     }}
-                    className={`relative flex min-h-11 shrink-0 cursor-pointer items-center justify-between gap-2.5 overflow-hidden rounded-xl px-4 py-2.5 text-sm font-bold transition-colors lg:w-full ${
+                    className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition-colors ${
                       active
-                        ? "text-white"
-                        : "border border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#EEF2F8] hover:text-[#0B1B3A] lg:border-transparent"
+                        ? "text-[#FDFBF7]"
+                        : "border border-[#E2DBD0] bg-[#FDFBF7] text-[#4E5563] hover:border-[#0E1117]/40 hover:text-[#0E1117]"
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="results-section-pill"
-                        transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 30 }}
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 380, damping: 32 }
+                        }
                         aria-hidden="true"
-                        className="absolute inset-0 rounded-xl bg-[#0B1B3A] shadow-xs"
+                        className="absolute inset-0 rounded-full bg-[#0E1117]"
                       />
                     )}
-                    <span className="relative z-10 flex items-center gap-2.5">
+                    <span className="relative z-10 flex items-center gap-2">
                       {item.icon}
                       <span>{item.label}</span>
                     </span>
                     {item.badge && (
                       <span
-                        className={`relative z-10 rounded-full px-2 py-0.5 text-xs font-extrabold tabular-nums ${
-                          active ? "bg-white/20 text-white" : "bg-[#F1F5F9] text-[#0B1B3A]"
+                        className={`font-data relative z-10 rounded-full px-2 py-0.5 text-xs font-bold ${
+                          active
+                            ? "bg-white/20 text-[#FDFBF7]"
+                            : "bg-[#EFEAE0] text-[#0E1117]"
                         }`}
                       >
                         {item.badge}
@@ -316,55 +352,63 @@ export function ResultsView({
                 );
               })}
             </div>
-          </aside>
+          </div>
 
-          <div className="min-w-0 space-y-8 lg:col-span-9">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeSection}
-                id={`results-panel-${activeSection}`}
-                role="tabpanel"
-                aria-labelledby={`results-tab-${activeSection}`}
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.2, ease: [0.19, 1, 0.22, 1] }}
-              >
-                {/* SECCIÓN 1: TUS 3 CAMINOS */}
-                {activeSection === "caminos" && (
-                  <div className="space-y-6">
-                    <ResultsWhatIfBar
-                      rutas={result.rutas}
-                      originalBudget={result.resumenPerfil.presupuestoMensual}
-                      budgetConfirmed={result.resumenPerfil.presupuestoConfirmado}
-                      budget={whatIfBudget}
-                      priority={whatIfPriority}
-                      onBudgetChange={setWhatIfBudget}
-                      onPriorityChange={setWhatIfPriority}
-                      onJumpToFamily={handleJumpToFamily}
-                    />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeSection}
+              id={`results-panel-${activeSection}`}
+              role="tabpanel"
+              aria-labelledby={`results-tab-${activeSection}`}
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            >
+              {/* SECCIÓN 1: BENTO EJECUTIVO + PLAN A/B/C ASIMÉTRICO */}
+              {activeSection === "caminos" && (
+                <div className="space-y-6">
+                  <ResultsBentoOverview
+                    result={result}
+                    onJumpToFamily={handleJumpToFamily}
+                  />
 
-                    <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
-                      {orderedRoutes.map(({ ruta, badge, isHighlighted }, idx) => (
-                        <motion.div
-                          key={ruta.carreraId}
-                          layout={!reduceMotion}
-                          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={
-                            reduceMotion
-                              ? { duration: 0 }
-                              : {
-                                  layout: { type: "spring", stiffness: 320, damping: 28 },
-                                  duration: 0.22,
-                                  delay: idx * 0.08,
-                                }
-                          }
-                          className="flex min-w-0"
-                        >
+                  <ResultsWhatIfBar
+                    rutas={result.rutas}
+                    originalBudget={result.resumenPerfil.presupuestoMensual}
+                    budgetConfirmed={result.resumenPerfil.presupuestoConfirmado}
+                    budget={whatIfBudget}
+                    priority={whatIfPriority}
+                    onBudgetChange={setWhatIfBudget}
+                    onPriorityChange={setWhatIfPriority}
+                    onJumpToFamily={handleJumpToFamily}
+                  />
+
+                  <div className="space-y-5">
+                    {featuredRoute && (
+                      <RouteCard
+                        ruta={featuredRoute.ruta}
+                        index={0}
+                        featured
+                        whatIfBadge={featuredRoute.badge}
+                        isHighlighted={featuredRoute.isHighlighted}
+                        challengeCompleted={
+                          Boolean(
+                            passport.routes[featuredRoute.ruta.carreraId]?.milestones
+                              .simulador
+                          ) || triedChallengeIds.includes(featuredRoute.ruta.carreraId)
+                        }
+                        onViewRoute={handleOpenRoute}
+                        onTryChallenge={handleTryRouteChallenge}
+                      />
+                    )}
+
+                    <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+                      {secondaryRoutes.map(({ ruta, badge, isHighlighted }, idx) => (
+                        <div key={ruta.carreraId} className="flex min-w-0">
                           <RouteCard
                             ruta={ruta}
-                            index={idx}
+                            index={idx + 1}
                             whatIfBadge={badge}
                             isHighlighted={isHighlighted}
                             challengeCompleted={
@@ -374,163 +418,157 @@ export function ResultsView({
                             onViewRoute={handleOpenRoute}
                             onTryChallenge={handleTryRouteChallenge}
                           />
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
+                  </div>
 
-                    <ScctSelfEfficacyNotice
-                      axes={result.resumenPerfil.autoeficaciaBajaConInteres ?? []}
-                    />
+                  <ScctSelfEfficacyNotice
+                    axes={result.resumenPerfil.autoeficaciaBajaConInteres ?? []}
+                  />
 
-                    {result.alivioPreocupacion && (
-                      <AlivioPreocupacionCard alivio={result.alivioPreocupacion} />
-                    )}
+                  {result.alivioPreocupacion && (
+                    <AlivioPreocupacionCard alivio={result.alivioPreocupacion} />
+                  )}
 
-                    {result.resumenPerfil.ejesDominantes.length > 0 && (
-                      <details className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
-                        <summary className="cursor-pointer text-sm font-extrabold text-[#0B1B3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1B3A]">
-                          Ver perfil visual de tus intereses
+                  {result.resumenPerfil.ejesDominantes.length > 0 && (
+                    <details className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 sm:p-5">
+                      <summary className="cursor-pointer text-sm font-extrabold text-[#0E1117]">
+                        Ver perfil visual de tus intereses
+                      </summary>
+                      <div className="mt-4">
+                        <RiasecRadarChart
+                          ejesDominantes={result.resumenPerfil.ejesDominantes}
+                          brechaExposicion={result.resumenPerfil.brechaExposicion}
+                        />
+                      </div>
+                    </details>
+                  )}
+
+                  {result.resumenPerfil.senialVocacionPrestada && (
+                    <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E2DBD0] bg-[#EFEAE0] px-5 py-4">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src="/images/noto/green-heart.webp"
+                          alt="Apoyo familiar respetuoso"
+                          className="h-7 w-7 shrink-0 object-contain"
+                        />
+                        <p className="text-sm font-bold text-[#0E1117] sm:text-base">
+                          ¿Quieres conversarlo en casa? Mira el Modo Familia para revisar datos juntos con calma.
+                        </p>
+                      </div>
+                      <Button variant="secondary" size="sm" onClick={handleJumpToFamily}>
+                        <span>Ir a Modo Familia</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </div>
+                  )}
+
+                  {result.alternativasComplementarias &&
+                    result.alternativasComplementarias.length > 0 && (
+                      <details className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 sm:p-5">
+                        <summary className="cursor-pointer text-sm font-extrabold text-[#0E1117]">
+                          Ver carreras afines adicionales
                         </summary>
                         <div className="mt-4">
-                          <RiasecRadarChart
-                            ejesDominantes={result.resumenPerfil.ejesDominantes}
-                            brechaExposicion={result.resumenPerfil.brechaExposicion}
+                          <ComplementaryCareersView
+                            items={result.alternativasComplementarias as never}
                           />
                         </div>
                       </details>
                     )}
+                </div>
+              )}
 
-                    {result.resumenPerfil.senialVocacionPrestada && (
-                      <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-[#EEF2F8] px-5 py-4">
-                        <div className="flex items-center gap-3">
-                          <img
-                            src="/images/noto/green-heart.webp"
-                            alt="Apoyo familiar respetuoso"
-                            className="h-7 w-7 shrink-0 object-contain"
-                          />
-                          <p className="text-sm font-bold text-[#0B1B3A] sm:text-base">
-                            ¿Quieres conversarlo en casa? Mira el Modo Familia para revisar datos juntos con calma.
+              {activeSection === "futuro" && (
+                <ResultsFuturePanel
+                  rutas={result.rutas}
+                  onOpenRoute={handleOpenRoute}
+                />
+              )}
+
+              {activeSection === "comparar" && (
+                <ResultsComparePanel rutas={result.rutas} />
+              )}
+
+              {activeSection === "familia" && (
+                <div className="space-y-6">
+                  <RoiTimelineChart rutas={result.rutas} />
+
+                  <FamilySimulator
+                    result={result}
+                    catalogItems={catalogItems}
+                    budgetOptions={familyBudgetOptions}
+                    onChangeBudgetOptions={setFamilyBudgetOptions}
+                  />
+
+                  <div className="no-print rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <FileSpreadsheet className="h-5 w-5 text-[#0E1117]" aria-hidden="true" />
+                        <div>
+                          <p className="text-sm font-extrabold text-[#0E1117]">
+                            Inversión vs. ingresos estimados en soles
+                          </p>
+                          <p className="text-xs text-[#4E5563]">
+                            Compara años de estudio vs. años generando ingresos.
                           </p>
                         </div>
-                        <Button variant="secondary" size="sm" onClick={handleJumpToFamily}>
-                          <span>Ir a Modo Familia</span>
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </Button>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setShowRoiSheet((v) => !v)}
+                      >
+                        {showRoiSheet ? "Ocultar comparativa" : "Ver comparativa en soles"}
+                      </Button>
+                    </div>
+
+                    {showRoiSheet && (
+                      <div className="mt-5 border-t border-[#E2DBD0] pt-5">
+                        <ExportableRoiSheet
+                          rutas={result.rutas}
+                          budgetOptions={familyBudgetOptions}
+                        />
                       </div>
                     )}
-
-                    {result.alternativasComplementarias &&
-                      result.alternativasComplementarias.length > 0 && (
-                        <details className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
-                          <summary className="cursor-pointer text-sm font-extrabold text-[#0B1B3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1B3A]">
-                            Ver carreras afines adicionales
-                          </summary>
-                          <div className="mt-4">
-                            <ComplementaryCareersView
-                              items={result.alternativasComplementarias as never}
-                            />
-                          </div>
-                        </details>
-                      )}
                   </div>
-                )}
+                </div>
+              )}
 
-                {/* SECCIÓN 2: FUTURO 2030 */}
-                {activeSection === "futuro" && (
-                  <ResultsFuturePanel
-                    rutas={result.rutas}
-                    onOpenRoute={handleOpenRoute}
-                  />
-                )}
+              {activeSection === "plan" && (
+                <PostGuidanceHub
+                  result={result}
+                  passport={passport}
+                  onUpdatePassport={updatePassport}
+                  onPlaySimulator={handleTryRouteChallenge}
+                  onPrintForTutor={() => window.print()}
+                  onDownloadSummaryHtml={handleDownloadHtml}
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
 
-                {/* SECCIÓN 3: COMPARAR */}
-                {activeSection === "comparar" && (
-                  <ResultsComparePanel rutas={result.rutas} />
-                )}
-
-                {/* SECCIÓN 4: MODO FAMILIA Y COSTOS */}
-                {activeSection === "familia" && (
-                  <div className="space-y-6">
-                    <RoiTimelineChart rutas={result.rutas} />
-
-                    <FamilySimulator
-                      result={result}
-                      catalogItems={catalogItems}
-                      budgetOptions={familyBudgetOptions}
-                      onChangeBudgetOptions={setFamilyBudgetOptions}
-                    />
-
-                    <div className="no-print rounded-2xl border border-[#E2E8F0] bg-white p-5">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
-                          <FileSpreadsheet className="h-5 w-5 text-[#0B1B3A]" aria-hidden="true" />
-                          <div>
-                            <p className="text-sm font-extrabold text-[#0B1B3A]">
-                              Inversión vs. ingresos estimados en soles
-                            </p>
-                            <p className="text-xs text-[#475569]">
-                              Compara años de estudio vs. años generando ingresos.
-                            </p>
-                          </div>
-                        </div>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setShowRoiSheet((v) => !v)}
-                        >
-                          {showRoiSheet ? "Ocultar comparativa" : "Ver comparativa en soles"}
-                        </Button>
-                      </div>
-
-                      {showRoiSheet && (
-                        <div className="mt-5 border-t border-[#E2E8F0] pt-5">
-                          <ExportableRoiSheet
-                            rutas={result.rutas}
-                            budgetOptions={familyBudgetOptions}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                {/* SECCIÓN 5: MI PLAN DE 7 DÍAS Y RECURSOS */}
-                {activeSection === "plan" && (
-                  <PostGuidanceHub
-                    result={result}
-                    passport={passport}
-                    onUpdatePassport={updatePassport}
-                    onPlaySimulator={handleTryRouteChallenge}
-                    onPrintForTutor={() => window.print()}
-                    onDownloadSummaryHtml={handleDownloadHtml}
-                  />
-                )}
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Pie transparente de ética y metodología */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-6">
-              <p className="max-w-2xl text-xs leading-relaxed text-[#475569] sm:text-sm">
-                {result.avisoEtico}
-              </p>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setMethodologyOpen(true)}
-                className="shrink-0"
-              >
-                <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
-                <span>Metodología y fuentes</span>
-              </Button>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E2DBD0] pt-6">
+            <p className="max-w-2xl text-xs leading-relaxed text-[#4E5563] sm:text-sm">
+              {result.avisoEtico}
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setMethodologyOpen(true)}
+              className="shrink-0"
+            >
+              <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
+              <span>Metodología y fuentes</span>
+            </Button>
           </div>
         </div>
       )}
 
       <ResultsPrintSummary result={result} activeSection={activeSection} passport={passport} />
 
-      {/* Dialog enfocado de "Ver ruta" */}
       <RouteDetailDialog
         ruta={selectedRoute}
         open={Boolean(selectedRoute)}
@@ -549,7 +587,6 @@ export function ResultsView({
         }}
       />
 
-      {/* Dialog de Metodología Científica y Alcance Exploratorio */}
       <MethodologyDialog open={methodologyOpen} onOpenChange={setMethodologyOpen} />
     </section>
   );

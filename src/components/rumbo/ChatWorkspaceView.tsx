@@ -112,14 +112,14 @@ export function ChatWorkspaceView({
         Conversar con Rumbo y pizarra vocacional interactiva
       </h1>
 
-      {/* Selector móvil: Chat | Tu pizarra + cambio rápido Estudiante / Familia */}
+      {/* Selector móvil unificado */}
       <div className="space-y-2 lg:hidden">
-        <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-2">
-          <span className="text-xs font-bold text-[#475569]">Modo:</span>
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] px-3 py-2">
+          <span className="text-xs font-bold text-[#4E5563]">Modo:</span>
           <div
             role="group"
             aria-label="Cambiar rol en móvil"
-            className="inline-flex rounded-full border border-[#CBD5E1] bg-[#F8FAFC] p-0.5"
+            className="inline-flex rounded-full border border-[#CBC2B3] bg-[#F6F3EC] p-0.5"
           >
             <button
               type="button"
@@ -127,8 +127,8 @@ export function ChatWorkspaceView({
               aria-pressed={audience === "estudiante"}
               className={`cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition-colors ${
                 audience === "estudiante"
-                  ? "bg-[#0F5E59] text-white"
-                  : "text-[#475569] hover:text-[#0B1B3A]"
+                  ? "bg-[#0E1117] text-[#FDFBF7]"
+                  : "text-[#4E5563] hover:text-[#0E1117]"
               }`}
             >
               Estudiante
@@ -139,8 +139,8 @@ export function ChatWorkspaceView({
               aria-pressed={audience === "familia"}
               className={`cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition-colors ${
                 audience === "familia"
-                  ? "bg-[#0B1B3A] text-white"
-                  : "text-[#475569] hover:text-[#0B1B3A]"
+                  ? "bg-[#157A4B] text-[#FDFBF7]"
+                  : "text-[#4E5563] hover:text-[#0E1117]"
               }`}
             >
               Familia
@@ -151,7 +151,7 @@ export function ChatWorkspaceView({
         <div
           role="tablist"
           aria-label="Cambiar entre chat y pizarra vocacional"
-          className="grid grid-cols-2 gap-2 rounded-2xl border border-[#E2E8F0] bg-white p-1.5"
+          className="grid grid-cols-2 gap-2 rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-1.5"
         >
           <button
             type="button"
@@ -160,8 +160,8 @@ export function ChatWorkspaceView({
             onClick={() => setMobileTab("chat")}
             className={`inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-colors ${
               mobileTab === "chat"
-                ? "bg-[#0F5E59] text-white"
-                : "text-[#475569] hover:bg-[#F8FAFC]"
+                ? "bg-[#0E1117] text-[#FDFBF7]"
+                : "text-[#4E5563] hover:bg-[#EFEAE0]"
             }`}
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -174,8 +174,8 @@ export function ChatWorkspaceView({
             onClick={() => setMobileTab("board")}
             className={`inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-colors ${
               mobileTab === "board"
-                ? "bg-[#0B1B3A] text-white"
-                : "text-[#475569] hover:bg-[#F8FAFC]"
+                ? "bg-[#D94B1E] text-[#FDFBF7]"
+                : "text-[#4E5563] hover:bg-[#EFEAE0]"
             }`}
           >
             <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
@@ -186,7 +186,7 @@ export function ChatWorkspaceView({
         </div>
       </div>
 
-      {/* Layout 2 columnas en escritorio: Izquierda Pizarra viva | Derecha Chat limpio */}
+      {/* Layout 2 columnas: Pizarra viva | Chat editorial unificado */}
       <div className="grid grid-cols-1 gap-5 lg:h-[calc(100dvh-132px)] lg:min-h-[560px] lg:max-h-[780px] lg:grid-cols-12">
         <div
           className={`min-h-0 lg:col-span-7 ${
@@ -212,14 +212,13 @@ export function ChatWorkspaceView({
 
         <section
           aria-label="Conversación con Rumbo"
-          className={`flex min-h-[520px] flex-col overflow-hidden rounded-2xl border border-[#B7E4DC] bg-[#F2F9F7] shadow-sm lg:col-span-5 lg:min-h-0 ${
+          className={`flex min-h-[520px] flex-col overflow-hidden rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] lg:col-span-5 lg:min-h-0 ${
             mobileTab === "chat" ? "flex" : "hidden lg:flex"
           }`}
         >
-          {/* Cabecera limpia de 1 sola línea */}
-          <div className="flex items-center justify-between gap-2 border-b border-[#0D4F4B] bg-[#0F5E59] px-4 py-2.5 text-white">
+          <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#0E1117] px-4 py-2.5 text-[#FDFBF7]">
             <div className="flex items-center gap-2">
-              <p className="flex items-center gap-1.5 text-sm font-extrabold text-white">
+              <p className="flex items-center gap-1.5 font-display text-sm font-extrabold text-[#FDFBF7]">
                 <span>Rumbo</span>
                 <span
                   className="h-2 w-2 rounded-full bg-[#4ADE80]"
@@ -229,7 +228,7 @@ export function ChatWorkspaceView({
               <div
                 role="group"
                 aria-label="Cambiar rol del chat"
-                className="inline-flex rounded-full border border-white/25 bg-white/10 p-0.5"
+                className="hidden rounded-full border border-white/20 bg-white/8 p-0.5 lg:inline-flex"
               >
                 <button
                   type="button"
@@ -237,8 +236,8 @@ export function ChatWorkspaceView({
                   aria-pressed={audience === "estudiante"}
                   className={`cursor-pointer rounded-full px-2 py-0.5 text-xs font-bold transition-colors ${
                     audience === "estudiante"
-                      ? "bg-white text-[#0F5E59]"
-                      : "text-[#CCFBF1] hover:bg-white/15"
+                      ? "bg-[#FDFBF7] text-[#0E1117]"
+                      : "text-[#D6D0C4] hover:bg-white/12"
                   }`}
                 >
                   Estudiante
@@ -249,8 +248,8 @@ export function ChatWorkspaceView({
                   aria-pressed={audience === "familia"}
                   className={`cursor-pointer rounded-full px-2 py-0.5 text-xs font-bold transition-colors ${
                     audience === "familia"
-                      ? "bg-white text-[#0F5E59]"
-                      : "text-[#CCFBF1] hover:bg-white/15"
+                      ? "bg-[#FDFBF7] text-[#0E1117]"
+                      : "text-[#D6D0C4] hover:bg-white/12"
                   }`}
                 >
                   Familia
@@ -266,14 +265,13 @@ export function ChatWorkspaceView({
                 onClick={() =>
                   window.dispatchEvent(new Event("rumbo:clear-chat"))
                 }
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/8 text-[#FDFBF7] transition-colors hover:bg-white/18"
               >
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
           </div>
 
-          {/* Conversación pura (sin barras de memoria ni tarjetas fijas encima) */}
           <ChatMessageList
             scrollRef={scrollRef}
             greetingText={greetingText}
@@ -293,12 +291,11 @@ export function ChatWorkspaceView({
             }
           />
 
-          {/* Input limpio */}
-          <div className="space-y-2 border-t border-[#CBEAE4] bg-[#E8F6F3] px-4 py-3">
+          <div className="space-y-2 border-t border-[#E2DBD0] bg-[#EFEAE0]/70 px-4 py-3">
             {chatError && (
               <div
                 role="alert"
-                className="flex items-start justify-between gap-2 rounded-xl border border-[#F25C1F]/35 bg-[#FFF4EE] px-3 py-2 text-xs font-semibold text-[#B83B0B]"
+                className="flex items-start justify-between gap-2 rounded-xl border border-[#D94B1E]/35 bg-[#FFF1EB] px-3 py-2 text-xs font-semibold text-[#8F2A09]"
               >
                 <span className="flex items-start gap-1.5">
                   <AlertCircle
@@ -311,7 +308,7 @@ export function ChatWorkspaceView({
                   type="button"
                   aria-label="Cerrar aviso de error"
                   onClick={() => setChatError(null)}
-                  className="cursor-pointer rounded p-0.5 text-[#B83B0B] hover:bg-[#F25C1F]/10"
+                  className="cursor-pointer rounded p-0.5 text-[#8F2A09] hover:bg-[#D94B1E]/10"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -321,7 +318,7 @@ export function ChatWorkspaceView({
             {listening && (
               <div
                 role="status"
-                className="flex items-center justify-between gap-2 rounded-xl border border-[#0F766E]/40 bg-[#CCFBF1] px-3 py-1.5 text-xs font-bold text-[#0F5E59]"
+                className="flex items-center justify-between gap-2 rounded-xl border border-[#157A4B]/35 bg-[#EAF7F0] px-3 py-1.5 text-xs font-bold text-[#0F5936]"
               >
                 <span className="inline-flex items-center gap-1.5">
                   <MicOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -330,7 +327,7 @@ export function ChatWorkspaceView({
                 <button
                   type="button"
                   onClick={toggleVoiceInput}
-                  className="cursor-pointer rounded-md px-2 py-0.5 text-xs font-extrabold text-[#0F5E59] underline underline-offset-2"
+                  className="cursor-pointer rounded-md px-2 py-0.5 text-xs font-extrabold text-[#0F5936] underline underline-offset-2"
                 >
                   Detener
                 </button>
@@ -342,7 +339,7 @@ export function ChatWorkspaceView({
                 e.preventDefault();
                 void sendQuestion(input);
               }}
-              className="flex items-center gap-1.5 rounded-xl border border-[#99E2D8] bg-white px-3 py-1.5 shadow-xs focus-within:border-[#0F766E] focus-within:ring-2 focus-within:ring-[#0F766E]/20"
+              className="flex items-center gap-1.5 rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3 py-1.5 focus-within:border-[#0E1117] focus-within:ring-2 focus-within:ring-[#0E1117]/15"
             >
               <label htmlFor="rumbo-workspace-input" className="sr-only">
                 Pregúntale a Rumbo
@@ -360,7 +357,7 @@ export function ChatWorkspaceView({
                     : "Pregúntale a Rumbo..."
                 }
                 maxLength={240}
-                className="min-h-9 flex-1 bg-transparent text-sm text-[#0F172A] placeholder:text-[#475569] focus:outline-none disabled:opacity-60"
+                className="min-h-9 flex-1 bg-transparent text-sm text-[#14181F] placeholder:text-[#4E5563] focus:outline-none disabled:opacity-60"
               />
               <button
                 type="button"
@@ -369,8 +366,8 @@ export function ChatWorkspaceView({
                 aria-label={listening ? "Detener dictado" : "Dictar por voz"}
                 className={`flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors disabled:opacity-40 ${
                   listening
-                    ? "bg-[#CCFBF1] text-[#0F5E59]"
-                    : "text-[#0F766E] hover:bg-[#E6F5F2] hover:text-[#115E59]"
+                    ? "bg-[#EAF7F0] text-[#0F5936]"
+                    : "text-[#0E1117] hover:bg-[#EFEAE0]"
                 }`}
               >
                 <Mic className="h-4 w-4" aria-hidden="true" />
@@ -380,7 +377,7 @@ export function ChatWorkspaceView({
                 aria-label={loading ? "Enviando pregunta" : "Enviar pregunta"}
                 aria-busy={loading}
                 disabled={!input.trim() || loading || turnCount >= MAX_CHAT_TURNS}
-                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0F766E] text-white transition-colors hover:bg-[#115E59] disabled:bg-[#E2E8F0] disabled:text-[#475569]"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E1117] text-[#FDFBF7] transition-colors hover:bg-[#D94B1E] disabled:bg-[#E2DBD0] disabled:text-[#4E5563]"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -390,11 +387,11 @@ export function ChatWorkspaceView({
               </button>
             </form>
 
-            <div className="flex items-center justify-between gap-2 text-xs text-[#475569]">
+            <div className="flex items-center justify-between gap-2 text-xs text-[#4E5563]">
               <button
                 type="button"
                 onClick={() => setPrivacyOpen(true)}
-                className="cursor-pointer font-semibold text-[#0F5E59] underline decoration-[#99E2D8] underline-offset-2 hover:text-[#115E59]"
+                className="cursor-pointer font-semibold text-[#0E1117] underline decoration-[#CBC2B3] underline-offset-2 hover:text-[#B83B12]"
               >
                 Sin cuenta · Privacidad
               </button>
@@ -402,7 +399,7 @@ export function ChatWorkspaceView({
                 <button
                   type="button"
                   onClick={() => setShowSuggestions(true)}
-                  className="cursor-pointer font-semibold text-[#0F5E59] hover:underline"
+                  className="cursor-pointer font-semibold text-[#0E1117] hover:underline"
                 >
                   Ver ideas
                 </button>

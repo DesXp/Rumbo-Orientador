@@ -66,17 +66,17 @@ export function FamilyCompareCareerBox({
         : `Pertenece a ${altCareer.area}. Úsenla para contrastar costo, duración y salidas reales en casa.`;
 
   return (
-    <div className="no-print space-y-4 rounded-2xl border border-[#CBD5E1] bg-white p-5 sm:p-6">
+    <div className="no-print space-y-4 rounded-2xl border border-[#CBC2B3] bg-[#FDFBF7] p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF2F8] text-[#0B1B3A]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EFEAE0] text-[#0E1117]">
             <Scale className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h4 className="text-base font-extrabold text-[#0B1B3A] sm:text-lg">
+            <h4 className="font-display text-base font-extrabold text-[#0E1117] sm:text-lg">
               Comparar con otra carrera que tenemos en mente en casa
             </h4>
-            <p className="mt-0.5 text-sm text-[#475569]">
+            <p className="mt-0.5 text-sm text-[#4E5563]">
               Elijan cualquier carrera del catálogo de 40 opciones y contrástenla con el Plan A usando los mismos controles de presupuesto.
             </p>
           </div>
@@ -86,7 +86,7 @@ export function FamilyCompareCareerBox({
       <div>
         <label
           htmlFor="family-compare-career-select"
-          className="block text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]"
+          className="block text-xs font-extrabold uppercase tracking-wider text-[#0E1117]"
         >
           Carrera que quieren comparar
         </label>
@@ -94,7 +94,7 @@ export function FamilyCompareCareerBox({
           id="family-compare-career-select"
           value={selectedItem.career.id}
           onChange={(e) => setSelectedId(e.target.value)}
-          className="mt-1.5 min-h-11 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2 text-sm font-bold text-[#0F172A] focus:border-[#0B1B3A] focus:bg-white focus:outline-none sm:max-w-md"
+          className="mt-1.5 min-h-11 w-full rounded-xl border border-[#CBC2B3] bg-[#F6F3EC] px-3.5 py-2 text-sm font-bold text-[#14181F] focus:border-[#0E1117] focus:bg-[#FDFBF7] focus:outline-none sm:max-w-md"
         >
           {catalogItems.map((item) => (
             <option key={item.career.id} value={item.career.id}>
@@ -108,7 +108,7 @@ export function FamilyCompareCareerBox({
         {[
           {
             badge: "Plan A del estudiante",
-            badgeClass: "bg-[#0B1B3A] text-white",
+            badgeClass: "bg-[#0E1117] text-[#FDFBF7]",
             name: planACareer.nombre,
             meta: `${planACareer.tipo} · ${planACareer.area} · ${planACareer.duracion_anios} años`,
             budget: planABudget,
@@ -117,7 +117,7 @@ export function FamilyCompareCareerBox({
           },
           {
             badge: "Opción en mente en casa",
-            badgeClass: "bg-[#0F766E] text-white",
+            badgeClass: "bg-[#157A4B] text-white",
             name: altCareer.nombre,
             meta: `${altCareer.tipo} · ${altCareer.area} · ${altCareer.duracion_anios} años`,
             budget: altBudget,
@@ -127,7 +127,7 @@ export function FamilyCompareCareerBox({
         ].map((col) => (
           <div
             key={col.badge}
-            className="space-y-2.5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+            className="space-y-2.5 rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4"
           >
             <span
               className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-extrabold ${col.badgeClass}`}
@@ -135,34 +135,34 @@ export function FamilyCompareCareerBox({
               {col.badge}
             </span>
             <div>
-              <p className="text-base font-extrabold text-[#0B1B3A]">{col.name}</p>
-              <p className="text-xs text-[#475569]">{col.meta}</p>
+              <p className="font-display text-base font-extrabold text-[#0E1117]">{col.name}</p>
+              <p className="text-xs text-[#4E5563]">{col.meta}</p>
             </div>
-            <dl className="space-y-1.5 border-t border-[#E2E8F0] pt-2.5 text-sm">
+            <dl className="space-y-1.5 border-t border-[#E2DBD0] pt-2.5 text-sm">
               <div className="flex justify-between gap-2">
-                <dt className="text-[#475569]">Mensual estimado:</dt>
-                <dd className="font-extrabold tabular-nums text-[#0B1B3A]">
+                <dt className="text-[#4E5563]">Mensual estimado:</dt>
+                <dd className="font-data font-extrabold tabular-nums text-[#0E1117]">
                   S/ {col.budget.totalMonthly.toLocaleString("es-PE")}/mes
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-[#475569]">Total carrera est.:</dt>
-                <dd className="font-bold tabular-nums text-[#0F172A]">
+                <dt className="text-[#4E5563]">Total carrera est.:</dt>
+                <dd className="font-data font-bold tabular-nums text-[#14181F]">
                   S/ {col.budget.totalCareerEstimate.toLocaleString("es-PE")}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="inline-flex items-center gap-1 text-[#475569]">
+                <dt className="inline-flex items-center gap-1 text-[#4E5563]">
                   <span>Ingreso inicial ref.</span>
                   <SalaryRefHint />
                 </dt>
-                <dd className="font-semibold tabular-nums text-[#0F172A]">
+                <dd className="font-data font-semibold tabular-nums text-[#14181F]">
                   {col.salary}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-[#475569]">Demanda 2030:</dt>
-                <dd className="text-right font-semibold text-[#15803D]">
+                <dt className="text-[#4E5563]">Demanda 2030:</dt>
+                <dd className="text-right font-semibold text-[#0F5936]">
                   {col.demand}
                 </dd>
               </div>
@@ -171,7 +171,7 @@ export function FamilyCompareCareerBox({
         ))}
       </div>
 
-      <p className="rounded-xl bg-[#EEF2F8] px-4 py-3 text-xs leading-relaxed text-[#0B1B3A] sm:text-sm">
+      <p className="rounded-xl bg-[#EFEAE0] px-4 py-3 text-xs leading-relaxed text-[#0E1117] sm:text-sm">
         <strong>Nota para conversar:</strong> {affinityHint}
       </p>
     </div>

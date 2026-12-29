@@ -173,30 +173,30 @@ export function buildHtmlReportString(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rumbo Perú — Mi Orientación Vocacional</title>
   <style>
-    body { font-family: Inter, system-ui, -apple-system, sans-serif; background: #F8FAFC; color: #0F172A; margin: 0; padding: 24px; line-height: 1.55; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: #F6F3EC; color: #14181F; margin: 0; padding: 24px; line-height: 1.55; }
     .wrap { max-width: 900px; margin: 0 auto; }
-    .hero { background: #0B1B3A; color: #fff; padding: 28px; border-radius: 18px; margin-bottom: 24px; }
+    .hero { background: #0E1117; color: #FDFBF7; padding: 28px; border-radius: 18px; margin-bottom: 24px; }
     .hero h1 { margin: 0 0 8px; font-size: 26px; }
-    .hero p { margin: 0; color: #E2E8F0; font-size: 14px; }
-    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; margin-bottom: 16px; break-inside: avoid; }
-    .pill { display: inline-block; background: #EEF2F8; color: #0B1B3A; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-    .card h2 { margin: 10px 0 4px; font-size: 20px; color: #0B1B3A; }
-    .card h3 { margin: 14px 0 6px; font-size: 15px; color: #0B1B3A; }
-    .meta { margin: 0 0 12px; color: #475569; font-size: 13px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #F8FAFC; padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; }
-    .grid span { display: block; color: #475569; }
-    .note { font-size: 13px; color: #475569; }
-    .passport-row { border-top: 1px solid #E2E8F0; padding-top: 10px; margin-top: 10px; font-size: 13px; }
+    .hero p { margin: 0; color: #D6D0C4; font-size: 14px; }
+    .card { background: #FDFBF7; border: 1px solid #E2DBD0; border-radius: 16px; padding: 20px; margin-bottom: 16px; break-inside: avoid; }
+    .pill { display: inline-block; background: #EFEAE0; color: #0E1117; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .card h2 { margin: 10px 0 4px; font-size: 20px; color: #0E1117; }
+    .card h3 { margin: 14px 0 6px; font-size: 15px; color: #0E1117; }
+    .meta { margin: 0 0 12px; color: #4E5563; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #F6F3EC; padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; }
+    .grid span { display: block; color: #4E5563; }
+    .note { font-size: 13px; color: #4E5563; }
+    .passport-row { border-top: 1px solid #E2DBD0; padding-top: 10px; margin-top: 10px; font-size: 13px; }
     .passport-row p { margin: 4px 0; }
-    .ai-box { font-size: 13px; background: #EEF2F8; color: #0F172A; padding: 10px 12px; border-radius: 10px; margin: 10px 0; }
+    .ai-box { font-size: 13px; background: #EFEAE0; color: #14181F; padding: 10px 12px; border-radius: 10px; margin: 10px 0; }
     .ai-box p { margin: 4px 0; }
-    .step { font-size: 13px; background: #F0FDF4; color: #15803D; padding: 10px 12px; border-radius: 10px; }
-    footer { font-size: 12px; color: #475569; margin-top: 24px; border-top: 1px solid #E2E8F0; padding-top: 14px; }
+    .step { font-size: 13px; background: #EAF7F0; color: #0F5936; padding: 10px 12px; border-radius: 10px; }
+    footer { font-size: 12px; color: #4E5563; margin-top: 24px; border-top: 1px solid #E2DBD0; padding-top: 14px; }
     @media print {
       body { background: #fff; padding: 0; font-size: 11pt; }
-      .hero { background: #fff; color: #0F172A; border: 1px solid #CBD5E1; }
-      .hero p { color: #475569; }
-      .card { border-color: #CBD5E1; }
+      .hero { background: #fff; color: #14181F; border: 1px solid #CBC2B3; }
+      .hero p { color: #4E5563; }
+      .card { border-color: #CBC2B3; }
     }
   </style>
 </head>
@@ -214,7 +214,7 @@ export function buildHtmlReportString(
     <footer>
       <p>${escapeHtml(result.avisoEtico)}</p>
       <p>*Sueldos iniciales: estimación referencial (contrastar en Mi Carrera · MTPE). Pensiones referenciales del catálogo base Manantial (40 carreras). Verifica siempre licenciamiento vigente en MINEDU y SUNEDU.</p>
-      <p>Rumbo Vocacional IA Perú (sin registro ni datos personales) · <a href="${APP_PUBLIC_URL}" style="color:#0B1B3A;">${APP_PUBLIC_URL}</a></p>
+      <p>Rumbo Vocacional IA Perú (sin registro ni datos personales) · <a href="${APP_PUBLIC_URL}" style="color:#0E1117;">${APP_PUBLIC_URL}</a></p>
     </footer>
   </div>
 </body>

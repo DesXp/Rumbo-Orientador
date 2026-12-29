@@ -2,15 +2,21 @@
 
 Aplica a cualquier edición en `src/app/`, `src/components/` o `src/lib/career-ui-meta.ts`.
 
-## 1. Sistema de Diseño Unificado (Tokens Obligatorios)
-- **Colores estrictos (sin mezclas sin criterio):**
-  - Primario (Marca / Bandas oscuras / **Plan A**): Azul Marino `#0B1B3A` (profundo `#071228`, suave `#EEF2F8`).
-  - Acento Único de Acción (todos los CTA principales / **Plan C**): Naranja `#F25C1F` (hover `#D94A12`, borde inferior `#B83B0B`).
-  - Éxito (progreso / celebración / **"Opción pública gratuita"** / **Plan B**): Verde `#16A34A` (tinta `#15803D`, suave `#F0FDF4`).
-  - Neutros: `#FFFFFF`, `#F8FAFC`, `#F1F5F9`, borde `#E2E8F0`, tinta `#0F172A`, texto secundario mínimo `#475569`.
-- **Tipografía:** `Plus Jakarta Sans` (`next/font/google`, respaldo `Inter`). Cuerpo mínimo **`16px`**, texto auxiliar **`14px`**, nada menor a `12px`. Usar `tabular-nums` en `S/` y años.
-- **Geometría y componentes:** Tarjetas `rounded-[20px]` con 1 sombra suave y máximo 1 nivel de borde; botones `rounded-xl` con sombra inferior táctil `border-b-4` y altura mínima `44–48px`; chips `rounded-full`. Reutilizar `src/components/ui/*` (`shadcn/ui`) y `src/components/rumbo/*`.
-- **Dirección visual y cinética moderna (`DESIGN.md`):** Landing con alternancia oscuro/claro estilo Cloudflare + profundidad moderna (*glassmorphism* limpio `backdrop-blur`, degradados ambientales suaves); flujo interno con energía táctil estilo Duolingo, físicas *spring* (`motion/react`), `AnimatePresence` y `layoutId`. Respetar `prefers-reduced-motion`.
+## 1. Sistema de Diseño Unificado — *Rumbo Editorial Atlas* (`DESIGN.md` v4.0)
+- **Colores estrictos (sin deriva a Navy `#0B1B3A`, Slate `#F8FAFC`/`#E2E8F0`/`#475569` ni Teal clínico `#0F766E`):**
+  - Primario / Estructura / Bandas oscuras / Botones IA / **Plan A**: **Obsidian Ink** `#0E1117` (profundo `#090C11`, hover `#1F2937`, suave `#EFEAE0`, texto sobre oscuro `#FDFBF7` / `#D6D0C4`).
+  - Acento Único de Acción / CTA principal / **Plan C**: **Terracotta Coral** `#D94B1E` (hover `#B83B12`, labio inferior `#8F2A09`, fondo suave `#FFF1EB`).
+  - Éxito / Progreso / **"Opción pública gratuita"** / WhatsApp / **Plan B**: **Andean Forest** `#157A4B` (hover/tinta `#0F5936`, suave `#EAF7F0`, acento sobre oscuro `#8FE0B7`).
+  - Papel editorial y tinta: tarjeta `#FDFBF7`, lienzo `#F6F3EC`, sutil `#EFEAE0`, borde `#E2DBD0` (fuerte `#CBC2B3`), tinta `#14181F`, texto secundario mínimo `#4E5563`.
+  - *(Alertas preventivas conservan ámbar semántico `#FFFBEB`/`#D97706`/`#92400E`/`#78350F`.)*
+- **Tipografía (3 voces auto-hospedadas `@fontsource/*`, 100% offline):**
+  - Titulares (`h1`–`h4`, `.font-display`): `Bricolage Grotesque` (`600–800`).
+  - Cuerpo y UI (`--font-sans`): `Plus Jakarta Sans` (`400–800`). Cuerpo mínimo **`16px`**, texto auxiliar **`14px`**, nada menor a `12px`.
+  - Datos y cifras oficiales (`.font-data` + `tabular-nums`): `JetBrains Mono` (`500–700`) en montos `S/`, porcentajes, contadores y años.
+- **Geometría, atmósfera y cinética (`emil-design-eng` + `motion/react`):**
+  - Tarjetas `rounded-[20px]` con 1 sombra cálida (`rgba(14,17,23,0.08)`) y máximo 1 nivel de borde; botones `rounded-xl` con labio táctil `border-b-4` y altura mínima `44–48px`; chips `rounded-full`.
+  - Curvas `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, hover encapsulado en `@media (hover: hover) and (pointer: fine)`, atmósfera topográfica `RumboAtmosphere`, y respeto estricto a `prefers-reduced-motion` y `@media print`.
+  - Reutilizar `src/components/ui/*` (`shadcn/ui`) y `src/components/rumbo/*`.
 
 ## 2. UX Writing (Cero Jerga Técnica en la Interfaz)
 - **Prohibido mostrar al usuario final:** `motor determinista`, `neuro-simbólico`, `Zero-PII`, `circuit-breaker`, `Living Breadcrumb`, `Audit Trail`, `perfil demo P0X`, `100% CSV`, `sin dependencia externa`, códigos `C01–C40`.
@@ -19,5 +25,5 @@ Aplica a cualquier edición en `src/app/`, `src/components/` o `src/lib/career-u
 
 ## 3. Guardrails de Seguridad y Dependencias (Auditados por `npm run ui:guard`)
 - Cero `Sparkles` (`lucide-react`) y cero emojis `✨`.
-- Cero textos con gradiente (`bg-clip-text text-transparent`), cero paleta morada/neón, cero gráficos de radar/telaraña, cero spinners genéricos `"Cargando..."`.
+- Cero textos con gradiente (`bg-clip-text text-transparent`), cero paleta morada/neón, cero spinners genéricos `"Cargando..."`.
 - Prohibido instalar `html2canvas`, `tailwindcss-animate`, `vaul` o `three`. Prohibido usar `dangerouslySetInnerHTML` o `.innerHTML`.

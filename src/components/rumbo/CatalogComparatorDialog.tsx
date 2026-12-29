@@ -41,25 +41,25 @@ export function CatalogComparatorDialog({
       <DialogContent className="max-h-[90vh] w-[calc(100%-1.5rem)] max-w-5xl overflow-y-auto p-6 sm:max-w-5xl sm:p-8">
         <div className="pr-8">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1B3A] text-[#F25C1F]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E1117] text-[#D94B1E]">
               <Scale className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <DialogTitle className="text-2xl font-extrabold text-[#0B1B3A]">
+              <DialogTitle className="text-2xl font-extrabold text-[#0E1117]">
                 Comparador de Carreras ({items.length})
               </DialogTitle>
-              <DialogDescription className="text-sm text-[#475569]">
+              <DialogDescription className="text-sm text-[#4E5563]">
                 Compara lado a lado duración, costos en soles, sueldos referenciales e impacto de la IA en Perú.
               </DialogDescription>
             </div>
           </div>
         </div>
 
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-[#E2E8F0]">
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-[#E2DBD0]">
           <table className="w-full min-w-[640px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
-                <th className="w-40 px-4 py-4 text-xs font-extrabold uppercase tracking-wider text-[#475569]">
+              <tr className="border-b border-[#E2DBD0] bg-[#F6F3EC]">
+                <th className="w-40 px-4 py-4 text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
                   Criterio
                 </th>
                 {items.map((item) => (
@@ -71,10 +71,10 @@ export function CatalogComparatorDialog({
                           className="h-9 w-9 shrink-0"
                         />
                         <div>
-                          <p className="text-base font-extrabold text-[#0B1B3A]">
+                          <p className="text-base font-extrabold text-[#0E1117]">
                             {item.career.nombre}
                           </p>
-                          <p className="text-xs font-semibold text-[#475569]">
+                          <p className="text-xs font-semibold text-[#4E5563]">
                             {item.career.area}
                           </p>
                         </div>
@@ -83,7 +83,7 @@ export function CatalogComparatorDialog({
                         type="button"
                         aria-label={`Quitar ${item.career.nombre} del comparador`}
                         onClick={() => onRemove(item.career.id)}
-                        className="cursor-pointer rounded-lg p-1 text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]"
+                        className="cursor-pointer rounded-lg p-1 text-[#4E5563] hover:bg-[#E2DBD0] hover:text-[#14181F]"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -93,9 +93,9 @@ export function CatalogComparatorDialog({
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#E2E8F0] bg-white">
+            <tbody className="divide-y divide-[#E2DBD0] bg-[#FDFBF7]">
               <tr>
-                <td className="px-4 py-3.5 font-bold text-[#475569]">
+                <td className="px-4 py-3.5 font-bold text-[#4E5563]">
                   Modalidad y duración
                 </td>
                 {items.map((item) => {
@@ -105,8 +105,8 @@ export function CatalogComparatorDialog({
                       <span
                         className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-extrabold ${
                           isTech
-                            ? "bg-[#F0FDF4] text-[#15803D]"
-                            : "bg-[#EEF2F8] text-[#0B1B3A]"
+                            ? "bg-[#EAF7F0] text-[#0F5936]"
+                            : "bg-[#EFEAE0] text-[#0E1117]"
                         }`}
                       >
                         {item.career.duracion_anios} años · {item.career.tipo}
@@ -117,7 +117,7 @@ export function CatalogComparatorDialog({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-bold text-[#475569]">
+                <td className="px-4 py-3.5 font-bold text-[#4E5563]">
                   Costo mensual (S/)
                 </td>
                 {items.map((item) => {
@@ -129,12 +129,12 @@ export function CatalogComparatorDialog({
                     <td key={item.career.id} className="px-4 py-3.5">
                       <p
                         className={`font-extrabold ${
-                          cost.hasPublic ? "text-[#15803D]" : "text-[#0F172A]"
+                          cost.hasPublic ? "text-[#0F5936]" : "text-[#14181F]"
                         }`}
                       >
                         {cost.publicBadge}
                       </p>
-                      <p className="text-xs tabular-nums text-[#475569]">
+                      <p className="text-xs tabular-nums text-[#4E5563]">
                         {cost.privateDetail}
                       </p>
                     </td>
@@ -143,7 +143,7 @@ export function CatalogComparatorDialog({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-bold text-[#475569]">
+                <td className="px-4 py-3.5 font-bold text-[#4E5563]">
                   <span className="inline-flex items-center gap-1">
                     <span>Sueldo inicial ref.</span>
                     <SalaryRefHint />
@@ -154,7 +154,7 @@ export function CatalogComparatorDialog({
                   return (
                     <td
                       key={item.career.id}
-                      className="px-4 py-3.5 font-extrabold tabular-nums text-[#0B1B3A]"
+                      className="px-4 py-3.5 font-extrabold tabular-nums text-[#0E1117]"
                     >
                       {salary.label}
                     </td>
@@ -163,16 +163,16 @@ export function CatalogComparatorDialog({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-bold text-[#475569]">
+                <td className="px-4 py-3.5 font-bold text-[#4E5563]">
                   Impacto IA (2026–2030)
                 </td>
                 {items.map((item) => (
                   <td key={item.career.id} className="px-4 py-3.5">
-                    <p className="font-bold text-[#0F172A]">
+                    <p className="font-bold text-[#14181F]">
                       {AI_LABELS[item.nivelTransformacion]}
                     </p>
                     {item.habilidadesHumanas[0] && (
-                      <p className="mt-1 text-xs text-[#475569]">
+                      <p className="mt-1 text-xs text-[#4E5563]">
                         Clave humana: {item.habilidadesHumanas[0]}
                       </p>
                     )}
@@ -181,13 +181,13 @@ export function CatalogComparatorDialog({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-bold text-[#475569]">
+                <td className="px-4 py-3.5 font-bold text-[#4E5563]">
                   Salidas laborales
                 </td>
                 {items.map((item) => (
                   <td
                     key={item.career.id}
-                    className="px-4 py-3.5 text-xs leading-relaxed text-[#475569]"
+                    className="px-4 py-3.5 text-xs leading-relaxed text-[#4E5563]"
                   >
                     {item.career.salidas_laborales.join(" · ")}
                   </td>
@@ -195,13 +195,13 @@ export function CatalogComparatorDialog({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-bold text-[#475569]">
+                <td className="px-4 py-3.5 font-bold text-[#4E5563]">
                   Cursos clave
                 </td>
                 {items.map((item) => (
                   <td
                     key={item.career.id}
-                    className="px-4 py-3.5 text-xs leading-relaxed text-[#475569]"
+                    className="px-4 py-3.5 text-xs leading-relaxed text-[#4E5563]"
                   >
                     {item.career.cursos_relacionados.join(", ")}
                   </td>
@@ -211,7 +211,7 @@ export function CatalogComparatorDialog({
           </table>
         </div>
 
-        <p className="mt-2 text-xs text-[#475569]">
+        <p className="mt-2 text-xs text-[#4E5563]">
           *Sueldos iniciales: estimación referencial (validar en Mi Carrera · MTPE). Pensiones y duración son referenciales del catálogo de 40 carreras (verificar licenciamiento en SUNEDU/MINEDU).
         </p>
       </DialogContent>

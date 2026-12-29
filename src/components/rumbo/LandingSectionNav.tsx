@@ -35,7 +35,7 @@ export function LandingSectionNav() {
       className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2.5px] bg-transparent"
     >
       <div
-        className="h-full origin-left bg-[#F25C1F] transition-transform duration-100 ease-out motion-reduce:transition-none"
+        className="h-full origin-left bg-[#D94B1E] transition-transform duration-100 ease-out motion-reduce:transition-none"
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
     </div>

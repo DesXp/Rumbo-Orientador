@@ -70,15 +70,15 @@ export function buildPrintableInterviewHtml(ruta: RutaRecomendada): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guion Entrevista 15 min — ${escapeHtml(script.careerName)}</title>
   <style>
-    body { font-family: Inter, system-ui, sans-serif; color: #0F172A; background: #F8FAFC; margin: 0; padding: 24px; line-height: 1.5; }
-    .wrap { max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #CBD5E1; border-radius: 16px; padding: 24px; }
-    h1 { margin: 0 0 6px; color: #0B1B3A; font-size: 22px; }
-    .sub { margin: 0 0 14px; color: #475569; font-size: 13px; }
-    .tip { background: #F0FDF4; border: 1px solid #86EFAC; color: #166534; padding: 12px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 18px; }
-    .q-card { border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; break-inside: avoid; }
-    .q-title { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #0B1B3A; }
-    .notes-box { min-height: 44px; border-top: 1px dashed #CBD5E1; padding-top: 6px; color: #475569; font-size: 12px; }
-    footer { margin-top: 16px; font-size: 12px; color: #475569; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #14181F; background: #F6F3EC; margin: 0; padding: 24px; line-height: 1.5; }
+    .wrap { max-width: 780px; margin: 0 auto; background: #FDFBF7; border: 1px solid #CBC2B3; border-radius: 16px; padding: 24px; }
+    h1 { margin: 0 0 6px; color: #0E1117; font-size: 22px; }
+    .sub { margin: 0 0 14px; color: #4E5563; font-size: 13px; }
+    .tip { background: #EAF7F0; border: 1px solid #157A4B; color: #0F5936; padding: 12px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 18px; }
+    .q-card { border: 1px solid #E2DBD0; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; break-inside: avoid; }
+    .q-title { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #0E1117; }
+    .notes-box { min-height: 44px; border-top: 1px dashed #CBC2B3; padding-top: 6px; color: #4E5563; font-size: 12px; }
+    footer { margin-top: 16px; font-size: 12px; color: #4E5563; }
     @media print { body { background: #fff; padding: 0; } .wrap { border: none; padding: 0; } }
   </style>
 </head>

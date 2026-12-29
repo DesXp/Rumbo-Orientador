@@ -39,22 +39,22 @@ export function ChatBoardCareersSection({
   return (
     <>
       {comparePair.length === 2 && (
-        <section className="rounded-2xl border-2 border-[#0B1B3A]/20 bg-white p-4 shadow-xs">
+        <section className="rounded-2xl border border-[#0E1117]/25 bg-[#FDFBF7] p-4">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="flex items-center gap-1.5 text-sm font-extrabold text-[#0B1B3A]">
-              <Scale className="h-4 w-4 text-[#F25C1F]" aria-hidden="true" />
+            <h3 className="flex items-center gap-1.5 font-display text-sm font-extrabold text-[#0E1117]">
+              <Scale className="h-4 w-4 text-[#D94B1E]" aria-hidden="true" />
               <span>Mini-comparador rápido</span>
             </h3>
             <button
               type="button"
               onClick={onClearCompare}
-              className="cursor-pointer text-xs font-bold text-[#475569] hover:text-[#0B1B3A]"
+              className="cursor-pointer text-xs font-bold text-[#4E5563] hover:text-[#0E1117]"
             >
               Limpiar
             </button>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
-            {comparePair.map((item) => {
+          <div className="mt-3 grid grid-cols-2 gap-4 divide-x divide-[#E2DBD0] text-xs">
+            {comparePair.map((item, idx) => {
               const c = item.career;
               const cost = getCareerCostInfo(
                 c.pension_mensual_min_soles_ref,
@@ -62,24 +62,24 @@ export function ChatBoardCareersSection({
               );
               const salary = getCareerSalaryRange(c.id);
               return (
-                <div key={c.id} className="space-y-1.5 rounded-xl bg-[#F8FAFC] p-3">
+                <div key={c.id} className={idx === 1 ? "space-y-1.5 pl-4" : "space-y-1.5"}>
                   <Link
                     href={`/carreras/${c.id}`}
-                    className="block font-extrabold text-[#0B1B3A] hover:text-[#F25C1F]"
+                    className="block font-display text-sm font-extrabold text-[#0E1117] hover:text-[#B83B12]"
                   >
                     {c.nombre}
                   </Link>
-                  <p className="text-[#475569]">
+                  <p className="font-data text-[#4E5563]">
                     <strong>Duración:</strong> {c.duracion_anios} años
                   </p>
-                  <p className="text-[#475569]">
+                  <p className="font-data text-[#4E5563]">
                     <strong>Pensión:</strong>{" "}
-                    {cost.hasPublic ? "Pública sin pensión" : cost.chipText}
+                    {cost.hasPublic ? "Pública S/ 0" : cost.chipText}
                   </p>
-                  <p className="text-[#475569]">
+                  <p className="font-data text-[#4E5563]">
                     <strong>Ingreso ref.:</strong> {salary.label}
                   </p>
-                  <p className="text-[#15803D]">
+                  <p className="text-[#0F5936]">
                     <strong>Ventaja humana:</strong> {item.habilidadesHumanas[0]}
                   </p>
                 </div>
@@ -94,7 +94,7 @@ export function ChatBoardCareersSection({
                 `Compara ${comparePair[0].career.nombre} vs ${comparePair[1].career.nombre}: en qué se diferencian en el día a día y en salida laboral en Perú.`
               )
             }
-            className="mt-3 flex min-h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0B1B3A] px-3 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#162C59] disabled:opacity-50"
+            className="mt-3 flex min-h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0E1117] px-3 py-1.5 text-xs font-extrabold text-[#FDFBF7] transition-colors hover:bg-[#1F2937] disabled:opacity-50"
           >
             <MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Compararlas en el chat</span>
@@ -104,13 +104,13 @@ export function ChatBoardCareersSection({
 
       <section className="space-y-2.5">
         <div className="flex items-center justify-between gap-2 px-1">
-          <h3 className="text-sm font-extrabold text-[#0B1B3A]">
+          <h3 className="font-display text-sm font-extrabold text-[#0E1117]">
             Carreras conectadas a tu charla ({liveCareers.length})
           </h3>
           <button
             type="button"
             onClick={onOpenCatalog}
-            className="cursor-pointer text-xs font-bold text-[#0F5E59] hover:underline"
+            className="cursor-pointer text-xs font-bold text-[#B83B12] hover:underline"
           >
             Ver las 40 carreras →
           </button>
@@ -131,61 +131,60 @@ export function ChatBoardCareersSection({
             return (
               <article
                 key={c.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs transition-colors hover:border-[#0F766E]/50"
+                className="flex flex-col justify-between rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 transition-colors hover:border-[#0E1117]/50"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <CareerAreaIcon area={c.area} className="h-8 w-8 shrink-0" />
+                      <CareerAreaIcon area={c.area} className="h-7 w-7 shrink-0 text-[#0E1117]" />
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                        className={`font-data rounded-full px-2.5 py-0.5 text-xs font-bold ${
                           isTech
-                            ? "bg-[#F0FDF4] text-[#15803D]"
-                            : "bg-[#EEF2F8] text-[#0B1B3A]"
+                            ? "bg-[#EAF7F0] text-[#0F5936]"
+                            : "bg-[#EFEAE0] text-[#0E1117]"
                         }`}
                       >
                         {isTech ? "Técnica" : "Univ."} · {c.duracion_anios}a
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#15803D]">
-                      <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span className="max-w-[110px] truncate">
-                        {market.senialCorta2030}
-                      </span>
-                    </span>
                   </div>
 
-                  <h4 className="mt-2.5 text-base font-extrabold leading-snug text-[#0B1B3A]">
+                  <p className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#157A4B]">
+                    <TrendingUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{market.senialCorta2030}</span>
+                  </p>
+
+                  <h4 className="mt-2.5 font-display text-base font-extrabold leading-snug text-[#0E1117]">
                     {c.nombre}
                   </h4>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#475569]">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#4E5563]">
                     {item.diaReal}
                   </p>
 
-                  <div className="mt-2.5 space-y-1 rounded-xl bg-[#F8FAFC] px-3 py-2 text-xs">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[#475569]">Pensión:</span>
+                  <div className="mt-3 divide-y divide-[#E2DBD0] border-y border-[#E2DBD0] text-xs">
+                    <div className="flex items-center justify-between gap-2 py-1.5">
+                      <span className="text-[#4E5563]">Pensión</span>
                       <span
-                        className={`font-bold tabular-nums ${
-                          cost.hasPublic ? "text-[#15803D]" : "text-[#0F172A]"
+                        className={`font-data font-bold ${
+                          cost.hasPublic ? "text-[#157A4B]" : "text-[#0E1117]"
                         }`}
                       >
-                        {cost.hasPublic ? "Pública sin pensión" : cost.chipText}
+                        {cost.hasPublic ? "Pública S/ 0" : cost.chipText}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 text-[#475569]">
+                    <div className="flex items-center justify-between gap-2 py-1.5">
+                      <span className="inline-flex items-center gap-1 text-[#4E5563]">
                         <span>Ingreso inicial</span>
                         <SalaryRefHint />
                       </span>
-                      <span className="font-bold tabular-nums text-[#0B1B3A]">
+                      <span className="font-data font-bold text-[#0E1117]">
                         {salary.label}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E2E8F0] pt-2.5">
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     disabled={loading}
@@ -195,7 +194,7 @@ export function ChatBoardCareersSection({
                         c.id
                       )
                     }
-                    className="inline-flex min-h-9 flex-1 cursor-pointer items-center justify-center gap-1 rounded-xl bg-[#E6F5F2] px-2.5 py-1.5 text-xs font-bold text-[#0F5E59] transition-colors hover:bg-[#0F766E] hover:text-white disabled:opacity-50"
+                    className="inline-flex min-h-9 flex-1 cursor-pointer items-center justify-center gap-1 rounded-xl bg-[#EFEAE0] px-2.5 py-1.5 text-xs font-bold text-[#0E1117] transition-colors hover:bg-[#0E1117] hover:text-[#FDFBF7] disabled:opacity-50"
                   >
                     <MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Preguntar</span>
@@ -206,8 +205,8 @@ export function ChatBoardCareersSection({
                     onClick={() => onToggleCompare(c.id)}
                     className={`inline-flex min-h-9 cursor-pointer items-center justify-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-colors ${
                       isCompared
-                        ? "border-[#16A34A] bg-[#16A34A] text-white"
-                        : "border-[#CBD5E1] bg-white text-[#0B1B3A] hover:border-[#0B1B3A]"
+                        ? "border-[#157A4B] bg-[#157A4B] text-[#FDFBF7]"
+                        : "border-[#CBC2B3] bg-[#F6F3EC] text-[#0E1117] hover:border-[#0E1117]"
                     }`}
                   >
                     {isCompared ? (
@@ -219,7 +218,7 @@ export function ChatBoardCareersSection({
                   </button>
                   <Link
                     href={`/carreras/${c.id}`}
-                    className="inline-flex min-h-9 items-center justify-center gap-1 rounded-xl border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0B1B3A] transition-colors hover:border-[#0B1B3A] hover:bg-[#F8FAFC]"
+                    className="inline-flex min-h-9 items-center justify-center gap-1 rounded-xl border border-[#CBC2B3] bg-[#F6F3EC] px-2.5 py-1.5 text-xs font-bold text-[#0E1117] transition-colors hover:border-[#0E1117]"
                   >
                     <span>Página</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

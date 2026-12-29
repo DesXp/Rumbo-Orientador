@@ -119,7 +119,7 @@ export interface PlanVisualTheme {
 
 /**
  * Color fijo y consistente para Plan A, B y C en toda la aplicación.
- * Plan A -> Primario (#0B1B3A), Plan B -> Éxito (#16A34A), Plan C -> Acento (#F25C1F)
+ * Plan A -> Obsidian (#0E1117), Plan B -> Andean Forest (#157A4B), Plan C -> Terracotta Coral (#D94B1E)
  */
 export function cleanUiCopy(text: string): string {
   return text
@@ -142,11 +142,11 @@ export function getPlanTheme(rol: string): PlanVisualTheme {
       key: "B",
       shortTitle: "Plan B",
       subtitle: "Alternativa ágil",
-      solidBg: "bg-[#16A34A]",
-      softBg: "bg-[#F0FDF4]",
-      textColor: "text-[#15803D]",
-      borderColor: "border-[#16A34A]/25",
-      iconBg: "bg-[#F0FDF4] text-[#15803D]",
+      solidBg: "bg-[#157A4B]",
+      softBg: "bg-[#EAF7F0]",
+      textColor: "text-[#0F5936]",
+      borderColor: "border-[#157A4B]/25",
+      iconBg: "bg-[#EAF7F0] text-[#0F5936]",
     };
   }
   if (rol.includes("Plan C")) {
@@ -154,21 +154,21 @@ export function getPlanTheme(rol: string): PlanVisualTheme {
       key: "C",
       shortTitle: "Plan C",
       subtitle: "Para ampliar tu mirada",
-      solidBg: "bg-[#F25C1F]",
-      softBg: "bg-[#FFF4EE]",
-      textColor: "text-[#B83B0B]",
-      borderColor: "border-[#F25C1F]/25",
-      iconBg: "bg-[#FFF4EE] text-[#B83B0B]",
+      solidBg: "bg-[#D94B1E]",
+      softBg: "bg-[#FFF1EB]",
+      textColor: "text-[#B83B12]",
+      borderColor: "border-[#D94B1E]/25",
+      iconBg: "bg-[#FFF1EB] text-[#B83B12]",
     };
   }
   return {
     key: "A",
     shortTitle: "Plan A",
     subtitle: "Mayor afinidad",
-    solidBg: "bg-[#0B1B3A]",
-    softBg: "bg-[#EEF2F8]",
-    textColor: "text-[#0B1B3A]",
-    borderColor: "border-[#0B1B3A]/20",
-    iconBg: "bg-[#EEF2F8] text-[#0B1B3A]",
+    solidBg: "bg-[#0E1117]",
+    softBg: "bg-[#EFEAE0]",
+    textColor: "text-[#0E1117]",
+    borderColor: "border-[#0E1117]/20",
+    iconBg: "bg-[#EFEAE0] text-[#0E1117]",
   };
 }

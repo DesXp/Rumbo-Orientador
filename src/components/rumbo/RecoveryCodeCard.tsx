@@ -56,18 +56,18 @@ export function RecoveryCodeCard({ result }: RecoveryCodeCardProps) {
   const segments = code ? code.split("-") : [];
 
   return (
-    <Card className="no-print border-[#CBD5E1] bg-white">
+    <Card className="no-print border-[#CBC2B3] bg-[#FDFBF7]">
       <CardContent className="space-y-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2F8] text-[#0B1B3A]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFEAE0] text-[#0E1117]">
               <KeyRound className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="text-base font-extrabold text-[#0B1B3A]">
+              <h3 className="text-base font-extrabold text-[#0E1117]">
                 Código anónimo temporal (sin cuenta)
               </h3>
-              <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
+              <p className="mt-0.5 text-xs leading-relaxed text-[#4E5563]">
                 Genera un código temporal para reabrir tus 3 rutas (no guarda el historial del chat). En este piloto vive en memoria temporal del servidor y puede reiniciarse; para conservarlo siempre, descarga tu respaldo local o reporte HTML.
               </p>
             </div>
@@ -90,12 +90,12 @@ export function RecoveryCodeCard({ result }: RecoveryCodeCardProps) {
         </div>
 
         {code && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#16A34A]/30 bg-[#F0FDF4] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#157A4B]/30 bg-[#EAF7F0] p-4">
             <div className="flex flex-wrap items-center gap-2" aria-label="Código de recuperación">
               {segments.map((seg, idx) => (
                 <span
                   key={`${seg}-${idx}`}
-                  className="rounded-xl border border-[#CBD5E1] bg-white px-3 py-1.5 font-mono text-base font-extrabold tracking-widest text-[#0B1B3A] shadow-xs"
+                  className="rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3 py-1.5 font-mono text-base font-extrabold tracking-widest text-[#0E1117] shadow-xs"
                 >
                   {seg}
                 </span>
@@ -109,7 +109,7 @@ export function RecoveryCodeCard({ result }: RecoveryCodeCardProps) {
           </div>
         )}
 
-        <p className="flex items-center gap-1.5 text-xs font-semibold text-[#15803D]">
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-[#0F5936]">
           <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>Sin datos personales (código temporal en memoria del servidor, hasta 24 h sin reinicios; guarda tu respaldo local para conservarlo siempre).</span>
         </p>

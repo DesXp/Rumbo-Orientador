@@ -37,7 +37,7 @@ export function SalaryRefHint({
   const iconBtnClass =
     tone === "dark"
       ? "text-white/75 hover:bg-white/15 hover:text-white focus-visible:outline-white"
-      : "text-[#475569] hover:bg-[#E2E8F0]/70 hover:text-[#0B1B3A] focus-visible:outline-[#F25C1F]";
+      : "text-[#4E5563] hover:bg-[#E2DBD0]/70 hover:text-[#0E1117] focus-visible:outline-[#D94B1E]";
 
   return (
     <span ref={rootRef} className="relative inline-flex items-center align-middle">
@@ -59,7 +59,7 @@ export function SalaryRefHint({
         <span
           role="note"
           onClick={(e) => e.stopPropagation()}
-          className={`absolute top-full z-40 mt-1.5 w-60 rounded-xl border border-[#E2E8F0] bg-white p-3 text-left text-xs font-normal normal-case tracking-normal leading-relaxed text-[#334155] shadow-lg ${
+          className={`absolute top-full z-40 mt-1.5 w-60 rounded-xl border border-[#E2DBD0] bg-[#FDFBF7] p-3 text-left text-xs font-normal normal-case tracking-normal leading-relaxed text-[#14181F] shadow-lg ${
             align === "right" ? "right-0" : "left-0"
           }`}
         >
@@ -70,7 +70,7 @@ export function SalaryRefHint({
             href={SALARY_REF_METADATA.urlContraste}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1.5 inline-flex items-center gap-1 font-bold text-[#0B1B3A] underline decoration-[#CBD5E1] underline-offset-2 hover:text-[#F25C1F]"
+            className="mt-1.5 inline-flex items-center gap-1 font-bold text-[#0E1117] underline decoration-[#CBC2B3] underline-offset-2 hover:text-[#D94B1E]"
           >
             <span>Contrastar en {SALARY_REF_METADATA.contrasteOficial}</span>
             <ExternalLink className="h-3 w-3" aria-hidden="true" />

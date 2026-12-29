@@ -99,18 +99,18 @@ export function InterviewMissionCard({
   }
 
   return (
-    <Card className="border-[#E2E8F0] bg-white">
+    <Card className="border-[#E2DBD0] bg-[#FDFBF7]">
       <CardContent className="space-y-5 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF2F8] text-[#0B1B3A]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EFEAE0] text-[#0E1117]">
               <MessageSquareText className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#15803D]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0F5936]">
                 Misión fuera de pantalla (15 min)
               </p>
-              <h2 className="mt-0.5 text-lg font-extrabold text-[#0B1B3A] sm:text-xl">
+              <h2 className="mt-0.5 text-lg font-extrabold text-[#0E1117] sm:text-xl">
                 Guion para entrevistar a alguien del rubro
               </h2>
             </div>
@@ -131,8 +131,8 @@ export function InterviewMissionCard({
                   onClick={() => setSelectedId(ruta.carreraId)}
                   className={`min-h-11 cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
                     active
-                      ? "border-[#0B1B3A] bg-[#0B1B3A] text-white"
-                      : "border-[#CBD5E1] bg-white text-[#334155] hover:bg-[#EEF2F8]"
+                      ? "border-[#0E1117] bg-[#0E1117] text-white"
+                      : "border-[#CBC2B3] bg-[#FDFBF7] text-[#14181F] hover:bg-[#EFEAE0]"
                   }`}
                 >
                   {ruta.rol}
@@ -142,24 +142,24 @@ export function InterviewMissionCard({
           </div>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4] p-4">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#15803D]" aria-hidden="true" />
-          <p className="text-sm leading-relaxed text-[#0F172A]">
+        <div className="flex items-start gap-2.5 rounded-2xl border border-[#157A4B]/25 bg-[#EAF7F0] p-4">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#0F5936]" aria-hidden="true" />
+          <p className="text-sm leading-relaxed text-[#14181F]">
             <strong>Seguridad primero:</strong> {script.adultTip}
           </p>
         </div>
 
         <div className="space-y-2.5">
-          <p className="text-sm font-extrabold text-[#0B1B3A]">
+          <p className="text-sm font-extrabold text-[#0E1117]">
             5 preguntas para conversar sobre {script.careerName}
           </p>
           <ol className="space-y-2">
             {script.questions.map((question, idx) => (
               <li
                 key={question}
-                className="flex items-start gap-3 rounded-xl bg-[#F8FAFC] px-3.5 py-2.5 text-sm leading-relaxed text-[#0F172A]"
+                className="flex items-start gap-3 rounded-xl bg-[#F6F3EC] px-3.5 py-2.5 text-sm leading-relaxed text-[#14181F]"
               >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EEF2F8] text-xs font-extrabold text-[#0B1B3A]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EFEAE0] text-xs font-extrabold text-[#0E1117]">
                   {idx + 1}
                 </span>
                 <span>{question}</span>
@@ -171,7 +171,7 @@ export function InterviewMissionCard({
         <div className="flex flex-wrap gap-2.5">
           <Button type="button" variant="outline" size="sm" onClick={handleCopyScript}>
             {copied ? (
-              <Check className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
+              <Check className="h-4 w-4 text-[#0F5936]" aria-hidden="true" />
             ) : (
               <Copy className="h-4 w-4" aria-hidden="true" />
             )}
@@ -182,7 +182,7 @@ export function InterviewMissionCard({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-bold text-[#0B1B3A] transition-colors hover:border-[#0B1B3A] hover:bg-[#EEF2F8]"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-4 py-2 text-sm font-bold text-[#0E1117] transition-colors hover:border-[#0E1117] hover:bg-[#EFEAE0]"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Enviar por WhatsApp</span>
@@ -212,13 +212,13 @@ export function InterviewMissionCard({
           </Button>
         </div>
 
-        <div className="space-y-3 border-t border-[#E2E8F0] pt-4">
+        <div className="space-y-3 border-t border-[#E2DBD0] pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-extrabold text-[#0B1B3A]">
+              <h3 className="text-sm font-extrabold text-[#0E1117]">
                 Mis 3 aprendizajes de la entrevista
               </h3>
-              <p className="text-xs text-[#475569]">
+              <p className="text-xs text-[#4E5563]">
                 Sin nombres completos, teléfonos ni DNI. Al guardar se marca este hito en tu pasaporte.
               </p>
             </div>
@@ -240,7 +240,7 @@ export function InterviewMissionCard({
                 <div key={inputId} className="space-y-1">
                   <label
                     htmlFor={inputId}
-                    className="block text-xs font-semibold text-[#475569]"
+                    className="block text-xs font-semibold text-[#4E5563]"
                   >
                     Aprendizaje {index + 1}
                   </label>
@@ -273,7 +273,7 @@ export function InterviewMissionCard({
                           ? "Algo que no me convenció tanto..."
                           : "Una pregunta nueva para investigar..."
                     }
-                    className="min-h-11 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] placeholder:text-[#475569]/70 focus:border-[#0B1B3A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1B3A]/15"
+                    className="min-h-11 w-full rounded-xl border border-[#CBC2B3] bg-[#F6F3EC] px-3 py-2 text-xs text-[#14181F] placeholder:text-[#4E5563]/70 focus:border-[#0E1117] focus:bg-[#FDFBF7] focus:outline-none focus:ring-2 focus:ring-[#0E1117]/15"
                   />
                 </div>
               );

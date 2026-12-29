@@ -52,7 +52,7 @@ interface ChatLiveBoardProps {
 }
 
 const BUDGET_PRESETS = [
-  { value: 0, label: "Pública sin pensión" },
+  { value: 0, label: "Pública S/ 0" },
   { value: 400, label: "Hasta S/ 400" },
   { value: 800, label: "Hasta S/ 800" },
   { value: 1500, label: "S/ 1,500+" },
@@ -245,22 +245,24 @@ export function ChatLiveBoard({
     onGenerateRoutes(parsed.data);
   }
 
+  const sliderBudget = memory.presupuestoMensual ?? 600;
+
   return (
     <div className="flex h-full flex-col gap-4 overflow-y-auto pr-0.5">
       <div
         role="tablist"
         aria-label="Herramientas interactivas de la pizarra"
-        className="inline-flex w-fit flex-wrap gap-1 rounded-xl border border-[#CBD5E1] bg-white p-1 shadow-xs"
+        className="inline-flex w-fit flex-wrap gap-1 rounded-full border border-[#E2DBD0] bg-[#EFEAE0]/90 p-1"
       >
         <button
           type="button"
           role="tab"
           aria-selected={boardTab === "board"}
           onClick={() => setBoardTab("board")}
-          className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-extrabold transition-colors ${
+          className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-colors ${
             boardTab === "board"
-              ? "bg-[#0B1B3A] text-white"
-              : "text-[#475569] hover:text-[#0B1B3A]"
+              ? "bg-[#0E1117] text-[#FDFBF7]"
+              : "text-[#4E5563] hover:text-[#0E1117]"
           }`}
         >
           <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -271,10 +273,10 @@ export function ChatLiveBoard({
           role="tab"
           aria-selected={boardTab === "sim"}
           onClick={() => setBoardTab("sim")}
-          className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-extrabold transition-colors ${
+          className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-colors ${
             boardTab === "sim"
-              ? "bg-[#0F766E] text-white"
-              : "text-[#475569] hover:text-[#0F766E]"
+              ? "bg-[#157A4B] text-[#FDFBF7]"
+              : "text-[#4E5563] hover:text-[#0F5936]"
           }`}
         >
           <Gamepad2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -293,14 +295,14 @@ export function ChatLiveBoard({
         />
       ) : (
         <>
-          <section className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+          <section className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-extrabold text-[#0B1B3A]">
+                <h2 className="font-display text-lg font-extrabold text-[#0E1117]">
                   Tu pizarra en vivo
                 </h2>
-                <p className="text-xs text-[#475569]">
-                  Se actualiza con tu charla. Ajusta intereses o compara 2 opciones aquí.
+                <p className="text-xs text-[#4E5563]">
+                  Se actualiza con tu charla. Ajusta intereses o presupuesto al instante.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -308,17 +310,17 @@ export function ChatLiveBoard({
                   type="button"
                   aria-expanded={showContextControls}
                   onClick={() => setShowContextControls((prev) => !prev)}
-                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#0B1B3A] transition-colors hover:border-[#0B1B3A] hover:bg-white"
+                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#CBC2B3] bg-[#F6F3EC] px-3 py-1.5 text-xs font-bold text-[#0E1117] transition-colors hover:border-[#0E1117]"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{showContextControls ? "Ocultar" : "Ciudad y presupuesto"}</span>
+                  <span>{showContextControls ? "Ocultar" : "Ciudad y opciones"}</span>
                 </button>
                 {onGenerateRoutes && (
                   <button
                     type="button"
                     disabled={loading}
                     onClick={handleBuildRoutes}
-                    className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F25C1F] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#D94A12] disabled:opacity-50"
+                    className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#D94B1E] px-3.5 py-1.5 text-xs font-extrabold text-[#FDFBF7] transition-colors hover:bg-[#B83B12] disabled:opacity-50"
                   >
                     <span>Armar 3 rutas</span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -338,14 +340,50 @@ export function ChatLiveBoard({
                     onClick={() => toggleInterest(opt.id)}
                     className={`cursor-pointer rounded-full border px-2.5 py-1 text-xs font-bold transition-colors ${
                       active
-                        ? "border-[#0F766E] bg-[#0F766E] text-white"
-                        : "border-[#CBD5E1] bg-[#F8FAFC] text-[#334155] hover:border-[#0F766E] hover:text-[#0F5E59]"
+                        ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
+                        : "border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F] hover:border-[#0E1117]"
                     }`}
                   >
                     {opt.label}
                   </button>
                 );
               })}
+            </div>
+
+            {/* Slider generativo de presupuesto mensual en soles */}
+            <div className="mt-4 border-t border-[#E2DBD0] pt-3">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <label htmlFor="board-budget-slider" className="font-bold text-[#0E1117]">
+                  Presupuesto mensual aprox.
+                </label>
+                <span
+                  className={`font-data font-bold ${
+                    sliderBudget === 0 ? "text-[#157A4B]" : "text-[#0E1117]"
+                  }`}
+                >
+                  {sliderBudget === 0
+                    ? "Pública S/ 0"
+                    : `Hasta S/ ${sliderBudget.toLocaleString("es-PE")}/mes`}
+                </span>
+              </div>
+              <input
+                id="board-budget-slider"
+                type="range"
+                min={0}
+                max={2000}
+                step={100}
+                value={sliderBudget}
+                onChange={(e) => {
+                  onPatchMemory({ presupuestoMensual: Number(e.target.value) });
+                  setMissingGuide(null);
+                }}
+                className="mt-2 h-2 w-full cursor-pointer accent-[#D94B1E]"
+              />
+              <div className="font-data mt-1 flex justify-between text-xs text-[#4E5563]">
+                <span>S/ 0</span>
+                <span>S/ 1,000</span>
+                <span>S/ 2,000+</span>
+              </div>
             </div>
 
             {missingGuide && (
@@ -359,9 +397,9 @@ export function ChatLiveBoard({
             )}
 
             {showContextControls && (
-              <div className="mt-3 grid grid-cols-1 gap-3 border-t border-[#E2E8F0] pt-3 sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-1 gap-3 border-t border-[#E2DBD0] pt-3 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="board-city-select" className="block text-xs font-bold text-[#0B1B3A]">
+                  <label htmlFor="board-city-select" className="block text-xs font-bold text-[#0E1117]">
                     Ciudad / región
                   </label>
                   <select
@@ -373,7 +411,7 @@ export function ChatLiveBoard({
                         setMissingGuide(null);
                       }
                     }}
-                    className="mt-1 min-h-9 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0F172A] focus:border-[#0B1B3A] focus:outline-none"
+                    className="mt-1 min-h-9 w-full rounded-xl border border-[#CBC2B3] bg-[#F6F3EC] px-3 py-1.5 text-xs font-semibold text-[#14181F] focus:border-[#0E1117] focus:outline-none"
                   >
                     <option value="">Elegir ciudad…</option>
                     {PERU_CITIES_KNOWN.map((city) => (
@@ -384,7 +422,7 @@ export function ChatLiveBoard({
                   </select>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#0B1B3A]">Presupuesto mensual aprox.</p>
+                  <p className="text-xs font-bold text-[#0E1117]">Atajos rápidos</p>
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     {BUDGET_PRESETS.map((preset) => {
                       const active = memory.presupuestoMensual === preset.value;
@@ -397,10 +435,10 @@ export function ChatLiveBoard({
                             onPatchMemory({ presupuestoMensual: preset.value });
                             setMissingGuide(null);
                           }}
-                          className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums transition-colors ${
+                          className={`font-data cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors ${
                             active
-                              ? "border-[#16A34A] bg-[#16A34A] text-white"
-                              : "border-[#CBD5E1] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0B1B3A]"
+                              ? "border-[#157A4B] bg-[#157A4B] text-[#FDFBF7]"
+                              : "border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F] hover:border-[#0E1117]"
                           }`}
                         >
                           {preset.label}
@@ -414,13 +452,13 @@ export function ChatLiveBoard({
           </section>
 
           {activeCuriosityTopic && (
-            <section className="rounded-2xl border border-[#0F766E]/30 bg-[#EDF8F5] p-4">
+            <section className="rounded-2xl border border-[#157A4B]/30 bg-[#EAF7F0] p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#0F5E59]">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#0F5936]">
                     Tema detectado en tu charla
                   </p>
-                  <h3 className="text-sm font-extrabold text-[#0B1B3A]">
+                  <h3 className="font-display text-sm font-extrabold text-[#0E1117]">
                     {activeCuriosityTopic.title}
                   </h3>
                 </div>
@@ -429,7 +467,7 @@ export function ChatLiveBoard({
                     href={activeCuriosityTopic.ecosistemaPeru[0].href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-extrabold text-[#0F5E59] ring-1 ring-[#99E2D8] hover:bg-[#0F766E] hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#157A4B]/25 bg-[#FDFBF7] px-2.5 py-1 text-xs font-extrabold text-[#0F5936] hover:bg-[#157A4B] hover:text-[#FDFBF7]"
                   >
                     <span>
                       {getEntityScopeLabel(activeCuriosityTopic.ecosistemaPeru[0].href)}:{" "}
@@ -439,8 +477,8 @@ export function ChatLiveBoard({
                   </a>
                 )}
               </div>
-              <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-[#134E4A]">
-                <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" aria-hidden="true" />
+              <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-[#0F5936]">
+                <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#157A4B]" aria-hidden="true" />
                 <span>
                   <strong>Idea gratis hoy:</strong> {activeCuriosityTopic.ideaGratuita}
                 </span>
@@ -449,11 +487,11 @@ export function ChatLiveBoard({
           )}
 
           {liveCareers.length === 0 ? (
-            <section className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
-              <h3 className="text-sm font-extrabold text-[#0B1B3A]">
+            <section className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-5">
+              <h3 className="font-display text-base font-extrabold text-[#0E1117]">
                 Elige un tema para empezar la charla
               </h3>
-              <p className="mt-0.5 text-xs text-[#475569]">
+              <p className="mt-0.5 text-xs text-[#4E5563]">
                 Al conversar en el chat, aquí aparecerán carreras reales del catálogo listas para comparar.
               </p>
               <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -466,12 +504,12 @@ export function ChatLiveBoard({
                       onPatchMemory({ interesesIds: [card.id] });
                       onAskQuestion(card.prompt);
                     }}
-                    className="flex cursor-pointer flex-col items-start rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-left transition-colors hover:border-[#0F766E] hover:bg-[#F0FDF4]/60 disabled:opacity-50"
+                    className="flex cursor-pointer flex-col items-start rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5 text-left transition-colors hover:border-[#0E1117] hover:bg-[#EFEAE0] disabled:opacity-50"
                   >
-                    <span className="text-sm font-extrabold text-[#0B1B3A]">
+                    <span className="font-display text-sm font-extrabold text-[#0E1117]">
                       {card.title}
                     </span>
-                    <span className="mt-1 text-xs leading-relaxed text-[#475569]">
+                    <span className="mt-1 text-xs leading-relaxed text-[#4E5563]">
                       {card.desc}
                     </span>
                   </button>

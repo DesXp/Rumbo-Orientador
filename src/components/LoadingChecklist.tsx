@@ -63,7 +63,7 @@ export function LoadingChecklist({ totalCareers }: LoadingChecklistProps) {
         role="status"
         aria-live="polite"
         aria-label="Preparando tus 3 caminos vocacionales"
-        className="rounded-[20px] border border-[#E2E8F0] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,27,58,0.08)] sm:p-8"
+        className="rounded-[20px] border border-[#E2DBD0] bg-[#FDFBF7] p-6 shadow-[0_6px_24px_-8px_rgba(14,17,23,0.08)] sm:p-8"
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
@@ -72,23 +72,23 @@ export function LoadingChecklist({ totalCareers }: LoadingChecklistProps) {
               className="h-16 w-16 shrink-0"
             />
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#15803D]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0F5936]">
                 Preparando tu resultado
               </p>
-              <h2 className="text-xl font-extrabold text-[#0B1B3A] sm:text-2xl">
+              <h2 className="text-xl font-extrabold text-[#0E1117] sm:text-2xl">
                 Contrastando tus respuestas con {totalCareers} carreras en Perú
               </h2>
             </div>
           </div>
-          <span className="rounded-full bg-[#F0FDF4] px-3.5 py-1.5 text-sm font-extrabold tabular-nums text-[#15803D]">
+          <span className="rounded-full bg-[#EAF7F0] px-3.5 py-1.5 text-sm font-extrabold tabular-nums text-[#0F5936]">
             {percent}%
           </span>
         </div>
 
         {/* Barra de progreso verde estilo Duolingo */}
-        <div className="mt-5 h-3.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
+        <div className="mt-5 h-3.5 w-full overflow-hidden rounded-full bg-[#E2DBD0]">
           <motion.div
-            className="h-full rounded-full bg-[#16A34A]"
+            className="h-full rounded-full bg-[#157A4B]"
             initial={{ width: "18%" }}
             animate={{ width: `${percent}%` }}
             transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
@@ -107,57 +107,57 @@ export function LoadingChecklist({ totalCareers }: LoadingChecklistProps) {
                 transition={{ duration: 0.2 }}
                 className={`flex items-start gap-3 rounded-2xl border p-4 ${
                   isDone
-                    ? "border-[#16A34A]/30 bg-[#F0FDF4]/70"
+                    ? "border-[#157A4B]/30 bg-[#EAF7F0]/70"
                     : isCurrent
-                      ? "border-[#0B1B3A]/25 bg-[#EEF2F8]/80"
-                      : "border-[#E2E8F0] bg-[#F8FAFC]"
+                      ? "border-[#0E1117]/25 bg-[#EFEAE0]/80"
+                      : "border-[#E2DBD0] bg-[#F6F3EC]"
                 }`}
               >
                 <span className="mt-0.5 shrink-0">
                   {isDone ? (
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#16A34A] text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#157A4B] text-white">
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     </span>
                   ) : isCurrent ? (
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B1B3A] text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0E1117] text-white">
                       <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />
                     </span>
                   ) : (
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#CBD5E1] bg-white text-xs font-bold text-[#475569]">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#CBC2B3] bg-[#FDFBF7] text-xs font-bold text-[#4E5563]">
                       {idx + 1}
                     </span>
                   )}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-[#0F172A]">{st.title}</p>
+                    <p className="text-sm font-bold text-[#14181F]">{st.title}</p>
                     <span
                       className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${
                         isDone
-                          ? "bg-[#16A34A]/15 text-[#15803D]"
+                          ? "bg-[#157A4B]/15 text-[#0F5936]"
                           : isCurrent
-                            ? "bg-[#FFF4EE] text-[#B83B0B]"
-                            : "text-[#475569]"
+                            ? "bg-[#FFF1EB] text-[#B83B12]"
+                            : "text-[#4E5563]"
                       }`}
                     >
                       {isDone ? "Listo" : isCurrent ? "En curso" : "Siguiente"}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-[#475569]">{st.detail}</p>
+                  <p className="mt-1 text-sm text-[#4E5563]">{st.detail}</p>
                 </div>
               </motion.li>
             );
           })}
         </ol>
 
-        <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-sm font-medium text-[#475569]">
-          <Lock className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
+        <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E2DBD0] bg-[#F6F3EC] px-4 py-1.5 text-sm font-medium text-[#4E5563]">
+          <Lock className="h-4 w-4 text-[#157A4B]" aria-hidden="true" />
           100% privado · Sin registro ni solicitud de datos personales.
         </p>
       </section>
 
       {/* Espacio para la familia estilo Stitch (#28) */}
-      <section className="overflow-hidden rounded-[20px] bg-[#0B1B3A] text-white shadow-lg">
+      <section className="overflow-hidden rounded-[20px] bg-[#0E1117] text-white shadow-lg">
         <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
           <div className="relative min-h-[220px] overflow-hidden lg:col-span-5">
             <img
@@ -169,27 +169,27 @@ export function LoadingChecklist({ totalCareers }: LoadingChecklistProps) {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#0B1B3A]/85 via-[#0B1B3A]/20 to-transparent lg:bg-gradient-to-r"
+              className="absolute inset-0 bg-gradient-to-t from-[#0E1117]/85 via-[#0E1117]/20 to-transparent lg:bg-gradient-to-r"
             />
-            <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0B1B3A]/90 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
+            <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0E1117]/90 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
               <HeartHandshake className="h-4 w-4 text-[#4ADE80]" aria-hidden="true" />
               Decisión en equipo y sin presión
             </div>
           </div>
 
           <div className="flex flex-col justify-center gap-4 p-6 lg:col-span-7 lg:p-8">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#F25C1F]">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#D94B1E]">
               Espacio para la familia
             </span>
             <h3 className="text-xl font-extrabold text-white sm:text-2xl">
               Un mensaje para papá, mamá o tutor en casa
             </h3>
-            <p className="text-base leading-relaxed text-[#CBD5E1]">
+            <p className="text-base leading-relaxed text-[#D6D0C4]">
               Elegir qué estudiar no es una decisión irreversible ni tiene que ser
               una carga económica. En los resultados verán juntos opciones públicas
               sin pensión y rutas técnicas de 3 años para empezar pronto.
             </p>
-            <ul className="space-y-2.5 text-sm text-[#E2E8F0]">
+            <ul className="space-y-2.5 text-sm text-[#D6D0C4]">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
                 <span>Costos reales en soles y opciones públicas sin pensión mensual.</span>

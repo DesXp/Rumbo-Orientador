@@ -198,12 +198,12 @@ export function ResultsWhatIfBar({
   }
 
   return (
-    <div className="no-print relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+    <div className="no-print relative overflow-hidden rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 shadow-xs">
       {/* Simulador interactivo "¿Y si cambia mi realidad?" */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0B1B3A]">
-            <SlidersHorizontal className="h-4 w-4 text-[#F25C1F]" aria-hidden="true" />
+          <p className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0E1117]">
+            <SlidersHorizontal className="h-4 w-4 text-[#D94B1E]" aria-hidden="true" />
             <span>Simulador en vivo: ¿Y si cambia tu realidad?</span>
           </p>
           {isCustomSimulation && (
@@ -213,7 +213,7 @@ export function ResultsWhatIfBar({
                 onBudgetChange("original");
                 onPriorityChange("equilibrado");
               }}
-              className="cursor-pointer text-xs font-bold text-[#0B1B3A] underline underline-offset-2 hover:text-[#F25C1F]"
+              className="cursor-pointer text-xs font-bold text-[#0E1117] underline underline-offset-2 hover:text-[#D94B1E]"
             >
               Restablecer vista original
             </button>
@@ -223,7 +223,7 @@ export function ResultsWhatIfBar({
         <div className="flex flex-col gap-2.5">
           {/* Presupuesto S/ */}
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Simular presupuesto mensual">
-            <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold text-[#475569]">
+            <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold text-[#4E5563]">
               <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Presupuesto:</span>
             </span>
@@ -238,7 +238,7 @@ export function ResultsWhatIfBar({
                   className={`relative min-h-8 cursor-pointer rounded-full px-3 py-1 text-xs font-bold tabular-nums transition-colors ${
                     active
                       ? "text-white"
-                      : "border border-[#CBD5E1] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0B1B3A]"
+                      : "border border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F] hover:border-[#0E1117]"
                   }`}
                 >
                   {active && (
@@ -250,7 +250,7 @@ export function ResultsWhatIfBar({
                           : { type: "spring", stiffness: 420, damping: 32 }
                       }
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-[#0B1B3A]"
+                      className="absolute inset-0 rounded-full bg-[#0E1117]"
                     />
                   )}
                   <span className="relative z-10">{opt.label}</span>
@@ -261,7 +261,7 @@ export function ResultsWhatIfBar({
 
           {/* Prioridad de duración */}
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Simular prioridad de duración">
-            <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold text-[#475569]">
+            <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold text-[#4E5563]">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Meta:</span>
             </span>
@@ -276,7 +276,7 @@ export function ResultsWhatIfBar({
                   className={`relative min-h-8 cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition-colors ${
                     active
                       ? "text-white"
-                      : "border border-[#CBD5E1] bg-[#F8FAFC] text-[#0F172A] hover:border-[#16A34A]"
+                      : "border border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F] hover:border-[#157A4B]"
                   }`}
                 >
                   {active && (
@@ -288,7 +288,7 @@ export function ResultsWhatIfBar({
                           : { type: "spring", stiffness: 420, damping: 32 }
                       }
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-[#16A34A]"
+                      className="absolute inset-0 rounded-full bg-[#157A4B]"
                     />
                   )}
                   <span className="relative z-10">{opt.label}</span>
@@ -304,13 +304,13 @@ export function ResultsWhatIfBar({
           initial={reduceMotion ? false : { opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18 }}
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-semibold text-[#0F172A]"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F6F3EC] px-3.5 py-2.5 text-xs font-semibold text-[#14181F]"
         >
           <span>{liveInsight}</span>
           <button
             type="button"
             onClick={onJumpToFamily}
-            className="cursor-pointer font-extrabold text-[#0B1B3A] underline underline-offset-2 hover:text-[#F25C1F]"
+            className="cursor-pointer font-extrabold text-[#0E1117] underline underline-offset-2 hover:text-[#D94B1E]"
           >
             Abrir simulador completo con mudanza →
           </button>

@@ -34,7 +34,7 @@ export function GuidanceFlowContainer({
       <div className={isLoading ? "hidden" : undefined}>
         {!isLoading && errorMsg && (
           <div role="alert" className="mx-auto mb-6 max-w-3xl">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F25C1F]/30 bg-[#FFF4EE] px-5 py-4 text-base font-medium text-[#B83B0B]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D94B1E]/30 bg-[#FFF1EB] px-5 py-4 text-base font-medium text-[#8F2A09]">
               <span>{errorMsg}</span>
               {onClearError && (
                 <Button variant="outline" size="sm" onClick={onClearError}>

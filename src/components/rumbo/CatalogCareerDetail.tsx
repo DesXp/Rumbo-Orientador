@@ -114,7 +114,7 @@ export function CatalogCareerDetail({
   return (
     <div
       aria-label={`Detalle completo de ${c.nombre}`}
-      className="overflow-hidden rounded-[20px] bg-white"
+      className="overflow-hidden rounded-[20px] bg-[#FDFBF7]"
     >
       {/* Cabecera compacta coloreada edge-to-edge */}
       <div className={`${theme.headerBg} px-5 py-4 text-white sm:px-6`}>
@@ -174,21 +174,21 @@ export function CatalogCareerDetail({
           </div>
           <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">
             <span className="flex items-center gap-1 text-xs font-semibold text-white/80">
-              <TrendingUp className="h-3.5 w-3.5 text-[#86EFAC]" aria-hidden="true" />
+              <TrendingUp className="h-3.5 w-3.5 text-[#8FE0B7]" aria-hidden="true" />
               <span>Demanda 2030</span>
             </span>
-            <p className="mt-0.5 text-sm font-extrabold text-[#86EFAC]">
+            <p className="mt-0.5 text-sm font-extrabold text-[#8FE0B7]">
               {market.senialCorta2030}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="p-4 sm:p-5">
+      <div className="bg-[#FDFBF7] p-4 sm:p-5">
         <div
           role="tablist"
           aria-label="Secciones de la ficha"
-          className="flex flex-wrap gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+          className="flex flex-wrap gap-1 rounded-xl border border-[#E2DBD0] bg-[#EFEAE0]/80 p-1"
         >
           {(
             [
@@ -206,8 +206,8 @@ export function CatalogCareerDetail({
               onClick={() => setTab(id)}
               className={`min-h-10 cursor-pointer rounded-lg px-3.5 py-1.5 text-sm font-bold transition-colors ${
                 tab === id
-                  ? "bg-[#0B1B3A] text-white"
-                  : "text-[#475569] hover:text-[#0B1B3A]"
+                  ? "bg-[#0E1117] text-[#FDFBF7]"
+                  : "text-[#4E5563] hover:text-[#0E1117]"
               }`}
             >
               {label}
@@ -216,21 +216,21 @@ export function CatalogCareerDetail({
         </div>
 
         {tab === "resumen" && (
-          <div className="mt-4 space-y-3.5">
-            <section className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+          <div className="mt-4 space-y-4">
+            <section className="border-b border-[#E2DBD0] pb-4">
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                 Un día real
               </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#4E5563]">
                 {cleanUiCopy(item.diaReal || c.salidas_laborales.join(" · "))}
               </p>
-              <p className="mt-2.5 border-t border-[#E2E8F0] pt-2.5 text-xs text-[#475569]">
-                <strong className="text-[#0B1B3A]">Mientras estudias:</strong>{" "}
+              <p className="mt-2.5 text-xs text-[#4E5563]">
+                <strong className="text-[#0E1117]">Mientras estudias:</strong>{" "}
                 {market.oportunidadesEstudiando}
               </p>
             </section>
-            <section>
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+            <section className="border-b border-[#E2DBD0] pb-4">
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                 Dónde podrías trabajar
               </h4>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -241,18 +241,18 @@ export function CatalogCareerDetail({
                 ))}
               </div>
             </section>
-            <section className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 text-sm text-[#334155]">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+            <section className="text-sm text-[#4E5563]">
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                 ¿Y la inteligencia artificial?
               </h4>
               <p className="mt-1">
-                <strong className="text-[#0F172A]">{getAiLabel(item.nivelTransformacion)}.</strong>{" "}
+                <strong className="text-[#0E1117]">{getAiLabel(item.nivelTransformacion)}.</strong>{" "}
                 Automatiza: {item.automatiza.slice(0, 2).join(", ")}. Ventaja humana:{" "}
                 {item.habilidadesHumanas.slice(0, 2).join(", ")}.
               </p>
             </section>
             {cost.hasPublic && (
-              <p className="text-xs text-[#475569]">
+              <p className="text-xs text-[#4E5563]">
                 *En universidad o instituto público no hay pensión mensual, pero sí pueden existir costos de postulación, matrícula, materiales y traslado.
               </p>
             )}
@@ -270,24 +270,24 @@ export function CatalogCareerDetail({
         {tab === "mapa" && (
           <div className="mt-4 space-y-3.5">
             <CareerSpiderChart item={item} accentHex={theme.hex} />
-            <section className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0B1B3A]">
+            <section className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                 Competencias y cursos base
               </h4>
-              <ul className="mt-2 space-y-1.5 text-sm font-medium text-[#0F172A]">
+              <ul className="mt-2 space-y-1.5 text-sm font-medium text-[#14181F]">
                 {market.competenciasClave.slice(0, 3).map((comp) => (
                   <li key={comp} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#157A4B]" aria-hidden="true" />
                     <span>{comp}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 border-t border-[#E2E8F0] pt-2.5 text-xs text-[#475569]">
-                <strong className="text-[#0F172A]">Colegio:</strong>{" "}
+              <p className="mt-3 border-t border-[#E2DBD0] pt-2.5 text-xs text-[#4E5563]">
+                <strong className="text-[#14181F]">Colegio:</strong>{" "}
                 {c.cursos_relacionados.join(", ")} ·{" "}
-                <strong className="text-[#0F172A]">Requisitos:</strong> {c.requisitos}
+                <strong className="text-[#14181F]">Requisitos:</strong> {c.requisitos}
               </p>
-              <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D]">
+              <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#0F5936]">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 Verifica el licenciamiento en MINEDU / SUNEDU antes de pagar matrícula.
               </p>
@@ -312,7 +312,7 @@ export function CatalogCareerDetail({
               href={buildCareerWhatsappUrl(item)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-2 text-sm font-extrabold text-white transition-colors hover:bg-[#16A34A]"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#157A4B] px-4 py-2 text-sm font-extrabold text-white transition-colors hover:bg-[#0F5936]"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               <span>Enviar por WhatsApp</span>
@@ -320,7 +320,7 @@ export function CatalogCareerDetail({
             <button
               type="button"
               onClick={handleCopyText}
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#CBD5E1] bg-white px-4 py-2 text-sm font-extrabold text-[#0B1B3A] transition-colors hover:border-[#0B1B3A]"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#CBC2B3] bg-[#FDFBF7] px-4 py-2 text-sm font-extrabold text-[#0E1117] transition-colors hover:border-[#0E1117]"
             >
               <Copy className="h-4 w-4" aria-hidden="true" />
               <span>Copiar resumen</span>
@@ -329,7 +329,7 @@ export function CatalogCareerDetail({
               type="button"
               onClick={handleDownloadPdf}
               disabled={exportingPdf}
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#CBD5E1] bg-white px-4 py-2 text-sm font-extrabold text-[#0B1B3A] transition-colors hover:border-[#0B1B3A] disabled:opacity-60 sm:col-span-2"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#CBC2B3] bg-[#FDFBF7] px-4 py-2 text-sm font-extrabold text-[#0E1117] transition-colors hover:border-[#0E1117] disabled:opacity-60 sm:col-span-2"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>{exportingPdf ? "Generando..." : "Descargar PDF"}</span>
@@ -337,13 +337,13 @@ export function CatalogCareerDetail({
           </div>
         )}
 
-        <div className="mt-5 flex flex-col gap-2 border-t border-[#E2E8F0] pt-4 sm:flex-row">
+        <div className="mt-5 flex flex-col gap-2 border-t border-[#E2DBD0] pt-4 sm:flex-row">
           <button
             type="button"
             onClick={handleAskRumbo}
-            className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#0D4F4B] bg-[#0F766E] px-4 py-2 text-sm font-extrabold text-white transition-all hover:bg-[#115E59] active:translate-y-[1px]"
+            className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#090C11] bg-[#0E1117] px-4 py-2 text-sm font-extrabold text-[#FDFBF7] transition-all hover:bg-[#1F2937] active:translate-y-[1px]"
           >
-            <MessageCircle className="h-4 w-4 text-[#99F6E4]" aria-hidden="true" />
+            <MessageCircle className="h-4 w-4 text-[#F28C63]" aria-hidden="true" />
             <span>Preguntar a Rumbo IA</span>
           </button>
           <button
@@ -352,8 +352,8 @@ export function CatalogCareerDetail({
             onClick={() => onToggleCompare(c.id)}
             className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border-2 px-4 py-2 text-sm font-extrabold transition-colors ${
               isComparing
-                ? "border-[#16A34A] bg-[#16A34A] text-white"
-                : "border-[#CBD5E1] bg-white text-[#0B1B3A] hover:border-[#0B1B3A]"
+                ? "border-[#157A4B] bg-[#157A4B] text-white"
+                : "border-[#CBC2B3] bg-[#FDFBF7] text-[#0E1117] hover:border-[#0E1117]"
             }`}
           >
             {isComparing ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}

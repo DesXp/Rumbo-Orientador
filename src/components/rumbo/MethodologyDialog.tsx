@@ -26,9 +26,9 @@ export function MethodologyDialog({
           Cómo calcula Rumbo tus 3 rutas reversibles con transparencia, respaldo teórico y sin caja negra.
         </DialogDescription>
 
-        <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#334155]">
-          <section className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-            <div className="flex items-center gap-2 font-extrabold text-[#0B1B3A]">
+        <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#14181F]">
+          <section className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+            <div className="flex items-center gap-2 font-extrabold text-[#0E1117]">
               <BookOpenCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               <h3>1. Constructos psicológicos (Tamizaje breve)</h3>
             </div>
@@ -45,8 +45,8 @@ export function MethodologyDialog({
             </ul>
           </section>
 
-          <section className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-            <div className="flex items-center gap-2 font-extrabold text-[#0B1B3A]">
+          <section className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+            <div className="flex items-center gap-2 font-extrabold text-[#0E1117]">
               <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
               <h3>2. Motor neuro-simbólico auditable (0% alucinación)</h3>
             </div>
@@ -55,8 +55,8 @@ export function MethodologyDialog({
             </p>
           </section>
 
-          <section className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-            <div className="flex items-center gap-2 font-extrabold text-[#0B1B3A]">
+          <section className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+            <div className="flex items-center gap-2 font-extrabold text-[#0E1117]">
               <Database className="h-4 w-4 shrink-0" aria-hidden="true" />
               <h3>3. Separación transparente de fuentes</h3>
             </div>

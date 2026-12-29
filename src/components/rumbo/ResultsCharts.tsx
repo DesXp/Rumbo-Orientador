@@ -33,16 +33,16 @@ export function RiasecRadarChart({
     const isGap = brechaExposicion.includes(axis.key);
     let tier: "principal" | "complementario" | "explorar" | "base" = "base";
     let tag = "Base";
-    let tagClass = "bg-[#F1F5F9] text-[#475569]";
+    let tagClass = "bg-[#EFEAE0] text-[#4E5563]";
 
     if (rank === 0) {
       tier = "principal";
       tag = "Señal principal";
-      tagClass = "bg-[#DCFCE7] text-[#15803D]";
+      tagClass = "bg-[#EAF7F0] text-[#0F5936]";
     } else if (rank === 1 || rank === 2) {
       tier = "complementario";
       tag = "Complementaria";
-      tagClass = "bg-[#EEF2F8] text-[#0B1B3A]";
+      tagClass = "bg-[#EFEAE0] text-[#0E1117]";
     } else if (isGap) {
       tier = "explorar";
       tag = "Por explorar";
@@ -59,19 +59,19 @@ export function RiasecRadarChart({
   });
 
   return (
-    <Card className="border-[#E2E8F0] bg-white">
+    <Card className="border-[#E2DBD0] bg-[#FDFBF7]">
       <CardContent className="p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0B1B3A]">
-              <Compass className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
+            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0E1117]">
+              <Compass className="h-4 w-4 text-[#0E1117]" aria-hidden="true" />
               <span>Señales que más destacaron en tus respuestas</span>
             </h3>
-            <p className="mt-0.5 text-xs text-[#475569]">
+            <p className="mt-0.5 text-xs text-[#4E5563]">
               Traducimos tus intereses, fortalezas y escenarios a 6 señales cotidianas (lectura cualitativa sin porcentajes inventados).
             </p>
           </div>
-          <span className="rounded-full bg-[#DCFCE7] px-2.5 py-1 text-xs font-extrabold text-[#15803D]">
+          <span className="rounded-full bg-[#EAF7F0] px-2.5 py-1 text-xs font-extrabold text-[#0F5936]">
             Basado en tus respuestas
           </span>
         </div>
@@ -83,13 +83,13 @@ export function RiasecRadarChart({
           {ordered.map((item) => (
             <li
               key={item.key}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] px-3.5 py-2.5 text-xs"
             >
               <div>
-                <span className="font-extrabold text-[#0B1B3A]">
+                <span className="font-extrabold text-[#0E1117]">
                   {item.label}:
                 </span>{" "}
-                <span className="text-[#475569]">{item.plain}</span>
+                <span className="text-[#4E5563]">{item.plain}</span>
               </div>
               <span
                 className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-extrabold ${item.tagClass}`}
@@ -113,26 +113,26 @@ export function CostVsSalaryChart({ rutas }: { rutas: RutaRecomendada[] }) {
   );
 
   return (
-    <Card className="border-[#E2E8F0] bg-white">
+    <Card className="border-[#E2DBD0] bg-[#FDFBF7]">
       <CardContent className="p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0B1B3A]">
-              <Wallet className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
+            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0E1117]">
+              <Wallet className="h-4 w-4 text-[#D94B1E]" aria-hidden="true" />
               <span>Pensión referencial vs. Ingreso inicial estimado* (S/ por mes)</span>
             </h3>
-            <p className="mt-0.5 text-xs text-[#475569]">
+            <p className="mt-0.5 text-xs text-[#4E5563]">
               Montos visibles directo sin pasar el mouse · Línea punteada = RMV Perú (S/{" "}
               {RMV_PERU_SOLES.toLocaleString("es-PE")}).
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
-            <span className="inline-flex items-center gap-1.5 text-[#15803D]">
-              <span className="h-2.5 w-4 rounded-xs bg-[#16A34A]" />
+            <span className="inline-flex items-center gap-1.5 text-[#0F5936]">
+              <span className="h-2.5 w-4 rounded-xs bg-[#157A4B]" />
               Rango sueldo inicial*
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[#C2410C]">
-              <span className="h-2.5 w-4 rounded-xs bg-[#F25C1F]" />
+            <span className="inline-flex items-center gap-1.5 text-[#B83B12]">
+              <span className="h-2.5 w-4 rounded-xs bg-[#D94B1E]" />
               Pensión privada máx.
             </span>
           </div>
@@ -157,7 +157,7 @@ export function CostVsSalaryChart({ rutas }: { rutas: RutaRecomendada[] }) {
             return (
               <div
                 key={r.carreraId}
-                className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                className="rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -166,27 +166,27 @@ export function CostVsSalaryChart({ rutas }: { rutas: RutaRecomendada[] }) {
                     >
                       {theme.shortTitle}
                     </span>
-                    <p className="text-sm font-extrabold text-[#0B1B3A]">
+                    <p className="text-sm font-extrabold text-[#0E1117]">
                       {c.nombre}
                     </p>
                   </div>
-                  <span className="text-xs font-extrabold tabular-nums text-[#15803D]">
+                  <span className="text-xs font-extrabold tabular-nums text-[#0F5936]">
                     {sal.label}
                   </span>
                 </div>
 
-                <div className="relative mt-2.5 h-6 w-full overflow-hidden rounded-lg bg-[#E2E8F0]/75">
+                <div className="relative mt-2.5 h-6 w-full overflow-hidden rounded-lg bg-[#E2DBD0]/75">
                   <div
                     style={{ left: `${rmvPct}%` }}
-                    className="pointer-events-none absolute inset-y-0 z-10 border-l-2 border-dashed border-[#475569]"
+                    className="pointer-events-none absolute inset-y-0 z-10 border-l-2 border-dashed border-[#4E5563]"
                   />
                   <div
                     style={{ width: `${salMinPct}%` }}
-                    className="absolute inset-y-0 left-0 bg-[#16A34A]/20"
+                    className="absolute inset-y-0 left-0 bg-[#157A4B]/20"
                   />
                   <div
                     style={{ left: `${salMinPct}%`, width: `${salWidth}%` }}
-                    className="absolute inset-y-0.5 flex min-w-[64px] items-center justify-center rounded-md bg-[#16A34A] px-1.5 text-xs font-extrabold tabular-nums text-white"
+                    className="absolute inset-y-0.5 flex min-w-[64px] items-center justify-center rounded-md bg-[#157A4B] px-1.5 text-xs font-extrabold tabular-nums text-white"
                   >
                     <span className="truncate">
                       ~S/ {Math.round((sal.min + sal.max) / 2).toLocaleString("es-PE")}
@@ -197,15 +197,15 @@ export function CostVsSalaryChart({ rutas }: { rutas: RutaRecomendada[] }) {
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span
                     className={`font-bold tabular-nums ${
-                      cost.hasPublic ? "text-[#15803D]" : "text-[#C2410C]"
+                      cost.hasPublic ? "text-[#0F5936]" : "text-[#B83B12]"
                     }`}
                   >
                     {cost.chipText}
                   </span>
-                  <div className="h-2.5 w-28 overflow-hidden rounded-full bg-[#E2E8F0] sm:w-40">
+                  <div className="h-2.5 w-28 overflow-hidden rounded-full bg-[#E2DBD0] sm:w-40">
                     <div
                       style={{ width: `${Math.max(6, pensionPct)}%` }}
-                      className="h-full rounded-full bg-[#F25C1F]"
+                      className="h-full rounded-full bg-[#D94B1E]"
                     />
                   </div>
                 </div>
@@ -214,13 +214,13 @@ export function CostVsSalaryChart({ rutas }: { rutas: RutaRecomendada[] }) {
           })}
         </div>
 
-        <div className="mt-2.5 flex items-center justify-between text-xs font-semibold tabular-nums text-[#475569]">
+        <div className="mt-2.5 flex items-center justify-between text-xs font-semibold tabular-nums text-[#4E5563]">
           <span>S/ 0</span>
           <span>RMV S/ {RMV_PERU_SOLES.toLocaleString("es-PE")}</span>
           <span>S/ {Math.round(maxScale / 2).toLocaleString("es-PE")}</span>
           <span>S/ {maxScale.toLocaleString("es-PE")}/mes</span>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+        <p className="mt-2 text-xs leading-relaxed text-[#4E5563]">
           *{SALARY_REF_METADATA.notaCorta}
         </p>
       </CardContent>
@@ -232,25 +232,25 @@ export function RoiTimelineChart({ rutas }: { rutas: RutaRecomendada[] }) {
   const HORIZON = 8;
 
   return (
-    <Card className="border-[#E2E8F0] bg-white">
+    <Card className="border-[#E2DBD0] bg-[#FDFBF7]">
       <CardContent className="p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0B1B3A]">
-              <Clock className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
+            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0E1117]">
+              <Clock className="h-4 w-4 text-[#0E1117]" aria-hidden="true" />
               <span>Horizonte de 8 años: estudio y etapa posterior</span>
             </h3>
-            <p className="mt-0.5 text-xs text-[#475569]">
+            <p className="mt-0.5 text-xs text-[#4E5563]">
               Años impresos en cada barra (nombres completos). La etapa posterior no garantiza empleo inmediato.
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs font-bold">
-            <span className="inline-flex items-center gap-1.5 text-[#0B1B3A]">
-              <span className="h-2.5 w-2.5 rounded-xs bg-[#0B1B3A]" />
+            <span className="inline-flex items-center gap-1.5 text-[#0E1117]">
+              <span className="h-2.5 w-2.5 rounded-xs bg-[#0E1117]" />
               Estudiando
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[#15803D]">
-              <span className="h-2.5 w-2.5 rounded-xs bg-[#16A34A]" />
+            <span className="inline-flex items-center gap-1.5 text-[#0F5936]">
+              <span className="h-2.5 w-2.5 rounded-xs bg-[#157A4B]" />
               Post-egreso
             </span>
           </div>
@@ -274,25 +274,25 @@ export function RoiTimelineChart({ rutas }: { rutas: RutaRecomendada[] }) {
                     >
                       {theme.shortTitle}
                     </span>
-                    <span className="font-extrabold text-[#0B1B3A]">
+                    <span className="font-extrabold text-[#0E1117]">
                       {c.nombre}
                     </span>
                   </div>
-                  <span className="font-bold tabular-nums text-[#475569]">
+                  <span className="font-bold tabular-nums text-[#4E5563]">
                     {c.duracion_anios} años ({c.tipo === "Programa técnico" ? "Técnica" : "Univ."})
                   </span>
                 </div>
                 <div className="flex h-7 w-full overflow-hidden rounded-lg text-xs font-extrabold tabular-nums">
                   <div
                     style={{ width: `${studyPct}%` }}
-                    className="flex items-center justify-center bg-[#0B1B3A] px-2 text-white"
+                    className="flex items-center justify-center bg-[#0E1117] px-2 text-white"
                   >
                     {studyYears}a estudio
                   </div>
                   {workYears > 0 && (
                     <div
                       style={{ width: `${workPct}%` }}
-                      className="flex items-center justify-center bg-[#16A34A] px-2 text-white"
+                      className="flex items-center justify-center bg-[#157A4B] px-2 text-white"
                     >
                       {workYears}a post-egreso
                     </div>

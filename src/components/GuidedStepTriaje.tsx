@@ -20,9 +20,9 @@ export function GuidedStepTriaje({
   onSelectTriaje,
 }: GuidedStepTriajeProps) {
   return (
-    <div className="space-y-4">
-      <p className="text-sm text-[#475569]">
-        No tienes que decidir tu vida hoy. Armaremos <strong>3 caminos reversibles</strong> con datos reales de Perú.
+    <div className="space-y-5">
+      <p className="max-w-2xl text-base text-[#4E5563]">
+        No tienes que decidir tu vida hoy. Armaremos <strong className="text-[#0E1117]">3 caminos reversibles</strong> con datos reales de Perú.
       </p>
 
       <div
@@ -40,23 +40,23 @@ export function GuidedStepTriaje({
               role="radio"
               aria-checked={selected}
               onClick={() => onSelectTriaje(op.id)}
-              className={`card-tactile flex w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left sm:p-5 ${
+              className={`card-tactile flex w-full items-center justify-between gap-4 rounded-2xl border p-4 text-left sm:p-5 ${
                 selected
-                  ? "border-[#16A34A] bg-[#F0FDF4]/70"
-                  : "border-[#E2E8F0] bg-white hover:border-[#0B1B3A]/50"
+                  ? "border-[#0E1117] bg-[#FDFBF7] ring-1 ring-[#0E1117]"
+                  : "border-[#E2DBD0] bg-[#FDFBF7]/85 hover:border-[#0E1117]/60 hover:bg-[#FDFBF7]"
               }`}
             >
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-center gap-4">
                 <img
                   src={noto.src}
                   alt={noto.alt}
-                  className="h-10 w-10 shrink-0 object-contain"
+                  className="h-11 w-11 shrink-0 object-contain"
                 />
                 <div>
-                  <p className="text-sm font-extrabold text-[#0F172A] sm:text-base">
+                  <p className="font-display text-base font-extrabold text-[#0E1117] sm:text-lg">
                     {op.titulo}
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#475569] sm:text-sm">
+                  <p className="mt-0.5 text-sm leading-relaxed text-[#4E5563]">
                     {op.subtitulo}
                   </p>
                 </div>
@@ -65,8 +65,8 @@ export function GuidedStepTriaje({
               <span
                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
                   selected
-                    ? "border-[#16A34A] bg-[#16A34A] text-white"
-                    : "border-[#CBD5E1] bg-white"
+                    ? "border-[#157A4B] bg-[#157A4B] text-[#FDFBF7]"
+                    : "border-[#CBC2B3] bg-[#F6F3EC]"
                 }`}
               >
                 {selected && <CheckCircle2 className="h-4 w-4" />}

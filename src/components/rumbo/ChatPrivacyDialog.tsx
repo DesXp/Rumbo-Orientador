@@ -45,23 +45,23 @@ export function ChatPrivacyDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg p-6">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2F8] text-[#0B1B3A]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFEAE0] text-[#0E1117]">
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <DialogTitle className="text-lg font-extrabold text-[#0B1B3A]">
+            <DialogTitle className="text-lg font-extrabold text-[#0E1117]">
               Privacidad y uso del chat
             </DialogTitle>
-            <DialogDescription className="mt-1 text-xs text-[#475569]">
+            <DialogDescription className="mt-1 text-xs text-[#4E5563]">
               Rumbo es orientativo, gratuito y no requiere cuenta ni registro.
             </DialogDescription>
           </div>
         </div>
 
-        <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#334155]">
-          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
-            <p className="font-bold text-[#0B1B3A]">Tus datos y el historial</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+        <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#14181F]">
+          <div className="rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5">
+            <p className="font-bold text-[#0E1117]">Tus datos y el historial</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#4E5563]">
               No escribas tu nombre, DNI, colegio ni datos de otras personas. Si
               hay un proveedor de IA habilitado, tu pregunta puede enviarse para
               generar la respuesta; antes intentamos quitar datos personales
@@ -72,8 +72,8 @@ export function ChatPrivacyDialog({
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5">
-            <p className="font-bold text-[#0B1B3A]">
+          <div className="rounded-xl border border-[#E2DBD0] bg-[#FDFBF7] p-3.5">
+            <p className="font-bold text-[#0E1117]">
               Fuentes oficiales para contrastar en Perú
             </p>
             <ul className="mt-2 space-y-2">
@@ -83,16 +83,16 @@ export function ChatPrivacyDialog({
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-start justify-between gap-2 rounded-lg px-2 py-1.5 text-xs transition-colors hover:bg-[#F8FAFC]"
+                    className="group flex items-start justify-between gap-2 rounded-lg px-2 py-1.5 text-xs transition-colors hover:bg-[#F6F3EC]"
                   >
                     <span>
-                      <strong className="text-[#0B1B3A] group-hover:text-[#1D4ED8]">
+                      <strong className="text-[#0E1117] group-hover:text-[#1D4ED8]">
                         {item.label}
                       </strong>
-                      <span className="block text-[#475569]">{item.detail}</span>
+                      <span className="block text-[#4E5563]">{item.detail}</span>
                     </span>
                     <ExternalLink
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#475569] group-hover:text-[#1D4ED8]"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4E5563] group-hover:text-[#1D4ED8]"
                       aria-hidden="true"
                     />
                   </a>
@@ -112,7 +112,7 @@ export function ChatPrivacyDialog({
                 onClearHistory();
                 onOpenChange(false);
               }}
-              className="text-[#B83B0B] hover:border-[#B83B0B] hover:bg-[#FFF4EE]"
+              className="text-[#8F2A09] hover:border-[#8F2A09] hover:bg-[#FFF1EB]"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               <span>Borrar historial del chat</span>

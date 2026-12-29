@@ -28,14 +28,14 @@ export function ComplementaryCareersView({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0B1B3A] text-[#86EFAC]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0E1117] text-[#8FE0B7]">
             <Layers className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
-            <h3 className="text-xl font-extrabold text-[#0F172A]">
+            <h3 className="text-xl font-extrabold text-[#14181F]">
               Alternativas complementarias fuera del catálogo base
             </h3>
-            <p className="text-xs text-[#475569]">
+            <p className="text-xs text-[#4E5563]">
               Recomendaciones adicionales oficiales (IESP, formación dual y certificaciones modulares) que enriquecen tu perspectiva sin alterar tus 3 rutas base.
             </p>
           </div>
@@ -44,7 +44,7 @@ export function ComplementaryCareersView({
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0B1B3A] transition-colors hover:bg-[#EEF2F8]"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3.5 py-1.5 text-xs font-bold text-[#0E1117] transition-colors hover:bg-[#EFEAE0]"
         >
           <span>{expanded ? "Ocultar complementarias" : "Ver 2 complementarias"}</span>
           {expanded ? (
@@ -60,39 +60,39 @@ export function ComplementaryCareersView({
           {items.map((item) => (
             <Card
               key={item.id}
-              className="border border-[#CBD5E1] bg-gradient-to-br from-white to-[#F8FAFC] shadow-sm transition-all hover:shadow-md"
+              className="border border-[#CBC2B3] bg-gradient-to-br from-white to-[#F6F3EC] shadow-sm transition-all hover:shadow-md"
             >
               <CardContent className="space-y-3.5 p-5">
                 <div className="flex items-start justify-between gap-2">
                   <Badge variant="brand">
                     {item.tipo}
                   </Badge>
-                  <span className="text-xs font-extrabold text-[#15803D]">
+                  <span className="text-xs font-extrabold text-[#0F5936]">
                     {item.costoReferencial}
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="text-lg font-extrabold text-[#0B1B3A]">
+                  <h4 className="text-lg font-extrabold text-[#0E1117]">
                     {item.nombre}
                   </h4>
-                  <p className="text-xs font-semibold text-[#475569]">
+                  <p className="text-xs font-semibold text-[#4E5563]">
                     Duración: {item.duracion} · Área: {item.area}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#EEF2F8]/70 p-3 text-xs leading-relaxed text-[#0F172A]">
-                  <p className="font-bold text-[#0B1B3A]">Por qué complementa tu perfil:</p>
-                  <p className="mt-1 text-[#334155]">{item.porQueComplementa}</p>
+                <div className="rounded-xl bg-[#EFEAE0]/70 p-3 text-xs leading-relaxed text-[#14181F]">
+                  <p className="font-bold text-[#0E1117]">Por qué complementa tu perfil:</p>
+                  <p className="mt-1 text-[#14181F]">{item.porQueComplementa}</p>
                 </div>
 
-                <div className="rounded-xl bg-[#F0FDF4]/70 p-3 text-xs leading-relaxed text-[#15803D]">
-                  <p className="font-bold text-[#14532D]">Articulación con tus rutas:</p>
-                  <p className="mt-1 text-[#166534]">{item.articulacionRecomendada}</p>
+                <div className="rounded-xl bg-[#EAF7F0]/70 p-3 text-xs leading-relaxed text-[#0F5936]">
+                  <p className="font-bold text-[#0F5936]">Articulación con tus rutas:</p>
+                  <p className="mt-1 text-[#0F5936]">{item.articulacionRecomendada}</p>
                 </div>
 
-                <div className="flex items-center gap-1.5 border-t border-[#E2E8F0] pt-2.5 text-xs text-[#475569]">
-                  <BookOpenCheck className="h-3.5 w-3.5 shrink-0 text-[#0B1B3A]" />
+                <div className="flex items-center gap-1.5 border-t border-[#E2DBD0] pt-2.5 text-xs text-[#4E5563]">
+                  <BookOpenCheck className="h-3.5 w-3.5 shrink-0 text-[#0E1117]" />
                   <span>Fuente: {item.fuenteOficial}</span>
                 </div>
               </CardContent>
