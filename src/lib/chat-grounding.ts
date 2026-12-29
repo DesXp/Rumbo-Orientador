@@ -245,7 +245,7 @@ export function buildGroundedChatPrompts(params: {
         ? "portada principal en vista Padre, madre o tutor (guía familiar, trámites y costos en soles)"
         : "portada principal de Rumbo (inicio, cómo funciona y accesos rápidos)",
     catalog: "catálogo oficial de 40 carreras, fichas dedicadas con mapa visual y explorador Por curiosidad",
-    focus: "flujo guiado de preguntas vocacionales (4–5 min)",
+    focus: "recorrido rápido de 5 pasos vocacionales (~2 min)",
     results: "panel de resultados con sus 3 rutas sugeridas y Modo Familia",
   };
 

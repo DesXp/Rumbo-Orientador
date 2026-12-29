@@ -13,6 +13,7 @@ import { GuidanceFlowContainer } from "./GuidanceFlowContainer";
 import { LoadingChecklist } from "./LoadingChecklist";
 import { ResultsDisplay } from "./ResultsDisplay";
 import { ChatWorkspaceView } from "./rumbo/ChatWorkspaceView";
+import type { ProfileRefinePatch } from "./rumbo/RefineProfileDialog";
 import type { ViewMode } from "./rumbo/SiteNavbar";
 
 interface GuidanceCoordinatorProps {
@@ -29,12 +30,14 @@ interface GuidanceCoordinatorProps {
   totalCareers: number;
   publicCareersCount: number;
   result: OrientarResponse | null;
+  lastInput?: OrientarInput | null;
   isLoading: boolean;
   errorMsg: string | null;
   onClearError: () => void;
   onNavigate: (mode: ViewMode) => void;
   onOpenCatalogCareer?: (careerId: string) => void;
   onExportJson?: () => void;
+  onRefineGuidance?: (patch: ProfileRefinePatch) => void;
   onSubmitGuidance: (payload: OrientarInput) => void;
 }
 
@@ -52,12 +55,14 @@ export function GuidanceCoordinator({
   totalCareers,
   publicCareersCount,
   result,
+  lastInput = null,
   isLoading,
   errorMsg,
   onClearError,
   onNavigate,
   onOpenCatalogCareer,
   onExportJson,
+  onRefineGuidance,
   onSubmitGuidance,
 }: GuidanceCoordinatorProps) {
   if (viewMode === "landing") {
@@ -140,6 +145,7 @@ export function GuidanceCoordinator({
       {viewMode === "focus" && (
         <GuidanceFlowContainer
           audience={audience}
+          catalogItems={catalogItems}
           totalCareers={totalCareers}
           isLoading={isLoading}
           isAgentOpen={isAgentOpen}
@@ -157,10 +163,13 @@ export function GuidanceCoordinator({
       {viewMode === "results" && !isLoading && result && (
         <ResultsDisplay
           result={result}
+          lastInput={lastInput}
+          isRefining={isLoading}
           audience={audience}
           catalogItems={catalogItems}
           familyJumpSignal={familyJumpSignal}
           onExportJson={onExportJson}
+          onRefineGuidance={onRefineGuidance}
           onRestart={() => onNavigate("focus")}
         />
       )}

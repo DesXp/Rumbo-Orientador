@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { TURNO1_OPCIONES } from "@/lib/sjt-content";
 
 const TRIAJE_NOTO: Record<"descubrir" | "comparar" | "bloqueo", { src: string; alt: string }> = {
@@ -20,17 +20,17 @@ export function GuidedStepTriaje({
   onSelectTriaje,
 }: GuidedStepTriajeProps) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
       <p className="text-sm text-[#475569]">
-        No tienes que decidir tu vida hoy. Armaremos <strong>3 caminos reversibles</strong> con datos reales de Perú.
+        Toca una opción para empezar. En <strong>~2 minutos</strong> verás 3 carreras reales en Perú para explorar sin compromisos.
       </p>
 
       <div
-        className="space-y-3"
+        className="space-y-2.5"
         role="radiogroup"
-        aria-label="Estado inicial frente a la elección"
+        aria-label="Punto de partida frente a la elección"
       >
-        {TURNO1_OPCIONES.map((op) => {
+        {TURNO1_OPCIONES.map((op, index) => {
           const selected = turno1Triaje === op.id;
           const noto = TRIAJE_NOTO[op.id];
           return (
@@ -40,10 +40,10 @@ export function GuidedStepTriaje({
               role="radio"
               aria-checked={selected}
               onClick={() => onSelectTriaje(op.id)}
-              className={`card-tactile flex w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left sm:p-5 ${
+              className={`card-tactile group flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 p-4 text-left transition-all sm:p-5 ${
                 selected
-                  ? "border-[#16A34A] bg-[#F0FDF4]/70"
-                  : "border-[#E2E8F0] bg-white hover:border-[#0B1B3A]/50"
+                  ? "border-[#16A34A] bg-[#F0FDF4]/75"
+                  : "border-[#E2E8F0] bg-white hover:border-[#0B1B3A]"
               }`}
             >
               <div className="flex items-center gap-3.5">
@@ -54,6 +54,9 @@ export function GuidedStepTriaje({
                 />
                 <div>
                   <p className="text-sm font-extrabold text-[#0F172A] sm:text-base">
+                    <span className="mr-1.5 hidden text-xs font-bold text-[#475569] sm:inline">
+                      [{index + 1}]
+                    </span>
                     {op.titulo}
                   </p>
                   <p className="mt-0.5 text-xs leading-relaxed text-[#475569] sm:text-sm">
@@ -63,13 +66,17 @@ export function GuidedStepTriaje({
               </div>
 
               <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
                   selected
                     ? "border-[#16A34A] bg-[#16A34A] text-white"
-                    : "border-[#CBD5E1] bg-white"
+                    : "border-[#CBD5E1] bg-[#F8FAFC] text-[#475569] group-hover:border-[#0B1B3A] group-hover:bg-[#0B1B3A] group-hover:text-white"
                 }`}
               >
-                {selected && <CheckCircle2 className="h-4 w-4" />}
+                {selected ? (
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                )}
               </span>
             </button>
           );

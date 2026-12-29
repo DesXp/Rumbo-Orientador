@@ -95,10 +95,12 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
 
   const {
     result,
+    lastInput,
     isLoading,
     errorMsg,
     clearError,
     requestGuidance,
+    refineGuidance,
     clearSession,
     exportSessionJson,
     importSessionJson,
@@ -311,6 +313,7 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
           totalCareers={totalOfficialCareers}
           publicCareersCount={publicCareersCount}
           result={result}
+          lastInput={lastInput}
           isLoading={isLoading}
           errorMsg={errorMsg}
           onClearError={clearError}
@@ -320,6 +323,7 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
             handleNavigate("catalog");
           }}
           onExportJson={exportSessionJson}
+          onRefineGuidance={refineGuidance}
           onSubmitGuidance={(payload) =>
             requestGuidance(payload, {
               onSuccess: () => handleNavigate("results"),

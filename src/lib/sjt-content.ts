@@ -53,7 +53,9 @@ export interface SetpointInterestOption {
     | "nature"
     | "things";
   etiqueta: string;
+  tituloCorto: string;
   ejemplo: string;
+  ejemploCorto: string;
   setpointDim: string;
   areasCsv: string[];
   keywords: string[];
@@ -66,7 +68,9 @@ export const SETPOINT_INTERESTS: readonly SetpointInterestOption[] = [
   {
     id: "technology",
     etiqueta: "Tecnología y sistemas digitales",
+    tituloCorto: "Tecnología y apps",
     ejemplo: "Apps, programación, redes, videojuegos o inteligencia artificial",
+    ejemploCorto: "Programación, IA, redes, juegos",
     setpointDim: "Technology",
     areasCsv: ["Tecnología"],
     keywords: ["tecnologia", "software", "programar", "apps", "sistemas", "datos", "digital", "redes"],
@@ -75,7 +79,9 @@ export const SETPOINT_INTERESTS: readonly SetpointInterestOption[] = [
   {
     id: "health_science",
     etiqueta: "Salud y cuerpo humano",
+    tituloCorto: "Salud y bienestar",
     ejemplo: "Cuidar pacientes, medicina, nutrición, terapias o bienestar mental",
+    ejemploCorto: "Medicina, psicología, nutrición",
     setpointDim: "Health Science",
     areasCsv: ["Salud"],
     keywords: ["salud", "medicina", "pacientes", "cuidar", "terapia", "nutricion", "bienestar", "clinica"],
@@ -84,7 +90,9 @@ export const SETPOINT_INTERESTS: readonly SetpointInterestOption[] = [
   {
     id: "creative_expression",
     etiqueta: "Diseño, arte y expresión",
+    tituloCorto: "Diseño, arte y video",
     ejemplo: "Gráfica, video, arquitectura, historias o campañas creativas",
+    ejemploCorto: "Gráfica, arquitectura, historias",
     setpointDim: "Creative Expression",
     areasCsv: ["Arte y diseño", "Sociales y comunicación"],
     keywords: ["diseno", "arte", "creatividad", "video", "arquitectura", "visual", "historias", "comunicacion"],
@@ -93,7 +101,9 @@ export const SETPOINT_INTERESTS: readonly SetpointInterestOption[] = [
   {
     id: "people",
     etiqueta: "Personas, enseñanza y comunidad",
+    tituloCorto: "Personas y enseñanza",
     ejemplo: "Acompañar, enseñar, escuchar, psicología o atención directa",
+    ejemploCorto: "Educación, comunidad, turismo",
     setpointDim: "People",
     areasCsv: ["Sociales y comunicación", "Salud", "Servicios"],
     keywords: ["personas", "ensenar", "escuchar", "educacion", "comunidad", "ayudar", "servicio", "turismo"],
@@ -102,7 +112,9 @@ export const SETPOINT_INTERESTS: readonly SetpointInterestOption[] = [
   {
     id: "organization",
     etiqueta: "Organización, cuentas y procesos",
+    tituloCorto: "Cuentas y procesos",
     ejemplo: "Finanzas, contabilidad, logística o datos bien ordenados",
+    ejemploCorto: "Finanzas, contabilidad, logística",
     setpointDim: "Organization",
     areasCsv: ["Negocios"],
     keywords: ["contabilidad", "finanzas", "logistica", "orden", "cuentas", "procesos", "administracion"],
@@ -111,7 +123,9 @@ export const SETPOINT_INTERESTS: readonly SetpointInterestOption[] = [
   {
     id: "influence",
     etiqueta: "Negocios, liderazgo e influencia",
+    tituloCorto: "Negocios y liderazgo",
     ejemplo: "Emprender, marketing, ventas, leyes o dirigir equipos",
+    ejemploCorto: "Emprender, marketing, leyes",
     setpointDim: "Influence",
     areasCsv: ["Negocios", "Sociales y comunicación", "Servicios"],
     keywords: ["negocios", "emprender", "marketing", "ventas", "liderar", "leyes", "derecho", "negociar"],
@@ -120,7 +134,9 @@ export const SETPOINT_INTERESTS: readonly SetpointInterestOption[] = [
   {
     id: "nature",
     etiqueta: "Ciencia, investigación y naturaleza",
+    tituloCorto: "Ciencia y naturaleza",
     ejemplo: "Experimentos, biología, ambiente, datos o descubrir causas",
+    ejemploCorto: "Biología, ambiente, laboratorio",
     setpointDim: "Nature",
     areasCsv: ["Ingeniería", "Salud", "Tecnología"],
     keywords: ["ciencia", "investigar", "naturaleza", "ambiente", "biologia", "laboratorio", "experimentos"],
@@ -129,7 +145,9 @@ export const SETPOINT_INTERESTS: readonly SetpointInterestOption[] = [
   {
     id: "things",
     etiqueta: "Máquinas, talleres y construcción",
+    tituloCorto: "Máquinas y obras",
     ejemplo: "Mecánica, electricidad, robótica, autos, planos u obras prácticas",
+    ejemploCorto: "Mecánica, robótica, construcción",
     setpointDim: "Things",
     areasCsv: ["Ingeniería", "Industria"],
     keywords: ["maquinas", "mecanica", "electricidad", "autos", "robotica", "construccion", "taller", "equipos"],
@@ -148,7 +166,9 @@ export interface AppliedStrengthOption {
     | "digital_fluency"
     | "leadership_persuasion";
   etiqueta: string;
+  tituloCorto: string;
   ejemplo: string;
+  ejemploCorto: string;
   skillDomain: string;
   keywords: string[];
   riasecBoost: Partial<Record<RiasecKey, number>>;
@@ -159,7 +179,9 @@ export const SCCT_APPLIED_STRENGTHS: readonly AppliedStrengthOption[] = [
   {
     id: "problem_solving",
     etiqueta: "Resolver problemas paso a paso",
+    tituloCorto: "Resolver problemas",
     ejemplo: "Divides un reto difícil en pasos claros hasta encontrar salida",
+    ejemploCorto: "Desarmas un reto hasta hallar salida",
     skillDomain: "Complex Problem Solving",
     keywords: ["resolver", "problemas", "logica", "analizar", "estrategia", "diagnostico"],
     riasecBoost: { I: 0.8, R: 0.4 },
@@ -167,7 +189,9 @@ export const SCCT_APPLIED_STRENGTHS: readonly AppliedStrengthOption[] = [
   {
     id: "quantitative_analysis",
     etiqueta: "Analizar números, datos o experimentos",
+    tituloCorto: "Números y análisis",
     ejemplo: "Te orientas bien con cálculos, patrones, gráficos o pruebas",
+    ejemploCorto: "Cálculos, patrones o datos",
     skillDomain: "Quantitative & Analytical Skills",
     keywords: ["numeros", "datos", "calculo", "matematica", "estadistica", "finanzas", "analisis"],
     riasecBoost: { I: 0.9, C: 0.7 },
@@ -175,7 +199,9 @@ export const SCCT_APPLIED_STRENGTHS: readonly AppliedStrengthOption[] = [
   {
     id: "technical_hands_on",
     etiqueta: "Armar, reparar o trabajar con las manos",
+    tituloCorto: "Armar y reparar",
     ejemplo: "Aprendes rápido usando equipos, herramientas, circuitos o talleres",
+    ejemploCorto: "Equipos, herramientas o taller",
     skillDomain: "Technical & Equipment Skills",
     keywords: ["reparar", "armar", "manual", "equipos", "herramientas", "taller", "mantenimiento", "campo"],
     riasecBoost: { R: 1.1 },
@@ -183,7 +209,9 @@ export const SCCT_APPLIED_STRENGTHS: readonly AppliedStrengthOption[] = [
   {
     id: "creative_design",
     etiqueta: "Crear diseños, historias o ideas visuales",
+    tituloCorto: "Crear y diseñar",
     ejemplo: "Imaginas presentaciones, afiches, videos o propuestas con estilo",
+    ejemploCorto: "Visuales, videos o ideas nuevas",
     skillDomain: "Creative Production & Design",
     keywords: ["diseno", "creatividad", "visual", "historias", "arte", "dibujar", "contenido", "original"],
     riasecBoost: { A: 1.1 },
@@ -191,7 +219,9 @@ export const SCCT_APPLIED_STRENGTHS: readonly AppliedStrengthOption[] = [
   {
     id: "social_empathy",
     etiqueta: "Escuchar, explicar o cuidar a otros",
+    tituloCorto: "Escuchar y explicar",
     ejemplo: "Tienes paciencia para orientar, enseñar o apoyar a otras personas",
+    ejemploCorto: "Acompañar, enseñar o cuidar",
     skillDomain: "Social Perceptiveness & Service",
     keywords: ["empatia", "escuchar", "explicar", "ensenar", "cuidar", "personas", "atender", "comunicacion"],
     riasecBoost: { S: 1.1 },
@@ -199,7 +229,9 @@ export const SCCT_APPLIED_STRENGTHS: readonly AppliedStrengthOption[] = [
   {
     id: "systems_organization",
     etiqueta: "Organizar tiempos, cuentas o tareas",
+    tituloCorto: "Orden y detalle",
     ejemplo: "Mantienes orden, cumples plazos y notas detalles que otros pasan por alto",
+    ejemploCorto: "Plazos, cuentas y seguimiento",
     skillDomain: "Systems & Resource Organization",
     keywords: ["organizar", "orden", "cuentas", "planificar", "procesos", "control", "responsabilidad"],
     riasecBoost: { C: 1.0, E: 0.3 },
@@ -207,7 +239,9 @@ export const SCCT_APPLIED_STRENGTHS: readonly AppliedStrengthOption[] = [
   {
     id: "digital_fluency",
     etiqueta: "Aprender rápido programas o tecnología",
+    tituloCorto: "Tecnología rápida",
     ejemplo: "Dominas apps, software o herramientas digitales sin frustrarte",
+    ejemploCorto: "Apps, software o herramientas",
     skillDomain: "Digital & Systems Fluency",
     keywords: ["tecnologia", "software", "programar", "computadora", "digital", "sistemas", "apps"],
     riasecBoost: { I: 0.7, R: 0.5, C: 0.4 },
@@ -215,7 +249,9 @@ export const SCCT_APPLIED_STRENGTHS: readonly AppliedStrengthOption[] = [
   {
     id: "leadership_persuasion",
     etiqueta: "Coordinar grupos, convencer o liderar",
+    tituloCorto: "Mover equipos",
     ejemplo: "Tomas iniciativa, expones con seguridad o mueves a un equipo",
+    ejemploCorto: "Coordinar, exponer o negociar",
     skillDomain: "Coordination & Persuasion",
     keywords: ["liderar", "coordinar", "convencer", "negociar", "exponer", "equipo", "emprender", "ventas"],
     riasecBoost: { E: 1.0, S: 0.4 },
@@ -228,69 +264,69 @@ export const FORTALEZAS_COTIDIANAS_CHIPS = SCCT_APPLIED_STRENGTHS.map((s) => s.e
 export const TURNO1_OPCIONES = [
   {
     id: "descubrir" as const,
-    titulo: "Tengo pocas ideas y quiero explorar",
-    subtitulo: "Normal a los 15–17 años: abrimos 3 rutas reversibles sin presión.",
+    titulo: "Explorar desde cero",
+    subtitulo: "Tengo pocas ideas o muchas dudas; quiero ver qué mundos existen.",
   },
   {
     id: "comparar" as const,
-    titulo: "Tengo 1 o varias ideas y quiero contrastarlas",
-    subtitulo: "Ponemos a prueba tus opciones con costos, duración y alternativas reales.",
+    titulo: "Poner a prueba mis ideas",
+    subtitulo: "Ya tengo 1 o 2 carreras en mente y quiero compararlas con opciones reales.",
   },
   {
     id: "bloqueo" as const,
-    titulo: "El tema me genera presión o bloqueo",
-    subtitulo: "Bajamos el ritmo (Modo Calma) y priorizamos claridad sin apuros.",
+    titulo: "Ir con calma, sin presión",
+    subtitulo: "El tema me agobia un poco; prefiero verlo paso a paso y sin apuros.",
   },
 ];
 
 export const SJT_1 = {
-  titulo: "Escenario 1 · Feria distrital del colegio",
+  titulo: "Escena 1 · Sábado de proyecto",
   contexto:
-    "Tu colegio organiza una feria este fin de semana y faltan manos para resolver imprevistos. Elige 1 actividad que te daría más energía asumir y 1 que preferirías delegar:",
+    "Lanzas un evento o proyecto con amigos este sábado y faltan manos para resolver 3 cosas.",
   opciones: [
     {
       polo: "R" as const,
-      etiqueta: "Montar y calibrar equipos técnicos",
+      etiqueta: "Armar el equipo técnico",
       descripcion:
-        "Instalar sonido, luces, cableado o prototipos físicos para que todo funcione sin fallas.",
+        "Conectar sonido, pantallas, herramientas o resolver fallas al vuelo.",
     },
     {
       polo: "C" as const,
-      etiqueta: "Ordenar presupuesto y cronograma",
+      etiqueta: "Llevar la caja y el horario",
       descripcion:
-        "Revisar cuentas, listas de turnos, materiales y asegurar que el horario se cumpla al minuto.",
+        "Ordenar presupuesto, materiales y asegurar que nada se descuadre.",
     },
     {
       polo: "S" as const,
-      etiqueta: "Acompañar visitantes y equipos",
+      etiqueta: "Recibir y guiar a la gente",
       descripcion:
-        "Recibir familias, orientar a voluntarios y mediar con calma si algún grupo se estresa.",
+        "Orientar a quienes llegan, apoyar al equipo y bajar cualquier tensión.",
     },
   ],
 };
 
 export const SJT_2 = {
-  titulo: "Escenario 2 · Reto juvenil de ahorro de agua en tu distrito",
+  titulo: "Escena 2 · Idea para tu barrio",
   contexto:
-    "Un grupo de jóvenes gana un fondo pequeño para reducir el desperdicio de agua en el barrio. ¿Qué rol te daría más energía asumir y cuál preferirías delegar?",
+    "Ganan un fondo pequeño para lanzar una iniciativa que mejore algo en tu ciudad o distrito.",
   opciones: [
     {
       polo: "I" as const,
-      etiqueta: "Medir datos y probar soluciones",
+      etiqueta: "Investigar y probar qué funciona",
       descripcion:
-        "Registrar el consumo real, analizar causas y testear métodos técnicos hasta ver cuál ahorra más.",
+        "Medir el problema, analizar datos y testear soluciones hasta dar con la mejor.",
     },
     {
       polo: "A" as const,
-      etiqueta: "Crear la campaña visual e historia",
+      etiqueta: "Crear el diseño y los videos",
       descripcion:
-        "Diseñar afiches, videos cortos o una narrativa creativa que enganche a los vecinos.",
+        "Armar afiches, reels cortos o una historia visual que enganche a todos.",
     },
     {
       polo: "E" as const,
-      etiqueta: "Gestionar aliados y recursos",
+      etiqueta: "Mover el proyecto y sumar aliados",
       descripcion:
-        "Negociar apoyo con comercios y autoridades locales, y presentar el proyecto para hacerlo crecer.",
+        "Presentar la idea, conseguir apoyos y hacer que la iniciativa crezca.",
     },
   ],
 };
@@ -298,18 +334,21 @@ export const SJT_2 = {
 export const SONDA_SCCT_OPCIONES = [
   {
     id: "no_gusto" as const,
-    etiqueta: "Ya probé algo parecido y no me gustó",
-    efecto: "Respetamos tu señal y bajamos su peso en el perfil.",
+    etiqueta: "Ya lo probé y no es lo mío",
+    etiquetaCorta: "No es lo mío",
+    efecto: "Le bajamos peso en tus resultados.",
   },
   {
     id: "falta_exposicion" as const,
-    etiqueta: "Casi nunca tuve oportunidad de probarlo bien",
-    efecto: "No lo descartamos: queda marcado como área por explorar sin presión.",
+    etiqueta: "Nunca lo probé en serio",
+    etiquetaCorta: "Nunca lo probé",
+    efecto: "No lo descartamos: queda abierto para explorar.",
   },
   {
     id: "dificultad" as const,
-    etiqueta: "Siento que sería difícil o que no soy bueno/a en eso",
-    efecto: "No lo penalizamos como falta de interés: las habilidades se entrenan.",
+    etiqueta: "Siento que me costaría mucho",
+    etiquetaCorta: "Siento que cuesta",
+    efecto: "No te penaliza: las habilidades se entrenan.",
   },
 ];
 

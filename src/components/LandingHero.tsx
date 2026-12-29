@@ -42,8 +42,8 @@ const HOW_IT_WORKS_STEPS = [
     step: "1",
     title: "1. Cuéntanos intereses y contexto",
     description:
-      "Responde escenarios reales, elige fortalezas e indica tu ciudad y presupuesto mensual aproximado.",
-    badge: "4–5 minutos",
+      "Responde 2 escenas rápidas, elige tus temas y fortalezas, y ajusta tu presupuesto aproximado en soles.",
+    badge: "~2 minutos",
     badgeIcon: Clock,
     icon: Compass,
     iconBox: "bg-[#EEF2F8] text-[#0B1B3A]",
@@ -166,7 +166,7 @@ export function LandingHero({
 
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E2E8F0] sm:text-lg">
                   {audience === "estudiante"
-                    ? "Explora intereses y fortalezas en 4–5 min, sin registro. Compara opciones universitarias y técnicas de 3 años con costos referenciales en soles."
+                    ? "Descubre qué carreras van contigo en ~2 minutos, sin registro. Compara opciones universitarias y técnicas de 3 años con costos referenciales en soles."
                     : `Compara ${totalCareers} carreras técnicas y universitarias en soles (${publicCareersCount} con modalidad pública sin pensión mensual) y simula el presupuesto familiar.`}
                 </p>
               </motion.div>
@@ -181,7 +181,7 @@ export function LandingHero({
               >
                 <span>
                   {audience === "estudiante"
-                    ? "Empezar gratis (4–5 min)"
+                    ? "Empezar gratis (2 min)"
                     : "Hacer el recorrido en familia"}
                 </span>
                 <Zap className="h-5 w-5" aria-hidden="true" />
@@ -250,10 +250,10 @@ export function LandingHero({
 
             <div className="flex flex-col items-center px-4 pt-5 text-center md:pt-0">
               <p className="text-3xl font-extrabold tabular-nums text-[#F25C1F] sm:text-4xl">
-                4–5 min
+                ~2 min
               </p>
               <p className="mt-1 text-sm font-bold text-[#475569]">
-                Para obtener 3 rutas comparadas
+                Para ver 3 opciones comparadas
               </p>
             </div>
           </div>
@@ -400,7 +400,7 @@ export function LandingHero({
       >
         <div className="mx-auto flex max-w-2xl flex-col items-center px-5 sm:px-8">
           <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1B3A] sm:text-3xl">
-            Empieza tu recorrido en 4–5 minutos
+            Empieza tu recorrido en ~2 minutos
           </h2>
           <div className="mt-5 w-full sm:w-auto">
             <Button

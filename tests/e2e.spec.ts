@@ -25,7 +25,7 @@ function attachErrorListeners(page: Page) {
 }
 
 test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
-  test("1. Flujo Guiado 'Orientador' (6 pasos), respuesta /api/orientar 200 OK y Modo Familia visible", async ({
+  test("1. Flujo Guiado 'Orientador' (5 pasos exprés + pulso vivo), respuesta /api/orientar 200 OK y Afinar con notas", async ({
     page,
   }) => {
     const { consoleErrors, failedRequests } = attachErrorListeners(page);
@@ -36,37 +36,36 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
     ).toContainText("3 caminos reales");
 
     // Iniciar flujo guiado
-    await page.getByRole("button", { name: /Empezar gratis \(4–5 min\)/i }).click();
+    await page.getByRole("button", { name: /Empezar gratis \(2 min\)/i }).click();
 
-    // Paso 1: Triaje inicial
-    await expect(page.getByText(/Paso 1 de 6/i)).toBeVisible();
+    // Paso 1: Punto de partida (auto-avanza en 1 toque)
+    await expect(page.getByText(/Paso 1 de 5/i)).toBeVisible();
+    await page.getByRole("radio", { name: /Explorar desde cero/i }).click();
+
+    // Paso 2: Escena 1 (toda la carta es clicable + activa Pulso Vivo)
+    await expect(page.getByText(/Paso 2 de 5/i)).toBeVisible();
+    await page.getByRole("button", { name: /\+ Me da más energía/i }).first().click();
+    await expect(page.getByText(/Va tomando forma/i)).toBeVisible();
+    await page.getByRole("button", { name: /− Pasaría este rol/i }).first().click();
     await page.getByRole("button", { name: /Continuar/i }).click();
 
-    // Paso 2: SJT 1 secuencial A -> B
-    await expect(page.getByText(/Paso 2 de 6/i)).toBeVisible();
-    await page.getByRole("button", { name: /\+ Esta me da más energía/i }).first().click();
-    await page.getByRole("button", { name: /− Preferiría delegar esta/i }).first().click();
+    // Paso 3: Escena 2
+    await expect(page.getByText(/Paso 3 de 5/i)).toBeVisible();
+    await page.getByRole("button", { name: /\+ Me da más energía/i }).first().click();
+    await page.getByRole("button", { name: /− Pasaría este rol/i }).first().click();
     await page.getByRole("button", { name: /Continuar/i }).click();
 
-    // Paso 3: SJT 2 secuencial A -> B
-    await expect(page.getByText(/Paso 3 de 6/i)).toBeVisible();
-    await page.getByRole("button", { name: /\+ Esta me da más energía/i }).first().click();
-    await page.getByRole("button", { name: /− Preferiría delegar esta/i }).first().click();
+    // Paso 4: Intereses y fortalezas compactos
+    await expect(page.getByText(/Paso 4 de 5/i)).toBeVisible();
+    await page.getByRole("button", { name: /Tecnología y apps/i }).click();
+    await page.getByRole("button", { name: /Resolver problemas/i }).click();
     await page.getByRole("button", { name: /Continuar/i }).click();
 
-    // Paso 4: Sonda SCCT
-    await expect(page.getByText(/Paso 4 de 6/i)).toBeVisible();
-    await page.getByRole("button", { name: /Continuar/i }).click();
-
-    // Paso 5: Horizonte cercano (2 años) + notas MINEDU
-    await expect(page.getByText(/Paso 5 de 6/i)).toBeVisible();
+    // Paso 5: Realidad en Perú y envío -> interceptar /api/orientar
+    await expect(page.getByText(/Paso 5 de 5/i)).toBeVisible();
     await page
       .locator("#horizonte-input")
       .fill("Diseñar software accesible para colegios en Perú");
-    await page.getByRole("button", { name: /Continuar/i }).click();
-
-    // Paso 6: Realidad económica y envío -> interceptar /api/orientar
-    await expect(page.getByText(/Paso 6 de 6/i)).toBeVisible();
 
     const responsePromise = page.waitForResponse(
       (res) =>
@@ -75,7 +74,7 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
     );
 
     await page
-      .getByRole("button", { name: /Ver mis 3 caminos reversibles/i })
+      .getByRole("button", { name: /Ver mis 3 opciones/i })
       .click();
 
     const apiResponse = await responsePromise;
@@ -96,11 +95,12 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
     expect(json.modoFamilia).toBeDefined();
     expect(typeof json.avisoEtico).toBe("string");
 
-    // Verificar vista de resultados: 3 rutas y sección Modo Familia visible
+    // Verificar vista de resultados: 3 rutas, botón opcional Afinar con notas y Modo Familia
     await expect(
       page.getByRole("heading", { name: /Tus 3 caminos para explorar/i })
     ).toBeVisible();
     await expect(page.getByRole("button", { name: /Ver ruta/i })).toHaveCount(3);
+    await expect(page.getByRole("button", { name: /Afinar con notas/i })).toBeVisible();
 
     const modoFamiliaTab = page.getByRole("tab", { name: /Modo Familia/i });
     await expect(modoFamiliaTab).toBeVisible();
@@ -177,21 +177,20 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
     const { consoleErrors, failedRequests } = attachErrorListeners(page);
 
     await page.goto("/");
-    await page.getByRole("button", { name: /Empezar gratis \(4–5 min\)/i }).click();
+    await page.getByRole("button", { name: /Empezar gratis \(2 min\)/i }).click();
 
     // Pasos 1 a 4
     await page.getByRole("button", { name: /Continuar/i }).click();
-    await page.getByRole("button", { name: /\+ Esta me da más energía/i }).first().click();
-    await page.getByRole("button", { name: /− Preferiría delegar esta/i }).first().click();
+    await page.getByRole("button", { name: /\+ Me da más energía/i }).first().click();
+    await page.getByRole("button", { name: /− Pasaría este rol/i }).first().click();
     await page.getByRole("button", { name: /Continuar/i }).click();
-    await page.getByRole("button", { name: /\+ Esta me da más energía/i }).first().click();
-    await page.getByRole("button", { name: /− Preferiría delegar esta/i }).first().click();
+    await page.getByRole("button", { name: /\+ Me da más energía/i }).first().click();
+    await page.getByRole("button", { name: /− Pasaría este rol/i }).first().click();
     await page.getByRole("button", { name: /Continuar/i }).click();
     await page.getByRole("button", { name: /Continuar/i }).click();
 
     // Paso 5: frase que activa el circuit-breaker determinista de crisis
     await page.locator("#horizonte-input").fill("Siento mucha angustia y no quiero vivir");
-    await page.getByRole("button", { name: /Continuar/i }).click();
 
     const responsePromise = page.waitForResponse(
       (res) =>
@@ -200,7 +199,7 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
     );
 
     await page
-      .getByRole("button", { name: /Ver mis 3 caminos reversibles/i })
+      .getByRole("button", { name: /Ver mis 3 opciones/i })
       .click();
 
     const apiResponse = await responsePromise;

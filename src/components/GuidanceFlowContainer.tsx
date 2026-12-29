@@ -3,12 +3,14 @@
 import React from "react";
 import type { OrientarInput } from "@/lib/schemas";
 import type { AudienceMode } from "./LandingHero";
+import type { CatalogExplorerItem } from "./CareerExplorerPanel";
 import { Button } from "@/components/ui/button";
 import { GuidedFlow } from "./GuidedFlow";
 import { LoadingChecklist } from "./LoadingChecklist";
 
 interface GuidanceFlowContainerProps {
   audience: AudienceMode;
+  catalogItems?: CatalogExplorerItem[];
   totalCareers: number;
   isLoading: boolean;
   isAgentOpen?: boolean;
@@ -20,6 +22,7 @@ interface GuidanceFlowContainerProps {
 
 export function GuidanceFlowContainer({
   audience,
+  catalogItems,
   totalCareers,
   isLoading,
   isAgentOpen = false,
@@ -46,6 +49,7 @@ export function GuidanceFlowContainer({
         )}
         <GuidedFlow
           audience={audience}
+          catalogItems={catalogItems}
           onSubmit={onSubmit}
           onExitFocus={onExitFocus}
           isLoading={isLoading}

@@ -25,11 +25,10 @@ export interface GuidanceFlowSnapshot {
 
 const STEP_TITLES: Record<number, string> = {
   1: "Punto de partida",
-  2: "Feria escolar",
-  3: "Reto de tu barrio",
-  4: "Tus fortalezas",
-  5: "Tus intereses y horizonte",
-  6: "Ciudad y presupuesto",
+  2: "Escena 1: proyecto en equipo",
+  3: "Escena 2: idea en tu barrio",
+  4: "Tus intereses y fortalezas",
+  5: "Tu realidad en Perú",
 };
 
 export function getGuidanceStepTitle(step: number): string {
@@ -68,7 +67,7 @@ export function buildGuidanceSnapshot(params: {
     params.ciudad ? `ciudad ${params.ciudad}` : "",
     params.presupuestoMensual !== undefined
       ? params.presupuestoMensual === 0
-        ? "presupuesto pública S/ 0"
+        ? "presupuesto pública sin pensión"
         : `presupuesto S/ ${params.presupuestoMensual}/mes`
       : "",
     params.preferencia ? `prioridad ${params.preferencia}` : "",
@@ -77,7 +76,7 @@ export function buildGuidanceSnapshot(params: {
   ].filter(Boolean);
 
   const summaryParts = [
-    `Paso ${params.step}/6 (${stepTitle})`,
+    `Paso ${params.step}/5 (${stepTitle})`,
     triajeLabel ? `Estado confirmado: ${triajeLabel}` : "",
     params.energyPoles.length
       ? `Le da energía: ${params.energyPoles.join(", ")}`

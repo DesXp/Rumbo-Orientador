@@ -31,7 +31,7 @@ export function AgentTurnBubble({
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="mb-6 space-y-2.5">
+    <div className="mb-4 space-y-2">
       <AnimatePresence mode="wait">
         <motion.div
           key={turnKey}
@@ -41,28 +41,28 @@ export function AgentTurnBubble({
           transition={{ duration: 0.18, ease: [0.19, 1, 0.22, 1] }}
           className="flex items-start gap-3"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#CBD5E1] bg-[#EEF2F8] p-1.5 text-[#0B1B3A] shadow-xs">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#CBD5E1] bg-[#EEF2F8] p-1.5 text-[#0B1B3A] shadow-xs">
             {imgError ? (
-              <Compass className="h-6 w-6 text-[#0B1B3A]" aria-hidden="true" />
+              <Compass className="h-5 w-5 text-[#0B1B3A]" aria-hidden="true" />
             ) : (
               <img
                 src="/images/noto/target.webp"
                 alt="Guía Rumbo"
-                width={32}
-                height={32}
+                width={28}
+                height={28}
                 loading="eager"
                 decoding="async"
                 onError={() => setImgError(true)}
-                className="h-8 w-8 object-contain"
+                className="h-7 w-7 object-contain"
               />
             )}
           </span>
           {asHeading ? (
-            <h1 className="rounded-2xl rounded-tl-sm bg-[#EEF2F8] px-4 py-3 text-base font-bold leading-snug text-[#0B1B3A] sm:text-lg">
+            <h1 className="rounded-2xl rounded-tl-sm bg-[#EEF2F8] px-4 py-2.5 text-base font-bold leading-snug text-[#0B1B3A] sm:text-lg">
               {message}
             </h1>
           ) : (
-            <div className="rounded-2xl rounded-tl-sm bg-[#EEF2F8] px-4 py-3 text-base font-bold leading-snug text-[#0B1B3A] sm:text-lg">
+            <div className="rounded-2xl rounded-tl-sm bg-[#EEF2F8] px-4 py-2.5 text-base font-bold leading-snug text-[#0B1B3A] sm:text-lg">
               {message}
             </div>
           )}
@@ -77,7 +77,7 @@ export function AgentTurnBubble({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
-            className="ml-14 inline-flex items-center gap-2 rounded-full border border-[#16A34A]/25 bg-[#F0FDF4] px-3.5 py-1 text-sm font-bold text-[#15803D] shadow-xs"
+            className="ml-13 inline-flex items-center gap-2 rounded-full border border-[#16A34A]/25 bg-[#F0FDF4] px-3.5 py-1 text-sm font-bold text-[#15803D] shadow-xs"
           >
             <img
               src={discovery.notoSrc}
@@ -94,7 +94,7 @@ export function AgentTurnBubble({
 
 export function TurnDots({
   step,
-  total = 6,
+  total = 5,
   onStepClick,
 }: {
   step: number;
