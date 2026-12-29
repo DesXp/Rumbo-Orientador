@@ -379,7 +379,7 @@ export function SiteNavbar({
               </>
             ) : (
               <>
-                <span className="hidden 2xl:inline">Empezar (4–5 min)</span>
+                <span className="hidden 2xl:inline">Empezar (2 min)</span>
                 <span className="2xl:hidden">Empezar</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"

@@ -2,136 +2,198 @@
 
 import React from "react";
 import { CheckCircle2 } from "lucide-react";
-import type { AutoeficaciaScct, RiasecKey } from "@/lib/schemas";
+import type { RiasecKey } from "@/lib/schemas";
 import {
   RIASEC_LABELS,
   SCCT_APPLIED_STRENGTHS,
+  SETPOINT_INTERESTS,
   SONDA_SCCT_OPCIONES,
 } from "@/lib/sjt-content";
-import { ScctSelfEfficacyMini } from "@/components/rumbo/ScctSelfEfficacyMini";
 
 interface GuidedStepStrengthsProps {
+  interesesSeleccionados: string[];
+  onToggleInteres: (interes: string) => void;
+  fortalezasSeleccionadas: string[];
+  onToggleFortaleza: (fortaleza: string) => void;
   delegatedCandidates: RiasecKey[];
   selectedSondaPole: RiasecKey | null;
   onSelectSondaPole: (pole: RiasecKey) => void;
   sondaMotivo: "no_gusto" | "falta_exposicion" | "dificultad" | null;
   onChangeSondaMotivo: (motivo: "no_gusto" | "falta_exposicion" | "dificultad") => void;
-  fortalezasSeleccionadas: string[];
-  onToggleFortaleza: (fortaleza: string) => void;
-  autoeficaciaScct: AutoeficaciaScct;
-  onChangeAutoeficacia: (key: keyof AutoeficaciaScct, value: number) => void;
 }
 
 export function GuidedStepStrengths({
+  interesesSeleccionados,
+  onToggleInteres,
+  fortalezasSeleccionadas,
+  onToggleFortaleza,
   delegatedCandidates,
   selectedSondaPole,
   onSelectSondaPole,
   sondaMotivo,
   onChangeSondaMotivo,
-  fortalezasSeleccionadas,
-  onToggleFortaleza,
-  autoeficaciaScct,
-  onChangeAutoeficacia,
 }: GuidedStepStrengthsProps) {
-  return (
-    <div className="space-y-5">
-      {/* 1. Protagonista: Fortalezas aplicadas (habilidades concretas que ya usas o entrenas) */}
-      <div className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
-        <div className="mb-3 flex items-start justify-between gap-2">
-          <div>
-            <p className="text-sm font-extrabold text-[#0E1117]">
-              ¿En qué habilidades sientes que destacas más? (Elige hasta 3)
-            </p>
-            <p className="mt-0.5 text-xs text-[#4E5563]">
-              Piensa en lo que te sale más natural en el colegio, proyectos o en casa. Las habilidades se entrenan; no necesitas ser experto/a hoy.
-            </p>
-          </div>
-          <span className="font-data shrink-0 rounded-full border border-[#E2DBD0] bg-[#FDFBF7] px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-[#0E1117]">
-            {fortalezasSeleccionadas.length}/3
-          </span>
-        </div>
+  const activePoleLabel = selectedSondaPole
+    ? RIASEC_LABELS[selectedSondaPole].nombre.split("/")[0].trim().toLowerCase()
+    : "";
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {SCCT_APPLIED_STRENGTHS.map((item) => {
-            const active = fortalezasSeleccionadas.includes(item.etiqueta);
-            const limitReached = !active && fortalezasSeleccionadas.length >= 3;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={active}
-                disabled={limitReached}
-                onClick={() => onToggleFortaleza(item.etiqueta)}
-                className={`flex cursor-pointer items-start justify-between gap-2.5 rounded-xl border-2 p-3 text-left transition-all ${
-                  active
-                    ? "border-[#157A4B] bg-[#EAF7F0]"
-                    : limitReached
-                      ? "cursor-not-allowed border-[#E2DBD0] bg-[#FDFBF7]/70 opacity-60"
-                      : "border-[#E2DBD0] bg-[#FDFBF7] hover:border-[#0E1117]"
-                }`}
-              >
-                <div className="min-w-0">
-                  <p
-                    className={`text-xs font-extrabold sm:text-sm ${
-                      active ? "text-[#0F5936]" : "text-[#0E1117]"
-                    }`}
-                  >
-                    {item.etiqueta}
-                  </p>
-                  <p className="mt-0.5 text-xs leading-snug text-[#4E5563]">
-                    {item.ejemplo}
-                  </p>
-                </div>
-                <span
-                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {/* Bloque A: Intereses temáticos (SETPOINT) */}
+        <div className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5 sm:p-4">
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p className="text-sm font-extrabold text-[#0E1117]">
+                1. ¿Qué temas te dan curiosidad?
+              </p>
+              <p className="text-xs text-[#4E5563]">Elige hasta 3 mundos</p>
+            </div>
+            <span className="shrink-0 rounded-full border border-[#E2DBD0] bg-[#FDFBF7] px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-[#0E1117]">
+              {interesesSeleccionados.length}/3
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {SETPOINT_INTERESTS.map((item) => {
+              const active = interesesSeleccionados.includes(item.etiqueta);
+              const limitReached = !active && interesesSeleccionados.length >= 3;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={active}
+                  disabled={limitReached}
+                  onClick={() => onToggleInteres(item.etiqueta)}
+                  className={`flex min-h-[68px] cursor-pointer items-start justify-between gap-1.5 rounded-xl border-2 p-2.5 text-left transition-all ${
                     active
-                      ? "border-[#157A4B] bg-[#157A4B] text-white"
-                      : "border-[#CBC2B3] bg-[#FDFBF7]"
+                      ? "border-[#157A4B] bg-[#EAF7F0]"
+                      : limitReached
+                        ? "cursor-not-allowed border-[#E2DBD0] bg-white/70 opacity-55"
+                        : "border-[#E2DBD0] bg-[#FDFBF7] hover:border-[#0E1117]"
                   }`}
                 >
-                  {active && <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />}
-                </span>
-              </button>
-            );
-          })}
+                  <div className="min-w-0">
+                    <p
+                      className={`text-xs font-extrabold leading-snug sm:text-sm ${
+                        active ? "text-[#0F5936]" : "text-[#0E1117]"
+                      }`}
+                    >
+                      {item.tituloCorto}
+                    </p>
+                    <p className="mt-0.5 text-xs leading-tight text-[#4E5563]">
+                      {item.ejemploCorto}
+                    </p>
+                  </div>
+                  {active && (
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#157A4B]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Bloque B: Fortalezas cotidianas (SCCT) */}
+        <div className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5 sm:p-4">
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p className="text-sm font-extrabold text-[#0E1117]">
+                2. ¿Qué se te da mejor hoy?
+              </p>
+              <p className="text-xs text-[#4E5563]">
+                Elige hasta 3 (todo se puede entrenar)
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full border border-[#E2DBD0] bg-[#FDFBF7] px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-[#0E1117]">
+              {fortalezasSeleccionadas.length}/3
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {SCCT_APPLIED_STRENGTHS.map((item) => {
+              const active = fortalezasSeleccionadas.includes(item.etiqueta);
+              const limitReached = !active && fortalezasSeleccionadas.length >= 3;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={active}
+                  disabled={limitReached}
+                  onClick={() => onToggleFortaleza(item.etiqueta)}
+                  className={`flex min-h-[68px] cursor-pointer items-start justify-between gap-1.5 rounded-xl border-2 p-2.5 text-left transition-all ${
+                    active
+                      ? "border-[#157A4B] bg-[#EAF7F0]"
+                      : limitReached
+                        ? "cursor-not-allowed border-[#E2DBD0] bg-white/70 opacity-55"
+                        : "border-[#E2DBD0] bg-[#FDFBF7] hover:border-[#0E1117]"
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <p
+                      className={`text-xs font-extrabold leading-snug sm:text-sm ${
+                        active ? "text-[#0F5936]" : "text-[#0E1117]"
+                      }`}
+                    >
+                      {item.tituloCorto}
+                    </p>
+                    <p className="mt-0.5 text-xs leading-tight text-[#4E5563]">
+                      {item.ejemploCorto}
+                    </p>
+                  </div>
+                  {active && (
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#157A4B]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* 2. Sonda anti-descarte por falta de exposición */}
-      {delegatedCandidates.length === 0 ? (
-        <div className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] px-4 py-3 text-xs leading-relaxed text-[#4E5563] sm:text-sm">
-          Omitiste los escenarios anteriores, así que no descartaremos ningún área por defecto: tus fortalezas e intereses del siguiente paso guiarán tus 3 rutas.
-        </div>
-      ) : (
-        <div className="space-y-2.5">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
-            Sobre el rol que delegaste en los escenarios anteriores (opcional)
-          </p>
+      {/* Micro-sonda anti-sesgo en 1 sola fila compacta (opcional) */}
+      {delegatedCandidates.length > 0 && (
+        <div className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] px-3.5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-bold text-[#0E1117]">
+              Opcional · El rol{" "}
+              <span className="text-[#0F5936]">{activePoleLabel}</span> que pasaste antes: ¿no te gusta o nunca lo probaste?
+            </p>
+            {delegatedCandidates.length === 2 && (
+              <div className="flex items-center gap-1.5" role="group" aria-label="Elegir rol delegado">
+                {delegatedCandidates.map((pole) => {
+                  const active = selectedSondaPole === pole;
+                  return (
+                    <button
+                      key={pole}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onSelectSondaPole(pole)}
+                      className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors ${
+                        active
+                          ? "border-[#0E1117] bg-[#0E1117] text-white"
+                          : "border-[#CBC2B3] bg-[#F6F3EC] text-[#4E5563] hover:border-[#0E1117]"
+                      }`}
+                    >
+                      {RIASEC_LABELS[pole].nombre.split("/")[0].trim()}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
-          {delegatedCandidates.length === 2 && (
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Elegir rol delegado a revisar">
-              {delegatedCandidates.map((pole) => {
-                const active = selectedSondaPole === pole;
-                return (
-                  <button
-                    key={pole}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onSelectSondaPole(pole)}
-                    className={`cursor-pointer rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition-colors ${
-                      active
-                        ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
-                        : "border-[#CBC2B3] bg-[#FDFBF7] text-[#0E1117] hover:border-[#0E1117]"
-                    }`}
-                  >
-                    {RIASEC_LABELS[pole].nombre}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="space-y-2.5" role="radiogroup" aria-label="Motivo de descarte">
+          <div
+            className="mt-2.5 flex flex-wrap gap-2"
+            role="radiogroup"
+            aria-label="Motivo del rol delegado"
+          >
             {SONDA_SCCT_OPCIONES.map((op) => {
               const selected = sondaMotivo === op.id;
               return (
@@ -141,59 +203,25 @@ export function GuidedStepStrengths({
                   role="radio"
                   aria-checked={selected}
                   onClick={() => onChangeSondaMotivo(op.id)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 p-3.5 text-left transition-all ${
+                  className={`cursor-pointer rounded-xl border-2 px-3 py-1.5 text-xs font-bold transition-all ${
                     selected
-                      ? "border-[#0E1117] bg-[#EFEAE0]/80"
-                      : "border-[#E2DBD0] bg-[#FDFBF7] hover:border-[#CBC2B3]"
+                      ? "border-[#0E1117] bg-[#0E1117] text-white"
+                      : "border-[#E2DBD0] bg-[#F6F3EC] text-[#0E1117] hover:border-[#0E1117]"
                   }`}
                 >
-                  <div>
-                    <p className="text-sm font-extrabold text-[#0E1117] sm:text-base">
-                      {op.etiqueta}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#4E5563] sm:text-sm">{op.efecto}</p>
-                  </div>
-                  <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
-                      selected
-                        ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
-                        : "border-[#CBC2B3] bg-[#FDFBF7]"
-                    }`}
-                  >
-                    {selected && <CheckCircle2 className="h-4 w-4" />}
-                  </span>
+                  {op.etiquetaCorta}
                 </button>
               );
             })}
           </div>
 
           {sondaMotivo === "falta_exposicion" && (
-            <div className="flex items-center gap-3 rounded-2xl border border-[#157A4B]/30 bg-[#EAF7F0] px-4 py-3 text-sm font-bold text-[#0F5936]">
-              <img
-                src="/images/noto/plant.webp"
-                alt="Opción abierta"
-                className="h-8 w-8 shrink-0 object-contain"
-              />
-              <span>
-                ¡Genial! No descartaremos esta área; la dejaremos abierta como opción exploratoria.
-              </span>
-            </div>
+            <p className="mt-2 text-xs font-semibold text-[#0F5936]">
+              Buen dato: no descartaremos esa área solo porque aún no tuviste chance de probarla.
+            </p>
           )}
         </div>
       )}
-
-      {/* 3. Ajuste opcional de confianza para aprender */}
-      <details className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
-        <summary className="cursor-pointer text-sm font-extrabold text-[#0E1117]">
-          ¿Quieres afinar tu nivel de confianza para aprender nuevas habilidades? (Opcional)
-        </summary>
-        <div className="mt-4">
-          <ScctSelfEfficacyMini
-            values={autoeficaciaScct}
-            onChange={onChangeAutoeficacia}
-          />
-        </div>
-      </details>
     </div>
   );
 }

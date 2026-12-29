@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   CheckCircle2,
   Flame,
@@ -17,7 +17,6 @@ interface SjtOption<T extends string> {
 
 interface SjtScenarioStepProps<T extends string> {
   eyebrow: string;
-  heading: string;
   contexto: string;
   opciones: SjtOption<T>[];
   best: T | null;
@@ -26,7 +25,6 @@ interface SjtScenarioStepProps<T extends string> {
   onResetSelection?: (role: "best" | "worst") => void;
   onSkipScenario?: () => void;
   skipped?: boolean;
-  liveConfirmationText?: React.ReactNode;
 }
 
 const POLE_META: Record<
@@ -36,38 +34,37 @@ const POLE_META: Record<
   R: {
     src: "/images/stitch/sjt-tech-lab.png",
     alt: "Estudiante peruano trabajando con tecnología y equipos en laboratorio práctico",
-    hint: "Práctico · Equipos y acción",
+    hint: "Práctico",
   },
   C: {
     src: "/images/stitch/sjt-finance-data.png",
     alt: "Estudiante peruano analizando datos y presupuestos en laptop y cuaderno",
-    hint: "Orden · Presupuestos y datos",
+    hint: "Orden",
   },
   S: {
     src: "/images/stitch/sjt-community-health.png",
     alt: "Estudiante peruano colaborando con personas en un taller comunitario",
-    hint: "Social · Acompañar personas",
+    hint: "Personas",
   },
   I: {
     src: "/images/stitch/sjt-science-lab.png",
     alt: "Estudiante peruano investigando en laboratorio de ciencias escolar",
-    hint: "Analítico · Investigar y medir",
+    hint: "Investigar",
   },
   A: {
     src: "/images/stitch/sjt-creative-studio.png",
     alt: "Estudiante peruano diseñando y creando prototipos visuales en estudio creativo",
-    hint: "Creativo · Diseño e historia",
+    hint: "Creativo",
   },
   E: {
     src: "/images/stitch/sjt-library-collab.png",
     alt: "Estudiante peruano liderando un proyecto en biblioteca colaborativa",
-    hint: "Gestión · Liderar proyectos",
+    hint: "Liderar",
   },
 };
 
 export function SjtScenarioStep<T extends string>({
   eyebrow,
-  heading,
   contexto,
   opciones,
   best,
@@ -76,7 +73,6 @@ export function SjtScenarioStep<T extends string>({
   onResetSelection,
   onSkipScenario,
   skipped = false,
-  liveConfirmationText,
 }: SjtScenarioStepProps<T>) {
   const reduceMotion = useReducedMotion();
   const phase: "pick_best" | "pick_worst" | "done" = !best
@@ -85,29 +81,56 @@ export function SjtScenarioStep<T extends string>({
       ? "pick_worst"
       : "done";
 
+  function handleCardClick(polo: T) {
+    if (best === polo) {
+      onResetSelection?.("best");
+      return;
+    }
+    if (worst === polo) {
+      onResetSelection?.("worst");
+      return;
+    }
+    if (phase === "pick_best") {
+      onSelect(polo, "best");
+    } else if (phase === "pick_worst") {
+      onSelect(polo, "worst");
+    } else {
+      onSelect(polo, "best");
+    }
+  }
+
   return (
-    <div className="space-y-5">
-      <div className="space-y-1">
-        <p className="font-data text-xs font-bold uppercase tracking-wider text-[#157A4B]">
-          {eyebrow}
-        </p>
-        <h3 className="font-display text-lg font-extrabold text-[#0E1117] sm:text-xl">
-          {heading}
-        </h3>
-        <p className="max-w-3xl text-sm leading-relaxed text-[#4E5563]">
-          {contexto}
-        </p>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p className="font-data text-xs font-extrabold uppercase tracking-wider text-[#0F5936]">
+            {eyebrow}
+          </p>
+          <p className="mt-0.5 text-sm leading-snug text-[#4E5563]">
+            {contexto}
+          </p>
+        </div>
+
+        {phase !== "done" && !skipped && onSkipScenario && (
+          <button
+            type="button"
+            onClick={onSkipScenario}
+            className="cursor-pointer rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3 py-1.5 text-xs font-bold text-[#4E5563] transition-colors hover:border-[#0E1117] hover:text-[#0E1117]"
+          >
+            Ninguna aún / pasar
+          </button>
+        )}
       </div>
 
-      {/* Barra de fase compacta A -> B */}
+      {/* Barra de fase compacta */}
       <motion.div
         key={skipped ? "skipped" : phase}
-        initial={reduceMotion ? false : { opacity: 0.7, y: -4 }}
+        initial={reduceMotion ? false : { opacity: 0.75, y: -3 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
         role="status"
         aria-live="polite"
-        className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${
+        className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold sm:text-sm ${
           skipped
             ? "border-[#CBC2B3] bg-[#FDFBF7] text-[#4E5563]"
             : phase === "pick_best"
@@ -120,42 +143,36 @@ export function SjtScenarioStep<T extends string>({
         <div className="flex items-center gap-2">
           {skipped ? (
             <span>
-              Escenario omitido sin penalización. Puedes pulsar <strong>Continuar</strong> o elegir una carta abajo si cambias de opinión.
+              Escena omitida sin penalización. Puedes pulsar <strong>Continuar</strong> o elegir una carta abajo.
             </span>
+          ) : phase === "pick_best" ? (
+            <>
+              <Flame className="h-4 w-4 shrink-0 text-[#D94B1E]" aria-hidden="true" />
+              <span>
+                <strong>1 de 2:</strong> Toca la carta que{" "}
+                <strong className="underline decoration-[#157A4B] underline-offset-2">
+                  más te provoca hacer
+                </strong>
+                .
+              </span>
+            </>
+          ) : phase === "pick_worst" ? (
+            <>
+              <MinusCircle className="h-4 w-4 shrink-0 text-[#0E1117]" aria-hidden="true" />
+              <span>
+                <strong>2 de 2:</strong> Ahora toca cuál{" "}
+                <strong className="underline decoration-[#0E1117] underline-offset-2">
+                  le pasarías a otro
+                </strong>
+                .
+              </span>
+            </>
           ) : (
             <>
-              {phase === "pick_best" && (
-                <>
-                  <Flame className="h-4 w-4 shrink-0 text-[#D94B1E]" aria-hidden="true" />
-                  <span>
-                    <strong>1 de 2:</strong> Elige primero la carta que{" "}
-                    <strong className="underline decoration-[#157A4B] underline-offset-2">
-                      más energía te daría
-                    </strong>
-                    .
-                  </span>
-                </>
-              )}
-              {phase === "pick_worst" && (
-                <>
-                  <MinusCircle className="h-4 w-4 shrink-0 text-[#0E1117]" aria-hidden="true" />
-                  <span>
-                    <strong>2 de 2:</strong> Ahora elige cuál de las otras 2{" "}
-                    <strong className="underline decoration-[#0E1117] underline-offset-2">
-                      preferirías delegar
-                    </strong>
-                    .
-                  </span>
-                </>
-              )}
-              {phase === "done" && (
-                <>
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#157A4B]" aria-hidden="true" />
-                  <span>
-                    ¡Listo! Pulsa <strong>Continuar</strong> o cambia cualquier carta.
-                  </span>
-                </>
-              )}
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#157A4B]" aria-hidden="true" />
+              <span>
+                ¡Listo! Pulsa <strong>Continuar</strong> o toca una carta si quieres cambiar.
+              </span>
             </>
           )}
         </div>
@@ -175,18 +192,6 @@ export function SjtScenarioStep<T extends string>({
         )}
       </motion.div>
 
-      {phase !== "done" && !skipped && onSkipScenario && (
-        <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={onSkipScenario}
-            className="cursor-pointer rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] px-3.5 py-2 text-xs font-bold text-[#4E5563] transition-colors hover:border-[#0E1117] hover:text-[#0E1117]"
-          >
-            Ninguna me convence aún / no lo he probado todavía
-          </button>
-        </div>
-      )}
-
       {/* 3 cartas fotográficas full-bleed con progressive blur */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {opciones.map((op, index) => {
@@ -194,21 +199,34 @@ export function SjtScenarioStep<T extends string>({
           const isWorst = worst === op.polo;
           const meta = POLE_META[op.polo];
 
+          const actionText = isBest
+            ? "✓ Me da energía (toca para cambiar)"
+            : isWorst
+              ? "✓ Pasaría este rol (toca para cambiar)"
+              : phase === "pick_best"
+                ? "+ Me da más energía"
+                : phase === "pick_worst"
+                  ? "− Pasaría este rol"
+                  : "Punto medio";
+
           return (
-            <motion.div
+            <motion.button
               key={op.polo}
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              type="button"
+              aria-pressed={isBest || isWorst}
+              onClick={() => handleCardClick(op.polo)}
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{
                 opacity: 1,
                 y: 0,
-                scale: !reduceMotion && isBest ? 1.015 : 1,
+                scale: !reduceMotion && isBest ? 1.01 : 1,
               }}
               transition={{
-                duration: 0.24,
+                duration: 0.22,
                 delay: reduceMotion ? 0 : index * 0.05,
                 ease: [0.23, 1, 0.32, 1],
               }}
-              className={`group relative h-[350px] overflow-hidden rounded-[22px] border-2 bg-[#0E1117] transition-[border-color,box-shadow,transform] duration-200 sm:h-[385px] ${
+              className={`group relative h-[340px] cursor-pointer overflow-hidden rounded-[22px] border-2 bg-[#0E1117] text-left transition-[border-color,box-shadow,transform] duration-200 sm:h-[375px] ${
                 isBest
                   ? "border-[#198754] shadow-[0_14px_32px_-12px_rgba(21,122,75,0.45)] ring-2 ring-[#198754]/25"
                   : isWorst
@@ -271,72 +289,26 @@ export function SjtScenarioStep<T extends string>({
                   </p>
                 </div>
 
-                <div>
-                  {phase === "pick_best" && (
-                    <button
-                      type="button"
-                      onClick={() => onSelect(op.polo, "best")}
-                      className="min-h-10 w-full cursor-pointer rounded-xl border-b-[3px] border-[#0F5936] bg-[#157A4B] px-3 py-2 text-sm font-bold text-[#FDFBF7] transition-[background-color,transform] duration-150 hover:bg-[#0F5936] active:translate-y-[1px]"
-                    >
-                      + Esta me da más energía
-                    </button>
-                  )}
-
-                  {phase !== "pick_best" && isBest && (
-                    <button
-                      type="button"
-                      onClick={() => onResetSelection?.("best")}
-                      className="min-h-10 w-full cursor-pointer rounded-xl border border-[#8FE0B7]/50 bg-[#0E1117]/75 px-3 py-2 text-sm font-bold text-[#8FE0B7] backdrop-blur-md transition-colors hover:bg-[#0E1117]"
-                    >
-                      ✓ Elegida (cambiar)
-                    </button>
-                  )}
-
-                  {phase !== "pick_best" && isWorst && (
-                    <button
-                      type="button"
-                      onClick={() => onResetSelection?.("worst")}
-                      className="min-h-10 w-full cursor-pointer rounded-xl border border-white/30 bg-[#0E1117]/75 px-3 py-2 text-sm font-bold text-[#FDFBF7] backdrop-blur-md transition-colors hover:bg-[#0E1117]"
-                    >
-                      ✓ Delegarías esta (cambiar)
-                    </button>
-                  )}
-
-                  {phase === "pick_worst" && !isBest && !isWorst && (
-                    <button
-                      type="button"
-                      onClick={() => onSelect(op.polo, "worst")}
-                      className="min-h-10 w-full cursor-pointer rounded-xl border border-white/25 bg-white/14 px-3 py-2 text-sm font-bold text-[#FDFBF7] backdrop-blur-md transition-colors hover:bg-[#FDFBF7] hover:text-[#0E1117]"
-                    >
-                      − Preferiría delegar esta
-                    </button>
-                  )}
-
-                  {phase === "done" && !isBest && !isWorst && (
-                    <p className="py-2 text-center text-xs font-semibold text-[#D6D0C4]">
-                      Punto medio (neutral)
-                    </p>
-                  )}
-                </div>
+                <span
+                  className={`inline-flex min-h-10 w-full items-center justify-center rounded-xl px-3 py-2 text-center text-xs font-bold transition-colors sm:text-sm ${
+                    isBest
+                      ? "border border-[#8FE0B7]/50 bg-[#0E1117]/80 text-[#8FE0B7] backdrop-blur-md"
+                      : isWorst
+                        ? "border border-white/30 bg-[#0E1117]/80 text-[#FDFBF7] backdrop-blur-md"
+                        : phase === "pick_best"
+                          ? "border-b-[3px] border-[#0F5936] bg-[#157A4B] text-[#FDFBF7] group-hover:bg-[#0F5936]"
+                          : phase === "pick_worst"
+                            ? "border border-white/25 bg-white/15 text-[#FDFBF7] backdrop-blur-md group-hover:bg-[#FDFBF7] group-hover:text-[#0E1117]"
+                            : "bg-white/10 text-[#D6D0C4]"
+                  }`}
+                >
+                  {actionText}
+                </span>
               </div>
-            </motion.div>
+            </motion.button>
           );
         })}
       </div>
-
-      <AnimatePresence>
-        {liveConfirmationText && (
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="rounded-xl border border-[#157A4B]/30 bg-[#EAF7F0] px-4 py-3 text-sm text-[#14181F]"
-          >
-            {liveConfirmationText}
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

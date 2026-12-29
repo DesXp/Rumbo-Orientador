@@ -59,14 +59,19 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
   const [presupuestoConfirmed, setPresupuestoConfirmed] = useState<boolean>(false);
   const [preferenciaConfirmed, setPreferenciaConfirmed] = useState<boolean>(false);
   const [preocupacionConfirmed, setPreocupacionConfirmed] = useState<boolean>(false);
-  const [fastClickNotice, setFastClickNotice] = useState<boolean>(false);
-  const lastStepChangeRef = useRef<number>(0);
+  const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fortalezasTouchedRef = useRef<boolean>(false);
   const interesesTouchedRef = useRef<boolean>(false);
   const { memory: studentMemory, patchMemory } = useStudentMemory();
 
+  useEffect(() => {
+    return () => {
+      if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+    };
+  }, []);
+
   // Sincronización viva: si el estudiante contó ciudad, presupuesto, intereses o fortalezas
-  // en el chatbot o en #evidencia, los pre-cargamos aquí como datos confirmados (siempre editables).
+  // en el chatbot o en el catálogo, los pre-cargamos aquí como datos confirmados (siempre editables).
   useEffect(() => {
     if (studentMemory.ciudad && !ciudadConfirmed) {
       setCiudad(studentMemory.ciudad);
@@ -118,10 +123,6 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
     fortalezasSeleccionadas.length,
   ]);
 
-  useEffect(() => {
-    lastStepChangeRef.current = Date.now();
-  }, []);
-
   const delegatedCandidates = useMemo(
     () => [sjt1Worst, sjt2Worst].filter((x): x is RiasecKey => Boolean(x)),
     [sjt1Worst, sjt2Worst]
@@ -142,7 +143,23 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
     return true;
   }, [step, sjt1Best, sjt1Worst, sjt1Skipped, sjt2Best, sjt2Worst, sjt2Skipped]);
 
-  // Atajos de teclado [1]-[3] en pasos de opción única (patrón CareerExplorer)
+  function scrollStepToTop() {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }
+
+  function advanceToStep(target: number) {
+    if (autoAdvanceTimerRef.current) {
+      clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+    setDirection(target < step ? -1 : 1);
+    setStep(Math.max(1, Math.min(5, target)));
+    scrollStepToTop();
+  }
+
+  // Atajos de teclado [1]-[3] en Paso 1
   useEffect(() => {
     function onKeyDown(ev: KeyboardEvent) {
       const target = ev.target as HTMLElement | null;
@@ -154,12 +171,12 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
           setTurno1Triaje(option.id);
           setTriajeConfirmed(true);
           patchMemory({ triaje: option.id });
-        }
-      } else if (step === 4 && ["1", "2", "3"].includes(ev.key)) {
-        const option = SONDA_SCCT_OPCIONES[Number(ev.key) - 1];
-        if (option) {
-          setSondaMotivo(option.id);
-          setSondaConfirmed(true);
+          if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+          autoAdvanceTimerRef.current = setTimeout(() => {
+            setDirection(1);
+            setStep(2);
+            scrollStepToTop();
+          }, 220);
         }
       }
     }
@@ -235,29 +252,14 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
     };
   }, []);
 
-  function scrollStepToTop() {
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    }
-  }
-
   function handleNext() {
-    const now = Date.now();
-    setFastClickNotice(
-      lastStepChangeRef.current > 0 && now - lastStepChangeRef.current < 900
-    );
-    lastStepChangeRef.current = now;
     if (step === 1) setTriajeConfirmed(true);
     if (step === 4 && sondaMotivo) setSondaConfirmed(true);
-    setDirection(1);
-    setStep((s) => Math.min(6, s + 1));
-    scrollStepToTop();
+    advanceToStep(Math.min(5, step + 1));
   }
 
   function jumpToStep(target: number) {
-    setDirection(target < step ? -1 : 1);
-    setStep(target);
-    scrollStepToTop();
+    advanceToStep(target);
   }
 
   function handleSelectSjt1(polo: "R" | "C" | "S", role: "best" | "worst") {
@@ -365,7 +367,6 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
     preferencia,
     preocupacion,
     presionFamiliar,
-    fastClickNotice,
     canAdvance,
     handleNext,
     jumpToStep,
@@ -376,6 +377,12 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
       setTurno1Triaje(id);
       setTriajeConfirmed(true);
       patchMemory({ triaje: id });
+      if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = setTimeout(() => {
+        setDirection(1);
+        setStep(2);
+        scrollStepToTop();
+      }, 220);
     },
     onResetSjt1: (role: "best" | "worst") => {
       if (role === "best") setSjt1Best(null);
@@ -449,18 +456,24 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
       setCiudadConfirmed(Boolean(c));
       if (c) patchMemory({ ciudad: c });
     },
-    onChangePresupuesto: (p: number) => {
+    onChangePresupuesto: (p: number | null) => {
       setPresupuestoMensual(p);
-      setPresupuestoConfirmed(true);
-      patchMemory({ presupuestoMensual: p });
+      setPresupuestoConfirmed(p !== null);
+      if (p !== null) patchMemory({ presupuestoMensual: p });
     },
     onChangePreferencia: (pref: string) => {
-      setPreferencia(pref);
-      setPreferenciaConfirmed(Boolean(pref));
+      setPreferencia((prev) => {
+        const next = prev === pref ? "" : pref;
+        setPreferenciaConfirmed(Boolean(next));
+        return next;
+      });
     },
     onChangePreocupacion: (worry: string) => {
-      setPreocupacion(worry);
-      setPreocupacionConfirmed(Boolean(worry));
+      setPreocupacion((prev) => {
+        const next = prev === worry ? "" : worry;
+        setPreocupacionConfirmed(Boolean(next));
+        return next;
+      });
     },
     onChangePresionFamiliar: (pf: boolean) => {
       setPresionFamiliar(pf);

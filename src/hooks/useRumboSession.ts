@@ -10,11 +10,32 @@ import {
   writeLocalWithTtl,
 } from "@/lib/local-storage-ttl";
 
+import { sanitizePii } from "@/lib/security";
+import type { ProfileRefinePatch } from "@/components/rumbo/RefineProfileDialog";
+
 const STORAGE_KEY = "rumbo_sesion_local_v2";
+const LAST_INPUT_KEY = "rumbo_last_input_v1";
 const LEGACY_SESSION_KEY = "rumbo_sesion_efimera_v1";
+
+function sanitizeInputForLocalCache(payload: OrientarInput): OrientarInput {
+  return {
+    ...payload,
+    horizonte2Anios: sanitizePii(payload.horizonte2Anios ?? "").sanitizedText.slice(0, 300),
+    contexto: {
+      ciudad: sanitizePii(payload.contexto?.ciudad ?? "").sanitizedText.slice(0, 60),
+      presupuestoMensual: payload.contexto?.presupuestoMensual,
+      preferencia: sanitizePii(
+        payload.contexto?.preferencia ?? "comparar opciones"
+      ).sanitizedText.slice(0, 120),
+      preocupacion: sanitizePii(payload.contexto?.preocupacion ?? "").sanitizedText.slice(0, 220),
+      presionFamiliar: Boolean(payload.contexto?.presionFamiliar),
+    },
+  };
+}
 
 export function useRumboSession() {
   const [result, setResult] = useState<OrientarResponse | null>(null);
+  const [lastInput, setLastInput] = useState<OrientarInput | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -22,6 +43,10 @@ export function useRumboSession() {
     const parsed = readLocalWithTtl<OrientarResponse>(STORAGE_KEY);
     if (parsed && Array.isArray(parsed.rutas) && parsed.rutas.length > 0) {
       setResult(parsed);
+    }
+    const savedInput = readLocalWithTtl<OrientarInput>(LAST_INPUT_KEY);
+    if (savedInput && typeof savedInput === "object") {
+      setLastInput(savedInput);
     }
   }, []);
 
@@ -58,6 +83,9 @@ export function useRumboSession() {
 
       if (data.estado !== "crisis_derivacion") {
         writeLocalWithTtl(STORAGE_KEY, data);
+        const safeInput = sanitizeInputForLocalCache(payload);
+        setLastInput(safeInput);
+        writeLocalWithTtl(LAST_INPUT_KEY, safeInput);
       }
       callbacks?.onSuccess?.();
     } catch (err) {
@@ -72,9 +100,25 @@ export function useRumboSession() {
     }
   }
 
+  async function refineGuidance(patch: ProfileRefinePatch) {
+    if (!lastInput) return;
+    const merged: OrientarInput = {
+      ...lastInput,
+      notas: patch.notas,
+      valorOcupacional: patch.valorOcupacional,
+      autoeficaciaScct: patch.autoeficaciaScct,
+    };
+    await requestGuidance(merged, {
+      onSuccess: () => {
+        toast.success("Opciones actualizadas con tus ajustes.");
+      },
+    });
+  }
+
   function clearSession() {
     clearAllRumboLocalData(LEGACY_SESSION_KEY);
     setResult(null);
+    setLastInput(null);
     setErrorMsg(null);
     clearStoredStudentMemory();
     toast.success(
@@ -122,10 +166,12 @@ export function useRumboSession() {
 
   return {
     result,
+    lastInput,
     isLoading,
     errorMsg,
     clearError: () => setErrorMsg(null),
     requestGuidance,
+    refineGuidance,
     clearSession,
     exportSessionJson,
     importSessionJson,

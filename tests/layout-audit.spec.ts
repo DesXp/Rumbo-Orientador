@@ -231,7 +231,7 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     expect(consoleErrors).toEqual([]);
   });
 
-  test("2. Orientador (Pasos 1-6, barra superior clicable) y Resultados (4 pestañas): 0 solapamiento y 0 desborde", async ({
+  test("2. Orientador (Pasos 1-5 exprés, barra superior clicable) y Resultados (4 pestañas): 0 solapamiento y 0 desborde", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -242,48 +242,43 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
-    await page.getByRole("button", { name: /Empezar gratis \(4–5 min\)/i }).click();
+    await page.getByRole("button", { name: /Empezar gratis \(2 min\)/i }).click();
 
     // Paso 1
-    await expect(page.getByText(/Paso 1 de 6/i)).toBeVisible();
+    await expect(page.getByText(/Paso 1 de 5/i)).toBeVisible();
     await assertNavbarAndFooterVisible(page, "Orientador Paso 1");
     await assertNoHorizontalOverflow(page, "Orientador Paso 1");
     await page.getByRole("button", { name: /Continuar/i }).click();
 
-    // Paso 2 (SJT 1)
-    await expect(page.getByText(/Paso 2 de 6/i)).toBeVisible();
+    // Paso 2 (Escena 1)
+    await expect(page.getByText(/Paso 2 de 5/i)).toBeVisible();
     await assertNoHorizontalOverflow(page, "Orientador Paso 2");
     // Probar retroceso clicando la barra superior (Volver al paso 1)
     await page.getByRole("button", { name: /Volver al paso 1/i }).click();
-    await expect(page.getByText(/Paso 1 de 6/i)).toBeVisible();
+    await expect(page.getByText(/Paso 1 de 5/i)).toBeVisible();
     await page.getByRole("button", { name: /Continuar/i }).click();
 
-    await page.getByRole("button", { name: /\+ Esta me da más energía/i }).first().click();
-    await page.getByRole("button", { name: /− Preferiría delegar esta/i }).first().click();
+    await page.getByRole("button", { name: /\+ Me da más energía/i }).first().click();
+    await page.getByRole("button", { name: /− Pasaría este rol/i }).first().click();
     await page.getByRole("button", { name: /Continuar/i }).click();
 
-    // Paso 3 (SJT 2)
-    await expect(page.getByText(/Paso 3 de 6/i)).toBeVisible();
+    // Paso 3 (Escena 2)
+    await expect(page.getByText(/Paso 3 de 5/i)).toBeVisible();
     await assertNoHorizontalOverflow(page, "Orientador Paso 3");
-    await page.getByRole("button", { name: /\+ Esta me da más energía/i }).first().click();
-    await page.getByRole("button", { name: /− Preferiría delegar esta/i }).first().click();
+    await page.getByRole("button", { name: /\+ Me da más energía/i }).first().click();
+    await page.getByRole("button", { name: /− Pasaría este rol/i }).first().click();
     await page.getByRole("button", { name: /Continuar/i }).click();
 
-    // Paso 4
-    await expect(page.getByText(/Paso 4 de 6/i)).toBeVisible();
+    // Paso 4 (Intereses y fortalezas)
+    await expect(page.getByText(/Paso 4 de 5/i)).toBeVisible();
     await assertNoHorizontalOverflow(page, "Orientador Paso 4");
     await page.getByRole("button", { name: /Continuar/i }).click();
 
-    // Paso 5
-    await expect(page.getByText(/Paso 5 de 6/i)).toBeVisible();
+    // Paso 5 (Realidad en Perú)
+    await expect(page.getByText(/Paso 5 de 5/i)).toBeVisible();
     await assertNoHorizontalOverflow(page, "Orientador Paso 5");
     await page.locator("#horizonte-input").fill("Crear aplicaciones educativas en Perú");
-    await page.getByRole("button", { name: /Continuar/i }).click();
-
-    // Paso 6
-    await expect(page.getByText(/Paso 6 de 6/i)).toBeVisible();
-    await assertNoHorizontalOverflow(page, "Orientador Paso 6");
-    await page.getByRole("button", { name: /Ver mis 3 caminos reversibles/i }).click();
+    await page.getByRole("button", { name: /Ver mis 3 opciones/i }).click();
 
     // Resultados: auditar las 4 pestañas en 1280px, 768px y 360px
     await expect(

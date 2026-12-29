@@ -27,7 +27,7 @@ export function AgentTurnBubble({
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="mb-7 space-y-3">
+    <div className="mb-5 space-y-2.5">
       <AnimatePresence mode="wait">
         <motion.div
           key={turnKey}
@@ -90,7 +90,7 @@ export function AgentTurnBubble({
 
 export function TurnDots({
   step,
-  total = 6,
+  total = 5,
   onStepClick,
 }: {
   step: number;

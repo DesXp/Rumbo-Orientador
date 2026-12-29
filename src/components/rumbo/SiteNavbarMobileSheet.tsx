@@ -227,7 +227,7 @@ export function SiteNavbarMobileSheet({
               <span className="inline-flex items-center gap-2.5">
                 <Compass className="h-4 w-4 text-[#D94B1E]" aria-hidden="true" />
                 <span>
-                  {viewMode === "focus" ? "Test en curso" : "Empezar exploración (4–5 min)"}
+                  {viewMode === "focus" ? "Recorrido en curso" : "Empezar exploración (2 min)"}
                 </span>
               </span>
               <ArrowRight className="h-4 w-4 text-[#D94B1E]" aria-hidden="true" />

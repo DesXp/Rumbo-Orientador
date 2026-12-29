@@ -120,7 +120,7 @@ export function LandingHero({
 
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-[#D6D0C4] sm:text-lg">
                   {audience === "estudiante"
-                    ? "Explora intereses y fortalezas en 4–5 min, sin registro. Compara opciones universitarias y técnicas de 3 años con costos referenciales en soles."
+                    ? "Descubre qué carreras van contigo en ~2 minutos, sin registro. Compara opciones universitarias y técnicas de 3 años con costos referenciales en soles."
                     : `Compara ${totalCareers} carreras técnicas y universitarias en soles (${publicCareersCount} con modalidad pública sin pensión mensual) y simula el presupuesto familiar.`}
                 </p>
               </motion.div>
@@ -135,7 +135,7 @@ export function LandingHero({
               >
                 <span>
                   {audience === "estudiante"
-                    ? "Empezar gratis (4–5 min)"
+                    ? "Empezar gratis (2 min)"
                     : "Hacer el recorrido en familia"}
                 </span>
                 <Zap className="h-5 w-5" aria-hidden="true" />
@@ -204,10 +204,10 @@ export function LandingHero({
 
             <div className="flex flex-col items-start pt-5 md:px-6 md:pt-0">
               <p className="font-data text-3xl font-bold text-[#D94B1E] sm:text-4xl">
-                4–5 min
+                ~2 min
               </p>
               <p className="mt-1 text-sm font-semibold text-[#4E5563]">
-                Para obtener 3 rutas comparables
+                Para ver 3 opciones comparadas
               </p>
             </div>
           </div>
@@ -330,7 +330,7 @@ export function LandingHero({
         <RumboAtmosphere variant="obsidian" />
         <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center px-5 sm:px-8">
           <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#FDFBF7] sm:text-4xl">
-            Empieza tu recorrido en 4–5 minutos
+            Empieza tu recorrido en ~2 minutos
           </h2>
           <p className="mt-3 max-w-md text-base text-[#D6D0C4]">
             Gratis, sin registro y con datos claros en soles para decidir con calma.

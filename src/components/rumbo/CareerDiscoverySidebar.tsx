@@ -84,7 +84,7 @@ export function CareerDiscoverySidebar({
         {pulse === "si" && (
           <div className="mt-3 rounded-xl bg-[#EAF7F0] p-3 text-xs text-[#0F5936]">
             <p className="font-bold">
-              Buen inicio. Compárala con tus 3 rutas personalizadas (4–5 min) para descubrir opciones igual de afines.
+              Buen inicio. Compárala con tus 3 rutas personalizadas (2 min) para descubrir opciones igual de afines.
             </p>
             <Link
               href="/?vista=orientador"

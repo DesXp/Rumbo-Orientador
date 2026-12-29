@@ -13,7 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import { toast } from "sonner";
-import type { OrientarResponse, RutaRecomendada } from "@/lib/schemas";
+import type { OrientarInput, OrientarResponse, RutaRecomendada } from "@/lib/schemas";
 import type { CatalogExplorerItem } from "./CareerExplorerPanel";
 import type { AudienceMode } from "./LandingHero";
 import { getDefaultFamilyBudgetOptions, type FamilyBudgetOptions } from "@/lib/family-budget";
@@ -31,6 +31,10 @@ import { Button } from "@/components/ui/button";
 import { CrisisDerivationCard } from "@/components/rumbo/CrisisDerivationCard";
 import { RouteDetailDialog } from "@/components/rumbo/RouteDetailDialog";
 import { MethodologyDialog } from "@/components/rumbo/MethodologyDialog";
+import {
+  RefineProfileDialog,
+  type ProfileRefinePatch,
+} from "@/components/rumbo/RefineProfileDialog";
 import { ExportableRoiSheet } from "@/components/rumbo/ExportableRoiSheet";
 import { ComplementaryCareersView } from "@/components/rumbo/ComplementaryCareersView";
 import { ResultsComparePanel } from "@/components/rumbo/ResultsComparePanel";
@@ -56,11 +60,14 @@ import { FamilySimulator } from "./FamilySimulator";
 
 interface ResultsViewProps {
   result: OrientarResponse;
+  lastInput?: OrientarInput | null;
+  isRefining?: boolean;
   audience?: AudienceMode;
   catalogItems?: CatalogExplorerItem[];
   defaultTab?: "familia" | "alivio";
   familyJumpSignal?: number;
   onExportJson?: () => void;
+  onRefineGuidance?: (patch: ProfileRefinePatch) => void;
   onRestart: () => void;
 }
 
@@ -68,11 +75,14 @@ type ResultSection = "caminos" | "futuro" | "comparar" | "familia" | "plan";
 
 export function ResultsView({
   result,
+  lastInput = null,
+  isRefining = false,
   audience = "estudiante",
   catalogItems,
   defaultTab,
   familyJumpSignal = 0,
   onExportJson,
+  onRefineGuidance,
   onRestart,
 }: ResultsViewProps) {
   const reduceMotion = useReducedMotion();
@@ -82,6 +92,7 @@ export function ResultsView({
   const [selectedRoute, setSelectedRoute] = useState<RutaRecomendada | null>(null);
   const [detailFocus, setDetailFocus] = useState<"overview" | "challenge">("overview");
   const [methodologyOpen, setMethodologyOpen] = useState<boolean>(false);
+  const [refineOpen, setRefineOpen] = useState<boolean>(false);
   const [triedChallengeIds, setTriedChallengeIds] = useState<string[]>([]);
   const [passport, setPassport] = useState<ExplorationPassport>(() =>
     createEmptyPassport(result.rutas)
@@ -234,6 +245,9 @@ export function ResultsView({
         onDownloadHtml={handleDownloadHtml}
         onPrintPdf={() => window.print()}
         onSaveLocalProfile={handleSaveLocalProfile}
+        onOpenRefine={
+          onRefineGuidance && lastInput ? () => setRefineOpen(true) : undefined
+        }
         onRestart={onRestart}
       />
 
@@ -588,6 +602,17 @@ export function ResultsView({
       />
 
       <MethodologyDialog open={methodologyOpen} onOpenChange={setMethodologyOpen} />
+
+      {/* Afinamiento opcional con notas MINEDU y valores */}
+      {onRefineGuidance && lastInput && (
+        <RefineProfileDialog
+          open={refineOpen}
+          onOpenChange={setRefineOpen}
+          initialInput={lastInput}
+          isLoading={isRefining}
+          onApply={onRefineGuidance}
+        />
+      )}
     </section>
   );
 }

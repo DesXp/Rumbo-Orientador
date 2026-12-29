@@ -57,7 +57,7 @@ export function SiteFooter({
                 onClick={() => onNavigate("focus")}
                 className="cursor-pointer font-medium text-[#D6D0C4] transition-colors hover:text-[#FDFBF7]"
               >
-                Orientador Vocacional (4–5 min)
+                Orientador Vocacional (2 min)
               </button>
               <button
                 type="button"

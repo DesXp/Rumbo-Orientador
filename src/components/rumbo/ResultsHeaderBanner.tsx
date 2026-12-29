@@ -8,6 +8,7 @@ import {
   Printer,
   RotateCcw,
   Share2,
+  SlidersHorizontal,
 } from "lucide-react";
 import type { OrientarResponse } from "@/lib/schemas";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ interface ResultsHeaderBannerProps {
   onDownloadHtml: () => void;
   onPrintPdf: () => void;
   onSaveLocalProfile: () => void;
+  onOpenRefine?: () => void;
   onRestart: () => void;
 }
 
@@ -30,6 +32,7 @@ export function ResultsHeaderBanner({
   onDownloadHtml,
   onPrintPdf,
   onSaveLocalProfile,
+  onOpenRefine,
   onRestart,
 }: ResultsHeaderBannerProps) {
   const sourceLabel =
@@ -70,6 +73,18 @@ export function ResultsHeaderBanner({
             <Share2 className="h-4 w-4" aria-hidden="true" />
             <span>WhatsApp</span>
           </Button>
+
+          {onOpenRefine && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onOpenRefine}
+              className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+            >
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+              <span>Afinar con notas</span>
+            </Button>
+          )}
 
           <details className="group relative">
             <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-sm font-bold text-[#FDFBF7] transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FDFBF7]">
