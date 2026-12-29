@@ -137,7 +137,7 @@ function renderCompactCareerDetails(
   const costLabel = career.pensionMinSolesRef === undefined || career.pensionMaxSolesRef === undefined
     ? null
     : career.pensionMinSolesRef === 0
-      ? `Pública S/ 0 · privada hasta S/ ${career.pensionMaxSolesRef.toLocaleString("es-PE")}/mes`
+      ? `Pública sin pensión · privada hasta S/ ${career.pensionMaxSolesRef.toLocaleString("es-PE")}/mes`
       : `Pensión ref. S/ ${career.pensionMinSolesRef.toLocaleString("es-PE")}–${career.pensionMaxSolesRef.toLocaleString("es-PE")}/mes`;
 
   return (

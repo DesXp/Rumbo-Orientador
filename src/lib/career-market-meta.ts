@@ -314,7 +314,7 @@ const AREA_MARKET_MAP: Record<string, CareerMarketContext> = {
       },
     ],
     alertaHonesta:
-      "Área con alta saturación en puestos genéricos: revisa oferta pública S/ 0 y combínala con competencias digitales o idiomas.",
+      "Área con alta saturación en puestos genéricos: revisa opción pública sin pensión y combínala con competencias digitales o idiomas.",
     nivelIndependencia: {
       nivel: "Media-Alta",
       resumen: "Estudio jurídico propio, consultoría de comunicación, producción de contenidos o docencia particular.",

@@ -108,42 +108,82 @@ export function ChatWorkspaceView({
 
   return (
     <div className="space-y-4">
-      {/* Selector móvil: Chat | Tu pizarra (evita saturar pantallas pequeñas) */}
-      <div
-        role="tablist"
-        aria-label="Cambiar entre chat y pizarra vocacional"
-        className="grid grid-cols-2 gap-2 rounded-2xl border border-[#E2E8F0] bg-white p-1.5 lg:hidden"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mobileTab === "chat"}
-          onClick={() => setMobileTab("chat")}
-          className={`inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-colors ${
-            mobileTab === "chat"
-              ? "bg-[#0F5E59] text-white"
-              : "text-[#475569] hover:bg-[#F8FAFC]"
-          }`}
+      <h1 className="sr-only">
+        Conversar con Rumbo y pizarra vocacional interactiva
+      </h1>
+
+      {/* Selector móvil: Chat | Tu pizarra + cambio rápido Estudiante / Familia */}
+      <div className="space-y-2 lg:hidden">
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-2">
+          <span className="text-xs font-bold text-[#475569]">Modo:</span>
+          <div
+            role="group"
+            aria-label="Cambiar rol en móvil"
+            className="inline-flex rounded-full border border-[#CBD5E1] bg-[#F8FAFC] p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => onAudienceChange("estudiante")}
+              aria-pressed={audience === "estudiante"}
+              className={`cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition-colors ${
+                audience === "estudiante"
+                  ? "bg-[#0F5E59] text-white"
+                  : "text-[#475569] hover:text-[#0B1B3A]"
+              }`}
+            >
+              Estudiante
+            </button>
+            <button
+              type="button"
+              onClick={() => onAudienceChange("familia")}
+              aria-pressed={audience === "familia"}
+              className={`cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition-colors ${
+                audience === "familia"
+                  ? "bg-[#0B1B3A] text-white"
+                  : "text-[#475569] hover:text-[#0B1B3A]"
+              }`}
+            >
+              Familia
+            </button>
+          </div>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Cambiar entre chat y pizarra vocacional"
+          className="grid grid-cols-2 gap-2 rounded-2xl border border-[#E2E8F0] bg-white p-1.5"
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          <span>Conversar</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mobileTab === "board"}
-          onClick={() => setMobileTab("board")}
-          className={`inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-colors ${
-            mobileTab === "board"
-              ? "bg-[#0B1B3A] text-white"
-              : "text-[#475569] hover:bg-[#F8FAFC]"
-          }`}
-        >
-          <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-          <span>
-            Tu pizarra{boardBadgeCount > 0 ? ` (${boardBadgeCount})` : ""}
-          </span>
-        </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === "chat"}
+            onClick={() => setMobileTab("chat")}
+            className={`inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-colors ${
+              mobileTab === "chat"
+                ? "bg-[#0F5E59] text-white"
+                : "text-[#475569] hover:bg-[#F8FAFC]"
+            }`}
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <span>Conversar</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === "board"}
+            onClick={() => setMobileTab("board")}
+            className={`inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-colors ${
+              mobileTab === "board"
+                ? "bg-[#0B1B3A] text-white"
+                : "text-[#475569] hover:bg-[#F8FAFC]"
+            }`}
+          >
+            <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+            <span>
+              Tu pizarra{boardBadgeCount > 0 ? ` (${boardBadgeCount})` : ""}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* Layout 2 columnas en escritorio: Izquierda Pizarra viva | Derecha Chat limpio */}

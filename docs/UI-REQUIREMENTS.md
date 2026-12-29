@@ -18,86 +18,77 @@
 
 ## 2. Requerimientos Funcionales (RF) con Criterios de Aceptación (Given / When / Then)
 
-### RF-01 · Landing de Alto Contraste con Selector Dual y Sin Ruido de Evaluación
-* **Descripción:** La portada debe comunicar la propuesta en menos de 5 segundos alternando secciones oscuras y claras, sin mostrar perfiles de prueba `P01–P10`.
+### RF-01 · Portada Corta (4 Bandas) + Vista Dedicada `Para familias`
+* **Descripción:** La portada comunica la propuesta en menos de 5 segundos sin scroll excesivo ni perfiles `P01–P10`, segmentando la guía familiar en su propia vista (`/?vista=familias`).
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** un visitante abre `/` en `360px` o `1280px`
   * **When** carga la página inicial
-  * **Then** visualiza un único `<h1>` (`40–60px`), un subtítulo de 1 frase, el selector `Soy estudiante` / `Padre, madre o tutor`, un CTA primario naranja (`Empezar gratis (4–5 min)`) y un CTA secundario (`Explorar carreras`).
-  * **And** no aparece ningún bloque de perfiles demo `P01–P10` en `/` (dichos perfiles viven exclusivamente en `/demo`).
-  * **And** se muestran las 3 métricas destacadas (`40`, `33 de 40`, `4–5 min`), el diagrama de 3 pasos `"Cómo funciona"` y el bloque de confianza para familias.
+  * **Then** visualiza un único `<h1>`, selector `Soy estudiante` / `Padre, madre o tutor`, CTA primario (`Empezar gratis (4–5 min)`) y CTA secundario (`Explorar 40 carreras`), seguido de 3 pasos, 3 accesos rápidos (`Catálogo`, `Conversar`, `Para familias`) y 4 preguntas frecuentes compactas.
+  * **And** abrir `Para familias` (`/?vista=familias`) reinicia el scroll arriba y muestra checklists por grado (`3.º`, `4.º`, `5.º`), 4 rutas educativas válidas en Perú (Universidad, IEST/EEST, EESP pedagógica y formación artística/oficios), simulador de presupuesto transparente (`10 meses` pensión vs. `12 meses` manutención) y temas de curiosidad listos para compartir por WhatsApp.
 
 ### RF-02 · Flujo de Exploración en 6 Pasos Enfocados (Intereses SETPOINT + Fortalezas SCCT)
 * **Descripción:** El diagnóstico debe sentirse ligero y libre de distracciones (4–5 min), descubriendo explícitamente fortalezas aplicadas (Paso 4) e intereses modernos SETPOINT (Paso 5) además de 2 escenarios SJT de elección forzada y realidad familiar/económica.
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** el estudiante inicia la exploración guiada
   * **When** avanza por los pasos 1 a 6
-  * **Then** ve una barra de progreso animada, opciones táctiles (`>= 44px`), soporte de atajos de teclado `[1]`–`[3]` en pasos de selección única, selección visible de hasta 3 fortalezas aplicadas (Paso 4) y hasta 3 intereses SETPOINT (Paso 5), más confirmación en vivo al completar las 2 escenas de actividad.
+  * **Then** ve un encabezado `<h1>` por paso, barra de progreso interactiva, scroll automático al inicio de cada paso, opciones táctiles (`>= 44px`), atajos de teclado `[1]`–`[3]` y selección visible de hasta 3 fortalezas y 3 intereses.
   * **And** si escribe texto libre en el paso 5 con un posible dato personal (correo, `@usuario`, DNI o nombre), recibe un aviso preventivo amable antes del envío.
 
 ### RF-03 · Pantalla de Carga Amigable (Cero Jerga)
-* **Descripción:** Mientras se procesan las 3 rutas, la interfaz debe tranquilizar al usuario con lenguaje cotidiano.
+* **Descripción:** Mientras se procesan las 3 rutas, la interfaz tranquiliza al usuario con lenguaje cotidiano.
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** el usuario envía el paso 6 o selecciona un caso en `/demo`
   * **When** espera la respuesta de `/api/orientar`
-  * **Then** visualiza una animación amigable con progreso fluido y 3 frases humanas (*"Analizando tus intereses…"*, *"Comparando 40 carreras en Perú…"*, *"Armando tus 3 rutas…"*).
-  * **And** no aparece ningún término técnico (`motor determinista`, `Living Breadcrumb`, `Zero-PII`, `circuit-breaker`).
+  * **Then** visualiza una lista progresiva clara y sin términos técnicos internos (`motor determinista`, `Zero-PII`, `circuit-breaker`).
 
 ### RF-04 · Jerarquía de Resultados: Las 3 Rutas Primero
-* **Descripción:** Al llegar a resultados, las 3 rutas (`Plan A`, `Plan B`, `Plan C`) deben ser el primer bloque protagonista arriba del pliegue.
+* **Descripción:** Al llegar a resultados, el encabezado se mantiene compacto para que las 3 rutas (`Plan A`, `Plan B`, `Plan C`) sean protagonistas de inmediato.
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** el servidor devuelve 3 rutas válidas
   * **When** se renderiza la vista de Resultados
-  * **Then** se muestran 3 tarjetas grandes con color fijo por plan (`Plan A #0B1B3A`, `Plan B #16A34A`, `Plan C #F25C1F`), ícono grande de área, nombre de carrera en `24px`, exactamente 3 chips (**duración**, **costo mensual sin ambigüedad**, **sueldo ref. Perú**) y botón naranja `"Ver ruta"`.
-  * **And** pulsar `"Ver ruta"` abre un diálogo enfocado (hoja inferior en móvil, modal centrado en escritorio) con explicación, un martes típico, salidas laborales, impacto de la IA y micro-reto gratis de 7 días.
-  * **And** el dato de costo distingue claramente `"Opción pública gratuita · Priv. hasta S/ X"` frente a `"Sin opción pública · S/ X – S/ Y"` (prohibido repetir texto idéntico ambiguo en las 3 rutas).
+  * **Then** se muestran 3 tarjetas con color fijo por plan (`Plan A #0B1B3A`, `Plan B #16A34A`, `Plan C #F25C1F`), ícono de área, duración, costo claro (`Pública sin pensión` + tope privado cuando aplique), sueldo referencial con nota MTPE y botón `"Ver ruta completa"`.
+  * **And** pulsar `"Ver ruta completa"` abre el diálogo con explicación, un día típico, salidas laborales, impacto de la IA y micro-reto de 7 días.
+  * **And** si el presupuesto no fue confirmado en el paso 6, el resumen muestra `"Presupuesto por definir"` sin fabricar un monto por defecto.
 
-### RF-05 · Tabla Comparativa Clara y Contenido Secundario Ordenado
-* **Descripción:** Reemplazar gráficos de barras confusos por comparación directa y mover herramientas secundarias debajo.
+### RF-05 · Comparativa Clara, Modo Familia y Plan 7 Días
+* **Descripción:** Presentar comparación directa, simulador familiar y plan accionable en pestañas separadas sin sobrecargar una sola pantalla.
 * **Criterios de aceptación (TDD/BDD):**
-  * **Given** el usuario está en la vista de Resultados
-  * **When** baja después de las 3 tarjetas principales
-  * **Then** visualiza una tabla comparativa en escritorio (o tarjetas apiladas en móvil `< 768px`) comparando **Duración**, **Costo mensual**, **Sueldo ref. inicial** y **Salidas laborales**.
-  * **And** debajo aparece un stepper compacto de 4 pasos (`Tu plan esta semana`) y pestañas limpias para **Modo Familia y costos** (con simulador interactivo de presupuesto y mudanza `~S/ 1,260/mes` + descarga WhatsApp / PNG / PDF) y **Si tienes dudas al elegir**.
-  * **And** si se detecta expectativa familiar distinta, se muestra un aviso amable y no invasivo (*"¿Quieres conversarlo en casa? Mira el Modo Familia."*) en vez de alertas alarmistas.
+  * **Given** el usuario está en Resultados
+  * **When** navega entre `Tus 3 caminos`, `Futuro 2030`, `Comparar`, `Modo Familia` y `Mi plan 7 días`
+  * **Then** visualiza comparativa en tarjetas (móvil `< 768px`) o tabla (escritorio), simulador de presupuesto con desglose en soles, guía exportable (WhatsApp / HTML / PNG / PDF) y pasaporte de exploración de 7 días.
 
-### RF-06 · Catálogo de 40 Carreras Limpio (Sin Códigos Internos)
-* **Descripción:** Permitir explorar las 40 carreras directamente con búsqueda semántica, filtros tipo chip y detalle colapsable.
+### RF-06 · Catálogo Paginado, `Por curiosidad` y Páginas Dedicadas `/carreras/[id]`
+* **Descripción:** Permitir explorar las 40 carreras sin fatiga de scroll, descubrir áreas desde temas reales de interés y abrir fichas dedicadas con valor accionable.
 * **Criterios de aceptación (TDD/BDD):**
-  * **Given** el usuario entra al Catálogo
-  * **When** busca un término común (ej. `programación`, `salud`, `diseño`) o aplica chips (`Todas`, `Técnicas`, `Universitarias`, `Con opción pública`)
-  * **Then** la lista se filtra al instante sin mostrar códigos `C01`–`C40`, y al elegir una carrera se muestra su encabezado visual, 3 chips de datos y 4 secciones colapsables (`Un martes típico`, `Salidas laborales`, `Requisitos`, `Habilidades que ganan valor frente a la IA`).
-  * **And** en móvil (`< 1024px`) el detalle se abre en una hoja inferior o pantalla enfocada limpia.
+  * **Given** el usuario entra al Catálogo (`/?vista=catalogo`)
+  * **When** explora `Explorar (40)`, `Por curiosidad` o `Comparador`
+  * **Then** el listado se muestra paginado (9 carreras + `"Ver más carreras"`), sin mostrar códigos internos `C01–C40` ni puntajes opacos `X/5`, y `Por curiosidad` conecta 8 temas reales con entidades verificadas en Perú y actividades gratuitas.
+  * **And** abrir una ficha (modal con pestañas o página estática `/carreras/[id]`) incluye mapa visual spider SVG interactivo con niveles en español plano, recursos gratuitos/instituciones/becas/eventos, barra lateral de descubrimiento sin sesgos regionales y botón directo para compartir por WhatsApp (`wa.me/?text=`) o copiar resumen.
 
-### RF-07 · Header Minimalista y Continuidad Local Sin Cuenta
-* **Descripción:** Simplificar la cabecera a 2–3 acciones y mantener control total sobre la sesión local en computadoras compartidas.
+### RF-07 · Header Modular y Continuidad Local Sin Cuenta
+* **Descripción:** Mantener navegación clara en escritorio y hoja móvil modular (`SiteNavbarMobileSheet`), con control total de privacidad en PC compartidas.
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** el usuario navega cualquier pantalla
   * **When** observa el header
-  * **Then** solo aparecen el logo `Rumbo`, el CTA `Empezar (4–5 min)` / `Test en curso`, el botón visible `Salir y borrar de esta PC` en escritorio y un menú desplegable con `Recuperar con código`, `Explorar catálogo`, `Guardar respaldo local` (si existe avance), `Importar avance` y `Salir y borrar de esta PC`.
-  * **And** los datos locales (`rumbo_*`) expiran automáticamente después de **24 horas**; pulsar `Salir y borrar de esta PC` los elimina de inmediato de `localStorage` y `sessionStorage` y regresa al inicio.
+  * **Then** visualiza los accesos principales, el botón `Salir y borrar de esta PC` y el menú de sesión (`Recuperar con código`, `Guardar respaldo local`, `Importar avance`).
+  * **And** los datos locales (`rumbo_*`) expiran automáticamente después de **24 horas**; pulsar `Salir y borrar de esta PC` limpia `localStorage` y `sessionStorage` de inmediato.
 
 ### RF-08 · Ruta Dedicada de Evaluación (`/demo`)
 * **Descripción:** Mantener los 10 perfiles ficticios oficiales accesibles para jurado/QA sin contaminar la experiencia estudiantil.
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** un evaluador navega a `/demo`
   * **When** selecciona cualquiera de los 10 casos de ejemplo
-  * **Then** la app ejecuta `/api/orientar` con ese perfil ficticio y hace scroll suave hacia los resultados completos.
+  * **Then** la app ejecuta `/api/orientar` con ese perfil ficticio y muestra los resultados completos.
 
-### RF-09 · Chat IA disponible y continuidad local
-* **Descripción:** Hacer accesible el agente desde orientación, catálogo, resultados y la ruta `/demo`, y permitir retomar la conversación en el mismo dispositivo durante 24 horas.
+### RF-09 · Espacio `Conversar` Sincronizado, Pizarra Viva y Grounding Estricto
+* **Descripción:** Unificar el cajón flotante (`RumboAgentRail`) y la vista completa `Conversar` (`/?vista=conversar`) mediante `RumboChatProvider`, combinando conversación natural con una pizarra interactiva útil.
 * **Criterios de aceptación (TDD/BDD):**
-  * **Given** el usuario abre el agente en cualquier sección
-  * **When** envía una pregunta
-  * **Then** la consulta se procesa por `/api/chat` con contexto de la sección y, si está disponible, las rutas sugeridas.
-  * **And** al recargar en el mismo navegador dentro de 24 horas se restauran hasta 20 mensajes con PII evidente redactada; el agente ofrece borrar el historial.
-  * **And** se informa que el chat queda en el dispositivo por 24 horas y que el código temporal solo recupera las rutas, no la conversación.
-  * **And** borrar la sesión desde la app elimina también el historial local del chat; ningún historial se añade a la persistencia temporal del servidor.
-  * **And** el botón «Hablar con Rumbo» permite dictar una consulta tras activación explícita; el micrófono solo se habilita para el mismo sitio y los errores de permiso o compatibilidad indican cómo continuar por texto.
-  * **And** si la persona comparte un interés sin pedir carreras (ej. «me gusta el arte»), Rumbo lo reconoce y hace una pregunta breve y pertinente, sin listar carreras automáticamente.
-  * **And** una solicitud explícita de carreras prioriza el interés reciente sobre rutas anteriores y solo propone coincidencias reales del catálogo; no rellena con carreras genéricas si no las encuentra.
-  * **And** si no hay coincidencia o la consulta excede los datos de esta demo, Rumbo reconoce el límite de las 40 carreras o de la información disponible; cualquier idea general se etiqueta como exploratoria y fuera del catálogo, sin atribuirle costos o duración oficiales.
-  * **And** ante preguntas fuera de orientación vocacional, Rumbo explica con naturalidad que esta demo tiene información parcial y que se ampliará en próximas actualizaciones, sin inventar respuestas.
+  * **Given** el usuario conversa desde el cajón derecho o desde `/?vista=conversar`
+  * **When** cambia entre ambos o abre el chat desde `/carreras/[id]` (`/?vista=conversar&carrera=C01`)
+  * **Then** el historial y las señales locales se mantienen sincronizados en tiempo real (TTL 24 h, PII redactada, hasta 20 mensajes) y el botón `Estudiante | Familia` funciona tanto en escritorio como en móvil.
+  * **And** la pizarra viva adapta su contenido según el rol (`ChatLiveBoard` con mini-comparador de 2 carreras, foco de curiosidad y simulador `"Probar 1 situación real"` para estudiantes; `ChatFamilyBoard` con trámites SISFOH/EESP y atajos en soles para familias).
+  * **And** el validador de respuestas (`isChatReplyGrounded`) mantiene bloqueo estricto contra carreras o montos inventados y respuestas prescriptivas, permitiendo menciones legítimas a entidades oficiales (EESP/MINEDU) y tendencias globales citadas en el contexto.
+  * **And** el micrófono (`Dictar por voz`) solo se activa tras clic explícito (`Permissions-Policy: microphone=(self)`), con manejo claro de errores.
 
 ---
 
@@ -105,23 +96,16 @@
 
 | Categoría | Requerimiento Verificable | Umbral de Aceptación |
 | :--- | :--- | :--- |
-| **Lenguaje UX (Zero Jerga)** | Prohibido mostrar en la UI: `motor determinista`, `neuro-simbólico`, `Zero-PII`, `circuit-breaker`, `Living Breadcrumb`, `Audit Trail`, `perfil demo P0X`, `100% CSV`, `sin dependencia externa`, códigos `C01–C40`. | `0` ocurrencias visibles en DOM. |
-| **Legibilidad y Tipografía** | Cuerpo base `>= 16px`, texto auxiliar `>= 14px`, nada menor a `12px`. Fuente `Inter` auto-hospedada (`@fontsource/inter`, pesos `400–800`). | Verificado en estilos computados. |
-| **Accesibilidad (WCAG AA)** | Contraste texto principal `>= 7:1`, secundario `>= 4.5:1` (`#475569` mín. sobre blanco), foco visible, zonas táctiles `>= 44px`, `<html lang="es">`, 1 solo `<h1>` por página. | `0` violaciones críticas; `prefers-reduced-motion` respetado. |
-| **Responsive Mobile-First** | Sin desborde horizontal ni textos cortados en `360px`, `768px` y `1280px`. | `scrollWidth <= innerWidth` en todas las vistas. |
-| **Salud Técnica Next.js** | Indicador de desarrollo Next.js limpio, `0` errores de consola, `0` respuestas HTTP `>= 400`, `0` violaciones en `npm run ui:guard`. | `0 Issues` en `next dev`, `tsc --noEmit` y suite Vitest 100% verde. |
-| **Integridad de Datos** | No alterar `data/raw/manantial-carreras.csv` ni `data/raw/manantial-perfiles.csv`. Los sueldos viven en capa separada y se etiquetan explícitamente como estimación referencial (contrastar en Mi Carrera · MTPE). | Suite Vitest completa en verde (`P01–P10`, API, seguridad y presupuesto). |
+| **Lenguaje UX (Zero Jerga)** | Prohibido mostrar en UI pública: `motor determinista`, `neuro-simbólico`, `Zero-PII`, `circuit-breaker`, `perfil demo P0X`, `100% CSV`, códigos `C01–C40` o puntajes crudos `X/5`. | `0` ocurrencias visibles en DOM. |
+| **Legibilidad y Tipografía** | Cuerpo base `>= 16px`, nada menor a `12px`. Fuente `Inter` auto-hospedada (`@fontsource/inter`, pesos `400–800`) con `tabular-nums`. | Verificado por `ui:guard` y navegador real. |
+| **Accesibilidad (WCAG AA)** | Contraste principal `>= 7:1`, secundario `>= 4.5:1` (`#475569` mín.), foco visible, `<html lang="es">`, 1 `<h1>` por vista. | `0` violaciones críticas; `prefers-reduced-motion` respetado. |
+| **Responsive Mobile-First** | Sin desborde horizontal ni textos recortados en `360px`, `768px` y `1280px`. | `scrollWidth <= innerWidth` en todas las vistas. |
+| **Salud Técnica Next.js** | `0` Issues Next.js, `0` errores de consola, `0` HTTP `>= 400`, `0` violaciones en `npm run ui:guard`. | `ui:guard`, `next build` y Playwright 100% en verde. |
+| **Integridad de Datos** | No alterar `data/raw/manantial-carreras.csv` ni `data/raw/manantial-perfiles.csv`. Datos complementarios en capa separada y etiquetados como referenciales. | Suite Vitest completa en verde (`data-integrity`, `P01–P10`, `security`, `student-memory`). |
 
 ---
 
-## 4. Registro de Evolución (Fases 1 a 4 Completadas y Verificadas)
+## 4. Registro de Evolución (Fases 1 a 5 Completadas)
 
-* [x] **Fase 1:** Definición del sistema de diseño y wireframes aprobados.
-* [x] **Fase 2:** Tokens CSS/Tailwind, base `shadcn/ui`, Landing Cloudflare, Resultados rediseñados, `/demo` y corrección de `Next.js 0 Issues` + costo diferenciado.
-* [x] **Fase 3:** Catálogo rediseñado (`CareerExplorerPanel` + modal/hoja de detalle con 4 acordeones + comparador lado a lado), Pantalla de carga amigable (`LoadingChecklist`) y flujo de 6 pasos con energía Duolingo (`TurnDots`, `LiveCompassMini`, `SjtScenarioStep`).
-* [x] **Fase 4:** Pulido final de accesibilidad (`>= 44px` táctil), micro-retos interactivos (`InteractiveMicroChallenge`), puente Chat → 3 rutas (`ChatQuickRouteCard`), ficha del perfil evaluado en `/demo` (`DemoProfileSummaryCard`) y verificación automatizada (`npm run ui:guard` + `npm run test:e2e` en `360px`, `768px` y `1280px` con `0` desborde y `0` solapamiento).
-# Seguimiento contextual de la guía
-
-- El panel Rumbo puede acompañar el cuestionario con el paso actual y las elecciones ya marcadas. El resumen es acotado, se sanitiza en servidor y se trata como dato no confiable; no reemplaza el payload estructurado usado por el motor de orientación.
-- Los escenarios SJT deben mantener imágenes centradas y con altura suficiente para reconocer la escena en móvil y escritorio. Las opciones deben conservar texto y controles legibles sin cambiar la puntuación determinista.
-- El chat ofrece preguntas de inicio contextuales sin bloquear el texto libre; el aviso de privacidad explica almacenamiento local, sanitización limitada y posible envío a un proveedor IA, sin exigir una aceptación modal para continuar.
+* [x] **Fases 1–4:** Sistema de diseño, Landing inicial, Flujo de 6 pasos, Resultados, Catálogo, `/demo` y suite automatizada `ui:guard` + Playwright.
+* [x] **Fase 5 (v3 — Segmentación, Fichas `/carreras/[id]` y Espacio `Conversar`):** Portada corta de 4 bandas, vista dedicada `Para familias` de acción inmediata, fichas estáticas `/carreras/[id]` con Spider SVG nativo y recursos verificados, explorador `Por curiosidad` (8 temas), sincronización unificada de chat (`RumboChatProvider` + `ChatLiveBoard` + `ChatFamilyBoard` + `ChatSimulationPanel`), limpieza de componentes huérfanos, modularización de `SiteNavbar` y auditoría móvil/desktop completa.

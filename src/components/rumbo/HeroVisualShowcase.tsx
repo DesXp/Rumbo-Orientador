@@ -157,7 +157,7 @@ export function HeroVisualShowcase({
                         aria-hidden="true"
                       />
                       <p className="text-xs font-bold text-white">
-                        Oferta pública S/ 0 disponible
+                        Opción pública sin pensión
                       </p>
                     </div>
                     <span className="shrink-0 rounded-lg bg-[#F0FDF4] px-2.5 py-1 text-xs font-extrabold tabular-nums text-[#15803D]">

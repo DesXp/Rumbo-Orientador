@@ -447,7 +447,7 @@ export function buildDeterministicChatReply(params: {
         : `¡Hola! Qué gusto saludarte. Veo lo que ya compartiste (${hints}). Cuéntame qué duda tienes hoy: podemos comparar carreras, revisar costos reales en soles o su proyección al 2030.`;
     }
     return audience === "familia"
-      ? "¡Hola! Soy Rumbo, tu guía vocacional para familias en Perú. No asumo nada todavía: cuéntame qué intereses tiene tu hijo o hija, si buscan opción pública S/ 0 o qué dudas tienen sobre el mercado al 2030."
+      ? "¡Hola! Soy Rumbo, tu guía vocacional para familias en Perú. No asumo nada todavía: cuéntame qué intereses tiene tu hijo o hija, si buscan opción pública sin pensión o qué dudas tienen sobre el mercado al 2030."
       : "¡Hola! Soy Rumbo, tu guía vocacional en Perú. No asumo nada todavía: cuéntame qué actividades o cursos te llaman la atención, si tienes alguna carrera en mente, o en qué ciudad y presupuesto te gustaría explorar.";
   }
 
@@ -457,7 +457,7 @@ export function buildDeterministicChatReply(params: {
     if (params.presupuestoMensual !== undefined) {
       bits.push(
         params.presupuestoMensual === 0
-          ? "con prioridad pública S/ 0"
+          ? "con prioridad pública sin pensión"
           : `con presupuesto ref. de S/ ${params.presupuestoMensual}/mes`
       );
     }
@@ -619,7 +619,7 @@ export function buildDeterministicChatReply(params: {
         ? `• ${r.nombre}: ${customReason}`
         : `• ${r.nombre}: área ${r.area.toLowerCase()}, ${r.duracion_anios} años (${costInfo.chipText}).`;
     });
-    return `${intro}\n${bullets.join("\n")}\n¿Quieres comparar cuál permite trabajar antes o cuál tiene opción pública S/ 0?`;
+    return `${intro}\n${bullets.join("\n")}\n¿Quieres comparar cuál permite trabajar antes o cuál tiene opción pública sin pensión?`;
   }
 
   if (/\b(rapido|rápido|corta|tiempo|anos|años|trabajar)\b/i.test(q)) {
@@ -647,7 +647,7 @@ export function buildDeterministicChatReply(params: {
       label: "Filtro de viabilidad económica",
       detail: contextSuffix
         ? `Contexto confirmado:${contextSuffix}`
-        : "Comparación de opciones públicas S/ 0 y privadas referenciales",
+        : "Comparación de opciones públicas sin pensión y privadas referenciales",
       status: "done",
     });
     if (publicRoutes.length > 0) {

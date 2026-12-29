@@ -88,11 +88,11 @@ export function FamilySimulator({
           "Antes de pagar matrícula, busca el nombre exacto de la universidad en el portal oficial de SUNEDU (tuni.pe) o el registro de institutos licenciados del MINEDU.",
       },
       {
-        fraseComun: "¿Cómo funciona Beca 18 o una carrera pública gratuita (S/ 0)?",
+        fraseComun: "¿Cómo funciona Beca 18 o una carrera pública sin pensión mensual?",
         miedoProtector:
           "Sentir que el presupuesto en casa limita las opciones de estudio.",
         respuestaConDatos:
-          "33 de las 40 carreras del catálogo existen en universidades o institutos públicos gratuitos (S/ 0 de pensión). Además, Beca 18 de PRONABEC cubre estudios y manutención mensual según escala vigente (referencia estimada ~S/ 1,260/mes si migras).",
+          "33 de las 40 carreras del catálogo existen en universidades o institutos públicos sin pensión mensual (considera admisión, matrícula y materiales). Además, Beca 18 de PRONABEC cubre estudios y manutención mensual según escala vigente (referencia estimada ~S/ 1,260/mes si migras).",
       },
     ],
     []
@@ -208,7 +208,7 @@ export function FamilySimulator({
                   className="h-5 w-5 shrink-0 rounded accent-[#16A34A]"
                 />
                 <span>
-                  Priorizar <strong>opción pública gratuita (S/ 0 pensión)</strong> cuando exista.
+                  Priorizar <strong>opción pública sin pensión mensual</strong> cuando exista.
                 </span>
               </label>
 

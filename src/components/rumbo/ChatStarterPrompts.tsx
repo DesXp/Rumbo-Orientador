@@ -68,14 +68,14 @@ function buildFocusGreeting(snapshot: GuidanceFlowSnapshot | null): string {
       const budgetText =
         snapshot.presupuestoMensual !== undefined
           ? snapshot.presupuestoMensual === 0
-            ? " (priorizando pública S/ 0)"
+            ? " (priorizando pública sin pensión)"
             : ` (presupuesto ref. S/ ${snapshot.presupuestoMensual}/mes)`
           : "";
       if (snapshot.presionFamiliar) {
         return `Tomo en cuenta tu realidad ${cityText}${budgetText} y que hay expectativas distintas en casa. Al terminar te daré argumentos claros en Modo Familia.`;
       }
       if (snapshot.ciudad && snapshot.ciudad !== "Lima") {
-        return `Desde ${snapshot.ciudad}${budgetText} revisaremos opciones públicas S/ 0 y si conviene considerar traslado (~S/ 1,260/mes) o Beca 18.`;
+        return `Desde ${snapshot.ciudad}${budgetText} revisaremos opciones públicas sin pensión y si conviene considerar traslado (~S/ 1,260/mes) o Beca 18.`;
       }
       if (snapshot.ciudad || snapshot.presupuestoMensual !== undefined) {
         return `Último paso: ajusto las 3 rutas ${cityText}${budgetText}. Si tienes dudas sobre pensiones o becas, pregúntame aquí.`;
@@ -107,14 +107,14 @@ export function getProactiveGreeting(
   }
   if (viewMode === "catalog") {
     return audience === "familia"
-      ? "Estás viendo el catálogo oficial de 40 carreras en Perú (33 con opción pública S/ 0). Pregúntame qué carreras crecen al 2030, cuáles permiten emprender o trabajar fuera, o cómo comparar técnica de 3 años vs universitaria."
-      : "Veo que estás explorando el catálogo oficial de 40 carreras en Perú. Pregúntame qué opciones permiten trabajar pronto, emprender o proyectarse al exterior, cuáles tienen pública S/ 0 o cómo cambian al 2030 con la IA.";
+      ? "Estás viendo el catálogo oficial de 40 carreras en Perú (33 con opción pública sin pensión). Pregúntame qué carreras crecen al 2030, cuáles permiten emprender o trabajar fuera, o cómo comparar técnica de 3 años vs universitaria."
+      : "Veo que estás explorando el catálogo oficial de 40 carreras en Perú. Pregúntame qué opciones permiten trabajar pronto, emprender o proyectarse al exterior, cuáles tienen opción pública sin pensión o cómo cambian al 2030 con la IA.";
   }
   if (viewMode === "focus") {
     return buildFocusGreeting(guidanceSnapshot ?? null);
   }
   if (audience === "familia") {
-    return "Hola, soy Rumbo. Te ayudo a acompañar el futuro de tu hijo o hija con datos reales de 40 carreras en Perú, cambios del mercado al 2030 y planificación en soles (33 con opción pública S/ 0). ¿Qué duda quieres aclarar hoy?";
+    return "Hola, soy Rumbo. Te ayudo a acompañar el futuro de tu hijo o hija con datos reales de 40 carreras en Perú, cambios del mercado al 2030 y planificación en soles (33 con opción pública sin pensión). ¿Qué duda quieres aclarar hoy?";
   }
   return "Hola, soy Rumbo, tu guía vocacional con 40 carreras reales en Perú y señales del mercado al 2030. Cuéntame qué te gusta, tu ciudad o presupuesto en soles, o elige una situación real para empezar.";
 }
@@ -174,8 +174,8 @@ function buildFocusQuestions(snapshot: GuidanceFlowSnapshot | null): string[] {
     case 6:
       return [
         snapshot.ciudad
-          ? `¿Qué opciones públicas S/ 0 existen desde ${snapshot.ciudad}?`
-          : "¿Qué opciones públicas S/ 0 existen según mi región?",
+          ? `¿Qué opciones públicas sin pensión existen desde ${snapshot.ciudad}?`
+          : "¿Qué opciones públicas sin pensión existen según mi región?",
         "¿Qué costos considerar si estudio fuera de mi región o con Beca 18?",
         "¿Cómo converso estas opciones con mi familia sin discutir?",
       ];
@@ -198,7 +198,7 @@ export function getSuggestedQuestions(
     if (audience === "familia") {
       return [
         "¿Qué proyección al 2030 y demanda real tienen estas 3 rutas en Perú?",
-        "¿Cuál conviene más por presupuesto en soles o alternativa pública S/ 0?",
+        "¿Cuál conviene más por presupuesto en soles o alternativa pública sin pensión?",
         "¿Cómo conversamos estas 3 rutas en casa sin presionar a nuestro hijo?",
       ];
     }
@@ -212,7 +212,7 @@ export function getSuggestedQuestions(
     return [
       "¿Qué carreras de 3 años permiten trabajar pronto y luego convalidar?",
       "¿Qué carreras permiten trabajar independiente o con proyección al exterior?",
-      "¿Qué carreras crecen al 2030 y tienen opción pública S/ 0?",
+      "¿Qué carreras crecen al 2030 y tienen opción pública sin pensión?",
     ];
   }
   if (viewMode === "focus") {
@@ -222,13 +222,13 @@ export function getSuggestedQuestions(
     return [
       "¿Cómo cambia el mercado laboral al 2030 y qué carreras crecen en Perú?",
       "¿Conviene una carrera técnica de 3 años o una universitaria de 5 años?",
-      "¿Cuánto cuesta estudiar en opción pública S/ 0 o fuera de nuestra ciudad?",
+      "¿Cuánto cuesta estudiar en pública sin pensión o fuera de nuestra ciudad?",
     ];
   }
   return [
     "No sé qué estudiar, pero me gusta resolver problemas y crear cosas",
     "En casa quieren universidad, pero yo prefiero una carrera técnica de 3 años",
-    "Quiero estudiar con opción pública S/ 0 o trabajar pronto desde mi región",
+    "Quiero estudiar en pública sin pensión o trabajar pronto desde mi región",
   ];
 }
 

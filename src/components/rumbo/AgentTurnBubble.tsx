@@ -14,13 +14,19 @@ interface AgentTurnBubbleProps {
   turnKey: string | number;
   message: React.ReactNode;
   discovery?: AgentDiscovery | null;
+  asHeading?: boolean;
 }
 
 /**
  * Burbuja del guía conversacional: 1–2 líneas cortas por turno.
  * El guía conversa; el motor determinista es quien puntúa.
  */
-export function AgentTurnBubble({ turnKey, message, discovery }: AgentTurnBubbleProps) {
+export function AgentTurnBubble({
+  turnKey,
+  message,
+  discovery,
+  asHeading = false,
+}: AgentTurnBubbleProps) {
   const reduceMotion = useReducedMotion();
   const [imgError, setImgError] = useState(false);
 
@@ -51,9 +57,15 @@ export function AgentTurnBubble({ turnKey, message, discovery }: AgentTurnBubble
               />
             )}
           </span>
-          <div className="rounded-2xl rounded-tl-sm bg-[#EEF2F8] px-4 py-3 text-base font-bold leading-snug text-[#0B1B3A] sm:text-lg">
-            {message}
-          </div>
+          {asHeading ? (
+            <h1 className="rounded-2xl rounded-tl-sm bg-[#EEF2F8] px-4 py-3 text-base font-bold leading-snug text-[#0B1B3A] sm:text-lg">
+              {message}
+            </h1>
+          ) : (
+            <div className="rounded-2xl rounded-tl-sm bg-[#EEF2F8] px-4 py-3 text-base font-bold leading-snug text-[#0B1B3A] sm:text-lg">
+              {message}
+            </div>
+          )}
         </motion.div>
       </AnimatePresence>
 

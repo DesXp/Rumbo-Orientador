@@ -24,7 +24,7 @@ const GRADE_PILLS: { valor: MineduGrade; label: string }[] = [
 ];
 
 const BUDGET_PRESETS = [
-  { value: 0, label: "S/ 0", sub: "Pública / Beca" },
+  { value: 0, label: "Sin pensión", sub: "Pública / Beca" },
   { value: 600, label: "S/ 600", sub: "Instituto accesible" },
   { value: 1200, label: "S/ 1,200", sub: "Escala intermedia" },
   { value: 2000, label: "S/ 2,000+", sub: "Privada amplia" },
@@ -354,7 +354,7 @@ export function GuidedStep6({
           />
           {presupuestoMensual === null && (
             <p className="mt-1 text-xs text-[#475569]">
-              Opcional: elige un rango o mueve la barra; si lo dejas por definir priorizaremos oferta pública S/ 0.
+              Opcional: elige un rango o mueve la barra; si lo dejas por definir priorizaremos opciones públicas sin pensión.
             </p>
           )}
         </div>

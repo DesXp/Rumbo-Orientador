@@ -422,4 +422,78 @@ describe("student-memory (cero suposiciones + memoria compartida Zero-PII)", () 
     expect(sisfohReply).toContain("SISFOH");
     expect(sisfohReply).toContain("Beca 18");
   });
+
+  it("isChatReplyGrounded acepta menciones institucionales (EESP) y tendencias WEF (ciberseguridad), pero bloquea carreras o montos inventados", async () => {
+    const { isChatReplyGrounded } = await import("@/lib/chat-llm");
+    const careers = loadOfficialCareers();
+    const systems = careers.filter((c) => c.id === "C01");
+
+    // 1. EESP con "Educación Superior Pedagógica" capitalizado no debe rechazarse falsamente
+    expect(
+      isChatReplyGrounded(
+        "Las Escuelas de Educación Superior Pedagógica (EESP) licenciadas por MINEDU forman docentes en 5 años y otorgan grado de bachiller.",
+        {
+          intent: "career_request",
+          catalogMatchStatus: "matched",
+          allCareers: careers,
+          allowOutsideCatalogIdeas: false,
+          routes: systems,
+          allowedAmounts: [0, 1130, 1260],
+          allowedYears: [5],
+          limaMentionedByUser: false,
+        }
+      )
+    ).toBe(true);
+
+    // 2. Tendencia WEF 2025 en minúsculas ("datos y ciberseguridad") no debe rechazarse falsamente
+    expect(
+      isChatReplyGrounded(
+        "Con Ingeniería de Sistemas (5 años) entras a un campo donde crecen habilidades en datos y ciberseguridad a nivel global.",
+        {
+          intent: "career_request",
+          catalogMatchStatus: "matched",
+          allCareers: careers,
+          allowOutsideCatalogIdeas: false,
+          routes: systems,
+          allowedAmounts: [0, 1130, 1260, 4500],
+          allowedYears: [5],
+          limaMentionedByUser: false,
+        }
+      )
+    ).toBe(true);
+
+    // 3. Una recomendación no anclada de otra carrera del catálogo SÍ debe seguir bloqueada
+    expect(
+      isChatReplyGrounded(
+        "También te recomiendo estudiar Medicina Humana porque tiene mucha demanda.",
+        {
+          intent: "career_request",
+          catalogMatchStatus: "matched",
+          allCareers: careers,
+          allowOutsideCatalogIdeas: false,
+          routes: systems,
+          allowedAmounts: [0, 1130, 1260],
+          allowedYears: [5],
+          limaMentionedByUser: false,
+        }
+      )
+    ).toBe(false);
+
+    // 4. Monto inventado S/ 9,999 sigue bloqueado
+    expect(
+      isChatReplyGrounded(
+        "Ingeniería de Sistemas cuesta S/ 9,999 al mes en promedio.",
+        {
+          intent: "career_request",
+          catalogMatchStatus: "matched",
+          allCareers: careers,
+          allowOutsideCatalogIdeas: false,
+          routes: systems,
+          allowedAmounts: [0, 1130, 1260, 4500],
+          allowedYears: [5],
+          limaMentionedByUser: false,
+        }
+      )
+    ).toBe(false);
+  });
 });

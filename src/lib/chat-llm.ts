@@ -21,6 +21,133 @@ import {
 
 const LLM_PROVIDER_TIMEOUT_MS = 9500;
 
+export function isChatReplyGrounded(
+  text: string,
+  params: {
+    intent: ChatTurnIntent;
+    catalogMatchStatus: "matched" | "no_match" | "needs_interest" | "not_searched";
+    allCareers: CareerCsvRow[];
+    allowOutsideCatalogIdeas: boolean;
+    routes: CareerCsvRow[];
+    ciudad?: string;
+    allowedAmounts: number[];
+    allowedYears: number[];
+    limaMentionedByUser: boolean;
+  }
+): boolean {
+  if (!isNarrativeEthicallySafe(text, params.allowedAmounts)) return false;
+  const normalizedReply = normalizeChatText(text);
+  const allowedCareerIds = new Set(params.routes.map((career) => career.id));
+  const allowedCareerNames = params.routes.map((career) =>
+    normalizeChatText(career.nombre)
+  );
+  const ambiguousSingleWordCareers = new Set([
+    "ciberseguridad",
+    "educacion",
+    "derecho",
+    "economia",
+    "administracion",
+    "contabilidad",
+    "marketing",
+    "gastronomia",
+  ]);
+  const escapeRegex = (value: string) =>
+    value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  // Evita confundir nombres de entidades oficiales peruanas con una recomendación de carrera no anclada
+  const normalizedOriginalForCareerCheck = text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(
+      /\b(?:Escuelas?\s+de\s+Educacion\s+Superior(?:\s+Pedagogica)?|Ministerio\s+de\s+Educacion|Educacion\s+Superior(?:\s+Pedagogica)?|Educacion\s+Basica|Derechos\s+Humanos)\b/gi,
+      "entidad oficial"
+    );
+
+  const unanchoredOfficialCareer = params.allCareers.some((career) => {
+    if (allowedCareerIds.has(career.id)) return false;
+    const normName = normalizeChatText(career.nombre);
+    if (
+      allowedCareerNames.some((allowedName) =>
+        allowedName.includes(normName)
+      )
+    ) {
+      return false;
+    }
+    const escaped = escapeRegex(normName);
+    const boundaryRx = new RegExp(
+      `(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`
+    );
+    if (!boundaryRx.test(normalizedReply)) return false;
+    if (!ambiguousSingleWordCareers.has(normName)) return true;
+
+    const careerPhraseRx = new RegExp(
+      `(?:carrera\\s+de\\s+|estudiar\\s+|opciones?\\s+como\\s+|•\\s*\\*\\*)${escaped}|${escaped}\\s*\\(`,
+      "i"
+    );
+    const midSentenceCapitalizedRx = new RegExp(
+      `(?<![.!?¿¡\\n]\\s)(?:\\s|^)${escapeRegex(
+        career.nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      )}(?=$|[^A-Za-z0-9])`
+    );
+    return (
+      careerPhraseRx.test(normalizedOriginalForCareerCheck) ||
+      midSentenceCapitalizedRx.test(normalizedOriginalForCareerCheck)
+    );
+  });
+  if (
+    (params.intent !== "general" || params.allowOutsideCatalogIdeas) &&
+    unanchoredOfficialCareer
+  ) {
+    return false;
+  }
+
+  if (
+    params.intent === "interest_share" &&
+    /\b(te recomiendo|te sugiero|podrias estudiar|una carrera (?:podria|que podrias)|carreras? como|las carreras son|opciones (?:son|serian|podrian ser)|profesiones como)\b/i.test(
+      normalizedReply
+    )
+  ) {
+    return false;
+  }
+  if (
+    params.catalogMatchStatus === "no_match" &&
+    !params.allowOutsideCatalogIdeas &&
+    /\b(te recomiendo|te sugiero|podrias estudiar|una carrera (?:podria|que podrias)|carreras? como|opciones? (?:son|serian|podrian ser)|algunas carreras (?:son|podrian ser)|profesiones como)\b/i.test(
+      normalizedReply
+    )
+  ) {
+    return false;
+  }
+  if (
+    params.allowOutsideCatalogIdeas &&
+    params.routes.length === 0 &&
+    /(?:S\/\s*[\d,.]+|(?:dura|duraci[oó]n|carrera\s+de|programa\s+de)\s+\d+\s*(?:a[ñn]os?|meses?)|\(\s*\d+\s*a[ñn]os?\b)/i.test(
+      text
+    )
+  ) {
+    return false;
+  }
+  // Bloquear asunción no confirmada de Lima cuando el estudiante nunca la mencionó
+  if (!params.ciudad && !params.limaMentionedByUser && /\b(?:desde|en)\s+Lima\b/i.test(text)) {
+    return false;
+  }
+  const yearMatches = text.matchAll(/\b(\d{1,2})\s*a[ñn]os?\b/gi);
+  for (const m of yearMatches) {
+    const y = Number(m[1]);
+    const allowedSeven =
+      y === 7 &&
+      (params.allowedYears.includes(7) || normalizedReply.includes("medicina"));
+    if (
+      !params.allowedYears.includes(y) &&
+      !allowedSeven &&
+      ![1, 2, 3, 4, 5, 6, 8, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 60].includes(y)
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export async function tryLlmGroundedChatReply(params: {
   sanitizedQuestion: string;
   intent: ChatTurnIntent;
@@ -53,109 +180,8 @@ export async function tryLlmGroundedChatReply(params: {
     `${params.ciudad ?? ""} ${params.sanitizedQuestion} ${params.studentMemorySummary} ${params.guidanceContext} ${params.history.map((h) => h.text).join(" ")}`
   );
 
-  const isGrounded = (text: string): boolean => {
-    if (!isNarrativeEthicallySafe(text, params.allowedAmounts)) return false;
-    const normalizedReply = normalizeChatText(text);
-    const allowedCareerIds = new Set(params.routes.map((career) => career.id));
-    const allowedCareerNames = params.routes.map((career) =>
-      normalizeChatText(career.nombre)
-    );
-    const ambiguousSingleWordCareers = new Set([
-      "educacion",
-      "derecho",
-      "economia",
-      "administracion",
-      "contabilidad",
-      "marketing",
-      "gastronomia",
-    ]);
-    const escapeRegex = (value: string) =>
-      value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const unanchoredOfficialCareer = params.allCareers.some((career) => {
-      if (allowedCareerIds.has(career.id)) return false;
-      const normName = normalizeChatText(career.nombre);
-      if (
-        allowedCareerNames.some((allowedName) =>
-          allowedName.includes(normName)
-        )
-      ) {
-        return false;
-      }
-      const escaped = escapeRegex(normName);
-      const boundaryRx = new RegExp(
-        `(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`
-      );
-      if (!boundaryRx.test(normalizedReply)) return false;
-      if (!ambiguousSingleWordCareers.has(normName)) return true;
-
-      const normalizedOriginal = text
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
-      const careerPhraseRx = new RegExp(
-        `(?:carrera\\s+de\\s+|estudiar\\s+|opciones?\\s+como\\s+|•\\s*\\*\\*)${escaped}|${escaped}\\s*\\(`,
-        "i"
-      );
-      const midSentenceCapitalizedRx = new RegExp(
-        `(?<![.!?¿¡\\n]\\s)(?:\\s|^)${escapeRegex(
-          career.nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        )}(?=$|[^A-Za-z0-9])`
-      );
-      return (
-        careerPhraseRx.test(normalizedOriginal) ||
-        midSentenceCapitalizedRx.test(normalizedOriginal)
-      );
-    });
-    if (
-      (params.intent !== "general" || params.allowOutsideCatalogIdeas) &&
-      unanchoredOfficialCareer
-    ) {
-      return false;
-    }
-
-    if (
-      params.intent === "interest_share" &&
-      /\b(te recomiendo|te sugiero|podrias estudiar|una carrera (?:podria|que podrias)|carreras? como|las carreras son|opciones (?:son|serian|podrian ser)|profesiones como)\b/i.test(
-        normalizedReply
-      )
-    ) {
-      return false;
-    }
-    if (
-      params.catalogMatchStatus === "no_match" &&
-      !params.allowOutsideCatalogIdeas &&
-      /\b(te recomiendo|te sugiero|podrias estudiar|una carrera (?:podria|que podrias)|carreras? como|opciones? (?:son|serian|podrian ser)|algunas carreras (?:son|podrian ser)|profesiones como)\b/i.test(
-        normalizedReply
-      )
-    ) {
-      return false;
-    }
-    if (
-      params.allowOutsideCatalogIdeas &&
-      params.routes.length === 0 &&
-      /(?:S\/\s*[\d,.]+|\b\d+\s*(?:a[ñn]os?|meses?)\b)/i.test(text)
-    ) {
-      return false;
-    }
-    // Bloquear asunción no confirmada de Lima cuando el estudiante nunca la mencionó
-    if (!params.ciudad && !limaMentionedByUser && /\b(?:desde|en)\s+Lima\b/i.test(text)) {
-      return false;
-    }
-    const yearMatches = text.matchAll(/\b(\d{1,2})\s*a[ñn]os?\b/gi);
-    for (const m of yearMatches) {
-      const y = Number(m[1]);
-      const allowedSeven =
-        y === 7 &&
-        (params.allowedYears.includes(7) || normalizedReply.includes("medicina"));
-      if (
-        !params.allowedYears.includes(y) &&
-        !allowedSeven &&
-        ![1, 2, 3, 4, 5, 6, 14, 15, 16, 17, 18, 24, 60].includes(y)
-      ) {
-        return false;
-      }
-    }
-    return true;
-  };
+  const isGrounded = (text: string): boolean =>
+    isChatReplyGrounded(text, { ...params, limaMentionedByUser });
 
   const isTruncatedReply = (text: string, finishReason?: string): boolean => {
     if (finishReason === "MAX_TOKENS" || finishReason === "length") {

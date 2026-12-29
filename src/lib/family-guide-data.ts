@@ -128,7 +128,7 @@ export const PERU_EDUCATION_PATHS: readonly PeruEducationPath[] = [
       "Ruta especializada para formar docentes de inicial, primaria o secundaria con práctica en aula desde ciclos tempranos.",
     verifyLabel: "EESP licenciadas MINEDU",
     verifyHref:
-      "https://www.minedu.gob.pe/superiorpedagogica/escuelas-licenciadas/",
+      "https://www.minedu.gob.pe/superiorpedagogica/instituciones/",
   },
   {
     id: "artes-emprendimiento",

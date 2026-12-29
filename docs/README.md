@@ -9,6 +9,7 @@ Este índice reúne los documentos técnicos y de contexto del proyecto.
 | Qué pide el track y cómo responde Rumbo | [Resumen del reto de Manantial](resumen-video-manantial.md) |
 | Bases oficiales, fechas y rúbrica | [Reglas y rúbrica](reglas-y-rubrica.md) |
 | Fuentes resumidas para afirmaciones públicas | [Evidencia de investigación](evidencia-investigacion.md) |
+| Criterio de veracidad, fuentes primarias y auditoría de enlaces | [Calidad y veracidad](CALIDAD-Y-VERACIDAD.md) |
 | Modelo de impacto, piloto escolar y cadencia de datos | [Modelo de impacto y piloto](MODELO-IMPACTO-Y-PILOTO.md) |
 
 ## Documentación técnica

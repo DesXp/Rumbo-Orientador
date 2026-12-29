@@ -84,7 +84,7 @@ export function LandingFamilySection({
               Hay trámites, becas y alternativas educativas que conviene conocer antes de terminar secundaria. Aquí tienes lo esencial en un solo lugar.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-2.5 lg:col-span-4 lg:grid-cols-1">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
             <div className="rounded-xl border border-white/15 bg-white/8 px-3.5 py-2.5">
               <p className="text-base font-extrabold tabular-nums text-[#86EFAC]">
                 {publicCareersCount} de {totalCareers}

@@ -162,7 +162,7 @@ export function CostVsSalaryChart({ rutas }: { rutas: RutaRecomendada[] }) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`rounded-md px-2 py-0.5 text-xs font-extrabold ${theme.solidBg} text-white`}
+                      className={`shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-extrabold ${theme.solidBg} text-white`}
                     >
                       {theme.shortTitle}
                     </span>
@@ -270,7 +270,7 @@ export function RoiTimelineChart({ rutas }: { rutas: RutaRecomendada[] }) {
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`rounded-md px-2 py-0.5 text-xs font-extrabold ${theme.solidBg} text-white`}
+                      className={`shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-extrabold ${theme.solidBg} text-white`}
                     >
                       {theme.shortTitle}
                     </span>

@@ -151,11 +151,11 @@ const AREA_PLATFORMS: Record<string, ResourceLinkItem[]> = {
   ],
   Negocios: [
     {
-      title: "Google Skillshop / Crece con Google",
+      title: "Crece con Google",
       provider: "Google",
       description:
         "Cursos gratuitos de marketing digital, analítica y herramientas para emprendimiento y gestión.",
-      href: "https://grow.google/intl/es-419/",
+      href: "https://crece.withgoogle.com/",
       tag: "Gratis",
     },
     {

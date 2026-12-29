@@ -336,6 +336,7 @@ export function ResultsView({
                     <ResultsWhatIfBar
                       rutas={result.rutas}
                       originalBudget={result.resumenPerfil.presupuestoMensual}
+                      budgetConfirmed={result.resumenPerfil.presupuestoConfirmado}
                       budget={whatIfBudget}
                       priority={whatIfPriority}
                       onBudgetChange={setWhatIfBudget}

@@ -235,6 +235,12 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
     };
   }, []);
 
+  function scrollStepToTop() {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }
+
   function handleNext() {
     const now = Date.now();
     setFastClickNotice(
@@ -245,11 +251,13 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
     if (step === 4 && sondaMotivo) setSondaConfirmed(true);
     setDirection(1);
     setStep((s) => Math.min(6, s + 1));
+    scrollStepToTop();
   }
 
   function jumpToStep(target: number) {
     setDirection(target < step ? -1 : 1);
     setStep(target);
+    scrollStepToTop();
   }
 
   function handleSelectSjt1(polo: "R" | "C" | "S", role: "best" | "worst") {

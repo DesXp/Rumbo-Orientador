@@ -212,7 +212,7 @@ export function buildRealityRadarData(
     pick: (s: CareerScorecard) => number;
   }> = [
     { eje: "Salida rápida", ayuda: "Menos años para empezar a trabajar", pick: (s) => s.salidaRapida },
-    { eje: "Costo accesible", ayuda: "Pública S/ 0 y pensión más manejable", pick: (s) => s.costoAccesible },
+    { eje: "Costo accesible", ayuda: "Opción pública sin pensión o pensión manejable", pick: (s) => s.costoAccesible },
     { eje: "Ingreso inicial", ayuda: "Estimación orientativa inicial (contrastar en MTPE)", pick: (s) => s.ingresoInicial },
     { eje: "Demanda 2030", ayuda: "Fuerza de demanda con fuentes Perú/WEF", pick: (s) => s.demanda2030 },
     { eje: "Independencia", ayuda: "Opción de trabajar por cuenta propia", pick: (s) => s.independencia },

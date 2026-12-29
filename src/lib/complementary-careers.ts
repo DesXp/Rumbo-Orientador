@@ -48,7 +48,7 @@ export const COMPLEMENTARY_CAREERS: ComplementaryCareer[] = [
     tipo: "Técnica Dual Productiva",
     area: "Industria y gestión",
     duracion: "2 a 3 años modulares",
-    costoReferencial: "Pública S/ 0 o institutos accesibles S/ 250–S/ 650/mes",
+    costoReferencial: "Pública sin pensión o institutos accesibles S/ 250–S/ 650/mes",
     fuenteOficial: "MTPE Encuesta de Demanda Ocupacional / Autoridad Portuaria Nacional (APN)",
     porQueComplementa:
       "Responde al auge del comercio marítimo y centros logísticos en Perú (Megapuerto de Chancay, Callao y corredores intermodales).",

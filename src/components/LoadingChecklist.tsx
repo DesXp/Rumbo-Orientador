@@ -30,7 +30,7 @@ const STEPS = [
   },
   {
     id: "budget",
-    title: "Verificando opciones públicas S/ 0 y técnicas de 3 años",
+    title: "Verificando opciones públicas sin pensión y técnicas de 3 años",
     detail: "Cuidando el presupuesto familiar y posibles costos de mudanza.",
   },
   {
@@ -187,12 +187,12 @@ export function LoadingChecklist({ totalCareers }: LoadingChecklistProps) {
             <p className="text-base leading-relaxed text-[#CBD5E1]">
               Elegir qué estudiar no es una decisión irreversible ni tiene que ser
               una carga económica. En los resultados verán juntos opciones públicas
-              de S/ 0 y rutas técnicas de 3 años para empezar pronto.
+              sin pensión y rutas técnicas de 3 años para empezar pronto.
             </p>
             <ul className="space-y-2.5 text-sm text-[#E2E8F0]">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
-                <span>Costos reales en soles y opciones públicas gratuitas.</span>
+                <span>Costos reales en soles y opciones públicas sin pensión mensual.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Waypoints className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />

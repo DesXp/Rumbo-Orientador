@@ -40,7 +40,7 @@ export function evaluateWhatIfForRoute(
     if (budget === 0) {
       if (hasPublic) {
         priorityScore += 28;
-        badgeLabel = "Tiene opción pública S/ 0";
+        badgeLabel = "Tiene opción pública sin pensión";
         badgeTone = "success";
         highlighted = true;
       } else {
@@ -51,7 +51,7 @@ export function evaluateWhatIfForRoute(
     } else if (fitsBudget) {
       priorityScore += 16;
       badgeLabel = hasPublic
-        ? `Calza con S/ ${budget} (y tiene opción S/ 0)`
+        ? `Calza con S/ ${budget} (y tiene opción pública)`
         : `Calza con S/ ${budget}/mes`;
       badgeTone = "success";
       highlighted = true;
@@ -138,6 +138,7 @@ export function orderRoutesWithWhatIf(
 interface ResultsWhatIfBarProps {
   rutas: RutaRecomendada[];
   originalBudget: number;
+  budgetConfirmed?: boolean;
   budget: WhatIfBudget;
   priority: WhatIfPriority;
   onBudgetChange: (next: WhatIfBudget) => void;
@@ -147,7 +148,7 @@ interface ResultsWhatIfBarProps {
 
 const BUDGET_OPTIONS: { id: WhatIfBudget; label: string }[] = [
   { id: "original", label: "Mi presupuesto" },
-  { id: 0, label: "S/ 0 Pública" },
+  { id: 0, label: "Pública sin pensión" },
   { id: 500, label: "Hasta S/ 500" },
   { id: 1200, label: "Hasta S/ 1,200" },
 ];
@@ -161,6 +162,7 @@ const PRIORITY_OPTIONS: { id: WhatIfPriority; label: string }[] = [
 export function ResultsWhatIfBar({
   rutas,
   originalBudget,
+  budgetConfirmed = true,
   budget,
   priority,
   onBudgetChange,
@@ -181,12 +183,14 @@ export function ResultsWhatIfBar({
   );
   const isCustomSimulation = budget !== "original" || priority !== "equilibrado";
 
-  let liveInsight = `Con tu presupuesto actual (S/ ${originalBudget.toLocaleString("es-PE")}/mes), ${viableCount} de ${rutas.length} rutas encajan sin barrera de pensión.`;
+  let liveInsight = budgetConfirmed
+    ? `Con tu presupuesto de referencia (S/ ${originalBudget.toLocaleString("es-PE")}/mes), ${viableCount} de ${rutas.length} rutas encajan sin barrera de pensión.`
+    : `Sin presupuesto fijo todavía (${publicCount} de ${rutas.length} rutas tienen opción pública sin pensión). Prueba los filtros para simular tu escenario.`;
   if (budget === 0) {
     liveInsight =
       publicCount > 0
-        ? `Escenario S/ 0: ${publicCount} de ${rutas.length} rutas tienen alternativa pública gratuita en Perú (y las demás pueden evaluarse con Beca 18).`
-        : "Escenario S/ 0: estas rutas son privadas referenciales; revisa Beca 18 o filtra opciones públicas en el catálogo.";
+        ? `Escenario sin pensión: ${publicCount} de ${rutas.length} rutas tienen alternativa pública en Perú (considera admisión y materiales; las demás pueden evaluarse con Beca 18).`
+        : "Escenario sin pensión: estas rutas son privadas referenciales; revisa Beca 18 o filtra opciones públicas en el catálogo.";
   } else if (priority === "rapida" && techRoute) {
     liveInsight = `Priorizando inserción rápida: ${techRoute.datosOficialesCsv.nombre} te permite egresar en ${techRoute.datosOficialesCsv.duracion_anios} años y luego convalidar si deseas.`;
   } else if (budget !== "original") {
@@ -194,9 +198,9 @@ export function ResultsWhatIfBar({
   }
 
   return (
-    <div className="no-print relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs sm:p-5">
+    <div className="no-print relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
       {/* Simulador interactivo "¿Y si cambia mi realidad?" */}
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0B1B3A]">
             <SlidersHorizontal className="h-4 w-4 text-[#F25C1F]" aria-hidden="true" />
@@ -216,7 +220,7 @@ export function ResultsWhatIfBar({
           )}
         </div>
 
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-2.5">
           {/* Presupuesto S/ */}
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Simular presupuesto mensual">
             <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold text-[#475569]">
@@ -231,7 +235,7 @@ export function ResultsWhatIfBar({
                   type="button"
                   onClick={() => onBudgetChange(opt.id)}
                   aria-pressed={active}
-                  className={`relative min-h-9 cursor-pointer rounded-full px-3 py-1.5 text-xs font-bold tabular-nums transition-colors ${
+                  className={`relative min-h-8 cursor-pointer rounded-full px-3 py-1 text-xs font-bold tabular-nums transition-colors ${
                     active
                       ? "text-white"
                       : "border border-[#CBD5E1] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0B1B3A]"
@@ -269,7 +273,7 @@ export function ResultsWhatIfBar({
                   type="button"
                   onClick={() => onPriorityChange(opt.id)}
                   aria-pressed={active}
-                  className={`relative min-h-9 cursor-pointer rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`relative min-h-8 cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition-colors ${
                     active
                       ? "text-white"
                       : "border border-[#CBD5E1] bg-[#F8FAFC] text-[#0F172A] hover:border-[#16A34A]"

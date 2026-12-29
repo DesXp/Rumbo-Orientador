@@ -150,12 +150,12 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                 <div>
                   <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0B1B3A]">
                     <Compass className="h-4 w-4 text-[#0B1B3A]" aria-hidden="true" />
-                    <span>Comparativa en 6 ejes (escala 1 a 5)</span>
+                    <span>Comparativa en 6 ejes clave</span>
                   </h3>
                   <p className="mt-0.5 text-xs text-[#475569]">
                     {radarMode === "realidad"
-                      ? "Compara 6 factores clave de futuro laboral (escala 1 a 5)."
-                      : "Compara qué habilidades exige más cada carrera según el perfil del catálogo (escala 1 a 5)."}
+                      ? "Compara 6 factores prácticos de estudio y futuro laboral."
+                      : "Compara qué habilidades pide más cada carrera en el día a día."}
                   </p>
                 </div>
               </div>
@@ -208,7 +208,17 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                     {items.map((item, idx) => {
                       const style = COMPARE_SERIES_STYLES[idx] ?? COMPARE_SERIES_STYLES[0];
                       const value = Number(row[`c${idx}`] ?? 0);
-                      const pct = Math.max(8, Math.min(100, Math.round((value / 5) * 100)));
+                      const pct = Math.max(12, Math.min(100, Math.round((value / 5) * 100)));
+                      const levelLabel =
+                        value >= 5
+                          ? "Muy alto"
+                          : value >= 4
+                            ? "Alto"
+                            : value >= 3
+                              ? "Intermedio"
+                              : value >= 2
+                                ? "Moderado"
+                                : "Bajo";
                       return (
                         <div key={item.career.id} className="flex items-center gap-2">
                           <div className="h-3 flex-1 overflow-hidden rounded-full bg-[#E2E8F0]">
@@ -218,10 +228,10 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                             />
                           </div>
                           <span
-                            className="w-9 shrink-0 text-right text-xs font-extrabold tabular-nums"
+                            className="w-[70px] shrink-0 text-right text-xs font-extrabold"
                             style={{ color: style.hex }}
                           >
-                            {value}/5
+                            {levelLabel}
                           </span>
                         </div>
                       );
@@ -252,7 +262,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                 })}
               </div>
               <p className="text-xs text-[#475569]">
-                <strong>Cómo leerlo:</strong> barras más largas indican mayor peso de ese eje en la carrera (1 bajo · 5 muy alto).
+                <strong>Cómo leerlo:</strong> barras más largas indican mayor peso de ese eje en la carrera (de Bajo a Muy alto).
               </p>
             </div>
           </CardContent>
@@ -354,7 +364,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                         <div className="flex items-center gap-2">
                           {hasPublic ? (
                             <span className="rounded-md bg-[#DCFCE7] px-2 py-0.5 font-extrabold text-[#15803D]">
-                              Pública S/ 0
+                              Pública sin pensión
                             </span>
                           ) : (
                             <span className="rounded-md bg-[#FFF7ED] px-2 py-0.5 font-extrabold text-[#C2410C]">

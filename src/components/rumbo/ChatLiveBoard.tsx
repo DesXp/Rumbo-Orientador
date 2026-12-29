@@ -303,14 +303,14 @@ export function ChatLiveBoard({
                   Se actualiza con tu charla. Ajusta intereses o compara 2 opciones aquí.
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   aria-expanded={showContextControls}
                   onClick={() => setShowContextControls((prev) => !prev)}
-                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#0B1B3A] transition-colors hover:border-[#0B1B3A] hover:bg-white"
+                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#0B1B3A] transition-colors hover:border-[#0B1B3A] hover:bg-white"
                 >
-                  <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                  <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{showContextControls ? "Ocultar" : "Ciudad y presupuesto"}</span>
                 </button>
                 {onGenerateRoutes && (
@@ -318,10 +318,10 @@ export function ChatLiveBoard({
                     type="button"
                     disabled={loading}
                     onClick={handleBuildRoutes}
-                    className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-[#F25C1F] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#D94A12] disabled:opacity-50"
+                    className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F25C1F] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#D94A12] disabled:opacity-50"
                   >
                     <span>Armar 3 rutas</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </button>
                 )}
               </div>
@@ -454,7 +454,7 @@ export function ChatLiveBoard({
                 Elige un tema para empezar la charla
               </h3>
               <p className="mt-0.5 text-xs text-[#475569]">
-                Al conversar a la derecha, aquí aparecerán carreras reales del catálogo listas para comparar.
+                Al conversar en el chat, aquí aparecerán carreras reales del catálogo listas para comparar.
               </p>
               <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {STARTER_CARDS.map((card) => (

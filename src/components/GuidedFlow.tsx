@@ -105,11 +105,11 @@ export function GuidedFlow({
           }`}
         >
         {isAgentOpen ? (
-          <h2 className="mb-4 text-base font-extrabold text-[#0B1B3A] sm:text-lg">
+          <h1 className="mb-4 text-base font-extrabold text-[#0B1B3A] sm:text-lg">
             {agentMessage[step]}
-          </h2>
+          </h1>
         ) : (
-          <AgentTurnBubble turnKey={step} message={agentMessage[step]} />
+          <AgentTurnBubble turnKey={step} message={agentMessage[step]} asHeading />
         )}
 
         {step === 1 && <FamilyJourneyNote audience={audience} />}

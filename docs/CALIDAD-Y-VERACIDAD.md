@@ -33,7 +33,8 @@
 | **Política de modelos IA (`src/lib/gemini-model-policy.ts`)** | `gemini-3.5-flash-lite` y `gemini-3.1-flash-lite` activos y oficiales en Google AI Studio | https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite · https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite · https://ai.google.dev/gemini-api/docs/deprecations | Verificado en documentación oficial (2026-12-25) |
 
 ## Control manual (trimestral)
-- Última verificación por fuente: **2026-12-25**.
-- Citas retiradas en esta revisión por falta de respaldo primario verificable en abierto: `Reporte N.º 004 (2024)` / promedios `S/ 2,052`, `S/ 2,134`, `S/ 2,109`; atribución de `~2.4%` específicamente a Beca 18; `30%` global atribuido a UNESCO (2020/2022).
+- Última verificación de cifras primarias: **2026-12-25**.
+- Última auditoría de enlaces externos curados (`career-resources.ts`, `family-guide-data.ts`, `curiosity-topics.json`): **2026-12-28** (`29/36` directos `200 OK`; corregido `grow.google/intl/es-419/` [404] → `https://crece.withgoogle.com/` [200 OK] y `minedu.gob.pe/superiorpedagogica/escuelas-licenciadas/` → `https://www.minedu.gob.pe/superiorpedagogica/instituciones/` [200 OK]; `micarrera.trabajo.gob.pe`, `empleosperu.gob.pe` y `spij.minjus.gob.pe` confirmados como dominios oficiales vigentes en Perú).
+- Citas retiradas en revisión previa por falta de respaldo primario verificable en abierto: `Reporte N.º 004 (2024)` / promedios `S/ 2,052`, `S/ 2,134`, `S/ 2,109`; atribución de `~2.4%` específicamente a Beca 18; `30%` global atribuido a UNESCO (2020/2022).
 - Próxima revisión: **2027-03-25**. Registrar cambios aquí con fecha y responsable.
 - Si se actualiza un CSV oficial a propósito, actualizar el hash en `tests/data-integrity.test.ts` y anotarlo aquí.
