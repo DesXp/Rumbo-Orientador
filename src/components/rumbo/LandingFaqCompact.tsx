@@ -54,17 +54,23 @@ export function LandingFaqCompact() {
           </button>
         </div>
 
-        <div className="mt-6 divide-y divide-[#E2DBD0] border-y border-[#E2DBD0] bg-[#FDFBF7] px-5 sm:px-7">
+        <div className="mt-6 divide-y divide-[#E2DBD0] overflow-hidden rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7]">
           {FAQ_ITEMS.map((faq) => (
-            <details key={faq.question} className="group py-4">
+            <details
+              key={faq.question}
+              name="rumbo-faq"
+              className="group px-5 py-4 transition-colors open:bg-[#F6F3EC]/70 sm:px-7"
+            >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-bold text-[#0E1117]">
                 <span>{faq.question}</span>
-                <ChevronDown
-                  className="h-4 w-4 shrink-0 text-[#4E5563] transition-transform duration-150 group-open:rotate-180"
-                  aria-hidden="true"
-                />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E2DBD0] bg-[#FDFBF7] text-[#4E5563] transition-colors group-open:border-[#0E1117] group-open:bg-[#0E1117] group-open:text-[#FDFBF7]">
+                  <ChevronDown
+                    className="h-4 w-4 transition-transform duration-150 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </span>
               </summary>
-              <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#4E5563]">
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#4E5563]">
                 {faq.answer}
               </p>
             </details>

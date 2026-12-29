@@ -59,16 +59,9 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
   const [presupuestoConfirmed, setPresupuestoConfirmed] = useState<boolean>(false);
   const [preferenciaConfirmed, setPreferenciaConfirmed] = useState<boolean>(false);
   const [preocupacionConfirmed, setPreocupacionConfirmed] = useState<boolean>(false);
-  const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fortalezasTouchedRef = useRef<boolean>(false);
   const interesesTouchedRef = useRef<boolean>(false);
   const { memory: studentMemory, patchMemory } = useStudentMemory();
-
-  useEffect(() => {
-    return () => {
-      if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
-    };
-  }, []);
 
   // Sincronización viva: si el estudiante contó ciudad, presupuesto, intereses o fortalezas
   // en el chatbot o en el catálogo, los pre-cargamos aquí como datos confirmados (siempre editables).
@@ -150,16 +143,12 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
   }
 
   function advanceToStep(target: number) {
-    if (autoAdvanceTimerRef.current) {
-      clearTimeout(autoAdvanceTimerRef.current);
-      autoAdvanceTimerRef.current = null;
-    }
     setDirection(target < step ? -1 : 1);
     setStep(Math.max(1, Math.min(5, target)));
     scrollStepToTop();
   }
 
-  // Atajos de teclado [1]-[3] en Paso 1
+  // Atajos de teclado [1]-[3] en Paso 1 (solo selecciona; el usuario confirma con Continuar)
   useEffect(() => {
     function onKeyDown(ev: KeyboardEvent) {
       const target = ev.target as HTMLElement | null;
@@ -171,12 +160,6 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
           setTurno1Triaje(option.id);
           setTriajeConfirmed(true);
           patchMemory({ triaje: option.id });
-          if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
-          autoAdvanceTimerRef.current = setTimeout(() => {
-            setDirection(1);
-            setStep(2);
-            scrollStepToTop();
-          }, 220);
         }
       }
     }
@@ -377,12 +360,6 @@ export function useGuidedFlowState(onSubmit: (payload: OrientarInput) => void) {
       setTurno1Triaje(id);
       setTriajeConfirmed(true);
       patchMemory({ triaje: id });
-      if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
-      autoAdvanceTimerRef.current = setTimeout(() => {
-        setDirection(1);
-        setStep(2);
-        scrollStepToTop();
-      }, 220);
     },
     onResetSjt1: (role: "best" | "worst") => {
       if (role === "best") setSjt1Best(null);

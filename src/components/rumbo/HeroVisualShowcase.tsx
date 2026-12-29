@@ -105,7 +105,7 @@ export function HeroVisualShowcase({
                       <p className="text-xs text-[#D6D0C4]">Universitaria · 5 años</p>
                     </div>
                     <span className="font-data shrink-0 text-xs font-bold text-[#8FE0B7]">
-                      S/ 0 pública
+                      Sin pensión (pública)
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-2.5">
@@ -116,7 +116,7 @@ export function HeroVisualShowcase({
                       <p className="text-xs text-[#D6D0C4]">Técnica · 3 años</p>
                     </div>
                     <span className="font-data shrink-0 text-xs font-bold text-[#8FE0B7]">
-                      S/ 0 pública
+                      Sin pensión (pública)
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-2.5">
@@ -127,10 +127,13 @@ export function HeroVisualShowcase({
                       <p className="text-xs text-[#D6D0C4]">Exploratoria · 3 años</p>
                     </div>
                     <span className="font-data shrink-0 text-xs font-bold text-[#F6A583]">
-                      S/ 350–900
+                      S/ 350–900/mes
                     </span>
                   </div>
                 </div>
+                <p className="text-xs leading-snug text-[#D6D0C4]/85">
+                  Ref. mensualidad · En pública considera admisión, matrícula y materiales.
+                </p>
               </>
             ) : (
               <>

@@ -21,7 +21,7 @@ export function LiveProfilePulse({ pulse, step }: LiveProfilePulseProps) {
     return (
       <div
         aria-live="polite"
-        className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] px-4 py-2.5 text-xs text-[#4E5563]"
+        className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] px-4 py-2.5 text-xs text-[#4E5563]"
       >
         <span className="inline-flex items-center gap-2 font-bold text-[#0E1117]">
           <Compass className="h-4 w-4 shrink-0 text-[#D94B1E]" aria-hidden="true" />
@@ -37,7 +37,7 @@ export function LiveProfilePulse({ pulse, step }: LiveProfilePulseProps) {
   return (
     <div
       aria-live="polite"
-      className="mb-4 rounded-2xl border border-[#157A4B]/30 bg-[#EAF7F0]/85 px-4 py-3 shadow-xs"
+      className="mt-5 rounded-2xl border border-[#157A4B]/30 bg-[#EAF7F0]/85 px-4 py-3 shadow-xs"
     >
       <div className="flex flex-col gap-2.5 md:flex-row md:items-start md:justify-between md:gap-4">
         <div className="min-w-0 flex-1 space-y-1">

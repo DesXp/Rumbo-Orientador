@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Home,
   Share2,
@@ -23,8 +25,8 @@ const CHAPTERS = [
     num: "01",
     title: "Cuéntanos intereses y contexto",
     description:
-      "Responde escenarios reales de colegio y barrio, elige fortalezas e indica tu ciudad y presupuesto mensual aproximado.",
-    meta: "4–5 min · sin cuenta",
+      "Responde 2 escenas rápidas, elige tus temas y fortalezas, e indica tu ciudad y presupuesto mensual aproximado.",
+    meta: "~2 min · sin cuenta",
   },
   {
     id: 1,
@@ -51,29 +53,14 @@ export function LandingScrollytelling({
   const [active, setActive] = useState<number>(0);
   const [miniChoice, setMiniChoice] = useState<"energy" | "delegate" | null>("energy");
   const reduceMotion = useReducedMotion();
-  const chapterRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    if (typeof window !== "undefined" && window.innerWidth < 1024) return;
+  function goPrev() {
+    setActive((prev) => (prev === 0 ? CHAPTERS.length - 1 : prev - 1));
+  }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const idx = Number((entry.target as HTMLElement).dataset.chapter);
-            if (!Number.isNaN(idx)) setActive(idx);
-          }
-        }
-      },
-      { rootMargin: "-32% 0px -42% 0px", threshold: 0.1 }
-    );
-
-    for (const el of chapterRefs.current) {
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, []);
+  function goNext() {
+    setActive((prev) => (prev === CHAPTERS.length - 1 ? 0 : prev + 1));
+  }
 
   return (
     <section
@@ -87,50 +74,66 @@ export function LandingScrollytelling({
             Cómo funciona en 3 pasos
           </h2>
           <p className="mt-2.5 text-base leading-relaxed text-[#4E5563]">
-            Sin tests eternos ni resultados cerrados. Pasas de dudas generales a tres caminos claros en soles.
+            Sin tests eternos ni resultados cerrados. Toca cada paso para verlo con calma y pasar de dudas generales a tres caminos claros en soles.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Columna editorial izquierda (3 capítulos con hairlines, cero cajas anidadas) */}
-          <div className="divide-y divide-[#E2DBD0] border-y border-[#E2DBD0] lg:col-span-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Columna izquierda: 3 pasos seleccionables por clic (sin hover ni scroll involuntario) */}
+          <div
+            role="tablist"
+            aria-label="Pasos de funcionamiento de Rumbo"
+            className="space-y-3 lg:col-span-6"
+          >
             {CHAPTERS.map((ch, idx) => {
               const isActive = active === idx;
               return (
                 <button
                   key={ch.id}
-                  ref={(el) => {
-                    chapterRefs.current[idx] = el;
-                  }}
-                  data-chapter={idx}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`como-funciona-panel-${ch.id}`}
                   onClick={() => setActive(idx)}
-                  onMouseEnter={() => setActive(idx)}
-                  onFocus={() => setActive(idx)}
-                  className={`group flex w-full cursor-pointer flex-col items-start py-7 text-left transition-colors duration-200 ${
-                    isActive ? "opacity-100" : "opacity-65 hover:opacity-95"
+                  className={`group flex w-full cursor-pointer flex-col items-start rounded-2xl border p-5 text-left transition-all duration-200 sm:p-6 ${
+                    isActive
+                      ? "border-[#0E1117]/20 border-l-4 border-l-[#D94B1E] bg-[#FDFBF7] shadow-[0_12px_28px_-14px_rgba(14,17,23,0.18)]"
+                      : "border-[#E2DBD0] bg-[#FDFBF7]/50 hover:border-[#CBC2B3] hover:bg-[#FDFBF7]"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between gap-4">
-                    <span
-                      className={`font-data text-sm font-bold ${
-                        isActive ? "text-[#D94B1E]" : "text-[#4E5563]"
-                      }`}
-                    >
-                      {ch.num}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`font-data inline-flex h-7 items-center rounded-full px-2.5 text-xs font-bold transition-colors ${
+                          isActive
+                            ? "bg-[#D94B1E] text-[#FDFBF7]"
+                            : "bg-[#EFEAE0] text-[#4E5563] group-hover:bg-[#E2DBD0] group-hover:text-[#0E1117]"
+                        }`}
+                      >
+                        Paso {ch.num}
+                      </span>
+                      {isActive && (
+                        <span className="text-xs font-bold text-[#B83B12]">
+                          Viendo ahora
+                        </span>
+                      )}
+                    </div>
                     <span className="font-data text-xs font-semibold text-[#4E5563]">
                       {ch.meta}
                     </span>
                   </div>
                   <h3
-                    className={`mt-2 font-display text-xl font-extrabold tracking-tight transition-colors sm:text-2xl ${
-                      isActive ? "text-[#0E1117]" : "text-[#4E5563]"
+                    className={`mt-2.5 font-display text-xl font-extrabold tracking-tight transition-colors sm:text-2xl ${
+                      isActive ? "text-[#0E1117]" : "text-[#4E5563] group-hover:text-[#0E1117]"
                     }`}
                   >
                     {ch.title}
                   </h3>
-                  <p className="mt-2 max-w-lg text-base leading-relaxed text-[#4E5563]">
+                  <p
+                    className={`mt-1.5 max-w-lg text-sm leading-relaxed sm:text-base ${
+                      isActive ? "text-[#14181F]" : "text-[#4E5563]"
+                    }`}
+                  >
                     {ch.description}
                   </p>
                 </button>
@@ -138,9 +141,13 @@ export function LandingScrollytelling({
             })}
           </div>
 
-          {/* Artefacto visual vivo sticky a la derecha */}
+          {/* Artefacto visual fijo a la derecha + controles centrados abajo (3 puntitos + flechas) */}
           <div className="lg:sticky lg:top-28 lg:col-span-6">
-            <div className="overflow-hidden rounded-[24px] border border-[#E2DBD0] bg-[#0E1117] text-[#FDFBF7] shadow-[0_18px_40px_-18px_rgba(14,17,23,0.28)]">
+            <div
+              id={`como-funciona-panel-${active}`}
+              role="tabpanel"
+              className="overflow-hidden rounded-[24px] border border-[#E2DBD0] bg-[#0E1117] text-[#FDFBF7] shadow-[0_18px_40px_-18px_rgba(14,17,23,0.28)]"
+            >
               <AnimatePresence mode="wait">
                 {active === 0 && (
                   <motion.div
@@ -166,7 +173,7 @@ export function LandingScrollytelling({
                     />
                     <div className="absolute inset-x-0 bottom-0 p-6">
                       <p className="font-data text-xs font-bold uppercase tracking-wider text-[#F28C63]">
-                        Vista previa · Escenario práctico
+                        Vista previa · Paso 01
                       </p>
                       <p className="mt-1 font-display text-xl font-extrabold text-[#FDFBF7]">
                         Armar y probar el circuito en la feria escolar
@@ -211,7 +218,7 @@ export function LandingScrollytelling({
                   >
                     <div>
                       <p className="font-data text-xs font-bold uppercase tracking-wider text-[#8FE0B7]">
-                        Ejemplo de ruta modular reversible
+                        Ejemplo · Paso 02 · Ruta modular reversible
                       </p>
                       <h3 className="mt-1.5 font-display text-2xl font-extrabold text-[#FDFBF7]">
                         Empezar en 3 años sin cerrar la universidad
@@ -223,7 +230,7 @@ export function LandingScrollytelling({
                         {
                           tag: "Plan B · Año 1–3",
                           title: "Técnica en Desarrollo de Software",
-                          cost: "Pública S/ 0",
+                          cost: "Sin pensión (pública)",
                           bar: "w-[60%] bg-[#198754]",
                         },
                         {
@@ -274,7 +281,7 @@ export function LandingScrollytelling({
                   >
                     <div>
                       <p className="font-data text-xs font-bold uppercase tracking-wider text-[#F28C63]">
-                        Transparencia económica en casa
+                        Transparencia económica · Paso 03
                       </p>
                       <h3 className="mt-1.5 font-display text-2xl font-extrabold text-[#FDFBF7]">
                         Presupuesto mensual estimado en soles
@@ -297,7 +304,7 @@ export function LandingScrollytelling({
                           Pensión privada ref.
                         </span>
                         <span className="font-data text-lg font-bold text-[#FDFBF7]">
-                          S/ 350–1,400
+                          S/ 350–1,400/mes
                         </span>
                       </div>
                       <div className="flex items-center justify-between py-4">
@@ -321,6 +328,59 @@ export function LandingScrollytelling({
                   </motion.div>
                 )}
               </AnimatePresence>
+
+              {/* Controles centrados abajo: flechas + 3 puntitos clicables para fijar el paso */}
+              <div className="flex items-center justify-center gap-4 border-t border-white/12 bg-[#090C11] px-4 py-3">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Ver paso anterior"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/6 text-[#FDFBF7] transition-colors hover:border-white/35 hover:bg-white/15"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <div
+                  className="flex items-center gap-2"
+                  role="group"
+                  aria-label="Elegir paso de vista previa"
+                >
+                  {CHAPTERS.map((ch, idx) => {
+                    const isCurrent = active === idx;
+                    return (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => setActive(idx)}
+                        aria-label={`Ver paso ${idx + 1}: ${ch.title}`}
+                        aria-current={isCurrent ? "step" : undefined}
+                        className="flex h-8 cursor-pointer items-center justify-center px-1"
+                      >
+                        <span
+                          className={`block h-2.5 rounded-full transition-all duration-200 ${
+                            isCurrent
+                              ? "w-8 bg-[#D94B1E]"
+                              : "w-2.5 bg-white/30 hover:bg-white/60"
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Ver paso siguiente"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/6 text-[#FDFBF7] transition-colors hover:border-white/35 hover:bg-white/15"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <span className="font-data ml-1 text-xs font-bold text-[#D6D0C4]">
+                  0{active + 1}/0{CHAPTERS.length}
+                </span>
+              </div>
             </div>
           </div>
         </div>

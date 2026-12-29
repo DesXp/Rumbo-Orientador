@@ -48,13 +48,7 @@ export function GuidedFlow({
   const { step, direction } = flow;
 
   const activeMood: AtmosphereMood =
-    flow.turno1Triaje === "bloqueo"
-      ? "calm"
-      : flow.sjt2Best
-        ? flow.sjt2Best
-        : flow.sjt1Best
-          ? flow.sjt1Best
-          : "neutral";
+    flow.turno1Triaje === "bloqueo" ? "calm" : "neutral";
 
   const pulseCatalog = useMemo<PulseCatalogCareer[]>(
     () =>
@@ -144,8 +138,6 @@ export function GuidedFlow({
             <AgentTurnBubble turnKey={step} message={agentMessage[step]} asHeading />
           )}
 
-          <LiveProfilePulse pulse={livePulse} step={step} />
-
           {step === 1 && <FamilyJourneyNote audience={audience} />}
 
           <AnimatePresence mode="wait">
@@ -223,6 +215,8 @@ export function GuidedFlow({
               )}
             </motion.div>
           </AnimatePresence>
+
+          <LiveProfilePulse pulse={livePulse} step={step} />
 
           {/* Barra inferior de navegación táctil */}
           <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#E2DBD0] pt-5">

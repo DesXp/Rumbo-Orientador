@@ -38,11 +38,13 @@ test.describe("Rumbo Vocacional IA — Flujos Críticos E2E", () => {
     // Iniciar flujo guiado
     await page.getByRole("button", { name: /Empezar gratis \(2 min\)/i }).click();
 
-    // Paso 1: Punto de partida (auto-avanza en 1 toque)
+    // Paso 1: Punto de partida (selecciona y espera confirmación en Continuar)
     await expect(page.getByText(/Paso 1 de 5/i)).toBeVisible();
     await page.getByRole("radio", { name: /Explorar desde cero/i }).click();
+    await expect(page.getByText(/Paso 1 de 5/i)).toBeVisible();
+    await page.getByRole("button", { name: /Continuar/i }).click();
 
-    // Paso 2: Escena 1 (toda la carta es clicable + activa Pulso Vivo)
+    // Paso 2: Escena 1 (tarjetas limpias con 2 botones explícitos + Pulso Vivo)
     await expect(page.getByText(/Paso 2 de 5/i)).toBeVisible();
     await page.getByRole("button", { name: /\+ Me da más energía/i }).first().click();
     await expect(page.getByText(/Va tomando forma/i)).toBeVisible();

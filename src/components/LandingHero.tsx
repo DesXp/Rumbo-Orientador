@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AnimatedCounter } from "@/components/rumbo/AnimatedCounter";
 import { HeroVisualShowcase } from "@/components/rumbo/HeroVisualShowcase";
 import { LandingSectionNav } from "@/components/rumbo/LandingSectionNav";
 import { LandingScrollytelling } from "@/components/rumbo/LandingScrollytelling";
@@ -177,7 +178,7 @@ export function LandingHero({
         </div>
       </section>
 
-      {/* TRANSICIÓN EDITORIAL: BANDA DE CIFRAS EN MONO SOBRE PAPEL */}
+      {/* TRANSICIÓN EDITORIAL: BANDA DE CIFRAS CON CONTEO PROGRESIVO */}
       <section
         aria-label="Cifras principales de Rumbo"
         className="border-b border-[#E2DBD0] bg-[#FDFBF7]"
@@ -186,7 +187,7 @@ export function LandingHero({
           <div className="grid grid-cols-1 gap-6 divide-y divide-[#E2DBD0] md:grid-cols-3 md:divide-x md:divide-y-0">
             <div className="flex flex-col items-start md:px-6 md:first:pl-0">
               <p className="font-data text-3xl font-bold text-[#0E1117] sm:text-4xl">
-                {totalCareers}
+                <AnimatedCounter value={totalCareers} durationMs={850} />
               </p>
               <p className="mt-1 text-sm font-semibold text-[#4E5563]">
                 Carreras técnicas y universitarias en Perú
@@ -195,7 +196,12 @@ export function LandingHero({
 
             <div className="flex flex-col items-start pt-5 md:px-6 md:pt-0">
               <p className="font-data text-3xl font-bold text-[#157A4B] sm:text-4xl">
-                {publicCareersCount} de {totalCareers}
+                <AnimatedCounter
+                  value={publicCareersCount}
+                  durationMs={950}
+                  delayMs={100}
+                />{" "}
+                de {totalCareers}
               </p>
               <p className="mt-1 text-sm font-semibold text-[#4E5563]">
                 Con opción pública sin pensión mensual
