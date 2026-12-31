@@ -1,29 +1,44 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import {
-  Compass,
-  LayoutGrid,
-  RotateCcw,
-  Scale,
-  Search,
-  Table2,
-  X,
-} from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import type { CatalogExplorerItem } from "@/types/catalog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { CatalogCareerCard } from "@/features/catalog/CatalogCareerCard";
 import { CatalogCareerDetail } from "@/features/catalog/CatalogCareerDetail";
 import { CatalogCompareGrid } from "@/features/catalog/CatalogCompareGrid";
-import { CatalogQuickTable } from "@/features/catalog/CatalogQuickTable";
+import { CatalogDirectoryIndex } from "@/features/catalog/CatalogDirectoryIndex";
+import { CatalogExploreToolbar } from "@/features/catalog/CatalogExploreToolbar";
+import { CatalogStickyCompareBar } from "@/features/catalog/CatalogStickyCompareBar";
+import {
+  CatalogFilterBar,
+  type CatalogDisplayMode,
+  type CatalogTypeFilter,
+} from "@/features/catalog/CatalogFilterBar";
+import {
+  CatalogGalleryGrid,
+  type CatalogSortBy,
+} from "@/features/catalog/CatalogGalleryGrid";
+import {
+  CatalogModeTabs,
+} from "@/features/catalog/CatalogModeTabs";
 import { CatalogQuickInspector } from "@/features/catalog/CatalogQuickInspector";
+import { CatalogQuickTable } from "@/features/catalog/CatalogQuickTable";
+import { CatalogSankeyMap } from "@/features/catalog/CatalogSankeyMap";
 import { CuriosityExplorer } from "@/features/catalog/CuriosityExplorer";
 import { SETPOINT_INTERESTS } from "@/lib/sjt-content";
+import {
+  ACTIVITY_DOMAINS,
+  getCareerActivityDomain,
+  type ActivityDomainId,
+} from "@/lib/career-guidance-tags";
+import { getCareerSalaryRange } from "@/lib/career-ui-meta";
 import { getStudentMemoryChips, hasStudentMemorySignals } from "@/lib/student-memory";
 import { normalizeText } from "@/lib/utils";
 import { useStudentMemory } from "@/hooks/useStudentMemory";
 import { useCareerComparator } from "@/hooks/useCareerComparator";
+import { useCatalogTabHistory } from "@/hooks/useCatalogTabHistory";
+import { useSavedCareers } from "@/hooks/useSavedCareers";
 import type { FamilyCatalogPreset } from "@/features/family/LandingFamilySection";
 
 interface CareerExplorerPanelProps {
@@ -36,10 +51,6 @@ interface CareerExplorerPanelProps {
   onEstimateFamilyCost: (id: string) => void;
 }
 
-type TypeFilter = "todas" | "tecnica" | "universitaria";
-type CatalogTab = "explorar" | "curiosidad" | "comparar";
-type DisplayMode = "galeria" | "tabla";
-
 const SEMANTIC_ALIASES: Record<string, string[]> = {
   programacion: ["software", "sistemas", "computacion", "datos", "informatica", "web", "redes"],
   codigo: ["software", "sistemas", "computacion", "datos", "redes"],
@@ -49,7 +60,8 @@ const SEMANTIC_ALIASES: Record<string, string[]> = {
   empresa: ["administracion", "negocios", "marketing", "contabilidad", "comercio"],
   dibujo: ["diseno", "arquitectura", "grafico", "audiovisual", "animacion"],
   maquinas: ["mecanica", "mecatronica", "electricidad", "electronica", "industrial"],
-  gratis: ["publica", "0"],
+  gratis: ["publica", "estatal", "0"],
+  estatal: ["publica", "0"],
 };
 
 export function CareerExplorerPanel({
@@ -62,14 +74,20 @@ export function CareerExplorerPanel({
   onEstimateFamilyCost,
 }: CareerExplorerPanelProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [tab, setTab] = useState<CatalogTab>("explorar");
-  const [displayMode, setDisplayMode] = useState<DisplayMode>("galeria");
+  const [tab, setTab] = useCatalogTabHistory("explorar");
+  const [displayMode, setDisplayMode] = useState<CatalogDisplayMode>("galeria");
+  const [sortBy, setSortBy] = useState<CatalogSortBy>("sector");
   const [previewItem, setPreviewItem] = useState<CatalogExplorerItem | null>(null);
+  const [directoryOpen, setDirectoryOpen] = useState(false);
+  const [mobileDirectoryOpen, setMobileDirectoryOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [typeFilter, setTypeFilter] = useState<TypeFilter>("todas");
+  const [typeFilter, setTypeFilter] = useState<CatalogTypeFilter>("todas");
   const [areaFilter, setAreaFilter] = useState<string>("todas");
+  const [activityFilter, setActivityFilter] = useState<ActivityDomainId | "todas">("todas");
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [hideCosts, setHideCosts] = useState(true);
   const [publicOnly, setPublicOnly] = useState(false);
-  const [page, setPage] = useState({ key: "", n: 9 });
+  const [page, setPage] = useState({ key: "", n: 12 });
 
   function openComparatorTab() {
     setTab("comparar");
@@ -81,17 +99,47 @@ export function CareerExplorerPanel({
     });
   }
 
-  const filterKey = `${query}|${typeFilter}|${areaFilter}|${publicOnly}`;
-  const visibleN = page.key === filterKey ? page.n : 9;
+  function handleOpenPreview(item: CatalogExplorerItem) {
+    setDirectoryOpen(false);
+    setPreviewItem(item);
+  }
+
+  function handleToggleDirectoryDesktop() {
+    setDirectoryOpen((prev) => {
+      const next = !prev;
+      if (next) setPreviewItem(null);
+      return next;
+    });
+  }
+
+  function applyPresetInternal(preset: FamilyCatalogPreset) {
+    if ("area" in preset) {
+      setTab("explorar");
+      setAreaFilter(preset.area);
+      setPublicOnly(false);
+      setTypeFilter(preset.type ?? "todas");
+      setQuery("");
+    } else if ("type" in preset) {
+      setTab("explorar");
+      setTypeFilter(preset.type === "publica" ? "todas" : preset.type);
+      setPublicOnly(preset.type === "publica");
+      setAreaFilter("todas");
+      setQuery("");
+    } else if ("tab" in preset) {
+      setTab(preset.tab);
+    } else if ("careerId" in preset) {
+      const found = items.find((i) => i.career.id === preset.careerId);
+      setTab("explorar");
+      if (found) openDetail(found);
+    }
+  }
+
+  const filterKey = `${query}|${typeFilter}|${areaFilter}|${activityFilter}|${savedOnly}|${publicOnly}`;
+  const visibleN = page.key === filterKey ? page.n : 12;
   const { memory: studentMemory, recordExploredCareer } = useStudentMemory();
-  const {
-    detailItem,
-    setDetailItem,
-    openDetail,
-    compareIds,
-    compareItems,
-    toggleCompare,
-  } = useCareerComparator(items, recordExploredCareer);
+  const { savedIds, toggleSaved } = useSavedCareers();
+  const { detailItem, setDetailItem, openDetail, compareIds, setCompareIds, clearCompare, compareItems, toggleCompare } =
+    useCareerComparator(items, recordExploredCareer);
 
   useEffect(() => {
     if (!initialCareerId) return;
@@ -101,31 +149,14 @@ export function CareerExplorerPanel({
       openDetail(found);
     }
     onClearInitialCareer?.();
-  }, [initialCareerId, items, onClearInitialCareer, openDetail]);
+  }, [initialCareerId, items, onClearInitialCareer, openDetail, setTab]);
 
   useEffect(() => {
     if (!initialPreset) return;
-    if ("area" in initialPreset) {
-      setTab("explorar");
-      setAreaFilter(initialPreset.area);
-      setPublicOnly(false);
-      setTypeFilter(initialPreset.type ?? "todas");
-      setQuery("");
-    } else if ("type" in initialPreset) {
-      setTab("explorar");
-      setTypeFilter(initialPreset.type === "publica" ? "todas" : initialPreset.type);
-      setPublicOnly(initialPreset.type === "publica");
-      setAreaFilter("todas");
-      setQuery("");
-    } else if ("tab" in initialPreset) {
-      setTab(initialPreset.tab);
-    } else if ("careerId" in initialPreset) {
-      const found = items.find((i) => i.career.id === initialPreset.careerId);
-      setTab("explorar");
-      if (found) openDetail(found);
-    }
+    applyPresetInternal(initialPreset);
     onClearInitialPreset?.();
-  }, [initialPreset, items, onClearInitialPreset, openDetail]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialPreset]);
 
   const hasMemoryContext = hasStudentMemorySignals(studentMemory);
   const memoryPreviewChips = useMemo(
@@ -135,31 +166,62 @@ export function CareerExplorerPanel({
 
   function applyMemoryToCatalog() {
     setTab("explorar");
-    setTypeFilter(studentMemory.preferenciaModalidad === "tecnica" ? "tecnica" : studentMemory.preferenciaModalidad === "universitaria" ? "universitaria" : "todas");
-    setPublicOnly(studentMemory.presupuestoMensual === 0 || studentMemory.preferenciaModalidad === "publica");
+    setTypeFilter(
+      studentMemory.preferenciaModalidad === "tecnica"
+        ? "tecnica"
+        : studentMemory.preferenciaModalidad === "universitaria"
+          ? "universitaria"
+          : "todas"
+    );
+    setPublicOnly(
+      studentMemory.presupuestoMensual === 0 ||
+        studentMemory.preferenciaModalidad === "publica"
+    );
     const preferredArea =
       studentMemory.areasExploradas[0] ??
       SETPOINT_INTERESTS.find((i) => i.id === studentMemory.interesesIds[0])?.areasCsv[0];
     if (preferredArea) setAreaFilter(preferredArea);
   }
 
-  const hasActiveFilters =
-    query.trim().length > 0 || typeFilter !== "todas" || areaFilter !== "todas" || publicOnly;
-
   function resetFilters() {
     setQuery("");
     setTypeFilter("todas");
     setAreaFilter("todas");
+    setActivityFilter("todas");
+    setSavedOnly(false);
     setPublicOnly(false);
   }
 
   const areaCounts = useMemo(() => {
     const map = new Map<string, number>();
     for (const item of items) {
-      map.set(item.career.area, (map.get(item.career.area) ?? 0) + 1);
+      const c = item.career;
+      if (!map.has(c.area)) map.set(c.area, 0);
+      if (typeFilter === "tecnica" && c.tipo !== "Programa técnico") continue;
+      if (typeFilter === "universitaria" && c.tipo !== "Carrera universitaria") continue;
+      if (publicOnly && c.pension_mensual_min_soles_ref !== 0) continue;
+      if (activityFilter !== "todas" && getCareerActivityDomain(c).id !== activityFilter) continue;
+      if (savedOnly && !savedIds.includes(c.id)) continue;
+      map.set(c.area, (map.get(c.area) ?? 0) + 1);
     }
     return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0], "es"));
-  }, [items]);
+  }, [items, typeFilter, publicOnly, activityFilter, savedOnly, savedIds]);
+
+  const activityCounts = useMemo(() => {
+    const map = new Map<ActivityDomainId, number>();
+    for (const d of ACTIVITY_DOMAINS) map.set(d.id, 0);
+    for (const item of items) {
+      const c = item.career;
+      if (typeFilter === "tecnica" && c.tipo !== "Programa técnico") continue;
+      if (typeFilter === "universitaria" && c.tipo !== "Carrera universitaria") continue;
+      if (publicOnly && c.pension_mensual_min_soles_ref !== 0) continue;
+      if (areaFilter !== "todas" && c.area !== areaFilter) continue;
+      if (savedOnly && !savedIds.includes(c.id)) continue;
+      const domId = getCareerActivityDomain(c).id;
+      map.set(domId, (map.get(domId) ?? 0) + 1);
+    }
+    return map;
+  }, [items, typeFilter, publicOnly, areaFilter, savedOnly, savedIds]);
 
   const filtered = useMemo(() => {
     const normQuery = normalizeText(query.trim());
@@ -172,11 +234,13 @@ export function CareerExplorerPanel({
       }
     }
 
-    return items.filter(({ career }) => {
+    const list = items.filter(({ career }) => {
       if (typeFilter === "tecnica" && career.tipo !== "Programa técnico") return false;
       if (typeFilter === "universitaria" && career.tipo !== "Carrera universitaria") return false;
       if (publicOnly && career.pension_mensual_min_soles_ref !== 0) return false;
       if (areaFilter !== "todas" && career.area !== areaFilter) return false;
+      if (activityFilter !== "todas" && getCareerActivityDomain(career).id !== activityFilter) return false;
+      if (savedOnly && !savedIds.includes(career.id)) return false;
 
       if (expandedTerms.size > 0) {
         const haystack = normalizeText(
@@ -194,7 +258,82 @@ export function CareerExplorerPanel({
       }
       return true;
     });
-  }, [items, query, typeFilter, areaFilter, publicOnly]);
+
+    if (displayMode === "galeria") {
+      list.sort((a, b) => {
+        if (sortBy === "nombre") {
+          return a.career.nombre.localeCompare(b.career.nombre, "es");
+        }
+        if (sortBy === "pension") {
+          return (
+            a.career.pension_mensual_min_soles_ref -
+              b.career.pension_mensual_min_soles_ref ||
+            a.career.pension_mensual_max_soles_ref -
+              b.career.pension_mensual_max_soles_ref
+          );
+        }
+        if (sortBy === "salario") {
+          return (
+            getCareerSalaryRange(b.career.id).min -
+            getCareerSalaryRange(a.career.id).min
+          );
+        }
+        return (
+          a.career.area.localeCompare(b.career.area, "es") ||
+          a.career.nombre.localeCompare(b.career.nombre, "es")
+        );
+      });
+    }
+    return list;
+  }, [items, query, typeFilter, areaFilter, activityFilter, savedOnly, savedIds, publicOnly, displayMode, sortBy]);
+
+  const activeFilterChips = useMemo(() => {
+    const chips: Array<{ id: string; label: string; onRemove: () => void }> = [];
+    if (query.trim()) {
+      chips.push({
+        id: "query",
+        label: `Búsqueda: “${query.trim()}”`,
+        onRemove: () => setQuery(""),
+      });
+    }
+    if (typeFilter !== "todas") {
+      chips.push({
+        id: "type",
+        label: typeFilter === "tecnica" ? "Técnica 3 años" : "Universitaria",
+        onRemove: () => setTypeFilter("todas"),
+      });
+    }
+    if (areaFilter !== "todas") {
+      chips.push({
+        id: "area",
+        label: `Área: ${areaFilter}`,
+        onRemove: () => setAreaFilter("todas"),
+      });
+    }
+    if (activityFilter !== "todas") {
+      const dom = ACTIVITY_DOMAINS.find((d) => d.id === activityFilter);
+      chips.push({
+        id: "activity",
+        label: `Actividad: ${dom?.shortLabel ?? activityFilter}`,
+        onRemove: () => setActivityFilter("todas"),
+      });
+    }
+    if (savedOnly) {
+      chips.push({
+        id: "saved",
+        label: "Solo Me llaman",
+        onRemove: () => setSavedOnly(false),
+      });
+    }
+    if (publicOnly) {
+      chips.push({
+        id: "public",
+        label: "Con opción estatal",
+        onRemove: () => setPublicOnly(false),
+      });
+    }
+    return chips;
+  }, [query, typeFilter, areaFilter, activityFilter, savedOnly, publicOnly]);
 
   const activeItems = displayMode === "tabla" ? filtered : filtered.slice(0, visibleN);
 
@@ -202,263 +341,193 @@ export function CareerExplorerPanel({
     <section
       ref={sectionRef}
       id="explorador-carreras"
-      aria-label="Catálogo oficial de 40 carreras en Perú"
-      className="no-print mx-auto max-w-[1440px] scroll-mt-24 space-y-6 pb-24"
+      aria-label={`Catálogo de ${items.length} carreras en Perú`}
+      className="no-print w-full scroll-mt-24 space-y-6 pb-24"
     >
-      {hasMemoryContext && memoryPreviewChips.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#157A4B]/25 bg-[#EAF7F0] px-4 py-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-extrabold text-[#0F5936]">
-              De tu conversación con Rumbo:
-            </span>
-            {memoryPreviewChips.map((chip) => (
-              <span
-                key={chip.key}
-                className="rounded-full border border-[#157A4B]/20 bg-[#FDFBF7] px-2.5 py-0.5 text-xs font-bold text-[#0F5936]"
-              >
-                {chip.label}
-              </span>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={applyMemoryToCatalog}
-            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-xl bg-[#157A4B] px-3.5 py-1.5 text-xs font-extrabold text-[#FDFBF7] transition-colors hover:bg-[#0F5936]"
-          >
-            Filtrar con tus datos
-          </button>
-        </div>
-      )}
+      <CatalogModeTabs
+        totalCareers={items.length}
+        filteredCount={filtered.length}
+        compareCount={compareItems.length}
+        activeTab={tab}
+        onTabChange={setTab}
+        hasMemoryContext={hasMemoryContext}
+        memoryChips={memoryPreviewChips}
+        onApplyMemory={applyMemoryToCatalog}
+      />
 
-      {/* Cabecera editorial con tabs */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DBD0] pb-5">
-        <div>
-          <span className="font-data mb-2 inline-block text-xs font-bold uppercase tracking-wider text-[#D94B1E]">
-            Catálogo oficial Perú
-          </span>
-          <h1 className="font-display text-3xl font-extrabold text-[#0E1117] sm:text-4xl">
-            Explora y compara {items.length} carreras en Perú
-          </h1>
-          <p className="mt-1 text-sm text-[#4E5563]">
-            Filtra por tipo, costo o área, ordena en tabla de soles o inspecciona lado a lado.
-          </p>
-        </div>
-
-        <div
-          role="tablist"
-          aria-label="Modo del catálogo"
-          className="inline-flex flex-wrap gap-1 rounded-full border border-[#E2DBD0] bg-[#EFEAE0]/90 p-1"
-        >
-          {(
-            [
-              { id: "explorar", label: `Explorar (${filtered.length})`, Icon: LayoutGrid, activeCls: "bg-[#0E1117] text-[#FDFBF7]" },
-              { id: "curiosidad", label: "Por curiosidad", Icon: Compass, activeCls: "bg-[#157A4B] text-[#FDFBF7]" },
-              { id: "comparar", label: `Comparador (${compareItems.length}/3)`, Icon: Scale, activeCls: "bg-[#D94B1E] text-[#FDFBF7]" },
-            ] as const
-          ).map(({ id, label, Icon, activeCls }) => (
-            <button
-              key={id}
-              id={`catalog-tab-${id}`}
-              type="button"
-              role="tab"
-              aria-selected={tab === id}
-              aria-controls={`catalog-panel-${id}`}
-              onClick={() => setTab(id)}
-              className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-bold transition-colors ${
-                tab === id ? activeCls : "text-[#4E5563] hover:text-[#0E1117]"
-              }`}
-            >
-              <Icon className="h-4 w-4" aria-hidden="true" />
-              <span>{label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* VISTA 1: EXPLORAR (Galería / Tabla en Soles + Split-Pane Inspector) */}
+      {/* VISTA 1: EXPLORAR (Índice lateral opcional + Galería / Tabla + Vista rápida) */}
       {tab === "explorar" && (
-        <div id="catalog-panel-explorar" role="tabpanel" aria-labelledby="catalog-tab-explorar" className="space-y-6">
-          <div className="space-y-4 rounded-[20px] border border-[#E2DBD0] bg-[#FDFBF7] p-5">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="relative flex-1">
-                <label htmlFor="career-search-input" className="sr-only">
-                  Buscar carrera, área o interés
-                </label>
-                <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-[#4E5563]"
-                  aria-hidden="true"
-                />
-                <input
-                  id="career-search-input"
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Busca carrera o interés (ej. software, salud, diseño, negocios)..."
-                  className="min-h-11 w-full rounded-xl border border-[#CBC2B3] bg-[#F6F3EC] py-2 pr-10 pl-11 text-base text-[#14181F] placeholder:text-[#4E5563] focus:border-[#0E1117] focus:bg-[#FDFBF7] focus:outline-none"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    aria-label="Limpiar búsqueda"
-                    onClick={() => setQuery("")}
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-lg p-1.5 text-[#4E5563] hover:bg-[#EFEAE0]"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
+        <div
+          id="catalog-panel-explorar"
+          role="tabpanel"
+          aria-labelledby="catalog-tab-explorar"
+          className="space-y-5"
+        >
+          <CatalogFilterBar
+            query={query}
+            onQueryChange={setQuery}
+            displayMode={displayMode}
+            onDisplayModeChange={setDisplayMode}
+            filteredCount={filtered.length}
+            typeFilter={typeFilter}
+            onTypeFilterChange={setTypeFilter}
+            areaFilter={areaFilter}
+            onAreaFilterChange={setAreaFilter}
+            areaCounts={areaCounts}
+            activityFilter={activityFilter}
+            onActivityFilterChange={setActivityFilter}
+            activityCounts={activityCounts}
+            savedOnly={savedOnly}
+            savedCount={savedIds.length}
+            onToggleSavedOnly={() => setSavedOnly((prev) => !prev)}
+            publicOnly={publicOnly}
+            onTogglePublicOnly={() => setPublicOnly((prev) => !prev)}
+            activeFilterChips={activeFilterChips}
+            onResetFilters={resetFilters}
+          />
 
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
-                <div
-                  role="group"
-                  aria-label="Formato de vista del catálogo"
-                  className="inline-flex rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-0.5"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={displayMode === "galeria"}
-                    onClick={() => setDisplayMode("galeria")}
-                    className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
-                      displayMode === "galeria"
-                        ? "bg-[#0E1117] text-[#FDFBF7]"
-                        : "text-[#4E5563] hover:text-[#0E1117]"
-                    }`}
-                  >
-                    <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Galería</span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={displayMode === "tabla"}
-                    onClick={() => setDisplayMode("tabla")}
-                    className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
-                      displayMode === "tabla"
-                        ? "bg-[#0E1117] text-[#FDFBF7]"
-                        : "text-[#4E5563] hover:text-[#0E1117]"
-                    }`}
-                  >
-                    <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Tabla en Soles</span>
-                  </button>
-                </div>
-
-                <span className="font-data text-xs font-bold text-[#4E5563]">
-                  {filtered.length} carreras
-                </span>
-
-                {hasActiveFilters && (
-                  <button
-                    type="button"
-                    onClick={resetFilters}
-                    className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-xl border border-[#CBC2B3] bg-[#F6F3EC] px-2.5 py-1 text-xs font-bold text-[#0E1117] hover:border-[#0E1117]"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Limpiar</span>
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <div className="grid gap-4 border-t border-[#DED7C9] pt-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
-              <div>
-                <p className="mb-2 text-sm font-bold text-[#4E5563]">Tipo de formación</p>
-                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Tipo de formación">
-                  {([ ["todas", "Todas"], ["tecnica", "Técnica"], ["universitaria", "Universitaria"] ] as const).map(([id, label]) => (
-                    <button key={id} type="button" aria-pressed={typeFilter === id} onClick={() => setTypeFilter(id)}
-                      className={`min-h-11 rounded-xl border px-3 text-sm font-bold ${typeFilter === id ? "border-[#17201D] bg-[#17201D] text-white" : "border-[#CBC2B3] bg-[#F5F1E8] text-[#17201D]"}`}>
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <label htmlFor="catalog-area" className="mb-2 block text-sm font-bold text-[#4E5563]">Área profesional</label>
-                <select id="catalog-area" value={areaFilter} onChange={(e) => setAreaFilter(e.target.value)}
-                  className="min-h-11 w-full rounded-xl border border-[#CBC2B3] bg-[#F5F1E8] px-3 text-base text-[#17201D]">
-                  <option value="todas">Todas las áreas</option>
-                  {areaCounts.map(([area, count]) => <option key={area} value={area}>{area} ({count})</option>)}
-                </select>
-              </div>
-              <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[#CBC2B3] bg-[#F5F1E8] px-3 text-sm font-bold text-[#17201D]">
-                <input type="checkbox" checked={publicOnly} onChange={(e) => setPublicOnly(e.target.checked)} className="h-5 w-5 accent-[#216747]" />
-                Con opción pública
-              </label>
-            </div>
-          </div>
+          <CatalogExploreToolbar
+            filteredCount={filtered.length}
+            directoryOpen={directoryOpen}
+            showCostToggle={displayMode === "galeria"}
+            hideCosts={hideCosts}
+            onToggleDirectoryDesktop={handleToggleDirectoryDesktop}
+            onOpenMobileDirectory={() => setMobileDirectoryOpen(true)}
+            onOpenMap={() => setTab("mapa")}
+            onToggleHideCosts={() => setHideCosts((prev) => !prev)}
+          />
 
           {filtered.length === 0 ? (
-            <div className="rounded-[20px] border border-[#E2DBD0] bg-[#FDFBF7] p-10 text-center">
+            <div className="rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5]/50 p-10 text-center">
               <p className="text-base font-bold text-[#0E1117]">
-                No encontramos carreras con esos filtros.
+                {areaFilter !== "todas" && typeFilter !== "todas"
+                  ? `${areaFilter} no tiene carreras en modalidad ${typeFilter === "tecnica" ? "Técnica 3 años" : "Universitaria"}.`
+                  : "No encontramos carreras con esa combinación de filtros."}
               </p>
-              <div className="mt-4">
+              <p className="mt-1 text-sm text-[#4E5563]">
+                {areaFilter !== "todas" && typeFilter !== "todas"
+                  ? "Puedes ver esta área en todas las modalidades o quitar el filtro de área."
+                  : "Quita alguno de los filtros activos arriba o vuelve a ver el catálogo completo."}
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+                {areaFilter !== "todas" && typeFilter !== "todas" && (
+                  <Button variant="primary" onClick={() => setTypeFilter("todas")}>
+                    <span>Ver {areaFilter} en todas las modalidades</span>
+                  </Button>
+                )}
                 <Button variant="outline" onClick={resetFilters}>
-                  Restablecer filtros
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  <span>Limpiar todos los filtros</span>
                 </Button>
               </div>
             </div>
           ) : (
-            <div className={previewItem ? "grid grid-cols-1 gap-6 xl:grid-cols-12" : ""}>
-              <div className={previewItem ? "min-w-0 xl:col-span-8" : "min-w-0"}>
+            <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+              {/* Índice lateral colapsable en xl+ (se oculta si Vista rápida está abierta) */}
+              {directoryOpen && !previewItem && (
+                <div className="hidden w-[252px] shrink-0 xl:sticky xl:top-24 xl:block">
+                  <CatalogDirectoryIndex
+                    items={filtered}
+                    selectedCareerId={detailItem?.career.id ?? null}
+                    onSelectCareer={handleOpenPreview}
+                    onOpenSankeyMap={() => {
+                      setDirectoryOpen(false);
+                      setTab("mapa");
+                    }}
+                    onClose={() => setDirectoryOpen(false)}
+                  />
+                </div>
+              )}
+
+              <div className="min-w-0 flex-1">
                 <h2 className="sr-only">Resultados del catálogo de carreras</h2>
                 {displayMode === "tabla" ? (
                   <CatalogQuickTable
                     items={activeItems}
                     compareIds={compareIds}
                     selectedId={previewItem?.career.id ?? null}
-                    compact={Boolean(previewItem)}
-                    onSelectPreview={(item) => setPreviewItem(item)}
-                    onOpenDetail={(item) => openDetail(item)}
+                    compact={Boolean(previewItem || directoryOpen)}
+                    onSelectPreview={handleOpenPreview}
+                    onOpenDetail={openDetail}
                     onToggleCompare={toggleCompare}
                   />
                 ) : (
-                  <div
-                    className={`grid grid-cols-1 gap-4 md:grid-cols-2 ${
-                      previewItem ? "xl:grid-cols-2" : "xl:grid-cols-3"
-                    }`}
-                  >
-                    {activeItems.map((item) => (
-                      <CatalogCareerCard
-                        key={item.career.id}
-                        item={item}
-                        isComparing={compareIds.includes(item.career.id)}
-                        isSelected={
-                          detailItem?.career.id === item.career.id ||
-                          previewItem?.career.id === item.career.id
-                        }
-                        onPreview={() => setPreviewItem(item)}
-                        onOpenDetail={() => openDetail(item)}
-                        onToggleCompare={() => toggleCompare(item.career.id)}
-                      />
-                    ))}
-                  </div>
+                  <CatalogGalleryGrid
+                    items={activeItems}
+                    sortBy={sortBy}
+                    onSortByChange={(next) => {
+                      setSortBy(next);
+                      if (next === "pension" || next === "salario") {
+                        setHideCosts(false);
+                      }
+                    }}
+                    compareIds={compareIds}
+                    savedIds={savedIds}
+                    hideCosts={hideCosts}
+                    detailCareerId={detailItem?.career.id ?? null}
+                    previewCareerId={previewItem?.career.id ?? null}
+                    singleColumn={Boolean(previewItem)}
+                    onPreview={handleOpenPreview}
+                    onOpenDetail={openDetail}
+                    onToggleCompare={toggleCompare}
+                    onToggleSaved={toggleSaved}
+                  />
                 )}
 
                 {displayMode === "galeria" && filtered.length > visibleN && (
-                  <div className="mt-6 flex justify-center">
+                  <div className="mt-8 flex justify-center">
                     <Button
                       variant="outline"
-                      onClick={() => setPage({ key: filterKey, n: visibleN + 9 })}
+                      onClick={() => setPage({ key: filterKey, n: visibleN + 12 })}
                     >
-                      Ver más carreras (faltan {filtered.length - visibleN})
+                      Ver más carreras ({filtered.length - visibleN} restantes)
                     </Button>
                   </div>
                 )}
+
+                <p className="mt-6 text-xs text-[#71717A]">
+                  *En instituciones estatales no se cobra pensión mensual (considera admisión, matrícula y materiales). Convalidable*: sujeto a convenio vigente. Conocimientos y aptitudes: curados desde ESCO (Comisión Europea). Montos referenciales Perú.
+                </p>
               </div>
 
               {previewItem && (
-                <div className="xl:col-span-4">
+                <div className="hidden w-[340px] shrink-0 xl:sticky xl:top-24 xl:block">
                   <CatalogQuickInspector
                     item={previewItem}
                     isComparing={compareIds.includes(previewItem.career.id)}
+                    isSaved={savedIds.includes(previewItem.career.id)}
+                    hideCosts={hideCosts}
+                    onShowCosts={() => setHideCosts(false)}
                     onOpenDetail={() => openDetail(previewItem)}
                     onToggleCompare={() => toggleCompare(previewItem.career.id)}
+                    onToggleSaved={() =>
+                      toggleSaved(previewItem.career.id, previewItem.career.nombre)
+                    }
                     onClose={() => setPreviewItem(null)}
                   />
                 </div>
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {tab === "mapa" && (
+        <div id="catalog-panel-mapa" role="tabpanel" aria-labelledby="catalog-tab-mapa">
+          <CatalogSankeyMap
+            items={items}
+            savedIds={savedIds}
+            compareIds={compareIds}
+            onOpenDetail={openDetail}
+            onToggleSaved={toggleSaved}
+            onToggleCompare={toggleCompare}
+            onApplyPresetToGallery={applyPresetInternal}
+            onFilterByActivity={(actId) => {
+              resetFilters();
+              setActivityFilter(actId);
+              setTab("explorar");
+            }}
+          />
         </div>
       )}
 
@@ -471,44 +540,43 @@ export function CareerExplorerPanel({
       {tab === "comparar" && (
         <div id="catalog-panel-comparar" role="tabpanel" aria-labelledby="catalog-tab-comparar">
           <CatalogCompareGrid
-            items={compareItems}
-            onRemove={toggleCompare}
-            onOpenDetail={setDetailItem}
-            onBackToExplore={() => setTab("explorar")}
+            items={compareItems} allItems={items} savedIds={savedIds} studentMemory={studentMemory}
+            onSelectCompareIds={setCompareIds} onClearCompare={clearCompare} onStartGuided={onStartGuided}
+            onRemove={toggleCompare} onOpenDetail={setDetailItem} onBackToExplore={() => setTab("explorar")}
           />
         </div>
       )}
 
-      {tab === "explorar" && compareItems.length > 0 && (
-        <div className="sticky bottom-4 z-30 mr-16 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0E1117] px-5 py-3.5 text-[#FDFBF7] shadow-2xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-data text-sm font-bold text-[#8FE0B7]">
-              Comparador ({compareItems.length}/3):
-            </span>
-            {compareItems.map((item) => (
-              <span
-                key={item.career.id}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-xs font-bold"
-              >
-                {item.career.nombre}
-                <button
-                  type="button"
-                  aria-label={`Quitar ${item.career.nombre}`}
-                  onClick={() => toggleCompare(item.career.id)}
-                  className="cursor-pointer hover:text-[#F28C63]"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </span>
-            ))}
-          </div>
-
-          <Button variant="primary" size="sm" onClick={openComparatorTab}>
-            <Scale className="h-4 w-4" aria-hidden="true" />
-            <span>Ver lado a lado</span>
-          </Button>
-        </div>
+      {tab === "explorar" && (
+        <CatalogStickyCompareBar
+          items={compareItems}
+          onRemove={toggleCompare}
+          onOpenComparator={openComparatorTab}
+        />
       )}
+
+      {/* Índice en diálogo para tablet/móvil (< xl) */}
+      <Dialog open={mobileDirectoryOpen} onOpenChange={setMobileDirectoryOpen}>
+        <DialogContent className="max-h-[86vh] w-[94vw] max-w-[420px] overflow-hidden border border-[#E4E4E7] bg-white p-0">
+          <DialogTitle className="sr-only">
+            Índice rápido de carreras por sector
+          </DialogTitle>
+          <CatalogDirectoryIndex
+            inDialog
+            items={filtered}
+            selectedCareerId={detailItem?.career.id ?? null}
+            onSelectCareer={(item) => {
+              setMobileDirectoryOpen(false);
+              openDetail(item);
+            }}
+            onOpenSankeyMap={() => {
+              setMobileDirectoryOpen(false);
+              setTab("mapa");
+            }}
+            onClose={() => setMobileDirectoryOpen(false)}
+          />
+        </DialogContent>
+      </Dialog>
 
       <Dialog
         open={Boolean(detailItem)}
@@ -523,7 +591,10 @@ export function CareerExplorerPanel({
           {detailItem && (
             <CatalogCareerDetail
               item={detailItem}
-              onEstimateFamilyCost={() => { setDetailItem(null); onEstimateFamilyCost(detailItem.career.id); }}
+              onEstimateFamilyCost={() => {
+                setDetailItem(null);
+                onEstimateFamilyCost(detailItem.career.id);
+              }}
               isComparing={compareIds.includes(detailItem.career.id)}
               onToggleCompare={toggleCompare}
               onClose={() => setDetailItem(null)}

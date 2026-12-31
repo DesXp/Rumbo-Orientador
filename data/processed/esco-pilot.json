@@ -1,0 +1,209 @@
+{
+  "metadata": {
+    "fuente": "Comisión Europea — ESCO (European Skills, Competences, Qualifications and Occupations)",
+    "urlApi": "https://ec.europa.eu/esco/api/doc/esco_api_doc.html",
+    "licencia": "Reutilización abierta citando fuente oficial (Comisión Europea - ESCO)",
+    "idioma": "es",
+    "generadoEn": "2026-12-31",
+    "nota": "Piloto de 6 carreras con URIs verificadas para validar calidad semántica en español antes de escalar a las 40 carreras oficiales. NO reemplaza ni modifica data/raw/manantial-carreras.csv."
+  },
+  "carreras": {
+    "C01": {
+      "id": "C01",
+      "nombreCsv": "Ingeniería de Sistemas",
+      "area": "Tecnología",
+      "tipo": "Carrera universitaria",
+      "escoUri": "http://data.europa.eu/esco/occupation/a6a0b60f-08da-4faa-bf54-942987efb471",
+      "escoTitulo": "analista de sistemas de TIC",
+      "iscoCode": "2511",
+      "notaMapeo": "Equivalente principal: analista de sistemas de TIC (ISCO 2511).",
+      "descripcionResumen": "Los analistas de sistemas de TIC especifican que el sistema debe cumplir los requisitos de los usuarios finales. Analizan las funciones del sistema para definir sus objetivos o finalidades y descubrir las operaciones y procedimientos para alcanzarlos de manera",
+      "totalConocimientosEsenciales": 8,
+      "totalAptitudesEsenciales": 17,
+      "totalConocimientosOpcionales": 59,
+      "conocimientosEsenciales": [
+        "niveles de pruebas del software",
+        "modelos de arquitectura de software",
+        "procesamiento analítico en línea",
+        "ciclo de vida del desarrollo de sistemas",
+        "infraestructura de las TIC",
+        "métricas del software",
+        "métodos de análisis del rendimiento de las TIC",
+        "sistemas de ayuda para la toma de decisiones"
+      ],
+      "aptitudesEsenciales": [
+        "analizar el entorno informático de una organización",
+        "identificar puntos débiles en el sistema de TIC",
+        "analizar procesos empresariales",
+        "controlar el rendimiento de un sistema",
+        "analizar sistema TIC",
+        "realizar pruebas de sistema",
+        "crear modelos de datos",
+        "ejecutar estudio de viabilidad"
+      ]
+    },
+    "C11": {
+      "id": "C11",
+      "nombreCsv": "Medicina Humana",
+      "area": "Salud",
+      "tipo": "Carrera universitaria",
+      "escoUri": "http://data.europa.eu/esco/occupation/71f09c8b-a172-408c-b9e7-32e580e39ff6",
+      "escoTitulo": "médico generalista/médica generalista",
+      "iscoCode": "2211",
+      "notaMapeo": "ESCO agrupa médico generalista en una competencia paraguas; conviene complementar con O*NET (29-1215) y medicina especializada (ISCO 2212).",
+      "descripcionResumen": "Los médicos generalistas fomentan la salud, previenen enfermedades, detectan estados de mala salud, diagnostican y tratan enfermedades y promueven la recuperación de enfermedades físicas y mentales, así como trastornos de todo tipo para todas las personas, ind",
+      "totalConocimientosEsenciales": 0,
+      "totalAptitudesEsenciales": 1,
+      "totalConocimientosOpcionales": 0,
+      "conocimientosEsenciales": [],
+      "aptitudesEsenciales": [
+        "proporcionar servicios de asistencia sanitaria de medicina general a los pacientes"
+      ],
+      "conocimientosComplementariosEspecialidad": [
+        "química biológica",
+        "dermatología y venereología",
+        "otorrinolaringología",
+        "salud pública y medicina preventiva",
+        "neurofisiología clínica",
+        "radioterapia",
+        "psiquiatría infantil",
+        "cirugía oral y maxilofacial"
+      ]
+    },
+    "C17": {
+      "id": "C17",
+      "nombreCsv": "Contabilidad",
+      "area": "Negocios",
+      "tipo": "Carrera universitaria",
+      "escoUri": "http://data.europa.eu/esco/occupation/eda0d957-3c3c-4139-b89a-a18bc9e18897",
+      "escoTitulo": "contable",
+      "iscoCode": "2411",
+      "notaMapeo": "Se fija URI de 'contable' (ISCO 2411); evita 'contador' (lector de medidores) y 'administrativo contable' (ISCO 3313).",
+      "descripcionResumen": "Los contables revisan y analizan los estados financieros, los presupuestos, los informes financieros y los planes empresariales para comprobar las irregularidades derivadas de errores o fraudes, y proporcionar asesoramiento financiero a sus clientes en cuestio",
+      "totalConocimientosEsenciales": 11,
+      "totalAptitudesEsenciales": 15,
+      "totalConocimientosOpcionales": 6,
+      "conocimientosEsenciales": [
+        "estados financieros",
+        "procedimientos del departamento financiero",
+        "técnicas de contabilidad",
+        "amortización",
+        "procedimientos del departamento contable",
+        "asientos contables",
+        "estadística",
+        "legislación fiscal"
+      ],
+      "aptitudesEsenciales": [
+        "garantizar el cumplimiento de los convenios de contabilidad",
+        "detectar errores contables",
+        "elaborar procedimientos contables",
+        "gestionar cuentas",
+        "adjuntar los certificados contables a las transacciones contables",
+        "realizar operaciones de balance",
+        "interpretar estados financieros",
+        "calcular impuestos"
+      ]
+    },
+    "C25": {
+      "id": "C25",
+      "nombreCsv": "Arquitectura",
+      "area": "Arte y diseño",
+      "tipo": "Carrera universitaria",
+      "escoUri": "http://data.europa.eu/esco/occupation/8c3f536e-ba66-4321-ba40-363dc39f129b",
+      "escoTitulo": "arquitecto/arquitecta",
+      "iscoCode": "2161",
+      "notaMapeo": "Coincidencia exacta: arquitecto/arquitecta (ISCO 2161).",
+      "descripcionResumen": "Los arquitectos investigan, diseñan y supervisan la construcción y el desarrollo de edificios, espacios urbanos, proyectos de infraestructuras y espacios sociales. Elaboran sus planos de conformidad con el entorno y las normativas aplicables en zonas geográfic",
+      "totalConocimientosEsenciales": 7,
+      "totalAptitudesEsenciales": 25,
+      "totalConocimientosOpcionales": 17,
+      "conocimientosEsenciales": [
+        "códigos de zonificación",
+        "teorías de la arquitectura",
+        "normativa sobre arquitectura",
+        "relación entre los edificios, las personas y el medio ambiente",
+        "diseño arquitectónico",
+        "planificación urbana",
+        "reglamentos de construcción"
+      ],
+      "aptitudesEsenciales": [
+        "integrar medidas en diseños arquitectónicos",
+        "analizar problemas para buscar soluciones o posibilidades de mejora",
+        "negociar con las partes interesadas",
+        "ofrecer un informe de análisis coste-beneficio",
+        "ejecutar estudio de viabilidad",
+        "determinar los recursos humanos necesarios",
+        "incorporar los requisitos del cliente en el diseño arquitectónico",
+        "diseñar edificios"
+      ]
+    },
+    "C27": {
+      "id": "C27",
+      "nombreCsv": "Desarrollo de Software",
+      "area": "Tecnología",
+      "tipo": "Programa técnico",
+      "escoUri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+      "escoTitulo": "desarrollador de software/desarrolladora de software",
+      "iscoCode": "2512",
+      "notaMapeo": "Coincidencia exacta: desarrollador de software (ISCO 2512).",
+      "descripcionResumen": "Los desarrolladores de software implementan todos los tipos de sistemas de software basados en especificaciones y diseños, utilizando lenguajes, herramientas y plataformas de programación.",
+      "totalConocimientosEsenciales": 8,
+      "totalAptitudesEsenciales": 15,
+      "totalConocimientosOpcionales": 51,
+      "conocimientosEsenciales": [
+        "procesos de ingeniería",
+        "principios de ingeniería",
+        "programación informática",
+        "software de entorno de desarrollo interactivo",
+        "gestión de proyectos",
+        "herramientas para la gestión de la configuración del software",
+        "herramientas de depuración de las TIC",
+        "dibujos técnicos"
+      ],
+      "aptitudesEsenciales": [
+        "identificar requisitos del cliente",
+        "definir requisitos técnicos",
+        "proporcionar documentación técnica",
+        "crear diagrama de flujo",
+        "desarrollar un prototipo de software",
+        "gestionar proyectos de ingeniería",
+        "analizar especificaciones de software",
+        "desarrollar métodos de migración automatizada"
+      ]
+    },
+    "C31": {
+      "id": "C31",
+      "nombreCsv": "Electrónica y Automatización Industrial",
+      "area": "Industria",
+      "tipo": "Programa técnico",
+      "escoUri": "http://data.europa.eu/esco/occupation/5791a961-4717-4230-a245-a4082a675f04",
+      "escoTitulo": "ingeniero técnico de automatización/ingeniera técnica de automatización",
+      "iscoCode": "3119",
+      "notaMapeo": "Equivalente técnico: ingeniero técnico de automatización (ISCO 3119).",
+      "descripcionResumen": "Los ingenieros técnicos de automatización colaboran con ingenieros de la automatización en el desarrollo de aplicaciones y sistemas para la automatización del proceso de producción. Los ingenieros técnicos de automatización fabrican, someten a ensayo, monitori",
+      "totalConocimientosEsenciales": 10,
+      "totalAptitudesEsenciales": 14,
+      "totalConocimientosOpcionales": 5,
+      "conocimientosEsenciales": [
+        "tecnología de la automatización",
+        "planos de proyectos",
+        "mecatrónica",
+        "ingeniería de control",
+        "diagramas de circuitos",
+        "ingeniería mecánica",
+        "ingeniería informática",
+        "normas de calidad"
+      ],
+      "aptitudesEsenciales": [
+        "alinear componentes",
+        "interpretar planos de ingeniería",
+        "controlar máquinas automáticas",
+        "programar sistemas de control de máquinas",
+        "unir componentes",
+        "actuar de enlace con los ingenieros",
+        "someter productos a ensayo",
+        "preparar prototipos de producción"
+      ]
+    }
+  }
+}

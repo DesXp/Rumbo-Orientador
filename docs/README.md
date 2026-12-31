@@ -10,6 +10,7 @@ Este índice reúne los documentos técnicos y de contexto del proyecto.
 | Bases oficiales, fechas y rúbrica | [Reglas y rúbrica](reglas-y-rubrica.md) |
 | Fuentes resumidas para afirmaciones públicas | [Evidencia de investigación](evidencia-investigacion.md) |
 | Criterio de veracidad, fuentes primarias y auditoría de enlaces | [Calidad y revisión de fuentes](evidencia-investigacion.md#6-calidad-y-revisión-de-fuentes) |
+| Estrategia anti-sesgo ESCO/O\*NET, institutos públicos y beneficios estudiantiles | [Estrategia de valor ESCO/O\*NET y beneficios](estrategia-valor-esco-onet-y-beneficios.md) |
 | Modelo de impacto, piloto escolar y cadencia de datos | [Modelo de impacto y piloto](MODELO-IMPACTO-Y-PILOTO.md) |
 
 ## Documentación técnica

@@ -13,6 +13,7 @@ export function loadCatalogExplorerItems(): CatalogExplorerItem[] {
     return {
       career,
       diaReal: enr?.diaReal ?? "",
+      entornos: enr?.entornos ?? [],
       nivelTransformacion: enr?.radarIa.nivelTransformacion ?? "media",
       automatiza: enr?.radarIa.automatiza ?? [],
       habilidadesHumanas: enr?.radarIa.habilidadesHumanas ?? [],

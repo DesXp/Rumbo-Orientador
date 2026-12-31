@@ -1,4 +1,5 @@
 export const LOCAL_SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 horas
+export const CAREER_LIST_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 días (solo IDs públicos de carreras, sin PII)
 
 export interface LocalTtlEnvelope<T> {
   savedAt: number;

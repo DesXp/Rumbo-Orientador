@@ -130,12 +130,11 @@ export function GuidanceCoordinator({
 }: GuidanceCoordinatorProps) {
   const reduceMotion = useReducedMotion();
   const transitionProps = reduceMotion
-    ? { initial: false as const, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.1 } }
+    ? { initial: false as const, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.08 } }
     : {
-        initial: { opacity: 0, y: 10 },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: -6 },
-        transition: { duration: 0.22, ease: [0.23, 1, 0.32, 1] as const },
+        initial: { opacity: 0, y: 6 },
+        animate: { opacity: 1, y: 0, transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] as const } },
+        exit: { opacity: 0, y: -4, transition: { duration: 0.09, ease: [0.23, 1, 0.32, 1] as const } },
       };
 
   return (
@@ -186,7 +185,7 @@ export function GuidanceCoordinator({
         <motion.main
           key={`view-${viewMode}`}
           {...transitionProps}
-          className={`mx-auto w-full flex-1 px-4 py-6 sm:px-6 lg:px-10 ${viewMode === "catalog" ? "rumbo-editorial-canvas" : "max-w-[1440px] bg-white"}`}
+          className={`mx-auto w-full flex-1 bg-white px-4 py-6 sm:px-6 lg:px-10 ${viewMode === "catalog" ? "xl:px-14" : "max-w-[1440px]"}`}
         >
           {viewMode !== "focus" && errorMsg && (
             <div role="alert" className="mb-6">

@@ -57,13 +57,13 @@
   * **When** navega entre `Tus 3 caminos`, `Futuro 2030`, `Comparar`, `Modo Familia` y `Mi plan 7 días`
   * **Then** visualiza comparativa en tarjetas (móvil `< 768px`) o tabla (escritorio), simulador de presupuesto con desglose en soles, guía exportable (WhatsApp / HTML / PNG / PDF) y pasaporte de exploración de 7 días.
 
-### RF-06 · Catálogo Paginado, `Por curiosidad` y Páginas Dedicadas `/carreras/[id]`
-* **Descripción:** Permitir explorar las 40 carreras sin fatiga de scroll, descubrir áreas desde temas reales de interés y abrir fichas dedicadas con valor accionable.
+### RF-06 · Catálogo Anti-Sesgo (O\*NET/ESCO), Mapa de Conexiones, `Por curiosidad` y `/carreras/[id]`
+* **Descripción:** Permitir explorar las 40 carreras sin sesgo financiero inicial ni estereotipos de puesto único, conectar actividad cotidiana → sector → modalidad en un mapa interactivo y abrir fichas dedicadas con valor accionable.
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** el usuario entra al Catálogo (`/?vista=catalogo`)
-  * **When** explora `Explorar (40)`, `Por curiosidad` o `Comparador`
-  * **Then** el listado se muestra paginado (9 carreras + `"Ver más carreras"`), sin mostrar códigos internos `C01–C40` ni puntajes opacos `X/5`, y `Por curiosidad` conecta 8 temas reales con entidades verificadas en Perú y actividades gratuitas.
-  * **And** abrir una ficha (modal con pestañas o página estática `/carreras/[id]`) incluye mapa visual spider SVG interactivo con niveles en español plano, recursos gratuitos/instituciones/becas/eventos, barra lateral de descubrimiento sin sesgos regionales y botón directo para compartir por WhatsApp (`wa.me/?text=`) o copiar resumen.
+  * **When** explora `Explorar (40)`, `Mapa`, `Por curiosidad` o `Comparador`
+  * **Then** en `Galería` las tarjetas se agrupan por sector con los **4 pilares neutros O\*NET/ESCO** (Actividades reales `diaReal`, Conocimientos base del CSV, Aptitudes humanas clave y Entorno de trabajo), con **montos ocultos por defecto** (`Mostrar montos (S/)` disponible en 1 clic y revelado automático al ordenar por pensión/ingreso), botón sin presión **`Me llama`** (TTL 24 h), filtro directo por **`Actividad`**, etiqueta **`Convalidable*`** en técnicas de 3 años e **`Índice`** colapsable de las 40 carreras; sin mostrar códigos internos `C01–C40` ni puntajes opacos `X/5`.
+  * **And** `Vista rápida`, `Tabla` y `Ficha completa` (`/carreras/[id]`) complementan la exploración con especialidades/salidas laborales completas, montos referenciales en soles (Perú), barreras de ingreso reales del CSV + aviso de mudanza referencial (`~S/ 1,260/mes`), micro-reto de 7 días, mapa visual spider SVG interactivo, recursos verificados y botón para compartir por WhatsApp (`wa.me/?text=`).
 
 ### RF-07 · Header Modular y Continuidad Local Sin Cuenta
 * **Descripción:** Mantener navegación clara en escritorio y hoja móvil modular (`SiteNavbarMobileSheet`), con control total de privacidad en PC compartidas.

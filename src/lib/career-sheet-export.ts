@@ -1,6 +1,11 @@
 import type { CatalogExplorerItem } from "@/types/catalog";
 import { getAreaVisualTheme } from "@/lib/career-area-theme";
+import {
+  formatEscoLine,
+  getCareerEscoProfile,
+} from "@/lib/career-esco-profile";
 import { getCareerMarketContext } from "@/lib/career-market-meta";
+import { getBenefitHighlights } from "@/lib/career-resources";
 import {
   cleanUiCopy,
   getCareerCostInfo,
@@ -47,10 +52,17 @@ export function buildCareerWhatsappText(item: CatalogExplorerItem): string {
     c.pension_mensual_max_soles_ref
   );
   const salary = getCareerSalaryRange(c.id);
+  const esco = getCareerEscoProfile(c.id);
+  const knowledgeText = esco
+    ? formatEscoLine(esco.conocimientos)
+    : c.cursos_relacionados.join(", ");
+  const benefitsText = getBenefitHighlights(c.area, c.tipo).join(", ");
   const lines = [
     `*${c.nombre}* — Rumbo Vocacional Perú`,
     `${c.area} · ${c.tipo} · ${c.duracion_anios} años`,
     ``,
+    `• *Conocimientos base:* ${knowledgeText}`,
+    `• *Beneficio estudiante:* ${benefitsText} (Ley 26271)`,
     `• *Costo ref.:* ${cost.chipText}`,
     `• *Ingreso inicial ref.:* ${salary.label}`,
     `• *Salidas:* ${c.salidas_laborales.slice(0, 3).join(", ")}`,

@@ -7,17 +7,24 @@ import {
   Building2,
   Calendar,
   ExternalLink,
+  Gift,
 } from "lucide-react";
 import { getCareerResources } from "@/lib/career-resources";
+
+export type ResourceTab =
+  | "plataformas"
+  | "beneficios"
+  | "becas"
+  | "instituciones"
+  | "eventos";
 
 interface CareerResourcesPanelProps {
   area: string;
   tipo: string;
   microRetoTitulo?: string;
   microRetoDuracion?: string;
+  initialTab?: ResourceTab;
 }
-
-type ResourceTab = "plataformas" | "instituciones" | "becas" | "eventos";
 
 const TABS: ReadonlyArray<{
   id: ResourceTab;
@@ -25,8 +32,9 @@ const TABS: ReadonlyArray<{
   Icon: typeof BookOpen;
 }> = [
   { id: "plataformas", label: "Plataformas gratis", Icon: BookOpen },
+  { id: "beneficios", label: "Beneficios estudiante", Icon: Gift },
+  { id: "becas", label: "Becas y posgrado", Icon: Award },
   { id: "instituciones", label: "Instituciones", Icon: Building2 },
-  { id: "becas", label: "Becas", Icon: Award },
   { id: "eventos", label: "Eventos", Icon: Calendar },
 ];
 
@@ -35,8 +43,9 @@ export function CareerResourcesPanel({
   tipo,
   microRetoTitulo,
   microRetoDuracion,
+  initialTab = "plataformas",
 }: CareerResourcesPanelProps) {
-  const [tab, setTab] = useState<ResourceTab>("plataformas");
+  const [tab, setTab] = useState<ResourceTab>(initialTab);
   const bundle = getCareerResources(area, tipo);
   const links = bundle[tab];
 
@@ -51,7 +60,7 @@ export function CareerResourcesPanel({
             Recursos para explorar hoy
           </h3>
           <p className="mt-1 text-sm text-[#4E5563]">
-            Enlaces verificados para probar el área, revisar licenciamiento y consultar becas.
+            Enlaces verificados para probar el área, aprovechar beneficios de estudiante, revisar licenciamiento y consultar becas.
           </p>
         </div>
       </div>
@@ -122,6 +131,28 @@ export function CareerResourcesPanel({
             Actividad práctica sugerida ({microRetoDuracion || "7 días"}):
           </p>
           <p className="mt-1 leading-relaxed">{microRetoTitulo}</p>
+        </div>
+      )}
+
+      {tab === "beneficios" && (
+        <div className="mt-5 rounded-2xl border border-[#1B4B9B]/20 bg-[#EFF6FF] p-4 text-sm leading-relaxed text-[#1E3A8A]">
+          <p className="font-bold">
+            También aplica en institutos públicos y privados licenciados
+          </p>
+          <p className="mt-1 text-[#1E40AF]">
+            Con presupuesto ajustado puedes estudiar en un instituto público licenciado por MINEDU (sin pensión mensual) y acceder igualmente al medio pasaje con carné vigente. Los beneficios y licencias de software específicos por cada carrera se agregarán de forma curada carrera por carrera.
+          </p>
+        </div>
+      )}
+
+      {tab === "becas" && (
+        <div className="mt-5 rounded-2xl border border-[#D97706]/25 bg-[#FFFBEB] p-4 text-sm leading-relaxed text-[#78350F]">
+          <p className="font-bold">
+            Revisa también las becas internas de cada institución
+          </p>
+          <p className="mt-1">
+            Además de PRONABEC, muchas universidades e institutos licenciados ofrecen descuentos por tercio/quinto superior, situación socioeconómica, deporte o talento. Todas las becas dependen de convocatoria, vacantes y requisitos vigentes.
+          </p>
         </div>
       )}
     </section>

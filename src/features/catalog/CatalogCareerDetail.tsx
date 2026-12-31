@@ -37,7 +37,10 @@ import { Button } from "@/components/ui/button";
 import { SalaryRefHint } from "@/features/catalog/SalaryRefHint";
 import { CareerAreaIcon } from "@/features/shared/CareerAreaIcon";
 import { CareerSpiderChart } from "@/features/catalog/CareerSpiderChart";
-import { CareerResourcesPanel } from "@/features/catalog/CareerResourcesPanel";
+import {
+  CareerResourcesPanel,
+  type ResourceTab,
+} from "@/features/catalog/CareerResourcesPanel";
 
 interface CatalogCareerDetailProps {
   item: CatalogExplorerItem;
@@ -46,6 +49,8 @@ interface CatalogCareerDetailProps {
   onStartGuided: () => void;
   onEstimateFamilyCost?: () => void;
   onClose?: () => void;
+  initialTab?: "resumen" | "mapa" | "recursos" | "compartir";
+  initialResourceTab?: ResourceTab;
 }
 
 function getAiLabel(nivel: CatalogExplorerItem["nivelTransformacion"]): string {
@@ -68,9 +73,11 @@ export function CatalogCareerDetail({
   onStartGuided,
   onEstimateFamilyCost,
   onClose,
+  initialTab = "resumen",
+  initialResourceTab = "plataformas",
 }: CatalogCareerDetailProps) {
   const [tab, setTab] = useState<"resumen" | "mapa" | "recursos" | "compartir">(
-    "resumen"
+    initialTab
   );
   const [exportingPdf, setExportingPdf] = useState(false);
   const c = item.career;
@@ -314,6 +321,7 @@ export function CatalogCareerDetail({
               tipo={c.tipo}
               microRetoTitulo={item.microRetoTitulo}
               microRetoDuracion={item.microRetoDuracion}
+              initialTab={initialResourceTab}
             />
           </div>
         )}

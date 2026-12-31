@@ -8,6 +8,7 @@ export interface ResourceLinkItem {
 
 export interface CareerResourcesBundle {
   plataformas: ResourceLinkItem[];
+  beneficios: ResourceLinkItem[];
   instituciones: ResourceLinkItem[];
   becas: ResourceLinkItem[];
   eventos: ResourceLinkItem[];
@@ -56,19 +57,96 @@ const OFFICIAL_SCHOLARSHIPS: ResourceLinkItem[] = [
     title: "Beca 18 (PRONABEC)",
     provider: "PRONABEC · Perú",
     description:
-      "Beca integral para estudios universitarios o técnicos en instituciones elegibles (cubre estudios y manutención).",
+      "Beca integral para estudios universitarios o técnicos en instituciones elegibles (cubre estudios y manutención según convocatoria).",
     href: "https://www.pronabec.gob.pe/beca-18/",
-    tag: "Integral",
+    tag: "Pregrado / Técnica",
   },
   {
-    title: "Beca Permanencia y Crédito Talento",
+    title: "Beca Permanencia (PRONABEC)",
     provider: "PRONABEC · Perú",
     description:
-      "Apoyo económico para estudiantes de universidades públicas con buen rendimiento o crédito educativo.",
-    href: "https://www.pronabec.gob.pe/",
+      "Apoyo económico de manutención para estudiantes de universidades públicas con buen rendimiento académico y situación vulnerable.",
+    href: "https://www.pronabec.gob.pe/beca-permanencia/",
+    tag: "Pregrado estatal",
+  },
+  {
+    title: "Crédito Talento (PRONABEC)",
+    provider: "PRONABEC · Perú",
+    description:
+      "Crédito educativo de condiciones preferenciales para culminar estudios superiores en instituciones elegibles.",
+    href: "https://www.pronabec.gob.pe/credito-talento/",
     tag: "Financiamiento",
   },
+  {
+    title: "Intercambio Alianza del Pacífico",
+    provider: "Plataforma de Movilidad",
+    description:
+      "Becas de intercambio académico entre Perú, Chile, Colombia y México para estudiantes de pregrado y posgrado en instituciones participantes.",
+    href: "https://becas.alianzapacifico.net/",
+    tag: "Intercambio",
+  },
+  {
+    title: "Erasmus+ (Unión Europea)",
+    provider: "Comisión Europea",
+    description:
+      "Oportunidades de movilidad, másteres conjuntos y formación internacional financiadas por la UE según convocatoria vigente.",
+    href: "https://erasmus-plus.ec.europa.eu/",
+    tag: "Intercambio / Posgrado",
+  },
+  {
+    title: "Beca Generación del Bicentenario",
+    provider: "PRONABEC · Perú",
+    description:
+      "Beca de posgrado (maestría o doctorado) en universidades extranjeras elegibles para egresados con alto rendimiento.",
+    href: "https://www.pronabec.gob.pe/beca-generacion-bicentenario/",
+    tag: "Posgrado",
+  },
+  {
+    title: "Becas Fulbright Perú",
+    provider: "Comisión Fulbright",
+    description:
+      "Financiamiento para estudios de posgrado e investigación en EE. UU. con requisitos de inglés y trayectoria académica.",
+    href: "https://www.fulbright.pe/",
+    tag: "Posgrado",
+  },
+  {
+    title: "Becas Chevening (Reino Unido)",
+    provider: "Gobierno del Reino Unido",
+    description:
+      "Becas completas de maestría de 1 año en Reino Unido para profesionales con experiencia laboral y liderazgo.",
+    href: "https://www.chevening.org/",
+    tag: "Posgrado",
+  },
 ];
+
+function getTransitBenefit(isTech: boolean): ResourceLinkItem {
+  return isTech
+    ? {
+        title: "Medio pasaje en institutos (Ley N.º 26271)",
+        provider: "MINEDU · Perú",
+        description:
+          "Hasta 50% de descuento en transporte público urbano e interurbano (lun.–sáb., 5:00 a. m. a medianoche) con carné tramitado por tu instituto autorizado.",
+        href: "https://www.gob.pe/minedu",
+        tag: "Derecho legal",
+      }
+    : {
+        title: "Carné Universitario y medio pasaje (Ley N.º 26271)",
+        provider: "SUNEDU · Perú",
+        description:
+          "Hasta 50% de descuento en transporte público (lun.–sáb., 5:00 a. m. a medianoche) y tarifas reducidas en museos o eventos culturales.",
+        href: "https://enlinea.sunedu.gob.pe/",
+        tag: "Derecho legal",
+      };
+}
+
+/**
+ * Beneficios confirmados transversales por modalidad.
+ * Las licencias de software específicas por carrera se curarán 1 a 1 (C01–C40)
+ * para evitar recomendaciones irrelevantes por área amplia (ej. CAD en Marketing).
+ */
+function getStudentBenefits(_area: string, isTech: boolean): ResourceLinkItem[] {
+  return [getTransitBenefit(isTech)];
+}
 
 const AREA_PLATFORMS: Record<string, ResourceLinkItem[]> = {
   Tecnología: [
@@ -339,6 +417,10 @@ const DEFAULT_EVENTS: ResourceLinkItem[] = [
   },
 ];
 
+export function getBenefitHighlights(_area: string, tipo: string): string[] {
+  return tipo === "Programa técnico" ? ["Medio pasaje IEST"] : ["Medio pasaje"];
+}
+
 export function getCareerResources(
   area: string,
   tipo: string
@@ -346,6 +428,7 @@ export function getCareerResources(
   const isTech = tipo === "Programa técnico";
   return {
     plataformas: AREA_PLATFORMS[area] ?? AREA_PLATFORMS["Negocios"],
+    beneficios: getStudentBenefits(area, isTech),
     instituciones: isTech
       ? OFFICIAL_INSTITUTIONS_TECH
       : OFFICIAL_INSTITUTIONS_UNIV,

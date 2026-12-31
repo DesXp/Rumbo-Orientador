@@ -95,7 +95,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
     <div className="space-y-5">
       {/* Banda superior: Resumen en 1 vistazo (entendible en 2 segundos) */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        <div className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 shadow-xs">
+        <div className="rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs">
           <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
             <Clock className="h-3.5 w-3.5 text-[#0E1117]" aria-hidden="true" />
             <span>Menor tiempo de estudio</span>
@@ -113,7 +113,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 shadow-xs">
+        <div className="rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs">
           <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
             <Wallet className="h-3.5 w-3.5 text-[#157A4B]" aria-hidden="true" />
             <span>Pensión más manejable</span>
@@ -126,7 +126,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 shadow-xs">
+        <div className="rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs">
           <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
             <TrendingUp className="h-3.5 w-3.5 text-[#D94B1E]" aria-hidden="true" />
             <span>Mayor sueldo inicial ref.*</span>
@@ -143,7 +143,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
       {/* Dos paneles visuales principales lado a lado */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* PANEL 1 (5 cols): Comparativa en 6 ejes (barras horizontales claras) */}
-        <Card className="border-[#E2DBD0] bg-[#FDFBF7] lg:col-span-5">
+        <Card className="border-[#E4E4E7] bg-[#FFFFFF] lg:col-span-5">
           <CardContent className="flex h-full flex-col justify-between p-5">
             <div>
               <div className="flex flex-wrap items-start justify-between gap-2">
@@ -164,7 +164,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
               <div
                 role="tablist"
                 aria-label="Tipo de comparativa en 6 ejes"
-                className="mt-3 inline-flex w-full rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-1"
+                className="mt-3 inline-flex w-full rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] p-1"
               >
                 <button
                   type="button"
@@ -221,7 +221,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                                 : "Bajo";
                       return (
                         <div key={item.career.id} className="flex items-center gap-2">
-                          <div className="h-3 flex-1 overflow-hidden rounded-full bg-[#E2DBD0]">
+                          <div className="h-3 flex-1 overflow-hidden rounded-full bg-[#E4E4E7]">
                             <div
                               style={{ width: `${pct}%`, backgroundColor: style.hex }}
                               className="h-full rounded-full transition-[width] duration-300"
@@ -242,14 +242,14 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
             </div>
 
             {/* Leyenda completa sin nombres cortados */}
-            <div className="space-y-2 border-t border-[#E2DBD0] pt-3">
+            <div className="space-y-2 border-t border-[#E4E4E7] pt-3">
               <div className="flex flex-wrap gap-2">
                 {items.map((item, idx) => {
                   const style = COMPARE_SERIES_STYLES[idx] ?? COMPARE_SERIES_STYLES[0];
                   return (
                     <span
                       key={item.career.id}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#E2DBD0] bg-[#F6F3EC] px-2.5 py-1 text-xs font-bold text-[#14181F]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#F4F4F5] px-2.5 py-1 text-xs font-bold text-[#14181F]"
                     >
                       <span
                         className="h-2.5 w-2.5 shrink-0 rounded-full"
@@ -269,7 +269,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
         </Card>
 
         {/* PANEL 2 (7 cols): Sueldo vs Pensión + Línea de tiempo con números SIEMPRE visibles */}
-        <Card className="border-[#E2DBD0] bg-[#FDFBF7] lg:col-span-7">
+        <Card className="border-[#E4E4E7] bg-[#FFFFFF] lg:col-span-7">
           <CardContent className="space-y-5 p-5">
             {/* Subbloque A: Ingreso inicial estimado vs Pensión ref. */}
             <div>
@@ -312,7 +312,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                   return (
                     <div
                       key={c.id}
-                      className="rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5"
+                      className="rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] p-3.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
@@ -332,7 +332,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
 
                       {/* Pista 1: Barra de rango salarial + línea de referencia RMV */}
                       <div className="mt-2.5">
-                        <div className="relative h-6 w-full overflow-hidden rounded-lg bg-[#E2DBD0]/75">
+                        <div className="relative h-6 w-full overflow-hidden rounded-lg bg-[#E4E4E7]/75">
                           {/* Línea de referencia RMV Perú */}
                           <div
                             style={{ left: `${rmvPct}%` }}
@@ -377,7 +377,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
                               : `S/ ${c.pension_mensual_min_soles_ref.toLocaleString("es-PE")} – S/ ${c.pension_mensual_max_soles_ref.toLocaleString("es-PE")}/mes`}
                           </span>
                         </div>
-                        <div className="relative h-2.5 w-28 overflow-hidden rounded-full bg-[#E2DBD0] sm:w-40">
+                        <div className="relative h-2.5 w-28 overflow-hidden rounded-full bg-[#E4E4E7] sm:w-40">
                           <div
                             style={{ width: `${Math.max(6, pensionMaxPct)}%` }}
                             className="h-full rounded-full bg-[#D94B1E]"
@@ -404,7 +404,7 @@ export function CatalogCompareCharts({ items }: CatalogCompareChartsProps) {
             </div>
 
             {/* Subbloque B: Línea de tiempo de 8 años con años escritos dentro */}
-            <div className="border-t border-[#E2DBD0] pt-4">
+            <div className="border-t border-[#E4E4E7] pt-4">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="flex items-center gap-2 text-sm font-extrabold text-[#0E1117]">

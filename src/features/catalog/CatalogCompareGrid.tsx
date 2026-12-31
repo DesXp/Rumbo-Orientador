@@ -11,7 +11,6 @@ import {
   Globe2,
   GraduationCap,
   Plus,
-  Scale,
   TrendingUp,
   UserCheck,
   Wallet,
@@ -20,7 +19,12 @@ import {
 } from "lucide-react";
 import type { CatalogExplorerItem } from "@/types/catalog";
 import { getAreaVisualTheme } from "@/lib/career-area-theme";
+import {
+  formatEscoLine,
+  getCareerEscoProfile,
+} from "@/lib/career-esco-profile";
 import { getCareerMarketContext } from "@/lib/career-market-meta";
+import type { StudentMemory } from "@/lib/student-memory";
 import {
   cleanUiCopy,
   getCareerCostInfo,
@@ -32,10 +36,17 @@ import {
 } from "@/lib/compare-metrics";
 import { Button } from "@/components/ui/button";
 import { CatalogCompareCharts } from "@/features/catalog/CatalogCompareCharts";
+import { CatalogCompareEmptyState } from "@/features/catalog/CatalogCompareEmptyState";
 import { SalaryRefHint } from "@/features/catalog/SalaryRefHint";
 
 interface CatalogCompareGridProps {
   items: CatalogExplorerItem[];
+  allItems: CatalogExplorerItem[];
+  savedIds: string[];
+  studentMemory: StudentMemory;
+  onSelectCompareIds: (ids: string[]) => void;
+  onClearCompare: () => void;
+  onStartGuided: () => void;
   onRemove: (id: string) => void;
   onOpenDetail: (item: CatalogExplorerItem) => void;
   onBackToExplore: () => void;
@@ -63,7 +74,7 @@ function LevelMeter({
         <span
           key={step}
           className={`h-2 w-3.5 rounded-full ${
-            step <= value ? fillClass : "bg-[#E2DBD0]"
+            step <= value ? fillClass : "bg-[#E4E4E7]"
           }`}
         />
       ))}
@@ -73,31 +84,48 @@ function LevelMeter({
 
 export function CatalogCompareGrid({
   items,
+  allItems,
+  savedIds,
+  studentMemory,
+  onSelectCompareIds,
+  onClearCompare,
+  onStartGuided,
   onRemove,
   onOpenDetail,
   onBackToExplore,
 }: CatalogCompareGridProps) {
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-10 text-center">
-        <Scale className="mx-auto h-10 w-10 text-[#0E1117]" aria-hidden="true" />
-        <h3 className="mt-3 text-xl font-extrabold text-[#0E1117]">
-          Aún no elegiste carreras para comparar
-        </h3>
-        <p className="mt-1 text-sm text-[#4E5563]">
-          Toca <strong>+ Comparar</strong> en hasta 3 carreras del catálogo para ver su mapa radar, sueldo vs. pensión en soles y señales 2030 lado a lado.
-        </p>
-        <div className="mt-5">
-          <Button variant="primary" onClick={onBackToExplore}>
-            Volver a explorar carreras
-          </Button>
-        </div>
-      </div>
+      <CatalogCompareEmptyState
+        allItems={allItems}
+        savedIds={savedIds}
+        studentMemory={studentMemory}
+        onSelectCompareIds={onSelectCompareIds}
+        onStartGuided={onStartGuided}
+        onBackToExplore={onBackToExplore}
+      />
     );
   }
 
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E4E4E7] bg-white px-4 py-3 text-xs text-[#52525B]">
+        <span>
+          <strong className="font-semibold text-[#0E1117]">
+            Comparador ({items.length}/3):
+          </strong>{" "}
+          se guarda 7 días en este navegador (bórralo cuando quieras desde{" "}
+          <strong>Sesión</strong>).
+        </span>
+        <button
+          type="button"
+          onClick={onClearCompare}
+          className="cursor-pointer font-semibold text-[#0E1117] underline decoration-[#D4D4D8] underline-offset-2 transition-colors hover:text-[#D94B1E]"
+        >
+          Limpiar comparación
+        </button>
+      </div>
+
       {/* Bloque superior: Resumen 1 vistazo + Radar comparativo + Dinero/Tiempo siempre visibles */}
       <CatalogCompareCharts items={items} />
 
@@ -116,11 +144,12 @@ export function CatalogCompareGrid({
           const salary = getCareerSalaryRange(c.id);
           const market = getCareerMarketContext(c);
           const scorecard = getCareerScorecard(item);
+          const esco = getCareerEscoProfile(c.id);
 
           return (
             <article
               key={c.id}
-              className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border-2 bg-[#FDFBF7] shadow-xs"
+              className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border-2 bg-[#FFFFFF] shadow-xs"
               style={{ borderColor: `${seriesStyle.hex}33` }}
             >
               <div>
@@ -160,7 +189,7 @@ export function CatalogCompareGrid({
 
                 <div className="space-y-4 p-5 text-sm">
                   {/* Bloque 1: 3 datos clave de bolsillo */}
-                  <dl className="space-y-2 rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5 text-xs">
+                  <dl className="space-y-2 rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] p-3.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
                       <dt className="flex items-center gap-1.5 font-semibold text-[#4E5563]">
                         {isTech ? (
@@ -202,7 +231,7 @@ export function CatalogCompareGrid({
                   </dl>
 
                   {/* Bloque 2: Semáforo visual de Tendencias 2030 (lectura en 3 segundos) */}
-                  <div className="rounded-xl border border-[#E2DBD0] bg-[#FDFBF7] p-3.5">
+                  <div className="rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-3.5">
                     <p className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                       Tendencias 2030 en un vistazo
                     </p>
@@ -271,7 +300,7 @@ export function CatalogCompareGrid({
                         </div>
                       </div>
                     </div>
-                    <p className="mt-2.5 border-t border-[#E2DBD0] pt-2 text-xs text-[#4E5563]">
+                    <p className="mt-2.5 border-t border-[#E4E4E7] pt-2 text-xs text-[#4E5563]">
                       Fuente: {market.fuenteDemanda}
                     </p>
                   </div>
@@ -318,6 +347,17 @@ export function CatalogCompareGrid({
                     </div>
 
                     <div>
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
+                        Conocimientos clave (ESCO)
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#3F3F46]">
+                        {esco
+                          ? formatEscoLine(esco.conocimientos)
+                          : c.cursos_relacionados.join(", ")}
+                      </p>
+                    </div>
+
+                    <div>
                       <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
                         <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Cursos del colegio que más ayudan</span>
@@ -326,7 +366,7 @@ export function CatalogCompareGrid({
                         {c.cursos_relacionados.map((curso) => (
                           <span
                             key={curso}
-                            className="rounded-full border border-[#E2DBD0] bg-[#F6F3EC] px-2.5 py-0.5 text-xs font-semibold text-[#14181F]"
+                            className="rounded-full border border-[#E4E4E7] bg-[#F4F4F5] px-2.5 py-0.5 text-xs font-semibold text-[#14181F]"
                           >
                             {curso}
                           </span>
@@ -334,7 +374,7 @@ export function CatalogCompareGrid({
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3 text-xs">
+                    <div className="rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] p-3 text-xs">
                       <p className="font-extrabold text-[#0E1117]">
                         Micro-reto gratuito (7 días):
                       </p>
@@ -356,7 +396,7 @@ export function CatalogCompareGrid({
                 </div>
               </div>
 
-              <div className="border-t border-[#E2DBD0] p-4">
+              <div className="border-t border-[#E4E4E7] p-4">
                 <Button
                   variant="outline"
                   size="sm"
@@ -375,7 +415,7 @@ export function CatalogCompareGrid({
           <button
             type="button"
             onClick={onBackToExplore}
-            className="flex min-h-[260px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#CBC2B3] bg-[#F6F3EC] p-6 text-center transition-colors hover:border-[#0E1117] hover:bg-[#EFEAE0]/50"
+            className="flex min-h-[260px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#D4D4D8] bg-[#F4F4F5] p-6 text-center transition-colors hover:border-[#0E1117] hover:bg-[#F4F4F5]/50"
           >
             <Plus className="h-8 w-8 text-[#0E1117]" aria-hidden="true" />
             <span className="text-base font-extrabold text-[#0E1117]">

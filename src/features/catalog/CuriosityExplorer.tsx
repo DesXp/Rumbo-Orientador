@@ -37,7 +37,7 @@ export function CuriosityExplorer({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-[20px] border border-[#E2DBD0] bg-[#FDFBF7] p-5">
+      <div className="rounded-[20px] border border-[#E4E4E7] bg-[#FFFFFF] p-5">
         <p className="text-xs font-extrabold uppercase tracking-wider text-[#B83B12]">
           Explora desde un tema que te despierte curiosidad
         </p>
@@ -61,8 +61,8 @@ export function CuriosityExplorer({
                 onClick={() => setSelectedId(t.id)}
                 className={`min-h-10 cursor-pointer rounded-xl border px-3.5 py-1.5 text-sm font-bold transition-colors ${
                   active
-                    ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
-                    : "border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F] hover:border-[#0E1117] hover:text-[#0E1117]"
+                    ? "border-[#0E1117] bg-[#0E1117] text-[#FFFFFF]"
+                    : "border-[#D4D4D8] bg-[#F4F4F5] text-[#14181F] hover:border-[#0E1117] hover:text-[#0E1117]"
                 }`}
               >
                 {t.title}
@@ -75,7 +75,7 @@ export function CuriosityExplorer({
       {/* Detalle del tema seleccionado */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-7">
-          <section className="rounded-[20px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-6">
+          <section className="rounded-[20px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 sm:p-6">
             <p className="text-xs font-extrabold uppercase tracking-wider text-[#B83B12]">
               {topic.subtitle}
             </p>
@@ -87,7 +87,7 @@ export function CuriosityExplorer({
             </p>
 
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+              <div className="rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] p-4">
                 <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                   <Building2 className="h-4 w-4 text-[#0E1117]" aria-hidden="true" />
                   <span>En organizaciones</span>
@@ -96,7 +96,7 @@ export function CuriosityExplorer({
                   {topic.enOrganizaciones}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+              <div className="rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] p-4">
                 <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0F5936]">
                   <Briefcase className="h-4 w-4 text-[#157A4B]" aria-hidden="true" />
                   <span>Por tu cuenta</span>
@@ -107,7 +107,7 @@ export function CuriosityExplorer({
               </div>
             </div>
 
-            <div className="mt-5 border-t border-[#E2DBD0] pt-4">
+            <div className="mt-5 border-t border-[#E4E4E7] pt-4">
               <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                 Herramientas y bases que vas desarrollando
               </h4>
@@ -129,7 +129,7 @@ export function CuriosityExplorer({
             </div>
           </section>
 
-          <section className="rounded-[20px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-6">
+          <section className="rounded-[20px] border border-[#E4E4E7] bg-[#FFFFFF] p-5 sm:p-6">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
               Espacios e instituciones reales para descubrir este mundo
             </h4>
@@ -140,7 +140,7 @@ export function CuriosityExplorer({
                   href={entity.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5 transition-colors hover:border-[#0E1117] hover:bg-[#FDFBF7]"
+                  className="group flex flex-col justify-between rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] p-3.5 transition-colors hover:border-[#0E1117] hover:bg-[#FFFFFF]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -171,7 +171,7 @@ export function CuriosityExplorer({
 
         {/* Columna derecha: carreras puente del catálogo */}
         <div className="lg:col-span-5">
-          <section className="rounded-[20px] border border-[#E2DBD0] bg-[#FDFBF7] p-5">
+          <section className="rounded-[20px] border border-[#E4E4E7] bg-[#FFFFFF] p-5">
             <h4 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
               <Compass className="h-4 w-4 text-[#0E1117]" aria-hidden="true" />
               <span>Carreras puente en el catálogo ({bridgeCareers.length})</span>
@@ -190,7 +190,7 @@ export function CuriosityExplorer({
                 return (
                   <div
                     key={c.id}
-                    className="rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5"
+                    className="rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] p-3.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -208,7 +208,7 @@ export function CuriosityExplorer({
                       </div>
                       <Link
                         href={`/carreras/${c.id}`}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#FDFBF7] px-2.5 py-1 text-xs font-bold text-[#0E1117] ring-1 ring-[#CBC2B3] hover:ring-[#0E1117]"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#0E1117] ring-1 ring-[#D4D4D8] hover:ring-[#0E1117]"
                       >
                         <span>Ver página</span>
                         <ArrowRight className="h-3 w-3" aria-hidden="true" />

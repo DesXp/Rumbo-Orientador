@@ -1,0 +1,675 @@
+{
+  "metadata": {
+    "fuente": "Comisión Europea — ESCO (European Skills, Competences, Qualifications and Occupations)",
+    "urlApi": "https://ec.europa.eu/esco/api/doc/esco_api_doc.html",
+    "licencia": "Reutilización abierta citando fuente oficial (Comisión Europea - ESCO)",
+    "idioma": "es",
+    "generadoEn": "2026-12-31",
+    "nota": "Capa complementaria offline de conocimientos y aptitudes reales en español para C01–C40. NO modifica data/raw/manantial-carreras.csv ni el motor de scoring."
+  },
+  "carreras": {
+    "C01": {
+      "escoUri": "http://data.europa.eu/esco/occupation/a6a0b60f-08da-4faa-bf54-942987efb471",
+      "escoTitulo": "analista de sistemas de TIC",
+      "iscoCode": "2511",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Procesamiento analítico en línea",
+        "Infraestructura de las TIC",
+        "Sistemas de ayuda para la toma de decisiones",
+        "Ciclo de vida del desarrollo de sistemas"
+      ],
+      "aptitudes": [
+        "Identificar puntos débiles en el sistema de TIC",
+        "Crear modelos de datos",
+        "Identificar requisitos del cliente"
+      ]
+    },
+    "C02": {
+      "escoUri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+      "escoTitulo": "científico de datos/científica de datos",
+      "iscoCode": "2511",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Extracción de información",
+        "Lenguajes de consulta",
+        "Categorización de la información",
+        "Extracción de datos"
+      ],
+      "aptitudes": [
+        "Normalizar datos",
+        "Diseñar esquema de base de datos",
+        "Ejecutar cálculos matemáticos analíticos"
+      ]
+    },
+    "C03": {
+      "escoUri": "http://data.europa.eu/esco/occupation/d0aa0792-4345-474b-9365-686cf4869d2e",
+      "escoTitulo": "arquitecto de software/arquitecta de software",
+      "iscoCode": "2512",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Ciclo de vida del desarrollo de sistemas",
+        "Elaboración de modelos de proceso empresarial",
+        "Diseño orientado a objetos",
+        "Lenguaje unificado de modelado"
+      ],
+      "aptitudes": [
+        "Diseñar procesos",
+        "Desarrollar relaciones comerciales",
+        "Crear diseño de software"
+      ]
+    },
+    "C04": {
+      "escoUri": "http://data.europa.eu/esco/occupation/0464b062-cea6-4164-b10d-956c61956ae7",
+      "escoTitulo": "administrador de seguridad de TIC/administradora de seguridad de TIC",
+      "iscoCode": "2529",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Gobernanza de internet",
+        "Riesgos de seguridad de la red de TIC",
+        "Herramientas de desarrollo de bases de datos",
+        "Internet de las Cosas"
+      ],
+      "aptitudes": [
+        "Resolver problemas de sistemas TIC",
+        "Mantener la seguridad de las bases de datos",
+        "Interpretar textos técnicos"
+      ]
+    },
+    "C05": {
+      "escoUri": "http://data.europa.eu/esco/occupation/4d34a9ee-2653-4da0-bef7-f59294577224",
+      "escoTitulo": "ingeniero electrónico/ingeniera electrónica",
+      "iscoCode": "2152",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Principios de la electricidad",
+        "Tipos de electrónica",
+        "Electricidad",
+        "Mecánica"
+      ],
+      "aptitudes": [
+        "Realizar investigación científica",
+        "Identificar las necesidades del cliente",
+        "Ejecutar estudio de viabilidad"
+      ]
+    },
+    "C06": {
+      "escoUri": "http://data.europa.eu/esco/occupation/53d2052f-edc0-4f44-8be1-164526412bfe",
+      "escoTitulo": "ingeniero industrial/ingeniera industrial",
+      "iscoCode": "2141",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Procesos de fabricación",
+        "Procesos de ingeniería",
+        "Dibujos técnicos",
+        "Métodos de fabricación"
+      ],
+      "aptitudes": [
+        "Aprobar un diseño técnico",
+        "Modificar diseños técnicos",
+        "Utilizar software de dibujo técnico"
+      ]
+    },
+    "C07": {
+      "escoUri": "http://data.europa.eu/esco/occupation/2a914d26-42aa-46b5-acf3-097d51ba4617",
+      "escoTitulo": "ingeniero de construcción/ingeniera de construcción",
+      "iscoCode": null,
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Métodos de construcción",
+        "Reglamentos de construcción",
+        "Dibujos técnicos",
+        "Principios de ingeniería"
+      ],
+      "aptitudes": [
+        "Satisfacer los requisitos técnicos",
+        "Comunicarse con cuadrillas de construcción",
+        "Asesorar sobre temas de construcción"
+      ]
+    },
+    "C08": {
+      "escoUri": "http://data.europa.eu/esco/occupation/579254cf-6d69-4889-9000-9c79dc568644",
+      "escoTitulo": "ingeniero mecánico/ingeniera mecánica",
+      "iscoCode": "2144",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Ingeniería mecánica",
+        "Dibujos técnicos",
+        "Procesos de ingeniería",
+        "Principios de ingeniería"
+      ],
+      "aptitudes": [
+        "Utilizar software de dibujo técnico",
+        "Realizar investigación científica",
+        "Aprobar un diseño técnico"
+      ]
+    },
+    "C09": {
+      "escoUri": "http://data.europa.eu/esco/occupation/ac1fc6a9-70d2-475c-8fa0-82ef83830968",
+      "escoTitulo": "ingeniero medioambiental/ingeniera medioambiental",
+      "iscoCode": "2143",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Química",
+        "Salud pública",
+        "Legislación relativa a la contaminación",
+        "Ingeniería ambiental"
+      ],
+      "aptitudes": [
+        "Abordar cuestiones de salud pública",
+        "Aprobar un diseño técnico",
+        "Realizar investigación científica"
+      ]
+    },
+    "C10": {
+      "escoUri": "http://data.europa.eu/esco/occupation/5fd69ee2-2042-4280-85e1-8f1462886987",
+      "escoTitulo": "ingeniero de minas especialista en proyección y desarrollo/ingeniera de minas especialista en proyección y desarrollo",
+      "iscoCode": "2146",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Ingeniería de minas",
+        "Legislación en materia de seguridad minera",
+        "Planos de proyectos",
+        "Electricidad"
+      ],
+      "aptitudes": [
+        "Identificar mejoras en procesos",
+        "Utilizar software de programación minera",
+        "Desarrollar métodos de extracción alternativos"
+      ]
+    },
+    "C11": {
+      "escoUri": "http://data.europa.eu/esco/occupation/71f09c8b-a172-408c-b9e7-32e580e39ff6",
+      "escoTitulo": "médico generalista/médica generalista",
+      "iscoCode": "2211",
+      "origenConocimientos": "especialidad_complementaria",
+      "conocimientos": [
+        "Inmunología",
+        "Radiodiagnóstico",
+        "Medicina del trabajo",
+        "Medicina nuclear"
+      ],
+      "aptitudes": [
+        "Contribuir a la educación en el campo de la medicina",
+        "Realizar investigaciones sanitarias"
+      ]
+    },
+    "C12": {
+      "escoUri": "http://data.europa.eu/esco/occupation/5ee264b2-9bc5-40f6-9db3-c87143af6b2d",
+      "escoTitulo": "enfermero/enfermera",
+      "iscoCode": "5329",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Técnicas de toma de muestras de sangre",
+        "Higiene en establecimientos de salud",
+        "Informática médica",
+        "Control de infecciones"
+      ],
+      "aptitudes": [
+        "Utilizar equipo para procedimientos de venopunción",
+        "Obtener muestras biológicas de pacientes",
+        "Empatizar con el usuario de la asistencia sanitaria"
+      ]
+    },
+    "C13": {
+      "escoUri": "http://data.europa.eu/esco/occupation/52ded7d7-11df-42e3-b90a-d7f4b70fb4b9",
+      "escoTitulo": "psicólogo/psicóloga",
+      "iscoCode": "2634",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Métodos de asesoramiento psicológico",
+        "Trastornos conductuales",
+        "Psicoterapia centrada en el cliente",
+        "Psicología"
+      ],
+      "aptitudes": [
+        "Examinar patrones de comportamiento",
+        "Asesorar a clientes en cuestiones psicosociales",
+        "Practicar la escucha activa"
+      ]
+    },
+    "C14": {
+      "escoUri": "http://data.europa.eu/esco/occupation/e52b5707-7097-4dbc-ac61-054e917da241",
+      "escoTitulo": "odontólogo/odontóloga",
+      "iscoCode": "2261",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Cirugía",
+        "Especialidades clínicas de la odontología",
+        "Anatomía de la boca",
+        "Anestesiología y reanimación"
+      ],
+      "aptitudes": [
+        "Interpretar resultados de exámenes médicos",
+        "Recuperar el color natural de los dientes",
+        "Tratar la caries dental"
+      ]
+    },
+    "C15": {
+      "escoUri": "http://data.europa.eu/esco/occupation/8a53f8d3-d995-4c7b-a70d-d79f76bdcb3f",
+      "escoTitulo": "dietista",
+      "iscoCode": "2265",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Sociología",
+        "Química biológica",
+        "Higiene en establecimientos de salud",
+        "Anatomía humana"
+      ],
+      "aptitudes": [
+        "Seguir las directrices clínicas",
+        "Realizar análisis nutricionales",
+        "Supervisar un plan nutricional"
+      ]
+    },
+    "C16": {
+      "escoUri": "http://data.europa.eu/esco/occupation/544cd9cf-e2ee-4ac0-8a02-7147af6b97d7",
+      "escoTitulo": "director de empresa/directora de empresa",
+      "iscoCode": "1120",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Planificación estratégica",
+        "Derecho de sociedades",
+        "Previsiones financieras",
+        "Normas y directrices de gestión de empresas"
+      ],
+      "aptitudes": [
+        "Respetar el código de conducta ética empresarial",
+        "Garantizar operaciones comerciales lícitas",
+        "Elaborar las estrategias empresariales"
+      ]
+    },
+    "C17": {
+      "escoUri": "http://data.europa.eu/esco/occupation/eda0d957-3c3c-4139-b89a-a18bc9e18897",
+      "escoTitulo": "contable",
+      "iscoCode": "2411",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Asientos contables",
+        "Técnicas de contabilidad",
+        "Derecho mercantil",
+        "Procedimientos del departamento contable"
+      ],
+      "aptitudes": [
+        "Revisar registros contables",
+        "Calcular impuestos",
+        "Analizar el rendimiento financiero de una empresa"
+      ]
+    },
+    "C18": {
+      "escoUri": "http://data.europa.eu/esco/occupation/99492920-e5a5-4dba-9e5a-93193147198c",
+      "escoTitulo": "economista",
+      "iscoCode": "2631",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Matemáticas",
+        "Legislación fiscal",
+        "Economía",
+        "Metodología de la investigación científica"
+      ],
+      "aptitudes": [
+        "Aplicar métodos científicos",
+        "Ofrecer un informe de análisis coste-beneficio",
+        "Analizar las tendencias económicas"
+      ]
+    },
+    "C19": {
+      "escoUri": "http://data.europa.eu/esco/occupation/4791e217-d607-40d5-9f84-df1d0a071cbc",
+      "escoTitulo": "especialista en mercadotecnia",
+      "iscoCode": "2431",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Principios de la comercialización",
+        "Gestión de proyectos",
+        "Estrategia de precios",
+        "Precio del mercado"
+      ],
+      "aptitudes": [
+        "Utilizar técnicas de asesoramiento",
+        "Identificar requisitos del cliente",
+        "Realizar entrevistas de investigación"
+      ]
+    },
+    "C20": {
+      "escoUri": "http://data.europa.eu/esco/occupation/b87a7a27-ee74-4e5e-b274-84a3cab27bf4",
+      "escoTitulo": "director de importación y exportación/directora de importación y exportación",
+      "iscoCode": null,
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Normativa sobre embargos",
+        "Principios del control de las exportaciones"
+      ],
+      "aptitudes": [
+        "Establecer estrategias de importación y exportación",
+        "Entender la terminología comercial y financiera",
+        "Dirigir las operaciones de distribución"
+      ]
+    },
+    "C21": {
+      "escoUri": "http://data.europa.eu/esco/occupation/974d4eab-fbee-4c52-b16e-73bdd8c25b53",
+      "escoTitulo": "abogado/abogada",
+      "iscoCode": "2611",
+      "origenConocimientos": "esencial+opcional",
+      "conocimientos": [
+        "Procedimientos judiciales",
+        "Gestión de causas judiciales",
+        "Código de procedimiento civil",
+        "Legislación alimentaria"
+      ],
+      "aptitudes": [
+        "Mantener la confidencialidad",
+        "Recopilar documentación judicial",
+        "Proteger los intereses del cliente"
+      ]
+    },
+    "C22": {
+      "escoUri": "http://data.europa.eu/esco/occupation/a47f82d3-4cf7-4abf-bb36-2c8cbad28234",
+      "escoTitulo": "periodista",
+      "iscoCode": "2642",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Legislación en materia de derechos de autor",
+        "Gramática",
+        "Ortografía",
+        "Técnicas de entrevista"
+      ],
+      "aptitudes": [
+        "Seguir el código ético de conducta para periodistas",
+        "Entrevistar a personas",
+        "Modificar textos tras la recepción de comentarios"
+      ]
+    },
+    "C23": {
+      "escoUri": "http://data.europa.eu/esco/occupation/5efb2c08-ba3a-4659-a2e4-1883f54e77b6",
+      "escoTitulo": "profesor de educación secundaria y bachillerato/profesora de educación secundaria y bachillerato",
+      "iscoCode": "2330",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Dificultades de aprendizaje",
+        "Objetivos del plan de estudios",
+        "Procedimientos de enseñanza posobligatoria"
+      ],
+      "aptitudes": [
+        "Elaborar el programa del curso",
+        "Adaptar la enseñanza a las capacidades del alumnado",
+        "Prestar asistencia en el aprendizaje del alumnado"
+      ]
+    },
+    "C24": {
+      "escoUri": "http://data.europa.eu/esco/occupation/4b05bef2-ded4-4b09-ab94-f4c6a555a775",
+      "escoTitulo": "trabajador social/trabajadora social",
+      "iscoCode": "2635",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Ciencias sociales",
+        "Normas y directrices de gestión de empresas",
+        "Justicia social",
+        "Exigencias jurídicas en el sector social"
+      ],
+      "aptitudes": [
+        "Planificar las prestaciones sociales",
+        "Emplear prácticas no opresivas",
+        "Prevenir problemas sociales"
+      ]
+    },
+    "C25": {
+      "escoUri": "http://data.europa.eu/esco/occupation/8c3f536e-ba66-4321-ba40-363dc39f129b",
+      "escoTitulo": "arquitecto/arquitecta",
+      "iscoCode": "2161",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Planificación urbana",
+        "Códigos de zonificación",
+        "Teorías de la arquitectura",
+        "Reglamentos de construcción"
+      ],
+      "aptitudes": [
+        "Identificar las necesidades del cliente",
+        "Satisfacer los requisitos estéticos",
+        "Asesorar sobre temas de construcción"
+      ]
+    },
+    "C26": {
+      "escoUri": "http://data.europa.eu/esco/occupation/69bcbb0a-8d80-4ecd-b0a4-9adea2a40de2",
+      "escoTitulo": "diseñador gráfico/diseñadora gráfica",
+      "iscoCode": "2166",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Edición electrónica",
+        "Diseño gráfico",
+        "Legislación en materia de derechos de autor"
+      ],
+      "aptitudes": [
+        "Realizar estudios de mercado",
+        "Diseñar infografías",
+        "Finalizar el proyecto dentro del presupuesto"
+      ]
+    },
+    "C27": {
+      "escoUri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+      "escoTitulo": "desarrollador de software/desarrolladora de software",
+      "iscoCode": "2512",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Herramientas de depuración de las TIC",
+        "Procesos de ingeniería",
+        "Software de entorno de desarrollo interactivo",
+        "Programación informática"
+      ],
+      "aptitudes": [
+        "Analizar especificaciones de software",
+        "Utilizar bibliotecas de software",
+        "Crear diagrama de flujo"
+      ]
+    },
+    "C28": {
+      "escoUri": "http://data.europa.eu/esco/occupation/81480b40-a318-47f3-9b2c-56b69ed67d95",
+      "escoTitulo": "administrador de redes de TIC/administradora de redes de TIC",
+      "iscoCode": null,
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Programación informática",
+        "Programación de sistemas TIC",
+        "Enrutado de red de TIC",
+        "Riesgos de seguridad de la red de TIC"
+      ],
+      "aptitudes": [
+        "Integrar componentes del sistema",
+        "Proporcionar documentación técnica",
+        "Interpretar textos técnicos"
+      ]
+    },
+    "C29": {
+      "escoUri": "http://data.europa.eu/esco/occupation/aaeec9a7-dc57-4485-890c-86b3eef735f9",
+      "escoTitulo": "agente del servicio de asistencia de TIC",
+      "iscoCode": "3512",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Características del servicio",
+        "Comprensión del producto",
+        "Características del producto",
+        "Requisitos de usuario de sistemas de TIC"
+      ],
+      "aptitudes": [
+        "Utilizar sistema de tickets de TIC",
+        "Estar al día de los productos",
+        "Priorizar las solicitudes"
+      ]
+    },
+    "C30": {
+      "escoUri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+      "escoTitulo": "desarrollador web/desarrolladora web",
+      "iscoCode": "2513",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Normas del consorcio World Wide Web",
+        "Herramientas de depuración de las TIC",
+        "Procesos de desarrollo de contenido",
+        "Lenguajes de la hoja de estilo"
+      ],
+      "aptitudes": [
+        "Interpretar textos técnicos",
+        "Recopilar opiniones de clientes sobre aplicaciones",
+        "Utilizar patrones de diseño de software"
+      ]
+    },
+    "C31": {
+      "escoUri": "http://data.europa.eu/esco/occupation/5791a961-4717-4230-a245-a4082a675f04",
+      "escoTitulo": "ingeniero técnico de automatización/ingeniera técnica de automatización",
+      "iscoCode": "3119",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Tecnología de la automatización",
+        "Ingeniería de control",
+        "Ingeniería eléctrica",
+        "Mecatrónica"
+      ],
+      "aptitudes": [
+        "Someter productos a ensayo",
+        "Interpretar planos de ingeniería",
+        "Inspeccionar la calidad de los productos"
+      ]
+    },
+    "C32": {
+      "escoUri": "http://data.europa.eu/esco/occupation/4ad4024e-d1d3-4dea-b6d1-2c7948111dce",
+      "escoTitulo": "mecánico de vehículos/mecánica de vehículos",
+      "iscoCode": "7231",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Mecánica",
+        "Medidas de salud y seguridad en el transporte",
+        "Equipo de diagnóstico de automóviles",
+        "Normas sobre emisiones"
+      ],
+      "aptitudes": [
+        "Realizar pruebas en carretera",
+        "Mantener registros del mantenimiento de vehículos",
+        "Llevar a cabo tareas técnicas minuciosamente"
+      ]
+    },
+    "C33": {
+      "escoUri": "http://data.europa.eu/esco/occupation/5df63943-f1bc-4438-90f1-92768a7a23c8",
+      "escoTitulo": "electricista industrial",
+      "iscoCode": null,
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Electricidad",
+        "Planos del cableado eléctrico"
+      ],
+      "aptitudes": [
+        "Instalar enchufes",
+        "Inspeccionar suministros eléctricos",
+        "Verificar unidades electrónicas"
+      ]
+    },
+    "C34": {
+      "escoUri": "http://data.europa.eu/esco/occupation/87d0795a-d41f-47ee-979f-0ab7d73836e7",
+      "escoTitulo": "auxiliar de enfermería",
+      "iscoCode": null,
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Ciencia de la enfermería",
+        "Principios de la enfermería",
+        "Legislación sobre asistencia sanitaria",
+        "Atención de personas con discapacidades"
+      ],
+      "aptitudes": [
+        "Promover la inclusión",
+        "Trabajar con personal de enfermería",
+        "Afrontar los cambios en la asistencia sanitaria"
+      ]
+    },
+    "C35": {
+      "escoUri": "http://data.europa.eu/esco/occupation/1009be17-7efd-45f1-a033-566bf179c588",
+      "escoTitulo": "chef",
+      "iscoCode": "3434",
+      "origenConocimientos": "esencial",
+      "conocimientos": [],
+      "aptitudes": [
+        "Usar técnicas de cocina",
+        "Mantener el servicio de atención a clientes",
+        "Usar técnicas de acabado culinario"
+      ]
+    },
+    "C36": {
+      "escoUri": "http://data.europa.eu/esco/occupation/6c999fc7-c6b7-4ef3-a4b9-af124a1783a2",
+      "escoTitulo": "empleado de oficina/empleada de oficina",
+      "iscoCode": "4110",
+      "origenConocimientos": "esencial+opcional",
+      "conocimientos": [
+        "Normas y directrices de gestión de empresas",
+        "Confidencialidad de la información",
+        "Métodos de transcripción",
+        "Técnicas de contabilidad"
+      ],
+      "aptitudes": [
+        "Facilitar el acceso a la información",
+        "Realizar actividades corrientes de oficina",
+        "Gestionar paquetes entregados"
+      ]
+    },
+    "C37": {
+      "escoUri": "http://data.europa.eu/esco/occupation/c3aae59e-1441-4b3e-bdd1-6da50dc7cf42",
+      "escoTitulo": "administrativo contable/administrativa contable",
+      "iscoCode": "3313",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Técnicas de contabilidad",
+        "Amortización",
+        "Legislación fiscal",
+        "Derecho mercantil"
+      ],
+      "aptitudes": [
+        "Gestionar el libro mayor",
+        "Preparar estados financieros",
+        "Preparar balances contables de prueba"
+      ]
+    },
+    "C38": {
+      "escoUri": "http://data.europa.eu/esco/occupation/51cd3a7a-eae6-4dc6-9f24-179d7ec6d230",
+      "escoTitulo": "analista de logística",
+      "iscoCode": "2141",
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Logística ecológica",
+        "Gestión de la cadena de suministro",
+        "Teoría de restricciones"
+      ],
+      "aptitudes": [
+        "Coordinar con los equipos de gestión logística",
+        "Detectar dificultades en la cadena de suministros",
+        "Analizar las tendencias de la cadena de suministro"
+      ]
+    },
+    "C39": {
+      "escoUri": "http://data.europa.eu/esco/occupation/356227b9-2263-4dbd-81e9-7dfc6d3f3af7",
+      "escoTitulo": "especialista en marketing en línea",
+      "iscoCode": null,
+      "origenConocimientos": "esencial",
+      "conocimientos": [
+        "Sistemas de comercio electrónico",
+        "Estrategia de marketing de contenidos",
+        "Normas y directrices de gestión de empresas"
+      ],
+      "aptitudes": [
+        "Realizar estudios de mercado",
+        "Implementar estrategias de ventas",
+        "Gestionar proyectos"
+      ]
+    },
+    "C40": {
+      "escoUri": "http://data.europa.eu/esco/occupation/53cdd34e-22f2-41bd-b3c7-de22bf9bbcae",
+      "escoTitulo": "director de establecimiento de hostelería/directora de establecimiento de hostelería",
+      "iscoCode": "1411",
+      "origenConocimientos": "opcional",
+      "conocimientos": [
+        "Industria turística local"
+      ],
+      "aptitudes": [
+        "Gestionar ingresos de la hostelería",
+        "Supervisar cuentas financieras",
+        "Crear soluciones para problemas"
+      ]
+    }
+  }
+}

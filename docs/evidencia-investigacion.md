@@ -70,6 +70,18 @@ El cuestionario actual organiza la exploración en cinco pasos. Combina escenari
 * **Orienta, nunca decide + Anti-sicofancia:** Bloqueo en prompt/validador de frases prescriptivas (*"Tu carrera ideal es..."*, *"95% compatibilidad"*). Tono cálido pero **inequívocamente artificial** (cero slang forzado, cero simulación de amistad, cero rachas adictivas).
 * **Lenguaje neutro sin género:** Enmascarar género/nombre en el motor de scoring; usar verbos de actividad neutros.
 
+### E. Estándar Anti-Sesgo en Exploración de Carreras (O\*NET + ESCO + OCDE)
+El valor diferenciador sobre el catálogo oficial de 40 carreras no es solo listar datos ni emitir resultados rápidos, sino **cómo se presenta cada carrera para evitar sesgos financieros tempranos y estereotipos ocupacionales**:
+* **4 pilares neutros en tarjetas de exploración** (adoptados del **O\*NET Content Model** del Dept. of Labor de EE. UU. y la taxonomía **ESCO** de la Comisión Europea, en línea con *Career Readiness* de la **OCDE**):
+  1. **Actividades centrales (*Work Activities*, O\*NET):** qué se hace realmente en un día típico en verbos concretos (`diaReal`), en lugar de encasillar la carrera en 1–2 títulos de puesto.
+  2. **Conocimientos base (*Knowledge*, O\*NET / ESCO):** dominios del saber vinculados a los cursos escolares del CSV oficial (`cursos_relacionados`).
+  3. **Aptitudes y competencias (*Skills & Competences*, O\*NET / ESCO):** habilidades humanas transferibles que exige y entrena cada ruta (`habilidadesHumanas`).
+  4. **Entorno de trabajo (*Work Context*, O\*NET):** contexto real donde se ejerce (`entornos`: oficina, laboratorio, obra, clínica, taller, comunidad, entorno digital, etc.).
+* **Divulgación progresiva anti-sesgo (capas):**
+  * **Capa 1 — Galería por afinidad:** arranca con **montos en soles ocultos por defecto**, filtro directo por **actividad cotidiana** y marcado emocional sin presión (**`Me llama`**, sin límite de 3, TTL 24 h). Las especialidades/salidas resumidas se omiten en la tarjeta base para evitar clichés y se consultan completas en `Vista rápida` y `Ficha completa`.
+  * **Capa 2 — Contraste de realidad bajo demanda:** al activar **`Mostrar montos (S/)`**, abrir `Vista rápida` o entrar a `Tabla` / `Comparador`, se muestran pensiones oficiales del CSV, ingresos referenciales MTPE, barreras prácticas (`requisitos`), costo referencial de mudanza (`~S/ 1,260/mes`) y paridad entre programas técnicos de 3 años (`Convalidable*`) y universitarios.
+* **Frontera estricta de datos (Perú vs. marco internacional):** O\*NET y ESCO se usan exclusivamente como **estructura pedagógica y diccionario de actividades, conocimientos, aptitudes y entornos**. Todos los montos, pensiones, licenciamiento y demanda laboral siguen proviniendo únicamente de fuentes peruanas (`manantial-carreras.csv`, MTPE *Mi Carrera*, MINEDU, SUNEDU, PRONABEC, INEI).
+
 ---
 
 ## 3. Matriz Offline para Enriquecer las 40 Carreras (Capa Separada del CSV)
@@ -117,7 +129,9 @@ Para un archivo `data/processed/carreras-enriquecimiento.json` indexado por `are
 | **MINSA / MIMP · Líneas de Ayuda** | Línea 113 op. 5 (salud mental) y Línea 100 / Chat 100 (violencia) | https://www.gob.pe/minsa · https://www.gob.pe/mimp |
 | **WEF · Future of Jobs Report 2025** | Tendencias globales de habilidades y transformación tecnológica 2025–2030 | https://www.weforum.org/publications/the-future-of-jobs-report-2025/ |
 | **OIT · GenAI & Jobs (WP 140, 2025)** | Exposición y transformación ocupacional frente a IA generativa | https://www.ilo.org/publications |
-| **OCDE · Education & Skills / Career Prep** | Claridad vocacional juvenil y educación superior en Perú | https://www.oecd.org/education/ |
+| **O\*NET Content Model (U.S. Dept. of Labor)** | Estructura taxonómica de exploración ocupacional (Activities, Knowledge, Skills & Abilities, Work Context — sin extrapolar salarios a Perú) | https://www.onetcenter.org/content.html |
+| **ESCO · Comisión Europea** | Clasificación europea multilingüe de habilidades, competencias, conocimientos y ocupaciones para reducir *skills mismatch* | https://esco.ec.europa.eu/ |
+| **OCDE · Education & Skills / Career Prep** | Claridad vocacional juvenil (*Career Readiness*) y educación superior en Perú | https://www.oecd.org/education/ |
 | **Banco Mundial · The Fast Track to New Skills (2021)** | Programas cortos de educación superior en América Latina | https://www.worldbank.org/ |
 
 ## 6. Calidad y revisión de fuentes
@@ -151,6 +165,7 @@ Para un archivo `data/processed/carreras-enriquecimiento.json` indexado por `are
 | **INEI (`Lib1743`) / CEPLAN (*Perú 2050*)** | Cruce demográfico 60+ vs `<15` hacia `2040–2045` y `24,1%` de población 60+ al `2050` | https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1743/Libro.pdf · https://geo.ceplan.gob.pe/uploads/2020_CEPLAN-Peru_2050_tendencias_nacionales.pdf | Verificado en fuente primaria |
 | **Banco Mundial · *The Fast Track to New Skills* (2021)** | `57%` graduación programas cortos vs `46%` pregrado en ALC | https://www.worldbank.org/en/news/press-release/2021/09/28/short-cycle-programs-latin-america | Verificado en fuente primaria |
 | **WEF · *Future of Jobs Report 2025*** | Contexto global (`39%` cambio de habilidades, `+78M` netos; no predicción Perú) | https://www.weforum.org/publications/the-future-of-jobs-report-2025/ | Verificado en fuente primaria — alcance global |
+| **O\*NET Content Model (U.S. Dept. of Labor) / ESCO (Comisión Europea)** | Marco estructural de 4 pilares en tarjetas del Catálogo (Actividades, Conocimientos base, Aptitudes clave y Entorno) para exploración anti-sesgo sin extrapolar cifras extranjeras | https://www.onetcenter.org/content.html · https://esco.ec.europa.eu/ | Marco taxonómico internacional — sin extrapolación de salarios a Perú |
 | **Capa de estimaciones del equipo** | `SALARY_REF_PERU` (`src/lib/career-ui-meta.ts`), `RELOCATION_MONTHLY_REF = 1260` (`src/lib/family-budget.ts`) y supuesto privado `50%` del tope cuando se desactiva pública | https://micarrera.trabajo.gob.pe/ (contraste oficial MTPE) · https://www.pronabec.gob.pe/beca-18/ | Estimación referencial del equipo — contrastar en Mi Carrera (MTPE) / PRONABEC / institución |
 | **Política de modelos IA (`src/lib/gemini-model-policy.ts`)** | `gemini-3.5-flash-lite` y `gemini-3.1-flash-lite` activos y oficiales en Google AI Studio | https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite · https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite · https://ai.google.dev/gemini-api/docs/deprecations | Verificado en documentación oficial (2026-12-25) |
 
