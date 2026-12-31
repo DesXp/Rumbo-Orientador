@@ -104,7 +104,7 @@ export function CatalogMapResults({
       <article
         key={`${isSecondary ? "sec-" : ""}${c.id}`}
         style={{ borderLeftColor: theme.hex }}
-        className={`group flex min-w-0 items-start justify-between gap-2.5 rounded-xl border border-l-[3px] px-3.5 py-2.5 transition-[transform,box-shadow,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-[1px] hover:shadow-[0_8px_18px_-12px_rgba(14,17,23,0.18)] motion-reduce:hover:translate-y-0 ${
+        className={`group min-w-0 rounded-xl border border-l-[3px] px-4 py-3 transition-[transform,box-shadow,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-[1px] hover:shadow-[0_8px_18px_-12px_rgba(14,17,23,0.18)] motion-reduce:hover:translate-y-0 ${
           isComparing
             ? "border-[#059669]/55 bg-white"
             : isSaved
@@ -114,113 +114,116 @@ export function CatalogMapResults({
                 : "border-[#E4E4E7] bg-white hover:border-[#D4D4D8]"
         }`}
       >
+        <div className="flex items-start justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => onOpenDetail(item)}
+            className="min-w-0 flex-1 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E1117]/20"
+          >
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-[#3F3F46]">
+                <span
+                  className="h-2 w-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: theme.hex }}
+                  aria-hidden="true"
+                />
+                <span>{area}</span>
+              </span>
+              <span className="whitespace-nowrap font-medium text-[#52525B]">
+                {c.duracion_anios} años · {getInstitutionLabel(c.id, isTech)}
+              </span>
+              {isTech && (
+                <span className="rounded-full bg-[#ECFDF5] px-1.5 py-0.5 text-xs font-semibold text-[#065F46]">
+                  Convalidable*
+                </span>
+              )}
+              {isSecondary && (
+                <span className="rounded-full border border-dashed border-[#A1A1AA] bg-white px-1.5 py-0.5 text-xs font-semibold text-[#3F3F46]">
+                  Ruta afín
+                </span>
+              )}
+              {isSaved && (
+                <span className="rounded-full bg-[#FFF1F2] px-1.5 py-0.5 text-xs font-semibold text-[#BE123C]">
+                  Fijada
+                </span>
+              )}
+            </div>
+
+            <h3 className="mt-0.5 inline-flex max-w-full items-center gap-1 text-[15px] font-bold leading-snug text-[#0E1117] transition-colors group-hover:text-[#D94B1E]">
+              <span className="truncate">{c.nombre}</span>
+              <ChevronRight
+                className="h-3.5 w-3.5 shrink-0 text-[#52525B] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#D94B1E]"
+                aria-hidden="true"
+              />
+            </h3>
+          </button>
+
+          <div className="flex shrink-0 items-center gap-1 pt-0.5">
+            <button
+              type="button"
+              aria-pressed={isSaved}
+              aria-label={
+                isSaved
+                  ? `Quitar ${c.nombre} de Me llaman`
+                  : `Guardar ${c.nombre} en Me llaman`
+              }
+              title={
+                isSaved ? "Fijada arriba (Me llama)" : "Fijar arriba (Me llama)"
+              }
+              onClick={() => onToggleSaved(c.id, c.nombre)}
+              className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.9] motion-reduce:active:scale-100 ${
+                isSaved
+                  ? "border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]"
+                  : "border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#BE123C] hover:text-[#BE123C]"
+              }`}
+            >
+              <Heart
+                className="h-3.5 w-3.5"
+                fill={isSaved ? "currentColor" : "none"}
+                aria-hidden="true"
+              />
+            </button>
+            <button
+              type="button"
+              aria-pressed={isComparing}
+              aria-label={
+                isComparing
+                  ? `Quitar ${c.nombre} del comparador`
+                  : `Agregar ${c.nombre} al comparador`
+              }
+              title={isComparing ? "En el comparador" : "Comparar"}
+              onClick={() => onToggleCompare(c.id)}
+              className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.9] motion-reduce:active:scale-100 ${
+                isComparing
+                  ? "border-[#059669] bg-[#059669] text-white"
+                  : "border-[#E4E4E7] bg-white text-[#3F3F46] hover:border-[#0E1117] hover:text-[#0E1117]"
+              }`}
+            >
+              {isComparing ? (
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+
         <button
           type="button"
           onClick={() => onOpenDetail(item)}
-          className="min-w-0 flex-1 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E1117]/20"
+          className="mt-0.5 block w-full cursor-pointer text-left"
         >
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#3F3F46]">
-              <span
-                className="h-2 w-2 shrink-0 rounded-full"
-                style={{ backgroundColor: theme.hex }}
-                aria-hidden="true"
-              />
-              <span>{area}</span>
-            </span>
-            <span aria-hidden="true" className="text-[#D4D4D8]">
-              ·
-            </span>
-            <span className="font-medium text-[#52525B]">
-              {c.duracion_anios} años · {getInstitutionLabel(c.id, isTech)}
-            </span>
-            {isTech && (
-              <span className="rounded-full bg-[#ECFDF5] px-1.5 py-0.5 text-xs font-semibold text-[#065F46]">
-                Convalidable*
-              </span>
-            )}
-            {isSecondary && (
-              <span className="rounded-full border border-dashed border-[#A1A1AA] bg-white px-1.5 py-0.5 text-xs font-semibold text-[#3F3F46]">
-                Secundaria · ESCO
-              </span>
-            )}
-            {isSaved && (
-              <span className="rounded-full bg-[#FFF1F2] px-1.5 py-0.5 text-xs font-semibold text-[#BE123C]">
-                Fijada
-              </span>
-            )}
-          </div>
-
-          <h3 className="mt-0.5 inline-flex max-w-full items-center gap-1 text-sm font-bold leading-snug text-[#0E1117] transition-colors group-hover:text-[#D94B1E]">
-            <span className="truncate">{c.nombre}</span>
-            <ChevronRight
-              className="h-3.5 w-3.5 shrink-0 text-[#52525B] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#D94B1E]"
-              aria-hidden="true"
-            />
-          </h3>
-
-          <p className="mt-0.5 line-clamp-1 text-xs text-[#52525B]">
-            {knowledge}
-          </p>
+          <p className="line-clamp-1 text-xs text-[#52525B]">{knowledge}</p>
         </button>
-
-        <div className="flex shrink-0 items-center gap-1 pt-0.5">
-          <button
-            type="button"
-            aria-pressed={isSaved}
-            aria-label={
-              isSaved
-                ? `Quitar ${c.nombre} de Me llaman`
-                : `Guardar ${c.nombre} en Me llaman`
-            }
-            title={
-              isSaved ? "Fijada arriba (Me llama)" : "Fijar arriba (Me llama)"
-            }
-            onClick={() => onToggleSaved(c.id, c.nombre)}
-            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.9] motion-reduce:active:scale-100 ${
-              isSaved
-                ? "border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]"
-                : "border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#BE123C] hover:text-[#BE123C]"
-            }`}
-          >
-            <Heart
-              className="h-3.5 w-3.5"
-              fill={isSaved ? "currentColor" : "none"}
-              aria-hidden="true"
-            />
-          </button>
-          <button
-            type="button"
-            aria-pressed={isComparing}
-            aria-label={
-              isComparing
-                ? `Quitar ${c.nombre} del comparador`
-                : `Agregar ${c.nombre} al comparador`
-            }
-            title={isComparing ? "En el comparador" : "Comparar"}
-            onClick={() => onToggleCompare(c.id)}
-            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.9] motion-reduce:active:scale-100 ${
-              isComparing
-                ? "border-[#059669] bg-[#059669] text-white"
-                : "border-[#E4E4E7] bg-white text-[#3F3F46] hover:border-[#0E1117] hover:text-[#0E1117]"
-            }`}
-          >
-            {isComparing ? (
-              <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
       </article>
     );
   }
 
   return (
-    <div className="flex flex-col rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-5 xl:h-[580px]">
-      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#E4E4E7]/80 pb-3">
+    <div className="flex flex-col rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-5 xl:h-[640px]">
+      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#E4E4E7]/80 pb-3 sm:flex-nowrap">
         <div className="min-w-0">
-          <p className="text-base font-extrabold leading-snug tracking-tight text-[#0E1117]">
+          <p className="text-[17px] font-extrabold leading-snug tracking-tight text-[#0E1117]">
             {selectedLabel
               ? activeFilterMode === "activity"
                 ? `${selectedLabel} · ${rows.length} ${rows.length === 1 ? "principal" : "principales"}`
@@ -234,7 +237,7 @@ export function CatalogMapResults({
                 ? `${countsSummary.uni} en universidad`
                 : `${countsSummary.tec} en instituto técnico`}
             {secondaryRows.length > 0
-              ? ` · +${secondaryRows.length} con cruce ESCO`
+              ? ` · +${secondaryRows.length} rutas afines`
               : ""}
           </p>
         </div>
@@ -256,14 +259,14 @@ export function CatalogMapResults({
         initial={prefersReduced ? false : { opacity: 0.45, y: 5 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-        className="mt-3 grid grid-cols-1 gap-2 pb-16 md:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-1 xl:overflow-y-auto xl:pr-1"
+        className="mt-3 grid grid-cols-1 gap-2.5 pb-16 md:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-1 xl:overflow-y-auto xl:pr-1 3xl:grid-cols-2"
       >
         {orderedRows.map(({ item, area, secondaryActivities }) => {
           const secLine =
             activeFilterMode === "area" &&
             secondaryActivities &&
             secondaryActivities.length > 0
-              ? `ESCO: ${secondaryActivities
+              ? `Rutas afines: ${secondaryActivities
                   .map((s) => domainLabels.get(s.domain) ?? s.domain)
                   .join(", ")}`
               : null;
@@ -272,17 +275,17 @@ export function CatalogMapResults({
 
         {secondaryRows.length > 0 && (
           <>
-            <p className="mt-2 border-t border-dashed border-[#D4D4D8] px-1 pt-2.5 text-xs font-bold text-[#3F3F46] md:col-span-2 xl:col-span-1">
-              También implican esta actividad (ESCO) · {secondaryRows.length}
+            <p className="mt-2 border-t border-dashed border-[#D4D4D8] px-1 pt-2.5 text-xs font-bold text-[#3F3F46] md:col-span-2 xl:col-span-1 3xl:col-span-2">
+              También comparten esta actividad (rutas afines) · {secondaryRows.length}
             </p>
             {secondaryRows.map(({ item, area, secondaryReason }) =>
-              renderCard(item, area, `En ESCO: ${secondaryReason}`, true)
+              renderCard(item, area, `También incluye: ${secondaryReason}`, true)
             )}
           </>
         )}
 
         {hasEducation && (
-          <p className="px-1 pt-1 text-xs leading-relaxed text-[#52525B] md:col-span-2 xl:col-span-1">
+          <p className="px-1 pt-1 text-xs leading-relaxed text-[#52525B] md:col-span-2 xl:col-span-1 3xl:col-span-2">
             Nota: <strong>Educación</strong> también se dicta en Escuelas de Educación Superior Pedagógica (<strong>EESP</strong>) públicas y privadas licenciadas por MINEDU.
           </p>
         )}

@@ -44,6 +44,9 @@
   --radius-control: 12px;
   --radius-pill: 9999px;
 
+  /* Breakpoint ultrawide (1680px) para dos columnas en el panel de carreras */
+  --breakpoint-3xl: 105rem;
+
   /* Sombras sutiles cálidas */
   --shadow-card: 0 8px 28px -12px rgba(14, 17, 23, 0.08);
   --shadow-card-hover: 0 16px 36px -14px rgba(14, 17, 23, 0.14);

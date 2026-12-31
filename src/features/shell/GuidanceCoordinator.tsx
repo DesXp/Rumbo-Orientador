@@ -185,7 +185,7 @@ export function GuidanceCoordinator({
         <motion.main
           key={`view-${viewMode}`}
           {...transitionProps}
-          className={`mx-auto w-full flex-1 bg-white px-4 py-6 sm:px-6 lg:px-10 ${viewMode === "catalog" ? "xl:px-14" : "max-w-[1440px]"}`}
+          className={`mx-auto w-full flex-1 bg-white px-4 py-6 sm:px-6 lg:px-10 ${viewMode === "catalog" ? "xl:px-6 2xl:px-10" : "max-w-[1440px]"}`}
         >
           {viewMode !== "focus" && errorMsg && (
             <div role="alert" className="mb-6">

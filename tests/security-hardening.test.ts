@@ -23,7 +23,7 @@ import {
 import { buildWhatsappShareUrl } from "@/lib/report-export";
 import { buildCareerWhatsappUrl } from "@/lib/career-sheet-export";
 import { loadCareerEnrichment, loadOfficialCareers } from "@/lib/data-loader";
-import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 
 function makeChatReq(ip: string, body: Record<string, unknown>): NextRequest {
   return new NextRequest("https://rumbo-vocacional.vercel.app/api/chat", {
