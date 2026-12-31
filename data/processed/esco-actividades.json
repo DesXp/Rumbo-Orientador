@@ -1,0 +1,2164 @@
+{
+  "metadata": {
+    "fuente": "Comisión Europea — ESCO (jerarquía de habilidades S1–S8)",
+    "urlApi": "https://ec.europa.eu/esco/api/doc/esco_api_doc.html",
+    "licencia": "Reutilización abierta citando fuente oficial (Comisión Europea - ESCO)",
+    "idioma": "es",
+    "generadoEn": "2026-12-31",
+    "habilidadesUnicasConsultadas": 602,
+    "nota": "Capa complementaria offline de afinidades de actividad desde ESCO S1–S8 para C01–C40. NO modifica data/raw/manantial-carreras.csv ni el motor de scoring."
+  },
+  "carreras": {
+    "C01": {
+      "escoUri": "http://data.europa.eu/esco/occupation/a6a0b60f-08da-4faa-bf54-942987efb471",
+      "escoTitulo": "analista de sistemas de TIC",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 17,
+      "totalHabilidadesClasificadas": 15,
+      "conteoEscoNivel1": {
+        "S2": 8,
+        "S5": 6,
+        "S1": 2,
+        "S4": 1
+      },
+      "conteoEscoNivel2": {
+        "S2.7": 4,
+        "S5.2": 3,
+        "S2.8": 2,
+        "S1.11": 1,
+        "S1.7": 1,
+        "S2.1": 1,
+        "S2.3": 1,
+        "S4.1": 1,
+        "S5.0": 1,
+        "S5.1": 1,
+        "S5.5": 1
+      },
+      "ejesConteo": {
+        "codigo": 7,
+        "gestion": 4,
+        "equipos": 2,
+        "diseno": 1,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "codigo": 47,
+        "gestion": 27,
+        "equipos": 13,
+        "diseno": 7,
+        "personas": 7
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "analizar el entorno informático de una organización",
+          "ejecutar estudio de viabilidad",
+          "definir requisitos técnicos",
+          "analizar procesos empresariales"
+        ],
+        "codigo": [
+          "analizar especificaciones de software",
+          "identificar puntos débiles en el sistema de TIC",
+          "analizar sistema TIC",
+          "aplicar métodos de análisis estadísticos"
+        ],
+        "personas": [
+          "interactuar con usuarios para reunir requisitos"
+        ],
+        "equipos": [
+          "realizar pruebas de sistema",
+          "controlar el rendimiento de un sistema"
+        ],
+        "diseno": [
+          "diseñar un sistema de información"
+        ]
+      }
+    },
+    "C02": {
+      "escoUri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+      "escoTitulo": "científico de datos/científica de datos",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 14,
+      "totalHabilidadesClasificadas": 7,
+      "conteoEscoNivel1": {
+        "S2": 6,
+        "S5": 5,
+        "S1": 2
+      },
+      "conteoEscoNivel2": {
+        "S5.5": 3,
+        "S2.4": 2,
+        "S5.1": 2,
+        "S1.11": 1,
+        "S1.4": 1,
+        "S2.2": 1,
+        "S2.3": 1,
+        "S2.6": 1,
+        "S2.9": 1
+      },
+      "ejesConteo": {
+        "codigo": 5,
+        "diseno": 1,
+        "gestion": 1
+      },
+      "ejesPorcentaje": {
+        "codigo": 71,
+        "diseno": 14,
+        "gestion": 14
+      },
+      "ejemplosPorEje": {
+        "codigo": [
+          "compilar sistemas de recomendación",
+          "normalizar datos",
+          "realizar una limpieza de datos",
+          "desarrollar aplicaciones de procesamiento de datos"
+        ],
+        "gestion": [
+          "ejecutar cálculos matemáticos analíticos"
+        ],
+        "diseno": [
+          "diseñar esquema de base de datos"
+        ]
+      }
+    },
+    "C03": {
+      "escoUri": "http://data.europa.eu/esco/occupation/d0aa0792-4345-474b-9365-686cf4869d2e",
+      "escoTitulo": "arquitecto de software/arquitecta de software",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 13,
+      "totalHabilidadesClasificadas": 10,
+      "conteoEscoNivel1": {
+        "S1": 5,
+        "S2": 4,
+        "S4": 2,
+        "S5": 2
+      },
+      "conteoEscoNivel2": {
+        "S1.11": 3,
+        "S2.2": 2,
+        "S1.12": 1,
+        "S1.2": 1,
+        "S2.4": 1,
+        "S2.7": 1,
+        "S4.1": 1,
+        "S4.8": 1,
+        "S5.1": 1,
+        "S5.2": 1
+      },
+      "ejesConteo": {
+        "diseno": 4,
+        "gestion": 4,
+        "codigo": 2
+      },
+      "ejesPorcentaje": {
+        "diseno": 40,
+        "gestion": 40,
+        "codigo": 20
+      },
+      "ejemplosPorEje": {
+        "diseno": [
+          "crear diseño de software",
+          "definir la arquitectura del software",
+          "crear diagrama de flujo",
+          "diseñar procesos"
+        ],
+        "codigo": [
+          "armonizar el software con la arquitectura del sistema",
+          "analizar especificaciones de software"
+        ],
+        "gestion": [
+          "supervisar el desarrollo del software",
+          "desarrollar relaciones comerciales",
+          "definir requisitos técnicos",
+          "analizar requisitos empresariales"
+        ]
+      }
+    },
+    "C04": {
+      "escoUri": "http://data.europa.eu/esco/occupation/0464b062-cea6-4164-b10d-956c61956ae7",
+      "escoTitulo": "administrador de seguridad de TIC/administradora de seguridad de TIC",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 10,
+      "totalHabilidadesClasificadas": 8,
+      "conteoEscoNivel1": {
+        "S5": 6,
+        "S2": 2,
+        "S3": 2
+      },
+      "conteoEscoNivel2": {
+        "S5.2": 5,
+        "S3.3": 2,
+        "S2.1": 1,
+        "S2.2": 1,
+        "S5.5": 1
+      },
+      "ejesConteo": {
+        "codigo": 6,
+        "personas": 2
+      },
+      "ejesPorcentaje": {
+        "codigo": 75,
+        "personas": 25
+      },
+      "ejemplosPorEje": {
+        "codigo": [
+          "mantener la seguridad de las bases de datos",
+          "detectar y corregir errores de las tecnologías de la información y de las comunicaciones",
+          "identificar puntos débiles en el sistema de TIC",
+          "resolver problemas de sistemas TIC"
+        ],
+        "personas": [
+          "aplicar las políticas de la empresa",
+          "mantener la gestión de la identidad de las TIC"
+        ]
+      }
+    },
+    "C05": {
+      "escoUri": "http://data.europa.eu/esco/occupation/4d34a9ee-2653-4da0-bef7-f59294577224",
+      "escoTitulo": "ingeniero electrónico/ingeniera electrónica",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 12,
+      "totalHabilidadesClasificadas": 11,
+      "conteoEscoNivel1": {
+        "S1": 6,
+        "S4": 3,
+        "S2": 2,
+        "S5": 1
+      },
+      "conteoEscoNivel2": {
+        "S1.11": 4,
+        "S4.1": 2,
+        "S1.13": 1,
+        "S1.7": 1,
+        "S2.1": 1,
+        "S2.7": 1,
+        "S4.3": 1,
+        "S5.6": 1
+      },
+      "ejesConteo": {
+        "diseno": 5,
+        "gestion": 4,
+        "codigo": 1,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "diseno": 45,
+        "gestion": 36,
+        "codigo": 9,
+        "personas": 9
+      },
+      "ejemplosPorEje": {
+        "personas": [
+          "identificar las necesidades del cliente"
+        ],
+        "diseno": [
+          "modificar diseños técnicos",
+          "diseñar sistemas electrónicos",
+          "aprobar un diseño técnico",
+          "diseñar sistemas eléctricos"
+        ],
+        "gestion": [
+          "desarrollar procedimientos de prueba electrónica",
+          "ejecutar estudio de viabilidad",
+          "diseñar planos técnicos",
+          "gestionar presupuestos"
+        ],
+        "codigo": [
+          "utilizar software de dibujo técnico"
+        ]
+      }
+    },
+    "C06": {
+      "escoUri": "http://data.europa.eu/esco/occupation/53d2052f-edc0-4f44-8be1-164526412bfe",
+      "escoTitulo": "ingeniero industrial/ingeniera industrial",
+      "origen": "esencial+opcional",
+      "totalHabilidadesAnalizadas": 16,
+      "totalHabilidadesClasificadas": 14,
+      "conteoEscoNivel1": {
+        "S1": 6,
+        "S2": 4,
+        "S4": 3,
+        "S5": 2,
+        "S8": 1
+      },
+      "conteoEscoNivel2": {
+        "S1.11": 3,
+        "S4.3": 2,
+        "S1.12": 1,
+        "S1.2": 1,
+        "S1.5": 1,
+        "S2.1": 1,
+        "S2.4": 1,
+        "S2.7": 1,
+        "S2.8": 1,
+        "S4.8": 1,
+        "S5.1": 1,
+        "S5.6": 1,
+        "S8.6": 1
+      },
+      "ejesConteo": {
+        "diseno": 4,
+        "gestion": 4,
+        "codigo": 3,
+        "equipos": 2,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "diseno": 29,
+        "gestion": 29,
+        "codigo": 21,
+        "equipos": 14,
+        "personas": 7
+      },
+      "ejemplosPorEje": {
+        "codigo": [
+          "utilizar software de dibujo técnico",
+          "reemplazar máquinas",
+          "programar soporte lógico inalterable"
+        ],
+        "diseno": [
+          "modificar diseños técnicos",
+          "aprobar un diseño técnico",
+          "preparar prototipos de producción",
+          "ingeniería automotriz"
+        ],
+        "gestion": [
+          "mantener la relación con los proveedores",
+          "garantizar la disponibilidad de los equipos",
+          "identificar necesidades de formación",
+          "gestionar los suministros"
+        ],
+        "equipos": [
+          "someter productos a ensayo",
+          "manejar herramientas de medición de precisión"
+        ],
+        "personas": [
+          "asesorar sobre medidas para mejorar la eficiencia"
+        ]
+      }
+    },
+    "C07": {
+      "escoUri": "http://data.europa.eu/esco/occupation/2a914d26-42aa-46b5-acf3-097d51ba4617",
+      "escoTitulo": "ingeniero de construcción/ingeniera de construcción",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 11,
+      "totalHabilidadesClasificadas": 11,
+      "conteoEscoNivel1": {
+        "S1": 6,
+        "S2": 3,
+        "S4": 2
+      },
+      "conteoEscoNivel2": {
+        "S1.11": 4,
+        "S1.2": 1,
+        "S1.5": 1,
+        "S2.6": 1,
+        "S2.7": 1,
+        "S2.8": 1,
+        "S4.1": 1,
+        "S4.2": 1
+      },
+      "ejesConteo": {
+        "gestion": 5,
+        "diseno": 4,
+        "equipos": 1,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 45,
+        "diseno": 36,
+        "equipos": 9,
+        "personas": 9
+      },
+      "ejemplosPorEje": {
+        "equipos": [
+          "supervisar obras de construcción"
+        ],
+        "diseno": [
+          "incorporar los requisitos del cliente en el diseño arquitectónico",
+          "considerar restricciones en diseño arquitectónico",
+          "integrar medidas en diseños arquitectónicos",
+          "satisfacer los requisitos técnicos"
+        ],
+        "gestion": [
+          "ejecutar estudio de viabilidad",
+          "realizar cálculos matemáticos",
+          "supervisar un proyecto de construcción",
+          "comunicarse con cuadrillas de construcción"
+        ],
+        "personas": [
+          "asesorar sobre temas de construcción"
+        ]
+      }
+    },
+    "C08": {
+      "escoUri": "http://data.europa.eu/esco/occupation/579254cf-6d69-4889-9000-9c79dc568644",
+      "escoTitulo": "ingeniero mecánico/ingeniera mecánica",
+      "origen": "esencial+opcional",
+      "totalHabilidadesAnalizadas": 16,
+      "totalHabilidadesClasificadas": 13,
+      "conteoEscoNivel1": {
+        "S2": 6,
+        "S1": 5,
+        "S8": 3,
+        "S5": 1,
+        "S7": 1
+      },
+      "conteoEscoNivel2": {
+        "S1.11": 3,
+        "S2.1": 2,
+        "S8.6": 2,
+        "S1.12": 1,
+        "S1.3": 1,
+        "S2.2": 1,
+        "S2.6": 1,
+        "S2.7": 1,
+        "S2.8": 1,
+        "S5.6": 1,
+        "S7.1": 1,
+        "S8.4": 1
+      },
+      "ejesConteo": {
+        "equipos": 5,
+        "diseno": 4,
+        "gestion": 2,
+        "codigo": 1,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "equipos": 38,
+        "diseno": 31,
+        "gestion": 15,
+        "codigo": 8,
+        "personas": 8
+      },
+      "ejemplosPorEje": {
+        "diseno": [
+          "aprobar un diseño técnico",
+          "modificar diseños técnicos",
+          "preparar prototipos de producción",
+          "crear modelos virtuales de productos"
+        ],
+        "codigo": [
+          "utilizar software de dibujo técnico"
+        ],
+        "equipos": [
+          "regular instrumentos mecatrónicos",
+          "manejar el sistema de propulsión de buques",
+          "inspeccionar líneas de transmisión subterráneas",
+          "soldar componentes electrónicos"
+        ],
+        "gestion": [
+          "analizar procesos de producción para introducir mejoras",
+          "realizar planificación de recursos"
+        ],
+        "personas": [
+          "capacitar a empleados"
+        ]
+      }
+    },
+    "C09": {
+      "escoUri": "http://data.europa.eu/esco/occupation/ac1fc6a9-70d2-475c-8fa0-82ef83830968",
+      "escoTitulo": "ingeniero medioambiental/ingeniera medioambiental",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 13,
+      "totalHabilidadesClasificadas": 11,
+      "conteoEscoNivel1": {
+        "S3": 4,
+        "S1": 3,
+        "S2": 3,
+        "S4": 2,
+        "S5": 1
+      },
+      "conteoEscoNivel2": {
+        "S3.3": 3,
+        "S1.11": 2,
+        "S2.1": 2,
+        "S4.1": 2,
+        "S1.5": 1,
+        "S2.7": 1,
+        "S3.4": 1,
+        "S5.6": 1
+      },
+      "ejesConteo": {
+        "personas": 5,
+        "codigo": 2,
+        "diseno": 2,
+        "gestion": 2
+      },
+      "ejesPorcentaje": {
+        "personas": 45,
+        "codigo": 18,
+        "diseno": 18,
+        "gestion": 18
+      },
+      "ejemplosPorEje": {
+        "diseno": [
+          "modificar diseños técnicos",
+          "aprobar un diseño técnico"
+        ],
+        "personas": [
+          "procesar las solicitudes de los clientes siguiendo el Reglamento REACH 1907/2006",
+          "cumplir la normativa sobre materiales prohibidos",
+          "realizar auditorías ambientales",
+          "asesorar sobre recuperación ambiental"
+        ],
+        "codigo": [
+          "analizar datos medioambientales",
+          "utilizar software de dibujo técnico"
+        ],
+        "gestion": [
+          "desarrollar estrategias de recuperación ambiental",
+          "abordar cuestiones de salud pública"
+        ]
+      }
+    },
+    "C10": {
+      "escoUri": "http://data.europa.eu/esco/occupation/5fd69ee2-2042-4280-85e1-8f1462886987",
+      "escoTitulo": "ingeniero de minas especialista en proyección y desarrollo/ingeniera de minas especialista en proyección y desarrollo",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 20,
+      "totalHabilidadesClasificadas": 16,
+      "conteoEscoNivel1": {
+        "S1": 7,
+        "S4": 6,
+        "S5": 2,
+        "S2": 1,
+        "S3": 1,
+        "S6": 1
+      },
+      "conteoEscoNivel2": {
+        "S1.1": 2,
+        "S1.13": 2,
+        "S1.9": 2,
+        "S4.1": 2,
+        "S4.8": 2,
+        "S1.5": 1,
+        "S2.7": 1,
+        "S3.3": 1,
+        "S4.2": 1,
+        "S4.9": 1,
+        "S5.5": 1,
+        "S5.6": 1,
+        "S6.13": 1
+      },
+      "ejesConteo": {
+        "gestion": 8,
+        "codigo": 3,
+        "diseno": 2,
+        "personas": 2,
+        "equipos": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 50,
+        "codigo": 19,
+        "diseno": 13,
+        "personas": 13,
+        "equipos": 6
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "supervisar operaciones de construcción de minas",
+          "desarrollar métodos de extracción alternativos",
+          "comunicarse con grupos de presión contra la minería",
+          "tomar decisiones operativas de forma autónoma"
+        ],
+        "diseno": [
+          "preparar informes técnicos",
+          "preparar informes sobre asuntos relacionados con el trabajo"
+        ],
+        "codigo": [
+          "utilizar software de programación minera",
+          "evaluar proyectos de desarrollo minero",
+          "utilizar un ordenador"
+        ],
+        "equipos": [
+          "gestionar rocas estériles"
+        ],
+        "personas": [
+          "garantizar el cumplimiento de la legislación en materia de seguridad",
+          "asesorar sobre equipos de minería"
+        ]
+      }
+    },
+    "C11": {
+      "escoUri": "http://data.europa.eu/esco/occupation/71f09c8b-a172-408c-b9e7-32e580e39ff6",
+      "escoTitulo": "médico generalista/médica generalista",
+      "origen": "esencial+opcional",
+      "totalHabilidadesAnalizadas": 8,
+      "totalHabilidadesClasificadas": 5,
+      "conteoEscoNivel1": {
+        "S1": 3,
+        "S3": 2,
+        "S4": 2,
+        "S2": 1
+      },
+      "conteoEscoNivel2": {
+        "S1.15": 2,
+        "S1.5": 1,
+        "S2.1": 1,
+        "S3.2": 1,
+        "S3.6": 1,
+        "S4.3": 1,
+        "S4.8": 1
+      },
+      "ejesConteo": {
+        "personas": 3,
+        "gestion": 2
+      },
+      "ejesPorcentaje": {
+        "personas": 60,
+        "gestion": 40
+      },
+      "ejemplosPorEje": {
+        "personas": [
+          "proporcionar servicios de asistencia sanitaria de medicina general a los pacientes",
+          "contribuir a la educación en el campo de la medicina",
+          "proporcionar atención a grupos de pacientes con determinadas características"
+        ],
+        "gestion": [
+          "gestionar el equipo multidisciplinar involucrado en el cuidado del paciente",
+          "gestionar la partida presupuestaria de una unidad sanitaria"
+        ]
+      }
+    },
+    "C12": {
+      "escoUri": "http://data.europa.eu/esco/occupation/5ee264b2-9bc5-40f6-9db3-c87143af6b2d",
+      "escoTitulo": "enfermero/enfermera",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 16,
+      "totalHabilidadesClasificadas": 13,
+      "conteoEscoNivel1": {
+        "S3": 5,
+        "S6": 4,
+        "S1": 3,
+        "S2": 2,
+        "S8": 1
+      },
+      "conteoEscoNivel2": {
+        "S3.3": 3,
+        "S3.2": 2,
+        "S6.1": 2,
+        "S6.3": 2,
+        "S1.2": 1,
+        "S1.5": 1,
+        "S1.8": 1,
+        "S2.2": 1,
+        "S2.8": 1,
+        "S8.6": 1
+      },
+      "ejesConteo": {
+        "equipos": 6,
+        "personas": 6,
+        "gestion": 1
+      },
+      "ejesPorcentaje": {
+        "equipos": 46,
+        "personas": 46,
+        "gestion": 8
+      },
+      "ejemplosPorEje": {
+        "equipos": [
+          "transportar muestras de sangre",
+          "etiquetar muestras de sangre",
+          "supervisar las constantes vitales de un paciente",
+          "obtener muestras biológicas de pacientes"
+        ],
+        "personas": [
+          "cumplir la legislación reguladora de la asistencia sanitaria",
+          "gestionar el control de las infecciones dentro de las instalaciones",
+          "garantizar la seguridad de los usuarios de la asistencia sanitaria",
+          "hacer una venopunción"
+        ],
+        "gestion": [
+          "comunicarse de forma efectiva en el sistema sanitario"
+        ]
+      }
+    },
+    "C13": {
+      "escoUri": "http://data.europa.eu/esco/occupation/52ded7d7-11df-42e3-b90a-d7f4b70fb4b9",
+      "escoTitulo": "psicólogo/psicóloga",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 18,
+      "totalHabilidadesClasificadas": 13,
+      "conteoEscoNivel1": {
+        "S3": 9,
+        "S2": 6,
+        "S1": 2
+      },
+      "conteoEscoNivel2": {
+        "S2.1": 4,
+        "S3.1": 3,
+        "S3.2": 3,
+        "S3.3": 3,
+        "S2.8": 2,
+        "S1.5": 1,
+        "S1.7": 1
+      },
+      "ejesConteo": {
+        "personas": 11,
+        "equipos": 2
+      },
+      "ejesPorcentaje": {
+        "personas": 85,
+        "equipos": 15
+      },
+      "ejemplosPorEje": {
+        "equipos": [
+          "supervisar la evolución terapéutica",
+          "examinar patrones de comportamiento"
+        ],
+        "personas": [
+          "seguir las directrices clínicas",
+          "recetar medicamentos",
+          "relacionarse con los usuarios de la asistencia sanitaria",
+          "practicar la escucha activa"
+        ]
+      }
+    },
+    "C14": {
+      "escoUri": "http://data.europa.eu/esco/occupation/e52b5707-7097-4dbc-ac61-054e917da241",
+      "escoTitulo": "odontólogo/odontóloga",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 61,
+      "totalHabilidadesClasificadas": 46,
+      "conteoEscoNivel1": {
+        "S3": 26,
+        "S1": 14,
+        "S2": 8,
+        "S4": 5,
+        "S6": 1,
+        "S8": 1
+      },
+      "conteoEscoNivel2": {
+        "S3.2": 19,
+        "S3.3": 6,
+        "S1.5": 5,
+        "S2.1": 4,
+        "S1.8": 3,
+        "S1.2": 2,
+        "S1.3": 2,
+        "S1.7": 2,
+        "S2.2": 2,
+        "S4.8": 2,
+        "S2.7": 1,
+        "S2.8": 1,
+        "S3.1": 1,
+        "S4.1": 1,
+        "S4.2": 1,
+        "S4.4": 1,
+        "S6.1": 1,
+        "S8.6": 1
+      },
+      "ejesConteo": {
+        "personas": 35,
+        "gestion": 7,
+        "equipos": 3,
+        "codigo": 1
+      },
+      "ejesPorcentaje": {
+        "personas": 76,
+        "gestion": 15,
+        "equipos": 7,
+        "codigo": 2
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "aplicar técnicas organizativas",
+          "garantizar la administración adecuada de las citas",
+          "proporcionar estrategias de tratamiento para hacer frente a los desafíos para la salud humana",
+          "supervisar al personal de odontología"
+        ],
+        "personas": [
+          "contribuir a la continuidad de la asistencia sanitaria",
+          "corregir anomalías de la articulación temporomandibular",
+          "tratar casos de mala oclusión dental",
+          "gestionar pacientes edéntulos"
+        ],
+        "equipos": [
+          "realizar inspecciones clínicas",
+          "seleccionar materiales para aparatos de ortodoncia",
+          "colocar ortodoncia"
+        ],
+        "codigo": [
+          "interpretar resultados de exámenes médicos"
+        ]
+      }
+    },
+    "C15": {
+      "escoUri": "http://data.europa.eu/esco/occupation/8a53f8d3-d995-4c7b-a70d-d79f76bdcb3f",
+      "escoTitulo": "dietista",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 47,
+      "totalHabilidadesClasificadas": 36,
+      "conteoEscoNivel1": {
+        "S1": 20,
+        "S3": 10,
+        "S2": 8,
+        "S4": 4
+      },
+      "conteoEscoNivel2": {
+        "S1.5": 9,
+        "S1.3": 6,
+        "S3.3": 6,
+        "S2.1": 3,
+        "S3.2": 3,
+        "S4.1": 3,
+        "S1.8": 2,
+        "S2.7": 2,
+        "S2.8": 2,
+        "S1.12": 1,
+        "S1.2": 1,
+        "S1.7": 1,
+        "S2.2": 1,
+        "S3.5": 1,
+        "S4.2": 1
+      },
+      "ejesConteo": {
+        "personas": 25,
+        "gestion": 5,
+        "codigo": 2,
+        "diseno": 2,
+        "equipos": 2
+      },
+      "ejesPorcentaje": {
+        "personas": 69,
+        "gestion": 14,
+        "codigo": 6,
+        "diseno": 6,
+        "equipos": 6
+      },
+      "ejemplosPorEje": {
+        "diseno": [
+          "supervisar la alimentación en la asistencia sanitaria",
+          "Preparar materiales promocionales sobre nutrición"
+        ],
+        "personas": [
+          "aplicar ciencias de la salud",
+          "ofrecer sesiones de grupo sobre nutrición",
+          "asesorar a la industria alimentaria",
+          "educar en la prevención de enfermedades"
+        ],
+        "gestion": [
+          "comunicarse de forma efectiva en el sistema sanitario",
+          "reconocer los beneficios que los cambios de alimentación tienen en la salud",
+          "proporcionar estrategias de tratamiento para hacer frente a los desafíos para la salud humana",
+          "aplicar técnicas organizativas"
+        ],
+        "codigo": [
+          "realizar análisis nutricionales",
+          "medir el estado de salud y de nutrición utilizando las herramientas apropiadas"
+        ],
+        "equipos": [
+          "supervisar un plan nutricional",
+          "supervisar el estado nutricional de una persona"
+        ]
+      }
+    },
+    "C16": {
+      "escoUri": "http://data.europa.eu/esco/occupation/544cd9cf-e2ee-4ac0-8a02-7147af6b97d7",
+      "escoTitulo": "director de empresa/directora de empresa",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 28,
+      "totalHabilidadesClasificadas": 25,
+      "conteoEscoNivel1": {
+        "S4": 16,
+        "S1": 5,
+        "S2": 3,
+        "S3": 2
+      },
+      "conteoEscoNivel2": {
+        "S4.1": 10,
+        "S1.1": 2,
+        "S1.2": 2,
+        "S2.7": 2,
+        "S3.3": 2,
+        "S4.3": 2,
+        "S1.8": 1,
+        "S2.8": 1,
+        "S4.0": 1,
+        "S4.7": 1,
+        "S4.8": 1,
+        "S4.9": 1
+      },
+      "ejesConteo": {
+        "gestion": 22,
+        "personas": 2,
+        "equipos": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 88,
+        "personas": 8,
+        "equipos": 4
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "aplicar la perspicacia empresarial",
+          "planificar procedimientos de salud y seguridad",
+          "crear una estructura organizativa",
+          "contratar personal nuevo"
+        ],
+        "personas": [
+          "respetar las normas internas de una empresa",
+          "garantizar operaciones comerciales lícitas"
+        ],
+        "equipos": [
+          "supervisar indicadores clave de rendimiento"
+        ]
+      }
+    },
+    "C17": {
+      "escoUri": "http://data.europa.eu/esco/occupation/eda0d957-3c3c-4139-b89a-a18bc9e18897",
+      "escoTitulo": "contable",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 15,
+      "totalHabilidadesClasificadas": 12,
+      "conteoEscoNivel1": {
+        "S2": 9,
+        "S4": 4,
+        "S1": 1,
+        "S3": 1
+      },
+      "conteoEscoNivel2": {
+        "S2.2": 3,
+        "S2.7": 3,
+        "S2.6": 2,
+        "S4.3": 2,
+        "S1.13": 1,
+        "S2.8": 1,
+        "S3.3": 1,
+        "S4.2": 1,
+        "S4.4": 1
+      },
+      "ejesConteo": {
+        "gestion": 6,
+        "codigo": 3,
+        "diseno": 1,
+        "equipos": 1,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 50,
+        "codigo": 25,
+        "diseno": 8,
+        "equipos": 8,
+        "personas": 8
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "calcular impuestos",
+          "gestionar cuentas",
+          "preparar los formularios de autoliquidaciones fiscales",
+          "explicar los registros contables"
+        ],
+        "codigo": [
+          "detectar errores contables",
+          "analizar el rendimiento financiero de una empresa",
+          "interpretar estados financieros"
+        ],
+        "diseno": [
+          "elaborar procedimientos contables"
+        ],
+        "personas": [
+          "cumplir las obligaciones estatutarias"
+        ],
+        "equipos": [
+          "garantizar el cumplimiento de los convenios de contabilidad"
+        ]
+      }
+    },
+    "C18": {
+      "escoUri": "http://data.europa.eu/esco/occupation/99492920-e5a5-4dba-9e5a-93193147198c",
+      "escoTitulo": "economista",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 8,
+      "totalHabilidadesClasificadas": 3,
+      "conteoEscoNivel1": {
+        "S2": 8
+      },
+      "conteoEscoNivel2": {
+        "S2.1": 3,
+        "S2.7": 2,
+        "S2.2": 1,
+        "S2.4": 1,
+        "S2.6": 1
+      },
+      "ejesConteo": {
+        "codigo": 2,
+        "gestion": 1
+      },
+      "ejesPorcentaje": {
+        "codigo": 67,
+        "gestion": 33
+      },
+      "ejemplosPorEje": {
+        "codigo": [
+          "analizar las tendencias económicas",
+          "aplicar métodos de análisis estadísticos"
+        ],
+        "gestion": [
+          "ejecutar cálculos matemáticos analíticos"
+        ]
+      }
+    },
+    "C19": {
+      "escoUri": "http://data.europa.eu/esco/occupation/4791e217-d607-40d5-9f84-df1d0a071cbc",
+      "escoTitulo": "especialista en mercadotecnia",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 16,
+      "totalHabilidadesClasificadas": 13,
+      "conteoEscoNivel1": {
+        "S4": 6,
+        "S2": 5,
+        "S1": 4,
+        "S3": 1
+      },
+      "conteoEscoNivel2": {
+        "S4.1": 6,
+        "S1.2": 2,
+        "S2.1": 2,
+        "S2.7": 2,
+        "S1.5": 1,
+        "S1.7": 1,
+        "S2.2": 1,
+        "S3.4": 1
+      },
+      "ejesConteo": {
+        "gestion": 9,
+        "personas": 3,
+        "codigo": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 69,
+        "personas": 23,
+        "codigo": 8
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "utilizar distintos métodos de comunicación",
+          "integrar estrategias de marketing en la estrategia global",
+          "definir requisitos técnicos",
+          "identificar nichos de mercado"
+        ],
+        "codigo": [
+          "analizar los factores externos a una empresa"
+        ],
+        "personas": [
+          "responder a consultas",
+          "utilizar técnicas de asesoramiento",
+          "realizar entrevistas de investigación"
+        ]
+      }
+    },
+    "C20": {
+      "escoUri": "http://data.europa.eu/esco/occupation/b87a7a27-ee74-4e5e-b274-84a3cab27bf4",
+      "escoTitulo": "director de importación y exportación/directora de importación y exportación",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 18,
+      "totalHabilidadesClasificadas": 11,
+      "conteoEscoNivel1": {
+        "S2": 5,
+        "S1": 4,
+        "S4": 4,
+        "S3": 2,
+        "S5": 1
+      },
+      "conteoEscoNivel2": {
+        "S2.2": 2,
+        "S2.7": 2,
+        "S3.3": 2,
+        "S1.1": 1,
+        "S1.15": 1,
+        "S1.8": 1,
+        "S1.9": 1,
+        "S2.8": 1,
+        "S4.0": 1,
+        "S4.1": 1,
+        "S4.2": 1,
+        "S4.8": 1,
+        "S5.5": 1
+      },
+      "ejesConteo": {
+        "gestion": 5,
+        "codigo": 3,
+        "personas": 2,
+        "equipos": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 45,
+        "codigo": 27,
+        "personas": 18,
+        "equipos": 9
+      },
+      "ejemplosPorEje": {
+        "personas": [
+          "supervisar la documentación de las transacciones comerciales",
+          "garantizar el cumplimiento de los requisitos de aduanas"
+        ],
+        "codigo": [
+          "gestionar el riesgo de las transacciones de comercio internacional",
+          "tener competencias informáticas",
+          "entender la terminología comercial y financiera"
+        ],
+        "gestion": [
+          "aplicar la gestión de conflictos",
+          "gestionar procesos",
+          "dirigir las operaciones de distribución",
+          "realizar una evaluación del rendimiento"
+        ],
+        "equipos": [
+          "supervisar el funcionamiento del mercado internacional"
+        ]
+      }
+    },
+    "C21": {
+      "escoUri": "http://data.europa.eu/esco/occupation/974d4eab-fbee-4c52-b16e-73bdd8c25b53",
+      "escoTitulo": "abogado/abogada",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 11,
+      "totalHabilidadesClasificadas": 8,
+      "conteoEscoNivel1": {
+        "S1": 7,
+        "S2": 2,
+        "S3": 2
+      },
+      "conteoEscoNivel2": {
+        "S1.1": 2,
+        "S1.2": 2,
+        "S1.4": 2,
+        "S1.5": 1,
+        "S2.2": 1,
+        "S2.7": 1,
+        "S3.3": 1,
+        "S3.4": 1
+      },
+      "ejesConteo": {
+        "gestion": 4,
+        "personas": 3,
+        "codigo": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 50,
+        "personas": 38,
+        "codigo": 13
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "proteger los intereses del cliente",
+          "negociar en asuntos jurídicos",
+          "presentar argumentos de forma persuasiva",
+          "negociar honorarios de abogacía"
+        ],
+        "personas": [
+          "interpretar la ley",
+          "mantener la confidencialidad",
+          "responder a consultas"
+        ],
+        "codigo": [
+          "examinar pruebas jurídicas"
+        ]
+      }
+    },
+    "C22": {
+      "escoUri": "http://data.europa.eu/esco/occupation/a47f82d3-4cf7-4abf-bb36-2c8cbad28234",
+      "escoTitulo": "periodista",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 13,
+      "totalHabilidadesClasificadas": 6,
+      "conteoEscoNivel1": {
+        "S1": 7,
+        "S2": 4
+      },
+      "conteoEscoNivel2": {
+        "S1.2": 3,
+        "S1.13": 2,
+        "S2.4": 2,
+        "S1.7": 1,
+        "S1.8": 1,
+        "S2.1": 1,
+        "S2.9": 1
+      },
+      "ejesConteo": {
+        "gestion": 3,
+        "diseno": 2,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 50,
+        "diseno": 33,
+        "personas": 17
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "participar en reuniones editoriales",
+          "desarrollar una red profesional",
+          "establecer contactos para el mantenimiento del flujo de noticias"
+        ],
+        "personas": [
+          "entrevistar a personas"
+        ],
+        "diseno": [
+          "utilizar técnicas de escritura específicas",
+          "aplicar reglas gramaticales y ortográficas"
+        ]
+      }
+    },
+    "C23": {
+      "escoUri": "http://data.europa.eu/esco/occupation/5efb2c08-ba3a-4659-a2e4-1883f54e77b6",
+      "escoTitulo": "profesor de educación secundaria y bachillerato/profesora de educación secundaria y bachillerato",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 21,
+      "totalHabilidadesClasificadas": 17,
+      "conteoEscoNivel1": {
+        "S1": 9,
+        "S4": 7,
+        "S3": 2,
+        "S2": 1
+      },
+      "conteoEscoNivel2": {
+        "S4.8": 6,
+        "S1.3": 4,
+        "S1.2": 3,
+        "S3.3": 2,
+        "S1.12": 1,
+        "S1.8": 1,
+        "S2.9": 1,
+        "S4.1": 1
+      },
+      "ejesConteo": {
+        "gestion": 10,
+        "personas": 6,
+        "diseno": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 59,
+        "personas": 35,
+        "diseno": 6
+      },
+      "ejemplosPorEje": {
+        "personas": [
+          "recopilar material del curso",
+          "procedimientos de educación secundaria",
+          "prestar asistencia en el aprendizaje del alumnado",
+          "enseñar a partir de la propia experiencia"
+        ],
+        "gestion": [
+          "gestionar las relaciones del alumnado",
+          "observar progresos de estudiantes",
+          "colaborar con el personal de apoyo educativo",
+          "supervisar el comportamiento del alumnado"
+        ],
+        "diseno": [
+          "preparar el contenido de una clase"
+        ]
+      }
+    },
+    "C24": {
+      "escoUri": "http://data.europa.eu/esco/occupation/4b05bef2-ded4-4b09-ab94-f4c6a555a775",
+      "escoTitulo": "trabajador social/trabajadora social",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 59,
+      "totalHabilidadesClasificadas": 46,
+      "conteoEscoNivel1": {
+        "S1": 22,
+        "S3": 14,
+        "S4": 11,
+        "S2": 4,
+        "S5": 1
+      },
+      "conteoEscoNivel2": {
+        "S1.2": 12,
+        "S3.1": 6,
+        "S3.3": 6,
+        "S4.8": 5,
+        "S1.9": 3,
+        "S4.2": 3,
+        "S1.1": 2,
+        "S1.7": 2,
+        "S2.7": 2,
+        "S1.13": 1,
+        "S1.6": 1,
+        "S1.8": 1,
+        "S2.2": 1,
+        "S2.9": 1,
+        "S3.4": 1,
+        "S3.6": 1,
+        "S4.0": 1,
+        "S4.5": 1,
+        "S4.9": 1,
+        "S5.5": 1
+      },
+      "ejesConteo": {
+        "gestion": 26,
+        "personas": 16,
+        "codigo": 3,
+        "diseno": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 57,
+        "personas": 35,
+        "codigo": 7,
+        "diseno": 2
+      },
+      "ejemplosPorEje": {
+        "personas": [
+          "prevenir problemas sociales",
+          "explicar la legislación de forma transparente a los usuarios de los servicios sociales",
+          "cumplir las normas de actuación en los servicios sociales",
+          "practicar la escucha activa"
+        ],
+        "gestion": [
+          "prestar servicios sociales en diferentes comunidades culturales",
+          "involucrar a usuarios y cuidadores en la planificación sanitaria",
+          "dotar al trabajo social de una identidad profesional",
+          "reflexionar sobre la práctica"
+        ],
+        "codigo": [
+          "aplicar un enfoque holístico a los servicios sociales",
+          "revisar planes de servicios sociales",
+          "tener competencias informáticas"
+        ],
+        "diseno": [
+          "informar sobre desarrollo social"
+        ]
+      }
+    },
+    "C25": {
+      "escoUri": "http://data.europa.eu/esco/occupation/8c3f536e-ba66-4321-ba40-363dc39f129b",
+      "escoTitulo": "arquitecto/arquitecta",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 25,
+      "totalHabilidadesClasificadas": 21,
+      "conteoEscoNivel1": {
+        "S1": 16,
+        "S2": 5,
+        "S4": 2,
+        "S3": 1,
+        "S5": 1
+      },
+      "conteoEscoNivel2": {
+        "S1.11": 9,
+        "S1.12": 3,
+        "S2.1": 3,
+        "S1.1": 1,
+        "S1.13": 1,
+        "S1.5": 1,
+        "S1.7": 1,
+        "S2.2": 1,
+        "S2.7": 1,
+        "S3.3": 1,
+        "S4.1": 1,
+        "S4.3": 1,
+        "S5.6": 1
+      },
+      "ejesConteo": {
+        "diseno": 13,
+        "gestion": 4,
+        "personas": 3,
+        "codigo": 1
+      },
+      "ejesPorcentaje": {
+        "diseno": 62,
+        "gestion": 19,
+        "personas": 14,
+        "codigo": 5
+      },
+      "ejemplosPorEje": {
+        "diseno": [
+          "satisfacer los requisitos técnicos",
+          "diseñar edificios",
+          "redactar un proyecto arquitectónico",
+          "considerar restricciones en diseño arquitectónico"
+        ],
+        "personas": [
+          "identificar las necesidades del cliente",
+          "cumplir la normativa de construcción",
+          "asesorar sobre temas de construcción"
+        ],
+        "gestion": [
+          "analizar problemas para buscar soluciones o posibilidades de mejora",
+          "negociar con las partes interesadas",
+          "ejecutar estudio de viabilidad",
+          "determinar los recursos humanos necesarios"
+        ],
+        "codigo": [
+          "utilizar programas de diseño asistido por ordenador"
+        ]
+      }
+    },
+    "C26": {
+      "escoUri": "http://data.europa.eu/esco/occupation/69bcbb0a-8d80-4ecd-b0a4-9adea2a40de2",
+      "escoTitulo": "diseñador gráfico/diseñadora gráfica",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 12,
+      "totalHabilidadesClasificadas": 8,
+      "conteoEscoNivel1": {
+        "S1": 8,
+        "S5": 2,
+        "S2": 1
+      },
+      "conteoEscoNivel2": {
+        "S1.12": 3,
+        "S5.6": 2,
+        "S1.11": 1,
+        "S1.13": 1,
+        "S1.4": 1,
+        "S1.7": 1,
+        "S1.8": 1,
+        "S2.1": 1
+      },
+      "ejesConteo": {
+        "diseno": 5,
+        "codigo": 2,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "diseno": 63,
+        "codigo": 25,
+        "personas": 13
+      },
+      "ejemplosPorEje": {
+        "personas": [
+          "identificar las necesidades del cliente"
+        ],
+        "codigo": [
+          "convertir un borrador en un boceto virtual",
+          "utilizar paquetes de software creativo"
+        ],
+        "diseno": [
+          "diseñar infografías",
+          "diseñar prototipos",
+          "respetar los formatos de publicación",
+          "traducir conceptos de requisitos en diseños visuales"
+        ]
+      }
+    },
+    "C27": {
+      "escoUri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+      "escoTitulo": "desarrollador de software/desarrolladora de software",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 15,
+      "totalHabilidadesClasificadas": 11,
+      "conteoEscoNivel1": {
+        "S5": 6,
+        "S2": 4,
+        "S4": 3,
+        "S1": 2
+      },
+      "conteoEscoNivel2": {
+        "S5.1": 4,
+        "S2.1": 3,
+        "S4.1": 2,
+        "S1.11": 1,
+        "S1.12": 1,
+        "S2.2": 1,
+        "S4.2": 1,
+        "S5.5": 1,
+        "S5.6": 1
+      },
+      "ejesConteo": {
+        "codigo": 6,
+        "gestion": 3,
+        "diseno": 2
+      },
+      "ejesPorcentaje": {
+        "codigo": 55,
+        "gestion": 27,
+        "diseno": 18
+      },
+      "ejemplosPorEje": {
+        "codigo": [
+          "depurar software",
+          "analizar especificaciones de software",
+          "utilizar herramientas de ingeniería de software asistida por ordenador",
+          "utilizar software de dibujo técnico"
+        ],
+        "gestion": [
+          "gestionar proyectos de ingeniería",
+          "desarrollar métodos de migración automatizada",
+          "definir requisitos técnicos"
+        ],
+        "diseno": [
+          "crear diagrama de flujo",
+          "utilizar patrones de diseño de software"
+        ]
+      }
+    },
+    "C28": {
+      "escoUri": "http://data.europa.eu/esco/occupation/81480b40-a318-47f3-9b2c-56b69ed67d95",
+      "escoTitulo": "administrador de redes de TIC/administradora de redes de TIC",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 15,
+      "totalHabilidadesClasificadas": 13,
+      "conteoEscoNivel1": {
+        "S5": 9,
+        "S2": 3,
+        "S1": 1,
+        "S3": 1,
+        "S8": 1
+      },
+      "conteoEscoNivel2": {
+        "S5.2": 7,
+        "S5.5": 2,
+        "S1.11": 1,
+        "S2.1": 1,
+        "S2.2": 1,
+        "S2.7": 1,
+        "S3.3": 1,
+        "S8.8": 1
+      },
+      "ejesConteo": {
+        "codigo": 9,
+        "diseno": 1,
+        "equipos": 1,
+        "gestion": 1,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "codigo": 69,
+        "diseno": 8,
+        "equipos": 8,
+        "gestion": 8,
+        "personas": 8
+      },
+      "ejemplosPorEje": {
+        "diseno": [
+          "diseñar una red informática"
+        ],
+        "codigo": [
+          "gestionar servicios de alojamiento del correo electrónico",
+          "definir reglas para cortafuegos",
+          "aplicar herramientas de diagnóstico de red de las TIC",
+          "gestionar máquinas de virtualización de las TIC"
+        ],
+        "gestion": [
+          "prever futuras necesidades de redes de TIC"
+        ],
+        "personas": [
+          "aplicar políticas de uso de sistemas TIC"
+        ],
+        "equipos": [
+          "instalar equipos electrónicos de comunicación"
+        ]
+      }
+    },
+    "C29": {
+      "escoUri": "http://data.europa.eu/esco/occupation/aaeec9a7-dc57-4485-890c-86b3eef735f9",
+      "escoTitulo": "agente del servicio de asistencia de TIC",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 15,
+      "totalHabilidadesClasificadas": 10,
+      "conteoEscoNivel1": {
+        "S5": 4,
+        "S1": 3,
+        "S2": 2,
+        "S3": 2,
+        "S4": 2
+      },
+      "conteoEscoNivel2": {
+        "S3.4": 2,
+        "S4.2": 2,
+        "S5.2": 2,
+        "S1.3": 1,
+        "S1.7": 1,
+        "S1.9": 1,
+        "S2.2": 1,
+        "S2.9": 1,
+        "S5.5": 1,
+        "S5.6": 1
+      },
+      "ejesConteo": {
+        "codigo": 4,
+        "personas": 4,
+        "gestion": 2
+      },
+      "ejesPorcentaje": {
+        "codigo": 40,
+        "personas": 40,
+        "gestion": 20
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "gestionar el calendario de tareas",
+          "priorizar las solicitudes"
+        ],
+        "personas": [
+          "asistir a clientes",
+          "identificar las necesidades del cliente",
+          "comunicarse con los clientes",
+          "dar soporte a los usuarios de sistemas de TIC"
+        ],
+        "codigo": [
+          "utilizar software de gestión de relaciones con clientes",
+          "resolver problemas de sistemas TIC",
+          "utilizar sistema de tickets de TIC",
+          "proporcionar soporte de TIC"
+        ]
+      }
+    },
+    "C30": {
+      "escoUri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+      "escoTitulo": "desarrollador web/desarrolladora web",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 12,
+      "totalHabilidadesClasificadas": 9,
+      "conteoEscoNivel1": {
+        "S5": 6,
+        "S1": 3,
+        "S2": 3
+      },
+      "conteoEscoNivel2": {
+        "S5.1": 4,
+        "S1.12": 2,
+        "S1.11": 1,
+        "S2.1": 1,
+        "S2.2": 1,
+        "S2.4": 1,
+        "S5.2": 1,
+        "S5.5": 1
+      },
+      "ejesConteo": {
+        "codigo": 6,
+        "diseno": 3
+      },
+      "ejesPorcentaje": {
+        "codigo": 67,
+        "diseno": 33
+      },
+      "ejemplosPorEje": {
+        "codigo": [
+          "utilizar lenguajes de marcado",
+          "utilizar bibliotecas de software",
+          "depurar software",
+          "aplicar diseño de interfaz de una web"
+        ],
+        "diseno": [
+          "utilizar patrones de diseño de software",
+          "traducir conceptos de requisitos en diseños visuales",
+          "crear diagrama de flujo"
+        ]
+      }
+    },
+    "C31": {
+      "escoUri": "http://data.europa.eu/esco/occupation/5791a961-4717-4230-a245-a4082a675f04",
+      "escoTitulo": "ingeniero técnico de automatización/ingeniera técnica de automatización",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 14,
+      "totalHabilidadesClasificadas": 11,
+      "conteoEscoNivel1": {
+        "S1": 4,
+        "S2": 4,
+        "S6": 3,
+        "S5": 2,
+        "S8": 1
+      },
+      "conteoEscoNivel2": {
+        "S2.8": 2,
+        "S6.5": 2,
+        "S1.11": 1,
+        "S1.12": 1,
+        "S1.2": 1,
+        "S1.8": 1,
+        "S2.1": 1,
+        "S2.2": 1,
+        "S5.2": 1,
+        "S5.7": 1,
+        "S6.8": 1,
+        "S8.0": 1
+      },
+      "ejesConteo": {
+        "equipos": 7,
+        "diseno": 2,
+        "codigo": 1,
+        "gestion": 1
+      },
+      "ejesPorcentaje": {
+        "equipos": 64,
+        "diseno": 18,
+        "codigo": 9,
+        "gestion": 9
+      },
+      "ejemplosPorEje": {
+        "equipos": [
+          "controlar máquinas automáticas",
+          "inspeccionar la calidad de los productos",
+          "someter productos a ensayo",
+          "programar sistemas de control de máquinas"
+        ],
+        "gestion": [
+          "actuar de enlace con los ingenieros"
+        ],
+        "codigo": [
+          "instalar componentes de automatización"
+        ],
+        "diseno": [
+          "modificar diseños técnicos",
+          "preparar prototipos de producción"
+        ]
+      }
+    },
+    "C32": {
+      "escoUri": "http://data.europa.eu/esco/occupation/4ad4024e-d1d3-4dea-b6d1-2c7948111dce",
+      "escoTitulo": "mecánico de vehículos/mecánica de vehículos",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 22,
+      "totalHabilidadesClasificadas": 16,
+      "conteoEscoNivel1": {
+        "S2": 6,
+        "S6": 4,
+        "S8": 4,
+        "S1": 3,
+        "S3": 3
+      },
+      "conteoEscoNivel2": {
+        "S2.8": 4,
+        "S3.3": 2,
+        "S8.7": 2,
+        "S1.7": 1,
+        "S1.8": 1,
+        "S1.9": 1,
+        "S2.2": 1,
+        "S2.9": 1,
+        "S3.4": 1,
+        "S6.11": 1,
+        "S6.13": 1,
+        "S6.7": 1,
+        "S6.8": 1,
+        "S8.0": 1,
+        "S8.8": 1
+      },
+      "ejesConteo": {
+        "equipos": 12,
+        "personas": 4
+      },
+      "ejesPorcentaje": {
+        "equipos": 75,
+        "personas": 25
+      },
+      "ejemplosPorEje": {
+        "equipos": [
+          "mantener la limpieza de la zona de trabajo",
+          "utilizar las herramientas tradicionales de una caja de herramientas",
+          "llevar a cabo la reparación de vehículos",
+          "realizar pruebas a los vehículos"
+        ],
+        "personas": [
+          "identificar las necesidades del cliente",
+          "utilizar equipos de protección adecuados",
+          "aplicar normas de salud y seguridad",
+          "proporcionar a clientes información sobre reparaciones"
+        ]
+      }
+    },
+    "C33": {
+      "escoUri": "http://data.europa.eu/esco/occupation/5df63943-f1bc-4438-90f1-92768a7a23c8",
+      "escoTitulo": "electricista industrial",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 14,
+      "totalHabilidadesClasificadas": 12,
+      "conteoEscoNivel1": {
+        "S8": 5,
+        "S2": 3,
+        "S3": 3,
+        "S1": 1,
+        "S6": 1
+      },
+      "conteoEscoNivel2": {
+        "S8.8": 4,
+        "S2.8": 3,
+        "S3.3": 3,
+        "S1.9": 1,
+        "S6.7": 1,
+        "S8.6": 1
+      },
+      "ejesConteo": {
+        "equipos": 9,
+        "personas": 3
+      },
+      "ejesPorcentaje": {
+        "equipos": 75,
+        "personas": 25
+      },
+      "ejemplosPorEje": {
+        "personas": [
+          "utilizar equipamiento de seguridad en obras de construcción",
+          "trabajar de forma ergonómica",
+          "respetar procedimientos de salud y seguridad en la construcción"
+        ],
+        "equipos": [
+          "instalar equipos eléctricos y electrónicos",
+          "examinar materiales de construcción",
+          "inspeccionar suministros eléctricos",
+          "utilizar herramientas de precisión"
+        ]
+      }
+    },
+    "C34": {
+      "escoUri": "http://data.europa.eu/esco/occupation/87d0795a-d41f-47ee-979f-0ab7d73836e7",
+      "escoTitulo": "auxiliar de enfermería",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 30,
+      "totalHabilidadesClasificadas": 20,
+      "conteoEscoNivel1": {
+        "S3": 12,
+        "S1": 11,
+        "S2": 2,
+        "S4": 1
+      },
+      "conteoEscoNivel2": {
+        "S3.2": 6,
+        "S1.8": 4,
+        "S3.3": 4,
+        "S1.2": 2,
+        "S1.5": 2,
+        "S1.9": 2,
+        "S2.8": 2,
+        "S3.6": 2,
+        "S1.7": 1,
+        "S4.2": 1
+      },
+      "ejesConteo": {
+        "personas": 15,
+        "gestion": 3,
+        "equipos": 2
+      },
+      "ejesPorcentaje": {
+        "personas": 75,
+        "gestion": 15,
+        "equipos": 10
+      },
+      "ejemplosPorEje": {
+        "personas": [
+          "relacionarse con los usuarios de la asistencia sanitaria",
+          "aplicar ciencias de la salud",
+          "realizar asistencia de enfermería",
+          "practicar la asistencia sanitaria centrada en la persona"
+        ],
+        "equipos": [
+          "vigilar las constantes vitales básicas de un paciente",
+          "identificar anomalías"
+        ],
+        "gestion": [
+          "comunicarse de forma efectiva en el sistema sanitario",
+          "comunicarse con el personal de enfermería",
+          "planificar asistencia de enfermería"
+        ]
+      }
+    },
+    "C35": {
+      "escoUri": "http://data.europa.eu/esco/occupation/1009be17-7efd-45f1-a033-566bf179c588",
+      "escoTitulo": "chef",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 17,
+      "totalHabilidadesClasificadas": 15,
+      "conteoEscoNivel1": {
+        "S3": 5,
+        "S6": 5,
+        "S1": 4,
+        "S2": 1,
+        "S4": 1
+      },
+      "conteoEscoNivel2": {
+        "S3.5": 4,
+        "S1.11": 2,
+        "S6.2": 2,
+        "S1.3": 1,
+        "S1.8": 1,
+        "S2.8": 1,
+        "S3.3": 1,
+        "S4.8": 1,
+        "S6.11": 1,
+        "S6.13": 1,
+        "S6.7": 1
+      },
+      "ejesConteo": {
+        "diseno": 6,
+        "equipos": 6,
+        "personas": 2,
+        "gestion": 1
+      },
+      "ejesPorcentaje": {
+        "diseno": 40,
+        "equipos": 40,
+        "personas": 13,
+        "gestion": 7
+      },
+      "ejemplosPorEje": {
+        "diseno": [
+          "usar técnicas de cocina",
+          "pensar creativamente en el ámbito de los alimentos y las bebidas",
+          "usar técnicas de preparación de alimentos",
+          "planificar menús"
+        ],
+        "personas": [
+          "dar instrucciones al personal de cocina",
+          "observar la legislación relevante sobre salud seguridad higiene y otros relativa a las comidas"
+        ],
+        "equipos": [
+          "realizar el relevo de la zona de preparación de alimentos",
+          "mantener equipos de cocina a la temperatura adecuada",
+          "utilizar herramientas para cortar alimentos",
+          "control de gastos"
+        ],
+        "gestion": [
+          "gestionar recursos humanos"
+        ]
+      }
+    },
+    "C36": {
+      "escoUri": "http://data.europa.eu/esco/occupation/6c999fc7-c6b7-4ef3-a4b9-af124a1783a2",
+      "escoTitulo": "empleado de oficina/empleada de oficina",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 22,
+      "totalHabilidadesClasificadas": 16,
+      "conteoEscoNivel1": {
+        "S4": 8,
+        "S1": 6,
+        "S2": 5,
+        "S6": 2,
+        "S3": 1
+      },
+      "conteoEscoNivel2": {
+        "S4.4": 8,
+        "S1.2": 3,
+        "S1.13": 2,
+        "S2.3": 2,
+        "S2.4": 2,
+        "S1.8": 1,
+        "S2.2": 1,
+        "S3.4": 1,
+        "S6.1": 1,
+        "S6.2": 1
+      },
+      "ejesConteo": {
+        "gestion": 11,
+        "diseno": 2,
+        "equipos": 2,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 69,
+        "diseno": 13,
+        "equipos": 13,
+        "personas": 6
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "preparar correspondencia para clientes",
+          "realizar actividades corrientes de oficina",
+          "difundir comunicaciones internas",
+          "organizar los documentos de la empresa"
+        ],
+        "personas": [
+          "comunicarse con los clientes"
+        ],
+        "diseno": [
+          "aplicar reglas gramaticales y ortográficas",
+          "ajustar la forma al contenido"
+        ],
+        "equipos": [
+          "distribuir la correspondencia a los departamentos de la empresa",
+          "gestionar paquetes entregados"
+        ]
+      }
+    },
+    "C37": {
+      "escoUri": "http://data.europa.eu/esco/occupation/c3aae59e-1441-4b3e-bdd1-6da50dc7cf42",
+      "escoTitulo": "administrativo contable/administrativa contable",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 9,
+      "totalHabilidadesClasificadas": 5,
+      "conteoEscoNivel1": {
+        "S2": 5,
+        "S4": 3,
+        "S3": 1
+      },
+      "conteoEscoNivel2": {
+        "S2.2": 4,
+        "S4.3": 2,
+        "S2.7": 1,
+        "S3.3": 1,
+        "S4.4": 1
+      },
+      "ejesConteo": {
+        "gestion": 3,
+        "codigo": 1,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 60,
+        "codigo": 20,
+        "personas": 20
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "adjuntar los certificados contables a las transacciones contables",
+          "realizar operaciones de balance",
+          "utilizar sistemas de contabilidad"
+        ],
+        "codigo": [
+          "detectar errores contables"
+        ],
+        "personas": [
+          "cumplir las obligaciones estatutarias"
+        ]
+      }
+    },
+    "C38": {
+      "escoUri": "http://data.europa.eu/esco/occupation/51cd3a7a-eae6-4dc6-9f24-179d7ec6d230",
+      "escoTitulo": "analista de logística",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 18,
+      "totalHabilidadesClasificadas": 16,
+      "conteoEscoNivel1": {
+        "S2": 9,
+        "S4": 5,
+        "S5": 2,
+        "S1": 1
+      },
+      "conteoEscoNivel2": {
+        "S2.7": 6,
+        "S4.1": 3,
+        "S5.5": 2,
+        "S1.2": 1,
+        "S2.3": 1,
+        "S2.6": 1,
+        "S2.8": 1,
+        "S4.3": 1,
+        "S4.9": 1
+      },
+      "ejesConteo": {
+        "gestion": 11,
+        "codigo": 4,
+        "equipos": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 69,
+        "codigo": 25,
+        "equipos": 6
+      },
+      "ejemplosPorEje": {
+        "equipos": [
+          "detectar dificultades en la cadena de suministros"
+        ],
+        "codigo": [
+          "utilizar programas informáticos específicos para el análisis de datos",
+          "analizar las redes de las empresas de transporte",
+          "mantener bases de datos de tarifas de transporte de mercancías",
+          "realizar análisis de sistemas"
+        ],
+        "gestion": [
+          "coordinar con los equipos de gestión logística",
+          "revisar procedimientos de gestión de distribución",
+          "analizar estrategias de gestión de la cadena de suministro",
+          "gestionar el sistema de precios de la logística"
+        ]
+      }
+    },
+    "C39": {
+      "escoUri": "http://data.europa.eu/esco/occupation/356227b9-2263-4dbd-81e9-7dfc6d3f3af7",
+      "escoTitulo": "especialista en marketing en línea",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 20,
+      "totalHabilidadesClasificadas": 19,
+      "conteoEscoNivel1": {
+        "S1": 8,
+        "S4": 5,
+        "S5": 5,
+        "S2": 2
+      },
+      "conteoEscoNivel2": {
+        "S1.6": 5,
+        "S4.1": 3,
+        "S5.5": 2,
+        "S5.6": 2,
+        "S1.12": 1,
+        "S1.13": 1,
+        "S1.2": 1,
+        "S2.1": 1,
+        "S2.7": 1,
+        "S4.2": 1,
+        "S4.3": 1,
+        "S5.2": 1
+      },
+      "ejesConteo": {
+        "gestion": 11,
+        "codigo": 6,
+        "diseno": 2
+      },
+      "ejesPorcentaje": {
+        "gestion": 58,
+        "codigo": 32,
+        "diseno": 11
+      },
+      "ejemplosPorEje": {
+        "gestion": [
+          "elaborar estrategias de marketing digital",
+          "aplicar marketing en redes sociales",
+          "elaborar estrategias de marketing",
+          "aplicar pensamiento estratégico"
+        ],
+        "codigo": [
+          "utilizar programas informáticos de gestión de contenidos",
+          "editar vídeos",
+          "realizar pruebas de conversión",
+          "realizar un análisis de datos en línea"
+        ],
+        "diseno": [
+          "crear nuevos conceptos",
+          "realizar redacción publicitaria"
+        ]
+      }
+    },
+    "C40": {
+      "escoUri": "http://data.europa.eu/esco/occupation/53cdd34e-22f2-41bd-b3c7-de22bf9bbcae",
+      "escoTitulo": "director de establecimiento de hostelería/directora de establecimiento de hostelería",
+      "origen": "esencial",
+      "totalHabilidadesAnalizadas": 17,
+      "totalHabilidadesClasificadas": 15,
+      "conteoEscoNivel1": {
+        "S4": 8,
+        "S1": 4,
+        "S2": 3,
+        "S3": 1
+      },
+      "conteoEscoNivel2": {
+        "S4.3": 3,
+        "S1.6": 2,
+        "S2.8": 2,
+        "S4.1": 2,
+        "S1.2": 1,
+        "S1.9": 1,
+        "S2.6": 1,
+        "S3.3": 1,
+        "S4.2": 1,
+        "S4.4": 1,
+        "S4.8": 1
+      },
+      "ejesConteo": {
+        "gestion": 12,
+        "equipos": 2,
+        "personas": 1
+      },
+      "ejesPorcentaje": {
+        "gestion": 80,
+        "equipos": 13,
+        "personas": 7
+      },
+      "ejemplosPorEje": {
+        "equipos": [
+          "supervisar cuentas financieras",
+          "supervisar la política de la empresa"
+        ],
+        "gestion": [
+          "gestionar ingresos de la hostelería",
+          "establecer normas de salud, higiene, seguridad y protección",
+          "elaborar estrategias de marketing",
+          "desarrollar relaciones comerciales"
+        ],
+        "personas": [
+          "garantizar el cumplimiento de las normas de salud, seguridad e higiene"
+        ]
+      }
+    }
+  }
+}

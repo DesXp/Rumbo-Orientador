@@ -1,14 +1,13 @@
 "use client";
 
 import React from "react";
-import { Compass, LayoutGrid, Network, Scale } from "lucide-react";
+import { Compass, LayoutGrid, Network, Scale, X } from "lucide-react";
+import type {
+  StudentMemoryChip,
+  StudentMemoryChipKind,
+} from "@/lib/student-memory";
 
 export type CatalogTab = "explorar" | "mapa" | "curiosidad" | "comparar";
-
-interface MemoryChip {
-  key: string;
-  label: string;
-}
 
 interface CatalogModeTabsProps {
   totalCareers: number;
@@ -17,7 +16,8 @@ interface CatalogModeTabsProps {
   activeTab: CatalogTab;
   onTabChange: (tab: CatalogTab) => void;
   hasMemoryContext: boolean;
-  memoryChips: MemoryChip[];
+  memoryChips: StudentMemoryChip[];
+  onRemoveMemoryChip: (kind: StudentMemoryChipKind, value: string) => void;
   onApplyMemory: () => void;
 }
 
@@ -29,6 +29,7 @@ export function CatalogModeTabs({
   onTabChange,
   hasMemoryContext,
   memoryChips,
+  onRemoveMemoryChip,
   onApplyMemory,
 }: CatalogModeTabsProps) {
   return (
@@ -37,16 +38,27 @@ export function CatalogModeTabs({
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#10B981]/30 bg-[#ECFDF5]/60 px-4 py-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-bold text-[#065F46]">
-              De tu conversación con el Asistente IA:
+              Te interesó:
             </span>
-            {memoryChips.map((chip) => (
-              <span
-                key={chip.key}
-                className="rounded-full border border-[#6EE7B7] bg-white px-2.5 py-0.5 text-xs font-medium text-[#065F46]"
-              >
-                {chip.label}
-              </span>
-            ))}
+            {memoryChips.map((chip) => {
+              const displayLabel = chip.label.replace(/^Viste:\s*/i, "");
+              return (
+                <span
+                  key={chip.key}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#6EE7B7] bg-white py-0.5 pl-2.5 pr-1.5 text-xs font-medium text-[#065F46]"
+                >
+                  <span>{displayLabel}</span>
+                  <button
+                    type="button"
+                    aria-label={`Quitar ${displayLabel}`}
+                    onClick={() => onRemoveMemoryChip(chip.kind, chip.value)}
+                    className="inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full text-[#047857] transition-colors hover:bg-[#D1FAE5] hover:text-[#064E3B]"
+                  >
+                    <X className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                </span>
+              );
+            })}
           </div>
           <button
             type="button"
@@ -64,7 +76,7 @@ export function CatalogModeTabs({
             Catálogo de {totalCareers} carreras en Perú
           </h1>
           <p className="mt-1.5 text-sm text-[#4E5563] sm:text-base">
-            Explora qué se hace en cada carrera, sus conocimientos, aptitudes y entorno; activa los montos referenciales cuando quieras comparar.
+            Explora qué se hace en cada carrera, sus conocimientos, aptitudes y entorno; activa los sueldos y costos referenciales cuando quieras comparar.
           </p>
         </div>
 

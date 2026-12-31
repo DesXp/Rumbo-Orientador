@@ -136,7 +136,7 @@ export function CareerExplorerPanel({
 
   const filterKey = `${query}|${typeFilter}|${areaFilter}|${activityFilter}|${savedOnly}|${publicOnly}`;
   const visibleN = page.key === filterKey ? page.n : 12;
-  const { memory: studentMemory, recordExploredCareer } = useStudentMemory();
+  const { memory: studentMemory, recordExploredCareer, removeChip } = useStudentMemory();
   const { savedIds, toggleSaved } = useSavedCareers();
   const { detailItem, setDetailItem, openDetail, compareIds, setCompareIds, clearCompare, compareItems, toggleCompare } =
     useCareerComparator(items, recordExploredCareer);
@@ -352,6 +352,7 @@ export function CareerExplorerPanel({
         onTabChange={setTab}
         hasMemoryContext={hasMemoryContext}
         memoryChips={memoryPreviewChips}
+        onRemoveMemoryChip={removeChip}
         onApplyMemory={applyMemoryToCatalog}
       />
 
@@ -518,6 +519,8 @@ export function CareerExplorerPanel({
             items={items}
             savedIds={savedIds}
             compareIds={compareIds}
+            memoryCareerIds={studentMemory.carrerasExploradas.map((c) => c.id)}
+            memoryAreas={studentMemory.areasExploradas}
             onOpenDetail={openDetail}
             onToggleSaved={toggleSaved}
             onToggleCompare={toggleCompare}

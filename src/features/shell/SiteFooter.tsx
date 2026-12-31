@@ -66,7 +66,7 @@ export function SiteFooter({
                 aria-hidden="true"
               />
               <span>
-                Sin registro ni datos personales · Tu avance local caduca en 24 h.
+                Sin registro ni datos personales · Avance: 24 h · listas guardadas: 7 días.
               </span>
             </p>
           </div>
