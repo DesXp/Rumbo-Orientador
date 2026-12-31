@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Check,
   Compass,
   LayoutGrid,
   RotateCcw,
@@ -11,8 +10,7 @@ import {
   Table2,
   X,
 } from "lucide-react";
-import type { CareerCsvRow } from "@/lib/schemas";
-import { getAreaVisualTheme } from "@/lib/career-area-theme";
+import type { CatalogExplorerItem } from "@/types/catalog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { CatalogCareerCard } from "@/features/catalog/CatalogCareerCard";
@@ -28,16 +26,6 @@ import { useStudentMemory } from "@/hooks/useStudentMemory";
 import { useCareerComparator } from "@/hooks/useCareerComparator";
 import type { FamilyCatalogPreset } from "@/features/family/LandingFamilySection";
 
-export interface CatalogExplorerItem {
-  career: CareerCsvRow;
-  diaReal: string;
-  nivelTransformacion: "alta" | "media-alta" | "media" | "baja-media";
-  automatiza: string[];
-  habilidadesHumanas: string[];
-  microRetoTitulo: string;
-  microRetoDuracion: string;
-}
-
 interface CareerExplorerPanelProps {
   items: CatalogExplorerItem[];
   initialCareerId?: string | null;
@@ -47,7 +35,7 @@ interface CareerExplorerPanelProps {
   onStartGuided: () => void;
 }
 
-type TypeFilter = "todas" | "tecnica" | "universitaria" | "publica";
+type TypeFilter = "todas" | "tecnica" | "universitaria";
 type CatalogTab = "explorar" | "curiosidad" | "comparar";
 type DisplayMode = "galeria" | "tabla";
 
@@ -78,6 +66,7 @@ export function CareerExplorerPanel({
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("todas");
   const [areaFilter, setAreaFilter] = useState<string>("todas");
+  const [publicOnly, setPublicOnly] = useState(false);
   const [page, setPage] = useState({ key: "", n: 9 });
 
   function openComparatorTab() {
@@ -90,7 +79,7 @@ export function CareerExplorerPanel({
     });
   }
 
-  const filterKey = `${query}|${typeFilter}|${areaFilter}`;
+  const filterKey = `${query}|${typeFilter}|${areaFilter}|${publicOnly}`;
   const visibleN = page.key === filterKey ? page.n : 9;
   const { memory: studentMemory, recordExploredCareer } = useStudentMemory();
   const {
@@ -117,11 +106,13 @@ export function CareerExplorerPanel({
     if ("area" in initialPreset) {
       setTab("explorar");
       setAreaFilter(initialPreset.area);
+      setPublicOnly(false);
       setTypeFilter(initialPreset.type ?? "todas");
       setQuery("");
     } else if ("type" in initialPreset) {
       setTab("explorar");
-      setTypeFilter(initialPreset.type);
+      setTypeFilter(initialPreset.type === "publica" ? "todas" : initialPreset.type);
+      setPublicOnly(initialPreset.type === "publica");
       setAreaFilter("todas");
       setQuery("");
     } else if ("tab" in initialPreset) {
@@ -142,39 +133,22 @@ export function CareerExplorerPanel({
 
   function applyMemoryToCatalog() {
     setTab("explorar");
-    if (studentMemory.preferenciaModalidad === "tecnica") setTypeFilter("tecnica");
-    else if (studentMemory.preferenciaModalidad === "universitaria") setTypeFilter("universitaria");
-    else if (
-      studentMemory.presupuestoMensual === 0 ||
-      studentMemory.preferenciaModalidad === "publica"
-    ) {
-      setTypeFilter("publica");
-    }
+    setTypeFilter(studentMemory.preferenciaModalidad === "tecnica" ? "tecnica" : studentMemory.preferenciaModalidad === "universitaria" ? "universitaria" : "todas");
+    setPublicOnly(studentMemory.presupuestoMensual === 0 || studentMemory.preferenciaModalidad === "publica");
     const preferredArea =
       studentMemory.areasExploradas[0] ??
       SETPOINT_INTERESTS.find((i) => i.id === studentMemory.interesesIds[0])?.areasCsv[0];
     if (preferredArea) setAreaFilter(preferredArea);
   }
 
-  const typeCounts = useMemo(() => {
-    let tecnica = 0;
-    let universitaria = 0;
-    let publica = 0;
-    for (const { career } of items) {
-      if (career.tipo === "Programa técnico") tecnica++;
-      if (career.tipo === "Carrera universitaria") universitaria++;
-      if (career.pension_mensual_min_soles_ref === 0) publica++;
-    }
-    return { todas: items.length, tecnica, universitaria, publica };
-  }, [items]);
-
   const hasActiveFilters =
-    query.trim().length > 0 || typeFilter !== "todas" || areaFilter !== "todas";
+    query.trim().length > 0 || typeFilter !== "todas" || areaFilter !== "todas" || publicOnly;
 
   function resetFilters() {
     setQuery("");
     setTypeFilter("todas");
     setAreaFilter("todas");
+    setPublicOnly(false);
   }
 
   const areaCounts = useMemo(() => {
@@ -199,7 +173,7 @@ export function CareerExplorerPanel({
     return items.filter(({ career }) => {
       if (typeFilter === "tecnica" && career.tipo !== "Programa técnico") return false;
       if (typeFilter === "universitaria" && career.tipo !== "Carrera universitaria") return false;
-      if (typeFilter === "publica" && career.pension_mensual_min_soles_ref !== 0) return false;
+      if (publicOnly && career.pension_mensual_min_soles_ref !== 0) return false;
       if (areaFilter !== "todas" && career.area !== areaFilter) return false;
 
       if (expandedTerms.size > 0) {
@@ -218,7 +192,7 @@ export function CareerExplorerPanel({
       }
       return true;
     });
-  }, [items, query, typeFilter, areaFilter]);
+  }, [items, query, typeFilter, areaFilter, publicOnly]);
 
   const activeItems = displayMode === "tabla" ? filtered : filtered.slice(0, visibleN);
 
@@ -227,7 +201,7 @@ export function CareerExplorerPanel({
       ref={sectionRef}
       id="explorador-carreras"
       aria-label="Catálogo oficial de 40 carreras en Perú"
-      className="no-print scroll-mt-24 space-y-6 pb-24"
+      className="no-print mx-auto max-w-[1440px] scroll-mt-24 space-y-6 pb-24"
     >
       {hasMemoryContext && memoryPreviewChips.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#157A4B]/25 bg-[#EAF7F0] px-4 py-3">
@@ -383,81 +357,30 @@ export function CareerExplorerPanel({
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2 border-t border-[#E2DBD0] pt-4" role="group" aria-label="Tipo y financiamiento">
-              {(
-                [
-                  { id: "todas", label: "Todas", count: typeCounts.todas, tone: "obsidian" },
-                  { id: "tecnica", label: "Técnicas · 3 años", count: typeCounts.tecnica, tone: "obsidian" },
-                  { id: "universitaria", label: "Universitarias", count: typeCounts.universitaria, tone: "obsidian" },
-                  { id: "publica", label: "Pública sin pensión", count: typeCounts.publica, tone: "green" },
-                ] as const
-              ).map((f) => {
-                const active = typeFilter === f.id;
-                const activeStyle =
-                  f.tone === "green"
-                    ? "border-[#157A4B] bg-[#157A4B] text-[#FDFBF7]"
-                    : "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]";
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setTypeFilter(f.id)}
-                    className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-bold transition-colors ${
-                      active
-                        ? activeStyle
-                        : "border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F] hover:border-[#0E1117]"
-                    }`}
-                  >
-                    {active && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-                    <span>{f.label}</span>
-                    <span className={`font-data text-xs ${active ? "opacity-90" : "text-[#4E5563]"}`}>
-                      ({f.count})
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-wrap gap-1.5 border-t border-[#E2DBD0] pt-4" role="group" aria-label="Áreas profesionales">
-              <button
-                type="button"
-                aria-pressed={areaFilter === "todas"}
-                onClick={() => setAreaFilter("todas")}
-                className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition-colors ${
-                  areaFilter === "todas"
-                    ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
-                    : "border-[#CBC2B3] bg-[#F6F3EC] text-[#4E5563] hover:border-[#0E1117] hover:text-[#0E1117]"
-                }`}
-              >
-                <span>Todas ({items.length})</span>
-              </button>
-              {areaCounts.map(([area, count]) => {
-                const active = areaFilter === area;
-                const areaTheme = getAreaVisualTheme(area);
-                return (
-                  <button
-                    key={area}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setAreaFilter(area)}
-                    className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition-colors ${
-                      active
-                        ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
-                        : "border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F] hover:border-[#0E1117]"
-                    }`}
-                  >
-                    <span
-                      className={`h-2 w-2 shrink-0 rounded-full ${active ? "bg-[#FDFBF7]" : areaTheme.dotColor}`}
-                      aria-hidden="true"
-                    />
-                    <span>{area}</span>
-                    <span className={`font-data ${active ? "opacity-85" : "text-[#4E5563]"}`}>
-                      ({count})
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="grid gap-4 border-t border-[#DED7C9] pt-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
+              <div>
+                <p className="mb-2 text-sm font-bold text-[#4E5563]">Tipo de formación</p>
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Tipo de formación">
+                  {([ ["todas", "Todas"], ["tecnica", "Técnica"], ["universitaria", "Universitaria"] ] as const).map(([id, label]) => (
+                    <button key={id} type="button" aria-pressed={typeFilter === id} onClick={() => setTypeFilter(id)}
+                      className={`min-h-11 rounded-xl border px-3 text-sm font-bold ${typeFilter === id ? "border-[#17201D] bg-[#17201D] text-white" : "border-[#CBC2B3] bg-[#F5F1E8] text-[#17201D]"}`}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label htmlFor="catalog-area" className="mb-2 block text-sm font-bold text-[#4E5563]">Área profesional</label>
+                <select id="catalog-area" value={areaFilter} onChange={(e) => setAreaFilter(e.target.value)}
+                  className="min-h-11 w-full rounded-xl border border-[#CBC2B3] bg-[#F5F1E8] px-3 text-base text-[#17201D]">
+                  <option value="todas">Todas las áreas</option>
+                  {areaCounts.map(([area, count]) => <option key={area} value={area}>{area} ({count})</option>)}
+                </select>
+              </div>
+              <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[#CBC2B3] bg-[#F5F1E8] px-3 text-sm font-bold text-[#17201D]">
+                <input type="checkbox" checked={publicOnly} onChange={(e) => setPublicOnly(e.target.checked)} className="h-5 w-5 accent-[#216747]" />
+                Con opción pública
+              </label>
             </div>
           </div>
 

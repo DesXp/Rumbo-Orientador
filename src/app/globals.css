@@ -253,3 +253,13 @@
     height: auto !important;
   }
 }
+
+/* Superficies editoriales de Catálogo y Familia */
+.rumbo-editorial-canvas {
+  background-color: #f5f1e8;
+}
+.rumbo-topography, .rumbo-scene-fallback {
+  background-color: #f5f1e8;
+  background-image: repeating-radial-gradient(ellipse at 100% 0%, transparent 0 19px, rgba(49, 91, 72, 0.07) 20px 21px, transparent 22px 35px);
+}
+.rumbo-scene-fallback { background-color: #e7e0d2; }
