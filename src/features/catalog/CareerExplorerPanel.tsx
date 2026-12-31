@@ -33,6 +33,7 @@ interface CareerExplorerPanelProps {
   initialPreset?: FamilyCatalogPreset | null;
   onClearInitialPreset?: () => void;
   onStartGuided: () => void;
+  onEstimateFamilyCost: (id: string) => void;
 }
 
 type TypeFilter = "todas" | "tecnica" | "universitaria";
@@ -58,6 +59,7 @@ export function CareerExplorerPanel({
   initialPreset = null,
   onClearInitialPreset,
   onStartGuided,
+  onEstimateFamilyCost,
 }: CareerExplorerPanelProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [tab, setTab] = useState<CatalogTab>("explorar");
@@ -521,6 +523,7 @@ export function CareerExplorerPanel({
           {detailItem && (
             <CatalogCareerDetail
               item={detailItem}
+              onEstimateFamilyCost={() => { setDetailItem(null); onEstimateFamilyCost(detailItem.career.id); }}
               isComparing={compareIds.includes(detailItem.career.id)}
               onToggleCompare={toggleCompare}
               onClose={() => setDetailItem(null)}

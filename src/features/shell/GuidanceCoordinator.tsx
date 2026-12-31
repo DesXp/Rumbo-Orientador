@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { LandingHero } from "@/features/landing/LandingHero";
 import type { AudienceMode } from "@/types/audience";
 import type { FamilyCatalogPreset } from "@/features/family/LandingFamilySection";
-import type { CatalogExplorerItem } from "@/features/catalog/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 import type { ProfileRefinePatch } from "@/features/results/RefineProfileDialog";
 import type { ViewMode } from "@/features/shell/SiteNavbar";
 
@@ -69,6 +69,8 @@ interface GuidanceCoordinatorProps {
   viewMode: ViewMode;
   audience: AudienceMode;
   familyJumpSignal?: number;
+  familyBudgetCareerId?: string | null;
+  onOpenFamilyBudget: (id: string) => void;
   isAgentOpen?: boolean;
   onAudienceChange: (mode: AudienceMode) => void;
   catalogItems: CatalogExplorerItem[];
@@ -99,6 +101,8 @@ export function GuidanceCoordinator({
   viewMode,
   audience,
   familyJumpSignal = 0,
+  familyBudgetCareerId = null,
+  onOpenFamilyBudget,
   isAgentOpen = false,
   onAudienceChange,
   catalogItems,
@@ -171,6 +175,7 @@ export function GuidanceCoordinator({
             totalCareers={totalCareers}
             catalogItems={catalogItems}
             hasResult={Boolean(result)}
+            initialBudgetCareerId={familyBudgetCareerId}
             onStartExploration={() => onNavigate("focus")}
             onOpenFamilyChat={onOpenFamilyChat}
             onOpenCatalogPreset={onOpenCatalogPreset}
@@ -181,7 +186,7 @@ export function GuidanceCoordinator({
         <motion.main
           key={`view-${viewMode}`}
           {...transitionProps}
-          className="mx-auto w-full max-w-[1440px] flex-1 bg-white px-4 py-6 sm:px-6 lg:px-10"
+          className={`mx-auto w-full flex-1 px-4 py-6 sm:px-6 lg:px-10 ${viewMode === "catalog" ? "rumbo-editorial-canvas" : "max-w-[1440px] bg-white"}`}
         >
           {viewMode !== "focus" && errorMsg && (
             <div role="alert" className="mb-6">
@@ -216,6 +221,7 @@ export function GuidanceCoordinator({
               initialPreset={initialCatalogPreset}
               onClearInitialPreset={onClearInitialCatalogPreset}
               onStartGuided={() => onNavigate("focus")}
+              onEstimateFamilyCost={onOpenFamilyBudget}
             />
           )}
 

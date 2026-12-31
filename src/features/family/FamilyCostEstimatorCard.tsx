@@ -1,22 +1,30 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Calculator } from "lucide-react";
-import type { CatalogExplorerItem } from "@/features/catalog/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 import { calculateCareerFamilyBudget } from "@/lib/family-budget";
 
 interface FamilyCostEstimatorCardProps {
   catalogItems: CatalogExplorerItem[];
+  initialCareerId?: string | null;
 }
 
 export function FamilyCostEstimatorCard({
   catalogItems,
+  initialCareerId = null,
 }: FamilyCostEstimatorCardProps) {
-  const [selectedCareerId, setSelectedCareerId] = useState<string>("generic");
+  const [selectedCareerId, setSelectedCareerId] = useState<string>(() => catalogItems.some((item) => item.career.id === initialCareerId) ? initialCareerId! : "generic");
   const [modality, setModality] = useState<"publica" | "privada">("publica");
   const [years, setYears] = useState<3 | 5>(5);
   const [relocation, setRelocation] = useState(false);
+
+  useEffect(() => {
+    if (initialCareerId && catalogItems.some((item) => item.career.id === initialCareerId)) {
+      setSelectedCareerId(initialCareerId);
+    }
+  }, [initialCareerId, catalogItems]);
 
   const sortedCatalog = useMemo(
     () =>
@@ -72,7 +80,7 @@ export function FamilyCostEstimatorCard({
   const livingTotal = calc.monthlyLiving * livingMonthsPerYear * effectiveYears;
 
   return (
-    <section className="rounded-[22px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-7 lg:col-span-7">
+    <section id="presupuesto-familiar" className="scroll-mt-24 rounded-[22px] border border-[#E2DBD0] bg-[#FFFDF8] p-5 sm:p-7 lg:col-span-7">
       <div className="flex items-center justify-between gap-2">
         <div>
           <p className="font-data text-xs font-bold uppercase tracking-wider text-[#4E5563]">
@@ -187,7 +195,7 @@ export function FamilyCostEstimatorCard({
         </div>
 
         <div>
-          <p className="mb-1.5 text-xs font-bold text-[#4E5563]">Ciudad</p>
+          <p className="mb-1.5 text-xs font-bold text-[#4E5563]">Alojamiento</p>
           <div className="flex gap-1.5">
             {(
               [
@@ -216,7 +224,7 @@ export function FamilyCostEstimatorCard({
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <span className="block text-xs font-bold uppercase tracking-wider text-[#4E5563]">
-              Estimado mensual en ciclo de estudio
+              Estimado mensual durante los estudios
             </span>
             <span className="font-data text-3xl font-bold text-[#0E1117]">
               S/ {calc.totalMonthly.toLocaleString("es-PE")}
@@ -233,6 +241,16 @@ export function FamilyCostEstimatorCard({
           </div>
         </div>
 
+        <div className="space-y-2">
+          <div className="flex h-3 overflow-hidden rounded-full bg-[#E6DFD1]" aria-hidden="true">
+            <div className="bg-[#B83B12]" style={{ width: `${calc.totalMonthly ? (calc.monthlyTuition / calc.totalMonthly) * 100 : 0}%` }} />
+            <div className="bg-[#216747]" style={{ width: `${calc.totalMonthly ? (calc.monthlyLiving / calc.totalMonthly) * 100 : 0}%` }} />
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#4E5563]">
+            <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#B83B12]" aria-hidden="true" /> Pensión S/ {calc.monthlyTuition.toLocaleString("es-PE")}</span>
+            <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#216747]" aria-hidden="true" /> {relocation ? "Manutención" : "Pasajes y materiales"} S/ {calc.monthlyLiving.toLocaleString("es-PE")}</span>
+          </div>
+        </div>
         <div className="font-data space-y-1 border-t border-[#E2DBD0] pt-2.5 text-xs text-[#4E5563]">
           <div className="flex items-center justify-between gap-2">
             <span>

@@ -22,7 +22,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
-import type { CatalogExplorerItem } from "@/features/catalog/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 import { getAreaVisualTheme } from "@/lib/career-area-theme";
 import { getCareerMarketContext } from "@/lib/career-market-meta";
 import {
@@ -256,6 +256,9 @@ export function CareerPageClient({
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
+              <Link href={`/?vista=familias&carrera=${c.id}#presupuesto-familiar`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-bold text-white hover:bg-white/20">
+                <Wallet className="h-4 w-4" aria-hidden="true" /> Estimar costo familiar
+              </Link>
               <Link
                 href={`/?vista=conversar&carrera=${c.id}`}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#D94B1E] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B83B12]"

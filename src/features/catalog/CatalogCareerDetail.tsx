@@ -19,7 +19,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
-import type { CatalogExplorerItem } from "@/features/catalog/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 import { getAreaVisualTheme } from "@/lib/career-area-theme";
 import { getCareerMarketContext } from "@/lib/career-market-meta";
 import {
@@ -44,6 +44,7 @@ interface CatalogCareerDetailProps {
   isComparing: boolean;
   onToggleCompare: (id: string) => void;
   onStartGuided: () => void;
+  onEstimateFamilyCost?: () => void;
   onClose?: () => void;
 }
 
@@ -65,6 +66,7 @@ export function CatalogCareerDetail({
   isComparing,
   onToggleCompare,
   onStartGuided,
+  onEstimateFamilyCost,
   onClose,
 }: CatalogCareerDetailProps) {
   const [tab, setTab] = useState<"resumen" | "mapa" | "recursos" | "compartir">(
@@ -219,6 +221,7 @@ export function CatalogCareerDetail({
 
         {tab === "resumen" && (
           <div className="mt-4 space-y-4">
+            {onEstimateFamilyCost && <button type="button" onClick={onEstimateFamilyCost} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#216747] px-4 font-bold text-white hover:bg-[#0F5936]"><Wallet className="h-4 w-4" aria-hidden="true" /> Estimar costo familiar</button>}
             <section className="border-b border-[#E4E4E7] pb-4">
               <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                 Un día real

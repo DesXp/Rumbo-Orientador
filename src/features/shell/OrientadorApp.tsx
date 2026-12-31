@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { Toaster } from "sonner";
 import { useRumboSession } from "@/hooks/useRumboSession";
 import type { AudienceMode } from "@/types/audience";
-import type { CatalogExplorerItem } from "@/features/catalog/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 import {
   SiteNavbar,
   type LandingSectionId,
@@ -52,6 +52,7 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
   const [recoverOpen, setRecoverOpen] = useState(false);
   const [agentOpen, setAgentOpen] = useState(false);
   const [familyJumpSignal, setFamilyJumpSignal] = useState(0);
+  const [familyBudgetCareerId, setFamilyBudgetCareerId] = useState<string | null>(null);
   const [pendingCatalogCareerId, setPendingCatalogCareerId] = useState<
     string | null
   >(null);
@@ -157,9 +158,11 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
         setViewMode("focus");
         window.scrollTo({ top: 0, behavior: "auto" });
       } else if (vista === "familias") {
+        const requestedCareer = new URLSearchParams(window.location.search).get("carrera");
+        setFamilyBudgetCareerId(catalogItems.some((item) => item.career.id === requestedCareer) ? requestedCareer : null);
         setAudience("familia");
         setViewMode("families");
-        window.scrollTo({ top: 0, behavior: "auto" });
+        if (!window.location.hash) window.scrollTo({ top: 0, behavior: "auto" });
       } else if (vista === "conversar") {
         const rawCareer = new URLSearchParams(window.location.search)
           .get("carrera")
@@ -182,13 +185,14 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
     syncFromLocation();
     window.addEventListener("popstate", syncFromLocation);
     return () => window.removeEventListener("popstate", syncFromLocation);
-  }, [result]);
+  }, [result, catalogItems]);
 
   function handleNavigate(mode: ViewMode) {
     if (mode === "chat") {
       setAgentOpen(false);
     }
     if (mode === "families") {
+      setFamilyBudgetCareerId(null);
       setAudience("familia");
     }
     const targetUrl = getUrlForView(mode);
@@ -209,6 +213,13 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
     }
   }
 
+  function handleOpenFamilyBudget(id: string) {
+    if (!catalogItems.some((item) => item.career.id === id)) return;
+    handleNavigate("families");
+    setFamilyBudgetCareerId(id);
+    window.history.replaceState(null, "", `/?vista=familias&carrera=${encodeURIComponent(id)}#presupuesto-familiar`);
+  }
+
   function handleJumpToSection(sectionId: LandingSectionId) {
     if (sectionId === "para-familias") {
       if (viewMode === "results" && result) {
@@ -217,6 +228,7 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
         return;
       }
       setAudience("familia");
+      setFamilyBudgetCareerId(null);
       if (typeof window !== "undefined") {
         window.history.pushState(null, "", "/?vista=familias");
       }
@@ -273,7 +285,7 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
   }
 
   useEffect(() => {
-    if (viewMode !== "landing") {
+    if (viewMode !== "landing" && !(viewMode === "families" && window.location.hash)) {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
   }, [viewMode]);
@@ -324,6 +336,8 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
           viewMode={viewMode}
           audience={audience}
           familyJumpSignal={familyJumpSignal}
+          familyBudgetCareerId={familyBudgetCareerId}
+          onOpenFamilyBudget={handleOpenFamilyBudget}
           isAgentOpen={agentOpen}
           onAudienceChange={setAudience}
           catalogItems={catalogItems}

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   ArrowRight,
   Award,
@@ -14,9 +15,8 @@ import {
   Send,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { RumboAtmosphere } from "@/features/shared/RumboAtmosphere";
 import { FamilyCostEstimatorCard } from "@/features/family/FamilyCostEstimatorCard";
-import type { CatalogExplorerItem } from "@/features/catalog/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 import {
   PARENT_GRADE_CHECKLISTS,
   PERU_EDUCATION_PATHS,
@@ -39,6 +39,7 @@ interface LandingFamilySectionProps {
   totalCareers: number;
   catalogItems?: CatalogExplorerItem[];
   hasResult?: boolean;
+  initialBudgetCareerId?: string | null;
   onStartExploration: () => void;
   onOpenFamilyChat?: () => void;
   onOpenCatalogPreset?: (preset: FamilyCatalogPreset) => void;
@@ -74,6 +75,7 @@ export function LandingFamilySection({
   totalCareers,
   catalogItems = [],
   hasResult = false,
+  initialBudgetCareerId = null,
   onStartExploration,
   onOpenFamilyChat,
   onOpenCatalogPreset,
@@ -81,6 +83,13 @@ export function LandingFamilySection({
 }: LandingFamilySectionProps) {
   const [grade, setGrade] = useState<SchoolGradeId>("4to");
   const [topicId, setTopicId] = useState(CURIOSITY_TOPICS[0].id);
+
+  useEffect(() => {
+    const target = window.location.hash.slice(1) || (initialBudgetCareerId ? "presupuesto-familiar" : "");
+    if (!target) return;
+    const frame = window.requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ block: "start" }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [initialBudgetCareerId]);
 
   const activeChecklist = PARENT_GRADE_CHECKLISTS[grade];
   const activeTopic =
@@ -90,7 +99,7 @@ export function LandingFamilySection({
     <section
       id="para-familias"
       aria-label="Guía práctica para madres, padres y tutores"
-      className="w-full scroll-mt-24 overflow-x-hidden bg-[#F6F3EC] py-8 sm:py-12"
+      className="rumbo-editorial-canvas w-full scroll-mt-24 overflow-x-clip py-6 sm:py-10"
     >
       <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-10">
         {hasResult && onOpenResultsFamily && (
@@ -110,66 +119,30 @@ export function LandingFamilySection({
           </div>
         )}
 
-        {/* Cabecera Obsidian Editorial con puentes directos al ecosistema Rumbo */}
-        <header className="relative overflow-hidden rounded-[24px] bg-[#0E1117] p-6 text-[#FDFBF7] sm:p-9">
-          <RumboAtmosphere variant="obsidian" />
-          <div className="relative z-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <p className="font-data text-xs font-bold uppercase tracking-wider text-[#8FE0B7]">
-                Para madres, padres y tutores · Perú
-              </p>
-              <h1 className="mt-2 font-display text-3xl font-extrabold leading-[1.08] sm:text-4xl">
-                Qué puedes gestionar y revisar desde hoy para acompañar su elección
-              </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#D6D0C4] sm:text-base">
-                Trámites previos, becas y costos reales en soles conectados con las {totalCareers} carreras del catálogo y el asistente de Rumbo.
-              </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                <Button variant="primary" size="sm" onClick={onStartExploration}>
-                  <span>Hacer el recorrido juntos (2 min)</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
-                {onOpenFamilyChat && (
-                  <Button variant="outlineDark" size="sm" onClick={onOpenFamilyChat}>
-                    <MessageCircle className="h-4 w-4 text-[#8FE0B7]" aria-hidden="true" />
-                    <span>Consultar en Conversar (modo familia)</span>
-                  </Button>
-                )}
-                {onOpenCatalogPreset && (
-                  <Button
-                    variant="outlineDark"
-                    size="sm"
-                    onClick={() => onOpenCatalogPreset({ type: "publica" })}
-                  >
-                    <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-                    <span>Ver {publicCareersCount} carreras públicas</span>
-                  </Button>
-                )}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 divide-y divide-white/12 border-t border-white/12 pt-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:col-span-4 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-              <div className="py-2.5 sm:px-3 lg:px-0 lg:first:pt-0">
-                <p className="font-data text-lg font-bold text-[#8FE0B7]">
-                  {publicCareersCount} de {totalCareers}
-                </p>
-                <p className="text-xs text-[#D6D0C4]">Con opción pública sin pensión</p>
-              </div>
-              <div className="py-2.5 sm:px-3 lg:px-0">
-                <p className="font-display text-base font-extrabold text-[#FDFBF7]">4 caminos</p>
-                <p className="text-xs text-[#D6D0C4]">Universidad, IEST, EESP y oficios</p>
-              </div>
-              <div className="py-2.5 sm:px-3 lg:px-0">
-                <p className="font-data text-base font-bold text-[#F6A583]">SISFOH · Beca 18</p>
-                <p className="text-xs text-[#D6D0C4]">Trámites que conviene adelantar</p>
-              </div>
+        <header className="grid overflow-hidden rounded-[24px] border border-[#DED7C9] bg-[#FFFDF8] lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="rumbo-topography flex flex-col justify-center p-6 sm:p-9">
+            <p className="text-sm font-bold text-[#216747]">Para madres, padres y tutores</p>
+            <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight text-[#17201D] sm:text-4xl">Acompañar su elección, paso a paso</h1>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-[#4E5563]">Exploren {totalCareers} carreras y sus caminos educativos, calculen gastos referenciales y revisen los apoyos disponibles en Perú.</p>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <a href="#presupuesto-familiar" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#B83B12] px-4 font-bold text-white hover:bg-[#8F2A09]">Estimar presupuesto <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+              <button type="button" onClick={onStartExploration} className="min-h-11 rounded-xl border border-[#CBC2B3] bg-[#FFFDF8] px-4 font-bold text-[#17201D]">Explorar juntos</button>
+              {onOpenCatalogPreset && <button type="button" onClick={() => onOpenCatalogPreset({ type: "publica" })} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#CBC2B3] bg-[#FFFDF8] px-4 font-bold text-[#17201D]"><LayoutGrid className="h-4 w-4" aria-hidden="true" /> Ver {publicCareersCount} con opción pública</button>}
+              {onOpenFamilyChat && <button type="button" onClick={onOpenFamilyChat} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#CBC2B3] bg-[#FFFDF8] px-4 font-bold text-[#17201D]"><MessageCircle className="h-4 w-4" aria-hidden="true" /> Consultar a Rumbo</button>}
             </div>
           </div>
+          <div className="relative min-h-48 overflow-hidden lg:min-h-72">
+            <Image src="/images/stitch/family-table.png" alt="Ilustración de una familia conversando sobre estudios" fill sizes="(max-width: 1023px) 100vw, 45vw" className="object-cover" />
+          </div>
         </header>
+        <nav aria-label="Accesos de la guía familiar" className="flex flex-wrap gap-2">
+          {([ ["#pasos-familiares", "Pasos por grado"], ["#rutas-educativas", "Rutas educativas"], ["#presupuesto-familiar", "Presupuesto"], ["#apoyo-familiar", "Becas y apoyo"] ] as const).map(([href, label]) => (
+            <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-xl border border-[#DED7C9] bg-[#FFFDF8] px-4 text-sm font-bold text-[#315B48] hover:border-[#315B48]">{label}</a>
+          ))}
+        </nav>
 
         {/* BLOQUE 1: Checklist previo por grado */}
-        <section className="rounded-[22px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-7">
+        <section id="pasos-familiares" className="scroll-mt-24 rounded-[22px] border border-[#E2DBD0] bg-[#FFFDF8] p-5 sm:p-7">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#157A4B]">
@@ -242,7 +215,7 @@ export function LandingFamilySection({
         </section>
 
         {/* BLOQUE 2: Mapa de 4 caminos reales conectados al Catálogo */}
-        <section className="rounded-[22px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-7">
+        <section id="rutas-educativas" className="scroll-mt-24 rounded-[22px] border border-[#E2DBD0] bg-[#FFFDF8] p-5 sm:p-7">
           <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
             <GraduationCap className="h-4 w-4" aria-hidden="true" />
             <span>Rutas formativas en Perú</span>
@@ -271,6 +244,11 @@ export function LandingFamilySection({
                     <p className="mt-1 text-xs font-bold text-[#157A4B]">
                       {path.degree}
                     </p>
+                    {path.id !== "artes-emprendimiento" && (
+                      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#E6DFD1]" aria-hidden="true">
+                        <div className="h-full rounded-full bg-[#216747]" style={{ width: `${(path.id === "universitaria" ? 7 : path.id === "tecnica" ? 4 : 5) / 7 * 100}%` }} />
+                      </div>
+                    )}
                     <p className="mt-2 text-sm leading-relaxed text-[#4E5563]">
                       {path.detail}
                     </p>
@@ -305,9 +283,9 @@ export function LandingFamilySection({
 
         {/* BLOQUE 3: Simulador conectado a las 40 carreras reales + Becas */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <FamilyCostEstimatorCard catalogItems={catalogItems} />
+          <FamilyCostEstimatorCard catalogItems={catalogItems} initialCareerId={initialBudgetCareerId} />
 
-          <section className="flex flex-col justify-between rounded-[22px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-7 lg:col-span-5">
+          <section id="apoyo-familiar" className="flex flex-col justify-between scroll-mt-24 rounded-[22px] border border-[#E2DBD0] bg-[#FFFDF8] p-5 sm:p-7 lg:col-span-5">
             <div>
               <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#157A4B]">
                 <Award className="h-4 w-4" aria-hidden="true" />
@@ -376,7 +354,7 @@ export function LandingFamilySection({
         </div>
 
         {/* BLOQUE 4: Compartir por WhatsApp */}
-        <section className="rounded-[22px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-7">
+        <section className="scroll-mt-24 rounded-[22px] border border-[#E2DBD0] bg-[#FFFDF8] p-5 sm:p-7">
           <p className="text-xs font-extrabold uppercase tracking-wider text-[#157A4B]">
             Acción rápida hoy
           </p>
