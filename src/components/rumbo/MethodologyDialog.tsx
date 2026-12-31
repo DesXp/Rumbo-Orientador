@@ -1,7 +1,13 @@
 "use client";
 
 import React from "react";
-import { BookOpenCheck, Calculator, Database, ShieldCheck } from "lucide-react";
+import {
+  BookOpenCheck,
+  Calculator,
+  Database,
+  ExternalLink,
+  ShieldCheck,
+} from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -14,64 +20,106 @@ interface MethodologyDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
+const OFFICIAL_SOURCE_LINKS = [
+  {
+    name: "TUNI.PE · SUNEDU",
+    detail: "Universidades licenciadas y oferta académica oficial.",
+    href: "https://www.tuni.pe/",
+  },
+  {
+    name: "Mi Carrera · MTPE",
+    detail: "Demanda laboral formal e ingresos referenciales en Perú.",
+    href: "https://micarrera.trabajo.gob.pe/",
+  },
+  {
+    name: "Beca 18 · PRONABEC",
+    detail: "Requisitos, cronogramas y becas integrales vigentes.",
+    href: "https://www.pronabec.gob.pe/beca-18/",
+  },
+  {
+    name: "MINEDU · Superior Tecnológica",
+    detail: "Institutos y escuelas técnicas públicas licenciadas.",
+    href: "https://www.minedu.gob.pe/superior-tecnologica/",
+  },
+  {
+    name: "INEI · Empleo y Demografía",
+    detail: "Indicadores nacionales de empleo juvenil y proyecciones.",
+    href: "https://www.inei.gob.pe/",
+  },
+  {
+    name: "WEF · Future of Jobs 2025",
+    detail: "Referencia global sobre cambio de habilidades hacia 2030.",
+    href: "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
+  },
+] as const;
+
 export function MethodologyDialog({
   open,
   onOpenChange,
 }: MethodologyDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogTitle>Metodología, fuentes y alcance exploratorio</DialogTitle>
-        <DialogDescription>
-          Cómo calcula Rumbo tus 3 rutas reversibles con transparencia, respaldo teórico y sin caja negra.
+      <DialogContent className="border-[#E4E4E7] bg-white text-[#14181F]">
+        <DialogTitle className="text-xl font-extrabold text-[#0E1117]">
+          Fuentes públicas y metodología
+        </DialogTitle>
+        <DialogDescription className="text-sm text-[#4E5563]">
+          Respaldo transparente, enlaces directos para verificar cada dato y alcance del orientador.
         </DialogDescription>
 
         <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#14181F]">
-          <section className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+          <section className="rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5]/75 p-4">
             <div className="flex items-center gap-2 font-extrabold text-[#0E1117]">
-              <BookOpenCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <h3>1. Constructos psicológicos (Tamizaje breve)</h3>
+              <Database className="h-4 w-4 shrink-0 text-[#D94B1E]" aria-hidden="true" />
+              <h3>1. Enlaces a fuentes verificables</h3>
             </div>
-            <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>
-                <strong>Intereses modernos SETPOINT + RIASEC ultrabreve:</strong> combinamos las 8 dimensiones de intereses de <strong>SETPOINT</strong> (<em>Su et al., 2019; validaciones breves 2023–2025</em>) con micro-escenarios situacionales (<strong>SJT</strong>) de elección forzada inspirados en <strong>18REST-2</strong> (<em>Martins et al., 2025</em>; <em>Lee et al., 2025</em>) que reducen el sesgo de deseabilidad social frente a tests Likert largos.
-              </li>
-              <li>
-                <strong>Fortalezas aplicadas y autoeficacia (SCCT · Lent, Brown &amp; Hackett):</strong> prioriza 8 dominios de habilidades transferibles (alineados a <strong>O*NET Cross-Functional Skills</strong>) y distingue entre desinterés real y falta de exposición o duda de capacidad, sin castigar áreas entrenables (en línea con <em>Faz-Tapia et al., 2026</em>).
-              </li>
-              <li>
-                <strong>Horizonte cercano (EFT 2 años) y valores ocupacionales (Dawis &amp; Lofquist):</strong> pondera estabilidad temprana, profundidad técnica, autonomía creativa o impacto social para contrastar Plan A, Plan B y Plan C.
-              </li>
-            </ul>
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {OFFICIAL_SOURCE_LINKS.map((src) => (
+                <a
+                  key={src.name}
+                  href={src.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-xl border border-[#E4E4E7] bg-white p-3 transition-colors hover:border-[#0E1117]"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-[#0E1117] group-hover:text-[#D94B1E]">
+                      {src.name}
+                    </span>
+                    <ExternalLink
+                      className="h-3.5 w-3.5 shrink-0 text-[#71717A] group-hover:text-[#D94B1E]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <p className="mt-1 text-xs leading-snug text-[#4E5563]">
+                    {src.detail}
+                  </p>
+                </a>
+              ))}
+            </div>
           </section>
 
-          <section className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+          <section className="rounded-2xl border border-[#E4E4E7] bg-white p-4">
             <div className="flex items-center gap-2 font-extrabold text-[#0E1117]">
-              <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <h3>2. Motor neuro-simbólico auditable (0% alucinación)</h3>
+              <Calculator className="h-4 w-4 shrink-0 text-[#157A4B]" aria-hidden="true" />
+              <h3>2. Cómo se calculan las opciones</h3>
             </div>
-            <p className="mt-1.5">
-              La IA generativa <strong>nunca</strong> inventa carreras ni calcula puntajes. Un motor matemático determinista traduce tus intereses <strong>SETPOINT</strong>, fortalezas <strong>SCCT</strong> y escenarios <strong>SJT</strong> a un perfil <strong>RIASEC</strong> y evalúa las 40 opciones del catálogo base mediante: <strong>Afinidad del perfil (40 pts)</strong> + <strong>Cursos MINEDU AD/A/B/C (25 pts)</strong> + <strong>Intereses SETPOINT, fortalezas y horizonte a 2 años (20 pts)</strong> + <strong>Viabilidad económica y valores (15 pts)</strong>, garantizando paridad técnica (3 años) y universitaria.
+            <p className="mt-1.5 text-sm text-[#4E5563]">
+              El asistente <strong className="text-[#0E1117]">nunca</strong> inventa carreras ni puntajes: evalúa las 40 opciones del catálogo combinando afinidad por intereses (40 pts), cursos escolares relacionados (25 pts), fortalezas y horizonte cercano (20 pts) y viabilidad económica (15 pts), asegurando paridad entre rutas técnicas de 3 años y universitarias.
             </p>
           </section>
 
-          <section className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+          <section className="rounded-2xl border border-[#E4E4E7] bg-white p-4">
             <div className="flex items-center gap-2 font-extrabold text-[#0E1117]">
-              <Database className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <h3>3. Separación transparente de fuentes</h3>
+              <BookOpenCheck className="h-4 w-4 shrink-0 text-[#0E1117]" aria-hidden="true" />
+              <h3>3. Base vocacional y separación de datos</h3>
             </div>
-            <ul className="mt-2 list-disc space-y-1 pl-5">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[#4E5563]">
               <li>
-                <strong>Catálogo base (Manantial · 40 opciones C01–C40):</strong> nombre, tipo, duración, requisitos, cursos, salidas laborales y <em>pensiones mensuales referenciales</em> (la modalidad pública sin pensión no elimina gastos de admisión, materiales, pasajes ni titulación).
+                <strong className="text-[#0E1117]">Dimensiones y escenarios:</strong> combina intereses <strong>SETPOINT</strong>, perfil <strong>RIASEC</strong>, habilidades transferibles <strong>SCCT / O*NET</strong> y valores ocupacionales.
               </li>
               <li>
-                <strong>Datos oficiales de Perú (capa verificada con alcance explícito):</strong> demanda formal proyectada en empresas privadas de 20+ trabajadores (<strong>MTPE Mi Carrera / EDO 2025</strong>), informalidad nacional 69,3% / juvenil 84,0% y tasa de actividad por nivel educativo (<strong>INEI Empleo Nacional, II Trim. 2026</strong>), transición demográfica hacia 2040–2045 y 24,1% de población de 60+ al 2050 (<strong>INEI Lib1743 / CEPLAN</strong>), 61% de financiamiento privado en educación superior (<strong>OCDE, 2026</strong>) y licenciamiento + vacantes públicas (<strong>MINEDU 2025–2026</strong>: 51 institutos públicos licenciados de 246 totales; 343 IEST públicos con 48 000 vacantes sin pensión).
-              </li>
-              <li>
-                <strong>Estimaciones orientativas del equipo (capa separada):</strong> los rangos de ingreso inicial, la manutención referencial con mudanza (~S/ 1,260/mes, variable por ciudad) y el supuesto privado intermedio (50% del tope del catálogo cuando se desactiva la opción pública) son referencias del equipo. Contrasta siempre los montos vigentes en <strong>Mi Carrera (MTPE)</strong>, <strong>PRONABEC</strong> y cada institución licenciada.
-              </li>
-              <li>
-                <strong>Contexto global de habilidades al 2030 (separado de Perú):</strong> <strong>WEF Future of Jobs Report 2025</strong> (encuesta a más de 1 000 grandes empleadores globales: 39% recambio de habilidades y +78M empleos netos). Se presenta solo como referencia global complementaria, no como predicción de empleo formal en Perú.
+                <strong className="text-[#0E1117]">Capa referencial separada:</strong> los rangos de ingreso inicial, la manutención referencial fuera de ciudad (~S/ 1,260/mes) y pensiones de referencia se muestran para orientar y deben contrastarse en cada institución.
               </li>
             </ul>
           </section>
@@ -79,10 +127,19 @@ export function MethodologyDialog({
           <section className="rounded-2xl border border-[#D97706]/30 bg-[#FFFBEB] p-4 text-[#78350F]">
             <div className="flex items-center gap-2 font-extrabold text-[#92400E]">
               <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <h3>4. Alcance ético y limitaciones</h3>
+              <h3>4. Alcance orientador</h3>
             </div>
-            <p className="mt-1.5">
-              Rumbo es una <strong>herramienta de tamizaje exploratorio inicial</strong>, no un diagnóstico psicológico ni clínico. A los 15–17 años los intereses son dinámicos y entrenables. Para una evaluación integral, acude a <strong>SOVIO (MTPE, gratuito)</strong> o al psicólogo/a de tu colegio. En fase de escalamiento se contempla validación de contenido con psicólogos educativos (<em>V de Aiken</em>) y prueba piloto escolar.
+            <p className="mt-1.5 text-xs leading-relaxed">
+              Rumbo es una herramienta exploratoria inicial y no reemplaza una evaluación psicológica integral. Si deseas orientación presencial gratuita en Perú, puedes acudir al servicio{" "}
+              <a
+                href="https://www.gob.pe/mtpe"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline underline-offset-2 hover:text-[#0E1117]"
+              >
+                SOVIO del MTPE
+              </a>{" "}
+              o al departamento psicopedagógico de tu institución.
             </p>
           </section>
         </div>

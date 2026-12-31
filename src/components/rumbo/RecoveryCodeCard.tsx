@@ -109,9 +109,13 @@ export function RecoveryCodeCard({ result }: RecoveryCodeCardProps) {
           </div>
         )}
 
+        <div className="rounded-xl border border-[#D97706]/30 bg-[#FFFBEB] px-3.5 py-2.5 text-xs leading-relaxed text-[#92400E]">
+          <strong>Almacenamiento temporal de sesión piloto:</strong> este código vive solo en memoria del servidor (máx. 24 h) y puede expirar si la instancia se reinicia. Para guardar tus rutas de forma permanente, usa <strong>«Guardar respaldo local»</strong> en el menú <strong>Sesión</strong>.
+        </div>
+
         <p className="flex items-center gap-1.5 text-xs font-semibold text-[#0F5936]">
           <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>Sin datos personales (código temporal en memoria del servidor, hasta 24 h sin reinicios; guarda tu respaldo local para conservarlo siempre).</span>
+          <span>100% anónimo: no almacena tu nombre, DNI, correo ni el historial del chat.</span>
         </p>
       </CardContent>
     </Card>

@@ -26,6 +26,7 @@ import { getStudentMemoryChips, hasStudentMemorySignals } from "@/lib/student-me
 import { normalizeText } from "@/lib/utils";
 import { useStudentMemory } from "@/hooks/useStudentMemory";
 import { useCareerComparator } from "@/hooks/useCareerComparator";
+import type { FamilyCatalogPreset } from "@/components/rumbo/LandingFamilySection";
 
 export interface CatalogExplorerItem {
   career: CareerCsvRow;
@@ -41,6 +42,8 @@ interface CareerExplorerPanelProps {
   items: CatalogExplorerItem[];
   initialCareerId?: string | null;
   onClearInitialCareer?: () => void;
+  initialPreset?: FamilyCatalogPreset | null;
+  onClearInitialPreset?: () => void;
   onStartGuided: () => void;
 }
 
@@ -64,6 +67,8 @@ export function CareerExplorerPanel({
   items,
   initialCareerId = null,
   onClearInitialCareer,
+  initialPreset = null,
+  onClearInitialPreset,
   onStartGuided,
 }: CareerExplorerPanelProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -106,6 +111,28 @@ export function CareerExplorerPanel({
     }
     onClearInitialCareer?.();
   }, [initialCareerId, items, onClearInitialCareer, openDetail]);
+
+  useEffect(() => {
+    if (!initialPreset) return;
+    if ("area" in initialPreset) {
+      setTab("explorar");
+      setAreaFilter(initialPreset.area);
+      setTypeFilter(initialPreset.type ?? "todas");
+      setQuery("");
+    } else if ("type" in initialPreset) {
+      setTab("explorar");
+      setTypeFilter(initialPreset.type);
+      setAreaFilter("todas");
+      setQuery("");
+    } else if ("tab" in initialPreset) {
+      setTab(initialPreset.tab);
+    } else if ("careerId" in initialPreset) {
+      const found = items.find((i) => i.career.id === initialPreset.careerId);
+      setTab("explorar");
+      if (found) openDetail(found);
+    }
+    onClearInitialPreset?.();
+  }, [initialPreset, items, onClearInitialPreset, openDetail]);
 
   const hasMemoryContext = hasStudentMemorySignals(studentMemory);
   const memoryPreviewChips = useMemo(

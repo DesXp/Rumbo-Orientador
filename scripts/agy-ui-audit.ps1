@@ -41,7 +41,7 @@ if ($DiffOnly) {
 $targetsText = ($targetList -join ", ")
 $prompt = @"
 Audita de forma estricta y concisa la calidad UI/UX de los siguientes archivos de Rumbo Vocacional IA: $targetsText.
-Contrastalos contra DESIGN.md, docs/UI-REQUIREMENTS.md y docs/UI-GOVERNANCE.md.
+Contrastalos contra DESIGN.md, docs/UI-REQUIREMENTS.md y DESIGN.md.
 Verifica únicamente defectos reales en código (cero falsos positivos):
 1. Accesibilidad WCAG 2.1 AA (contraste >=4.5:1 en botones y texto, labels/aria-label, foco visible, zonas táctiles >=44px).
 2. Responsive mobile-first (360px/768px/1280px, opciones de sesión y 'Borrar sesión' disponibles en móvil).

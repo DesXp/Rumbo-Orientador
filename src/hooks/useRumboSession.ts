@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import type { OrientarInput, OrientarResponse } from "@/lib/schemas";
+import { OrientarResponseSchema, type OrientarInput, type OrientarResponse } from "@/lib/schemas";
 import { clearStoredStudentMemory } from "@/hooks/useStudentMemory";
 import {
   clearAllRumboLocalData,
@@ -115,6 +115,17 @@ export function useRumboSession() {
     });
   }
 
+  function clearLastInputCache() {
+    setLastInput(null);
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.removeItem(LAST_INPUT_KEY);
+      } catch {
+        // Ignorar errores de almacenamiento
+      }
+    }
+  }
+
   function clearSession() {
     clearAllRumboLocalData(LEGACY_SESSION_KEY);
     setResult(null);
@@ -141,15 +152,38 @@ export function useRumboSession() {
   }
 
   function importSessionJson(file: File, onImported?: () => void) {
+    const MAX_IMPORT_BYTES = 64 * 1024;
+    if (file.size > MAX_IMPORT_BYTES) {
+      toast.error("El archivo excede el tamaño máximo permitido (64 KB).");
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result)) as OrientarResponse;
-        if (!parsed || !Array.isArray(parsed.rutas) || parsed.rutas.length === 0) {
+        const raw: unknown = JSON.parse(String(reader.result));
+        const validated = OrientarResponseSchema.safeParse(raw);
+        if (
+          !validated.success ||
+          validated.data.estado === "crisis_derivacion" ||
+          validated.data.rutas.length === 0
+        ) {
           throw new Error("Formato no válido.");
         }
-        setResult(parsed);
-        writeLocalWithTtl(STORAGE_KEY, parsed);
+        const candidate = validated.data;
+        const fieldsToAudit = [
+          candidate.introduccionEmpatica,
+          candidate.resumenPerfil.ciudad,
+          ...(candidate.modoFamilia ? [candidate.modoFamilia.resumenPadres] : []),
+        ];
+        if (fieldsToAudit.some((field) => sanitizePii(field).piiDetected)) {
+          toast.error(
+            "Por privacidad, no se importan archivos que contengan datos personales."
+          );
+          return;
+        }
+        clearLastInputCache();
+        setResult(candidate);
+        writeLocalWithTtl(STORAGE_KEY, candidate);
         onImported?.();
         toast.success("Avance importado correctamente.");
       } catch {
@@ -160,6 +194,7 @@ export function useRumboSession() {
   }
 
   function restoreSessionResult(recovered: OrientarResponse) {
+    clearLastInputCache();
     setResult(recovered);
     writeLocalWithTtl(STORAGE_KEY, recovered);
   }

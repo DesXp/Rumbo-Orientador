@@ -116,7 +116,7 @@ export function RumboAgentRail({
       ? { label: "Abrir Modo Familia", action: onJumpToFamily }
       : viewMode === "focus"
         ? { label: "Explorar 40 carreras", action: () => onNavigate("catalog") }
-        : { label: "Iniciar exploración (2 min)", action: () => onNavigate("focus") };
+        : { label: "Test vocacional", action: () => onNavigate("focus") };
 
   return (
     <>
@@ -131,16 +131,16 @@ export function RumboAgentRail({
               transition={{ duration: 0.2 }}
               aria-hidden="true"
               onClick={() => onOpenChange(false)}
-              className="no-print fixed inset-0 z-40 bg-[#0E1117]/50 backdrop-blur-[2px]"
+              className="no-print fixed inset-0 z-40 bg-[#0E1117]/40 md:hidden"
             />
             <motion.aside
               key="rumbo-chat-drawer"
-              initial={reduceMotion ? false : { opacity: 0.7, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
-              aria-label="Agente Orientador IA Rumbo"
-              className="no-print fixed inset-x-0 bottom-0 z-50 flex h-[84dvh] max-h-[700px] w-full flex-col overflow-hidden rounded-t-[24px] border-t border-[#CBC2B3] bg-[#F6F3EC] shadow-2xl md:inset-x-auto md:top-0 md:right-0 md:bottom-0 md:h-auto md:max-h-none md:max-w-[380px] md:rounded-none md:border-t-0 md:border-l xl:max-w-[370px]"
+              initial={reduceMotion ? false : { opacity: 0.7, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 24 }}
+              transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+              aria-label="Asistente IA de Rumbo"
+              className="no-print fixed inset-x-0 bottom-0 z-50 flex h-[84dvh] max-h-[700px] w-full flex-col overflow-hidden rounded-t-[24px] border-t border-[#D4D4D8] bg-white shadow-xl md:inset-x-auto md:top-0 md:right-0 md:bottom-0 md:h-auto md:max-h-none md:max-w-[380px] md:rounded-none md:border-t-0 md:border-l md:border-[#E4E4E7] md:shadow-[-8px_0_32px_-18px_rgba(14,17,23,0.16)] xl:max-w-[370px]"
             >
               <div className="flex justify-center bg-[#0E1117] pt-2 pb-0.5 md:hidden" aria-hidden="true">
                 <span className="h-1 w-10 rounded-full bg-white/30" />
@@ -179,9 +179,9 @@ export function RumboAgentRail({
               )}
 
               {!hidePrimaryCta && viewMode !== "focus" && (
-                <div className="flex items-center justify-between gap-2 border-b border-[#E2DBD0] bg-[#EFEAE0] px-4 py-2 text-xs">
+                <div className="flex items-center justify-between gap-2 border-b border-[#E4E4E7] bg-[#F4F4F5] px-4 py-2 text-xs">
                   <span className="font-semibold text-[#14181F]">
-                    ¿Quieres ver carreras en vivo?
+                    ¿Necesitas más espacio para preguntar?
                   </span>
                   <button
                     type="button"
@@ -189,9 +189,9 @@ export function RumboAgentRail({
                       onOpenChange(false);
                       onNavigate("chat");
                     }}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#0E1117] px-2.5 py-1 font-extrabold text-[#FDFBF7] transition-colors hover:bg-[#D94B1E]"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#0E1117] px-2.5 py-1 font-extrabold text-white transition-colors hover:bg-[#D94B1E]"
                   >
-                    <span>Abrir pizarra</span>
+                    <span>Vista completa</span>
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </button>
                 </div>
@@ -373,14 +373,12 @@ export function RumboAgentRail({
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 36, scale: 0.96 }}
             transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
             onClick={() => onOpenChange(true)}
-            aria-label="Abrir Agente IA Rumbo"
-            title="Pregúntale a Rumbo"
-            className="group no-print fixed right-4 bottom-4 z-40 flex h-12 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0E1117] px-3.5 text-xs font-bold text-[#FDFBF7] shadow-xl ring-2 ring-[#F6F3EC] transition-[background-color,transform] duration-150 hover:bg-[#1F2937] sm:right-5 sm:bottom-5"
+            aria-label="Abrir Asistente IA"
+            title="Asistente IA"
+            className="group no-print fixed right-4 bottom-4 z-40 flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0E1117] px-4 text-xs font-bold text-white shadow-xl ring-2 ring-white transition-[background-color,transform] duration-150 hover:bg-[#1F2937] sm:right-5 sm:bottom-5"
           >
             <MessageCircle className="h-5 w-5 shrink-0 text-[#F28C63]" aria-hidden="true" />
-            <span className="max-w-0 overflow-hidden whitespace-nowrap pl-0 opacity-0 transition-[max-width,padding,opacity] duration-150 group-hover:max-w-[160px] group-hover:pl-2 group-hover:opacity-100 group-focus-visible:max-w-[160px] group-focus-visible:pl-2 group-focus-visible:opacity-100">
-              Pregúntale a Rumbo
-            </span>
+            <span className="whitespace-nowrap">Asistente IA</span>
           </motion.button>
         )}
       </AnimatePresence>

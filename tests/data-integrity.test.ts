@@ -7,7 +7,11 @@ import {
   getCareerSalaryRange,
   SALARY_REF_METADATA,
 } from "@/lib/career-ui-meta";
-import { loadOfficialCareers } from "@/lib/data-loader";
+import {
+  loadOfficialCareers,
+  parseDemoProfilesCsv,
+  parseOfficialCareersCsv,
+} from "@/lib/data-loader";
 import { PERU_EVIDENCE_METRICS } from "@/lib/evidence-explorer";
 import { calculateCareerFamilyBudget } from "@/lib/family-budget";
 
@@ -18,7 +22,7 @@ const rows = (rel: string) =>
   readFileSync(join(ROOT, rel), "utf8").trim().split(/\r?\n/).length - 1;
 
 /**
- * Control interno de veracidad (docs/CALIDAD-Y-VERACIDAD.md).
+ * Control interno de veracidad (docs/evidencia-investigacion.md#6-calidad-y-revisión-de-fuentes).
  * Si estos hashes cambian, alguien tocó los datos oficiales Manantial: revisar
  * antes de actualizar el hash a propósito.
  */
@@ -133,11 +137,46 @@ describe("integridad de datos oficiales y capa complementaria", () => {
     expect(privateOnly.isMidpointAssumption).toBe(false);
   });
 
-  it("scoring-engine.ts no reintroduce citas retiradas o no verificables", () => {
-    const src = readFileSync(join(ROOT, "src/lib/scoring-engine.ts"), "utf8");
+  it("scoring-engine.ts y scoring-narrative.ts no reintroducen citas retiradas o no verificables", () => {
+    const src =
+      readFileSync(join(ROOT, "src/lib/scoring-engine.ts"), "utf8") +
+      "\n" +
+      readFileSync(join(ROOT, "src/lib/scoring-narrative.ts"), "utf8");
     expect(src).not.toContain("Reporte N.º 004");
     expect(src).not.toContain("S/ 2,052");
     expect(src).not.toContain("Beca 18 cubre solo ~2.4%");
+  });
+
+  it("parseOfficialCareersCsv y parseDemoProfilesCsv lanzan errores claros ante filas incompletas o números inválidos", () => {
+    const header =
+      "id,nombre,tipo,area,duracion_anios,pension_mensual_min_soles_ref,pension_mensual_max_soles_ref,requisitos,cursos_relacionados,intereses_afines,salidas_laborales";
+    expect(() =>
+      parseOfficialCareersCsv(`${header}\nC01,SoloTresColumnas,Tecnología`)
+    ).toThrow(/se esperaban 11 columnas/i);
+
+    expect(() =>
+      parseOfficialCareersCsv(
+        `${header}\nC01,Ingeniería de Sistemas,Carrera universitaria,Tecnología,abc,0,2200,Secundaria,Matemática,tecnología,Desarrollo`
+      )
+    ).toThrow(/duracion_anios/i);
+
+    expect(() =>
+      parseOfficialCareersCsv(
+        `${header}\nC01,Ingeniería de Sistemas,Carrera universitaria,Tecnología,5,2500,1000,Secundaria,Matemática,tecnología,Desarrollo`
+      )
+    ).toThrow(/pension_mensual_max_soles_ref/i);
+
+    const profileHeader =
+      "id,edad,grado,ciudad,intereses,fortalezas,mat,com,cyt,ccss,ing,art,ept,presupuesto,pref,preoc";
+    expect(() =>
+      parseDemoProfilesCsv(`${profileHeader}\nP01,16,5to,Lima`)
+    ).toThrow(/se esperaban 16 columnas/i);
+
+    expect(() =>
+      parseDemoProfilesCsv(
+        `${profileHeader}\nP01,16,5to,Lima,tech,orden,ZZ,A,A,A,A,A,A,800,uni,costos`
+      )
+    ).toThrow(/nota inválida/i);
   });
 
   it("curiosity-topics.json solo referencia carreras oficiales C01–C40 y URLs HTTPS", () => {

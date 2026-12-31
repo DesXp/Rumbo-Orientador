@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { Toaster } from "sonner";
 import { useRumboSession } from "@/hooks/useRumboSession";
 import type { AudienceMode } from "./LandingHero";
@@ -11,10 +12,22 @@ import {
   type ViewMode,
 } from "./rumbo/SiteNavbar";
 import { SiteFooter } from "./rumbo/SiteFooter";
-import { RecoverSessionDialog } from "./rumbo/RecoverSessionDialog";
-import { RumboAgentRail } from "./rumbo/RumboAgentRail";
 import { RumboChatProvider } from "./rumbo/RumboChatProvider";
+import type { FamilyCatalogPreset } from "./rumbo/LandingFamilySection";
 import { GuidanceCoordinator } from "./GuidanceCoordinator";
+
+const RecoverSessionDialog = dynamic(
+  () =>
+    import("./rumbo/RecoverSessionDialog").then(
+      (mod) => mod.RecoverSessionDialog
+    ),
+  { ssr: false }
+);
+
+const RumboAgentRail = dynamic(
+  () => import("./rumbo/RumboAgentRail").then((mod) => mod.RumboAgentRail),
+  { ssr: false }
+);
 
 interface OrientadorAppProps {
   catalogItems: CatalogExplorerItem[];
@@ -42,6 +55,8 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
   const [pendingCatalogCareerId, setPendingCatalogCareerId] = useState<
     string | null
   >(null);
+  const [pendingCatalogPreset, setPendingCatalogPreset] =
+    useState<FamilyCatalogPreset | null>(null);
   const [pendingChatCareerId, setPendingChatCareerId] = useState<string | null>(
     null
   );
@@ -265,7 +280,11 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
 
   return (
     <RumboChatProvider viewMode={viewMode} audience={audience} result={result}>
-      <div className="flex min-h-screen flex-col bg-[#F6F3EC]">
+      <div
+        className={`flex min-h-screen flex-col bg-white transition-[margin] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+          agentOpen && viewMode !== "chat" ? "md:mr-[380px] xl:mr-[370px]" : ""
+        }`}
+      >
         <Toaster position="bottom-left" richColors closeButton />
         <input
           ref={fileInputRef}
@@ -290,14 +309,16 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
           onClearSession={handleClearSession}
         />
 
-        <RecoverSessionDialog
-          open={recoverOpen}
-          onOpenChange={setRecoverOpen}
-          onRecovered={(recovered) => {
-            restoreSessionResult(recovered);
-            handleNavigate("results");
-          }}
-        />
+        {recoverOpen && (
+          <RecoverSessionDialog
+            open={recoverOpen}
+            onOpenChange={setRecoverOpen}
+            onRecovered={(recovered) => {
+              restoreSessionResult(recovered);
+              handleNavigate("results");
+            }}
+          />
+        )}
 
         <GuidanceCoordinator
           viewMode={viewMode}
@@ -308,6 +329,8 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
           catalogItems={catalogItems}
           initialCatalogCareerId={pendingCatalogCareerId}
           onClearInitialCatalogCareer={() => setPendingCatalogCareerId(null)}
+          initialCatalogPreset={pendingCatalogPreset}
+          onClearInitialCatalogPreset={() => setPendingCatalogPreset(null)}
           initialChatCareerId={pendingChatCareerId}
           onClearInitialChatCareer={() => setPendingChatCareerId(null)}
           totalCareers={totalOfficialCareers}
@@ -322,6 +345,20 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
             setPendingCatalogCareerId(careerId);
             handleNavigate("catalog");
           }}
+          onOpenCatalogPreset={(preset) => {
+            setPendingCatalogPreset(preset);
+            handleNavigate("catalog");
+          }}
+          onOpenFamilyChat={() => {
+            setAudience("familia");
+            handleNavigate("chat");
+          }}
+          onOpenResultsFamily={() => {
+            if (result) {
+              setFamilyJumpSignal((n) => n + 1);
+              handleNavigate("results");
+            }
+          }}
           onExportJson={exportSessionJson}
           onRefineGuidance={refineGuidance}
           onSubmitGuidance={(payload) =>
@@ -332,9 +369,8 @@ export function OrientadorApp({ catalogItems }: OrientadorAppProps) {
         />
 
         <SiteFooter
-          totalCareers={totalOfficialCareers}
-          onNavigate={handleNavigate}
-          onJumpToFamily={handleJumpToFamily}
+          onJumpToSection={handleJumpToSection}
+          onOpenRecoverCode={() => setRecoverOpen(true)}
           onClearSession={handleClearSession}
         />
 

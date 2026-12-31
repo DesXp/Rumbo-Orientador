@@ -2,7 +2,7 @@
 
 > **Producto:** Rumbo Vocacional IA — Orientación vocacional libre, sin registro y sin fines de lucro para escolares de 4.º y 5.º de secundaria en Perú (15–17 años) y sus familias.  
 > **Estado:** v4.0 (*Rumbo Editorial Atlas*) — Fuente Única de Verdad (SSOT) de Diseño y Experiencia de Usuario.  
-> **Documentos complementarios en `docs/`:** [`SPEC.md`](./docs/SPEC.md) · [`UI-REQUIREMENTS.md`](./docs/UI-REQUIREMENTS.md) · [`UI-CORE.md`](./docs/UI-CORE.md) · [`UI-GOVERNANCE.md`](./docs/UI-GOVERNANCE.md) · [`evidencia-investigacion.md`](./docs/evidencia-investigacion.md)
+> **Documentos complementarios** · [SPEC.md](docs/SPEC.md) · [UI-REQUIREMENTS.md](docs/UI-REQUIREMENTS.md) · [evidencia-investigacion.md](docs/evidencia-investigacion.md)
 
 ---
 
@@ -99,7 +99,7 @@ Todas las familias están auto-hospedadas vía `@fontsource/*` (sin dependencia 
 flowchart TD
     NAV["Navbar: Logo + Catálogo + Conversar + Familias + Empezar + Sesión/Salir"]
     LANDING["1. Landing Editorial Atlas (/)\nHero full-bleed con switch Estudiante/Familia -> Scrollytelling 3 capítulos -> Familias -> FAQ"]
-    TEST["2. Exploración Guiada en 6 Pasos (/)\n1 decisión por pantalla -> Barra Andean Forest -> Escenarios SJT -> Fortalezas & SCCT -> Horizonte 2 años -> Realidad S/"]
+    TEST["2. Exploración Guiada Exprés en 5 Pasos (/)\n1 decisión por pantalla -> Barra Andean Forest + Pulso Vivo -> Escenarios SJT -> Intereses y fortalezas -> Realidad S/ (y afinado opcional con notas en resultados)"]
     LOAD["3. Checklist de Síntesis\nChecklist dinámico de 5 pasos -> Cero spinner genérico"]
     RESULTS["4. Panel Bento + 3 Rutas Reversibles (/)\nResumen 10s (ResultsBentoOverview) -> Tarjetas Plan A/B/C -> Comparativa -> Modo Familia & ROI"]
     CATALOG["5. Explorador Dual (40 Carreras)\nTarjetas o Tabla Rápida (CatalogQuickTable) + Inspector Sticky (CatalogQuickInspector) + Página /carreras/[id]"]
@@ -118,6 +118,25 @@ flowchart TD
 ---
 
 ## 6. Verificación y Mantenimiento
-* Ejecutar **`npm run ui:guard`** antes de cerrar cambios (audita tamaño `< 620` líneas por componente UI, reglas anti-slop, contraste, `tsc --noEmit` y suite Vitest `14/14`).
-* Ejecutar **`npm run build`** para validar generación estática de las `52` rutas (incluyendo `/carreras/[id]` y `/demo`).
+* Ejecutar **`npm run lint`** y **`npm run ui:guard`** antes de cerrar cambios (audita tamaño `< 620` líneas por componente UI, reglas anti-slop, contraste, `tsc --noEmit` y suite Vitest completa).
+* Ejecutar **`npm run build`** para validar generación estática (incluyendo `/carreras/[id]`, `/demo`, `sitemap.xml`, `robots.txt` y `opengraph-image`).
 * Cualquier dato complementario (sueldos iniciales MTPE / Mi Carrera) vive separado de `data/raw/` y etiquetado como referencial.
+
+## 7. Reglas de gobernanza visual
+
+- Mantener componentes pequeños y cambios acotados. Respetar la separación entre componentes de servidor e interacción en cliente.
+- Evitar texto con gradientes, fondos neón, íconos decorativos sin función, exceso de pastillas y tarjetas anidadas. Reservar los indicadores de color para señales útiles como oferta pública, duración y Radar IA.
+- En chat, usar respuestas breves y trasladar comparaciones y simulaciones a la pizarra. Acompañar las visualizaciones con explicaciones comprensibles.
+- Mostrar el progreso con una lista clara durante la espera. Respetar la preferencia de movimiento reducido y mantener objetivos táctiles de al menos 44 px.
+- Usar cifras tabulares en soles y años. Aclarar que una opción pública sin pensión puede tener otros costos. Presentar estimaciones y referencias como tales.
+- Mantener el idioma español, un encabezado principal por vista, etiquetas para los controles y foco visible. Comprobar el diseño en 360, 768 y 1280 px.
+
+### Recursos y visualizaciones
+
+- Preferir gráficos SVG nativos con etiquetas comprensibles. Las cifras deben acompañarse de contexto.
+- Para exportar imágenes, usar la herramienta compatible con los colores CSS del proyecto. Mantener las vistas de impresión para PDF.
+- Usar los componentes compartidos de interfaz y las animaciones de motion/react para interacciones breves.
+
+### Verificación de cambios visuales
+
+Ejecutar npm run lint y npm run ui:guard. Para cambios de distribución, revisar los recorridos de Playwright y comprobar que no haya desbordamientos ni errores de consola. Los requisitos y la matriz de verificación están en [UI-REQUIREMENTS.md](docs/UI-REQUIREMENTS.md) y [SPEC.md](docs/SPEC.md#8-arquitectura-de-interfaz-y-trazabilidad).

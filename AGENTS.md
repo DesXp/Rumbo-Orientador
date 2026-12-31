@@ -1,15 +1,15 @@
 # Reglas del Proyecto — Rumbo Vocacional IA (Perú)
 
-Este archivo aplica automáticamente a todo el repositorio `Hackthon---CIS00` en cada interacción.
+Este archivo aplica automáticamente a todo el repositorio `Rumbo-Orientador` en cada interacción.
 
 ## 1. Fuentes Únicas de Verdad (SSOT)
 Antes de proponer cambios de arquitectura, diseño o producto, respeta siempre la documentación viva del repositorio y las reglas activas en `.agents/rules/`:
 - Bases, cronograma y rúbrica: `docs/reglas-y-rubrica.md` (condensado en `.agents/rules/bases-y-evidencia.md`)
 - Especificación técnica core: `docs/SPEC.md`
-- Requerimientos y arquitectura UI: `docs/UI-REQUIREMENTS.md` y `docs/UI-CORE.md`
+- Requerimientos y arquitectura UI: `docs/UI-REQUIREMENTS.md` y `docs/SPEC.md#8-arquitectura-de-interfaz-y-trazabilidad`
 - Sistema de Diseño: `DESIGN.md` (enforzado en `.agents/rules/ui-design-system.md`)
-- Gobernanza Anti-Slop y Seguridad: `docs/UI-GOVERNANCE.md` y `.agents/rules/security-and-sdd.md`
-- Evidencia peruana e investigación: `docs/evidencia-investigacion.md` y `docs/resumen-video-manantial.md`
+- Gobernanza Anti-Slop y Seguridad: `DESIGN.md#7-reglas-de-gobernanza-visual` y `.agents/rules/security-and-sdd.md`
+- Evidencia peruana e investigación: `docs/evidencia-investigacion.md` y `docs/reglas-y-rubrica.md#12-resumen-del-reto-de-manantial`
 
 ## 2. Reglas Innegociables (NO TOCAR sin orden explícita)
 - **Integridad de datos oficiales:** Nunca modificar `data/raw/manantial-carreras.csv` ni `data/raw/manantial-perfiles.csv`. Nunca inventar carreras ni alterar montos oficiales; cualquier dato complementario (como sueldos referenciales MTPE/Mi Carrera) debe vivir en capa separada y etiquetarse como referencial.
@@ -17,6 +17,6 @@ Antes de proponer cambios de arquitectura, diseño o producto, respeta siempre l
 - **Ética vocacional:** Prohibido el lenguaje prescriptivo (*"tu carrera ideal es"*, *"debes estudiar"*). La herramienta orienta, no decide por el estudiante.
 
 ## 3. Verificación Obligatoria Antes de Cerrar Cambios
-1. Ejecutar `npm run ui:guard` (audita reglas anti-slop, paquetes prohibidos, `tsc --noEmit` y tests Vitest `P01–P10`).
+1. Ejecutar `npm run lint` y `npm run ui:guard` (audita reglas anti-slop, paquetes prohibidos, `tsc --noEmit` y tests Vitest `P01–P10`).
 2. Mantener componentes UI modulares (`< 500–620` líneas por archivo) y respetar la frontera Server/Client de Next.js 15 (`"use client"` solo en islas interactivas).
 3. Validar visualmente en navegador real (`360px`, `768px`, `1280px`) verificando `0 Issues` en Next.js, `0` errores de consola y `0` desborde horizontal.

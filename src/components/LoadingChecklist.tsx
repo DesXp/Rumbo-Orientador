@@ -5,7 +5,6 @@ import { motion } from "motion/react";
 import { LottieVisual } from "@/components/rumbo/LottieVisual";
 import {
   CheckCircle2,
-  Compass,
   HeartHandshake,
   Lock,
   RefreshCw,

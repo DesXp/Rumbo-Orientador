@@ -202,7 +202,11 @@ export interface RutaRecomendada {
   carreraId: CareerId;
   datosOficialesCsv: CareerCsvRow;
   puntajeAuditable: ScoreBreakdown;
-  factibilidadEconomica: "publica_disponible" | "dentro_presupuesto" | "requiere_beca_o_puente";
+  factibilidadEconomica:
+    | "publica_disponible"
+    | "dentro_presupuesto"
+    | "requiere_beca_o_puente"
+    | "por_definir";
   porQueEncaja: string;
   trazabilidad: string[];
   diaReal: string;
@@ -368,6 +372,7 @@ export const RutaRecomendadaSchema = z
       "publica_disponible",
       "dentro_presupuesto",
       "requiere_beca_o_puente",
+      "por_definir",
     ]),
     porQueEncaja: z.string().max(800),
     trazabilidad: z.array(z.string().max(360)).max(12),

@@ -161,27 +161,41 @@ test.describe("Auditoría Global de Layout, Solapamiento y Consistencia UI", () 
     expect(sectionOrder[1]).toBeGreaterThan(sectionOrder[0]);
     expect(sectionOrder[2]).toBeGreaterThan(sectionOrder[1]);
 
-    // Verificar navbar consistente: Para familias antes de Catálogo
+    // Verificar navbar editorial limpia: Catálogo -> Conversar -> Para familias + menú Sesión único
     const header = page.locator("header").first();
     await expect(header.getByRole("button", { name: /^Orientador$/i })).toHaveCount(0);
-    const familyBox = await header.getByRole("button", { name: /^Para familias$/i }).boundingBox();
-    const catalogBox = await header.getByRole("button", { name: /Catálogo \(40\)/i }).boundingBox();
-    expect(familyBox).not.toBeNull();
+    await expect(header.getByRole("button", { name: /^Cómo funciona$/i })).toHaveCount(0);
+    const catalogBtn = header.getByRole("button", { name: /Catálogo\s*40/i });
+    const chatBtn = header.getByRole("button", { name: /^Conversar$/i });
+    const familyBtn = header.getByRole("button", { name: /^Para familias$/i });
+    const catalogBox = await catalogBtn.boundingBox();
+    const chatBox = await chatBtn.boundingBox();
+    const familyBox = await familyBtn.boundingBox();
     expect(catalogBox).not.toBeNull();
-    expect(catalogBox!.x).toBeGreaterThan(familyBox!.x);
+    expect(chatBox).not.toBeNull();
+    expect(familyBox).not.toBeNull();
+    expect(chatBox!.x).toBeGreaterThan(catalogBox!.x);
+    expect(familyBox!.x).toBeGreaterThan(chatBox!.x);
 
-    // Estado activo inicial en Inicio
-    await expect(header.getByRole("button", { name: /^Inicio$/i })).toHaveAttribute("aria-current", "location");
+    // Estado activo inicial en marca (Inicio) y menú Sesión accesible
+    await expect(
+      header.getByRole("button", { name: /Rumbo Perú — Ir al inicio/i })
+    ).toHaveAttribute("aria-current", "page");
+    await header.getByRole("button", { name: /Sesión y privacidad/i }).click();
+    await expect(page.getByRole("menuitem", { name: /Recuperar con código/i })).toBeVisible();
+    await expect(page.getByRole("menuitem", { name: /Salir y borrar de esta PC/i })).toBeVisible();
+    await page.keyboard.press("Escape");
 
-    // Ir a Para familias (vista dedicada)
-    await header.getByRole("button", { name: /^Para familias$/i }).click();
+    // Ir a Para familias (hub conectado) y verificar simulador con 40 carreras reales
+    await familyBtn.click();
     await expect(page.locator("#para-familias")).toBeVisible();
-    await expect(header.getByRole("button", { name: /^Para familias$/i })).toHaveAttribute("aria-current", "location");
+    await expect(familyBtn).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("#family-career-select")).toBeVisible();
 
     // Ir a Catálogo
-    await header.getByRole("button", { name: /Catálogo \(40\)/i }).click();
+    await catalogBtn.click();
     await expect(page.locator("#explorador-carreras")).toBeVisible();
-    await expect(header.getByRole("button", { name: /Catálogo \(40\)/i })).toHaveAttribute("aria-current", "page");
+    await expect(catalogBtn).toHaveAttribute("aria-current", "page");
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");

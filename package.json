@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "description": "Orientador vocacional neuro-simbólico con IA para estudiantes de secundaria en Perú y sus familias — HACK[CIS] UNI 2026 (Track IA & Educación - Manantial Tecnológico).",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
@@ -22,9 +25,6 @@
     "@lottiefiles/dotlottie-react": "^0.22.3",
     "@radix-ui/react-accordion": "^1.3.1",
     "@radix-ui/react-dialog": "^1.3.1",
-    "@radix-ui/react-progress": "^1.2.1",
-    "@radix-ui/react-tabs": "^1.2.1",
-    "@radix-ui/react-tooltip": "^1.4.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "jspdf": "^4.2.1",
@@ -34,17 +34,19 @@
     "next": "^15.3.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "recharts": "^3.11.3",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.1",
     "zod": "^3.25.32"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.1.7",
     "@types/node": "^22.15.21",
     "@types/react": "^19.1.5",
     "@types/react-dom": "^19.1.5",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "15.3.2",
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3",
     "vitest": "^3.1.4"

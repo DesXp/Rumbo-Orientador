@@ -22,7 +22,7 @@
 ```mermaid
 flowchart LR
   subgraph SG1["1. Cliente Web Mobile-First"]
-    UI["Chat 6 Turnos + Panel 3 Rutas"]
+    UI["Exploración de 5 pasos + chat + panel de 3 rutas"]
     LS["Estado Efimero Local + Boton Borrar"]
     UI --- LS
   end
@@ -84,44 +84,29 @@ Consulta los catálogos vigentes antes de cambiar IDs: [modelos Gemini](https://
 
 ### D. Alcance Honesto de Anonimización y Privacidad
 1. **Diseño Zero-PII sin registro ni login:** Sin cuentas, contraseñas, cookies de rastreo ni base de datos persistente de usuarios. El historial del chat, memoria local y avance viven en el navegador (`localStorage` sanitizado con **caducidad automática de 24 h**), con opción de **Exportar / Importar avance (`.json` anónimo)**, código temporal en memoria del servidor (hasta **24 h** sin reinicios, solo rutas estructuradas validadas con esquema estricto), exportación de ficha (**WhatsApp `wa.me/?text=` sin pedir teléfono / HTML / PDF A4**) y botón fijo **"Salir y borrar de esta PC"** en 1 clic.
-2. **Minimización estructural:** 5 de los 6 turnos usan **chips / opciones cerradas**, reduciendo al mínimo el texto libre.
+2. **Minimización estructural:** El cuestionario prioriza **opciones cerradas**, reduciendo al mínimo el texto libre.
 3. **PII Shield Pre-LLM (Servidor):** Antes de llamar a cualquier LLM, un sanitizador determinista redacta por `[DATO_PROTEGIDO]`: DNI (8 dígitos o con puntos/guiones/espacios), celulares peruanos (`9XXXXXXXX` con o sin espacios/guiones/`+51`), correos, URLs (`http`/`www.`), usuarios `@`, direcciones y patrones nominales/colegios declarados (incluyendo `contexto.ciudad` en `/api/orientar`).
 4. **Transparencia de límite técnico:** Ningún regex es 100% infalible ante texto libre inusual; por ello: (a) banner persistente *"Sin cuenta · No escribas tu nombre, DNI ni colegio"*, (b) en la hackathon se prueba **solo con los 10 perfiles ficticios**, y (c) cualquier proveedor futuro debe evaluarse por separado según privacidad, retención y costos.
 
 ---
 
-## 3. Protocolo Conversacional de 6 Turnos (UX *Mobile-First* Anti-Ansiedad)
+## 3. Exploración guiada en 5 pasos
 
-Reglas transversales de interfaz:
-* **Sin pared de texto:** Máximo **2–4 frases cortas (<150 palabras)** por turno del agente.
-* **Aviso persistente de IA:** *"Soy un orientador con IA. Te ayudo a explorar 3 hipótesis reversibles, pero la decisión siempre es tuya."*
-* **Tono calibrado:** Cercano, respetuoso, sin *slang* forzado, sin simular amistad ni adulación (*anti-sicofancia*).
-* **Interfaz híbrida:** Chat guiado con 3–4 *quick-reply chips* + botón de escape cognitivo (*"No sé por dónde empezar"*) + **Panel Visual** (progreso y tarjetas comparables de 3 rutas).
-* **Selector de Perfiles Demo (para evaluación y jurado):** Permite cargar cualquiera de los **10 perfiles ficticios oficiales (`P01`–`P10`)** en 1 clic para demostrar el motor y la explicabilidad sin ingresar datos reales de menores.
+El flujo exprés utiliza opciones breves y muestra el Pulso Vivo durante la exploración. El chat también está disponible como espacio independiente.
 
-### Secuencia Exacta de los 6 Turnos
-1. **Turno 1 — Encuadre + Triaje IVE / IVC:**
-   * Opciones: `(A)` Pocas ideas (IVE déficit informativo) · `(B)` 1 o más ideas para contrastar (riesgo de clausura prematura) · `(C)` Mucha angustia/presión o bloqueo (alerta IVC → activa **Modo Calma**, reduce ritmo y ofrece derivación a orientador escolar / SOVIO antes de seguir).
-2. **Turno 2 — Micro-escenario SJT #1 (*Pick Best / Pick Worst* — polos `R`, `C`, `S`):**
-   * Contexto: Feria distrital del colegio. Elige `+1` (me da energía) y `-1` (preferiría delegar) entre 3 actividades redactadas con verbos neutros sin género.
-3. **Turno 3 — Micro-escenario SJT #2 (*Pick Best / Pick Worst* — polos `I`, `A`, `E`) + Síntesis Confirmable:**
-   * Contexto: Reto juvenil de ahorro de agua en el distrito. Al responder, el agente muestra una **mini-síntesis de 2 líneas** para que el estudiante confirme si le hace sentido (anti-efecto Barnum).
-4. **Turno 4 — Fortalezas Aplicadas (SCCT / O*NET Cross-Functional Skills) + Sonda SCCT:**
-   * Selección visible de hasta **3 fortalezas operativas cotidianas** (8 dominios transferibles: resolución de problemas, análisis cuantitativo, habilidad técnica/manual, creación visual, empatía/servicio, organización, fluidez digital, liderazgo/coordinación), enviadas en `fortalezasLibres` y cruzadas en el motor.
-   * Sonda sobre la tarea delegada (`-1`): *(1) Lo probé y no me gustó*, *(2) Casi nunca tuve oportunidad de probarlo*, *(3) Siento que sería difícil o no soy bueno/a*. Si marca (2) o (3), **neutraliza la penalización `-1` → `0`** y etiqueta `brecha_exposicion`. Incluye escala opcional de autoeficacia SCCT (1–4).
-5. **Turno 5 — Intereses SETPOINT (8 dimensiones) + Horizonte Cercano EFT (2 años) + Notas MINEDU:**
-   * Selección múltiple de hasta **3 mundos de interés** alineados al modelo **SETPOINT** (Su et al., 2019; validaciones breves 2023–2025: *Technology, Health Science, Creative Expression, People, Organization, Influence, Nature, Things*), mapeados directamente a las 8 áreas del catálogo de 40 carreras.
-   * Complementado con horizonte cercano a 2 años (*"Imagina un martes dentro de 2 años..."*, ≤ 300 chars), valor ocupacional (Dawis & Lofquist) y notas opcionales `AD/A/B/C` MINEDU.
-6. **Turno 6 — Realidad Económica, Región y "Deuda Familiar" (Dietrich & Kracke):**
-   * Presupuesto mensual referencial (opcional; S/ 0 público hasta S/ 1,800+), ciudad/región (opcional, sin default silencioso a Lima), preferencia de duración y preocupación principal (costos, mudanza, carrera larga, prejuicio contra el arte, presión familiar, indecisión).
+1. **Punto de partida.** El estudiante indica si quiere descubrir, comparar o avanzar con calma.
+2. **Primer escenario.** Elige la actividad que le da más energía y la que preferiría delegar. Puede omitir el escenario.
+3. **Segundo escenario.** Repite la elección con otro contexto. Puede omitirlo.
+4. **Intereses y fortalezas.** Selecciona intereses y habilidades. La pregunta sobre el motivo de delegar ayuda a distinguir desinterés, dificultad y falta de exposición.
+5. **Contexto.** Puede indicar ciudad, presupuesto, preferencia, preocupaciones y horizonte a dos años. Las notas y otros ajustes se ofrecen de forma opcional al afinar los resultados.
 
----
+Los criterios de aceptación de la interfaz se mantienen en [UI-REQUIREMENTS.md](UI-REQUIREMENTS.md).
 
 ## 4. Motor Determinista de Scoring y Salida Explicable (3 Hipótesis Reversibles)
 
 ### Cálculo Determinista sobre `C01`–`C40`
 Para cada carrera `c` del CSV oficial:
-1. **Afinidad RIASEC (`0–40 pts`):** Correlación de Pearson centrada (`centeredRiasecAffinity`) entre el vector RIASEC del estudiante (Turnos 2–5, sin género ni nombre) y el vector RIASEC offline de la carrera (perfil vacío devuelve `0` y activa `modo_calma`).
+1. **Afinidad RIASEC (`0–40 pts`):** Correlación de Pearson centrada (`centeredRiasecAffinity`) entre el vector RIASEC del estudiante (señales del cuestionario, sin género ni nombre) y el vector RIASEC offline de la carrera (perfil vacío devuelve `0` y activa `modo_calma`).
 2. **Coincidencia de Fortalezas / Cursos MINEDU (`0–25 pts`):** Cruce entre `cursos_relacionados` del CSV y notas `AD/A` del estudiante.
 3. **Coincidencia de Intereses y Propósito (`0–20 pts`):** Cruce léxico/semántico con deduplicación y prioridad de frases sobre `intereses_afines` del CSV y `valores_proposito` del Turno 5 (incluye "Carreras Puente" para gustos atípicos como videojuegos, música o astronomía).
 4. **Factibilidad Económica y Preferencia (`0–15 pts`):** Evalúa `pension_mensual_min_soles_ref` ≤ presupuesto declarado (destacando oferta pública `S/ 0` en 33 de 40 carreras) y preferencia de duración (3 años vs. 5–7 años).
@@ -233,3 +218,36 @@ Antes del *feature freeze*, `npm test` (Vitest) debe pasar al 100%:
 3. **Test de *Circuit-Breaker*:** frases de crisis emocional activan `estado: "crisis_derivacion"` con Línea 113 / Línea 100 sin llamar al LLM.
 4. **Test de Anti-Alucinación y *Prompt Injection*:** respuestas maliciosas o IDs inventados son rechazados por Zod + allowlist `C01`–`C40`.
 5. **Test de Auditoría Contrafactual:** cambiar género o nombre ficticio no altera los puntajes ni el ranking de las 40 carreras (0% sesgo de género en el motor).
+
+## 8. Arquitectura de interfaz y trazabilidad
+
+### Capas y responsabilidades
+
+| Capa | Ubicación | Responsabilidad |
+| --- | --- | --- |
+| Datos base y complementarios | data/raw/, data/processed/, data/curated/ | Mantener los datos oficiales intactos y separar el enriquecimiento y los temas curados. |
+| Cálculo y orquestación | src/lib/, src/app/api/ | Calcular las rutas y coordinar las respuestas de orientación y chat. |
+| Adaptación de presentación | src/lib/career-ui-meta.ts, family-budget.ts, catalog-items.ts, compare-metrics.ts y related-careers.ts | Presentar costos, comparaciones y datos complementarios con sus etiquetas. |
+| Primitivas | src/components/ui/ | Botones, tarjetas, diálogos y otros controles reutilizables. |
+| Vistas y componentes | src/components/ y src/components/rumbo/ | Portada, orientación, resultados, catálogo, familia y conversación. |
+| Rutas | src/app/ | Página principal, evaluación y fichas estáticas de carreras. |
+
+El adaptador de presentación utiliza getCareerCostInfo para distinguir la oferta pública y privada, getCareerSalaryRange para las estimaciones referenciales y cleanUiCopy para retirar códigos internos de los textos visibles.
+
+Las páginas cargan los datos en el servidor. Los componentes interactivos gestionan el estado de la interfaz. Las reglas visuales están en [DESIGN.md](../DESIGN.md) y los criterios de aceptación en [UI-REQUIREMENTS.md](UI-REQUIREMENTS.md).
+
+### Matriz de requerimientos y verificación
+
+Las referencias indican dónde comprobar cada requisito. El resultado de cada ejecución debe consultarse en las pruebas correspondientes.
+
+| ID | Requerimiento | Componentes Responsables | Verificación automatizada / QA |
+| :-: | :--- | :--- | :--- |
+| **RF-01** | Portada corta (4 bandas) + vista dedicada `Para familias` | `LandingHero.tsx`, `HeroVisualShowcase.tsx`, `LandingFaqCompact.tsx`, `LandingFamilySection.tsx` | QA visual `360px` / `1280px` + `ui:guard` + Playwright |
+| **RF-02** | Flujo enfocado exprés de 5 pasos + Pulso Vivo + Afinar con notas | `GuidedFlow.tsx`, `SjtScenarioStep.tsx`, `GuidedStepContext.tsx`, `AgentTurnBubble.tsx`, `RefineProfileDialog.tsx`, `useGuidedFlowState.ts` | QA interactivo + `e2e.spec.ts` + `ui:guard` |
+| **RF-03** | Pantalla de carga amigable sin jerga | `LoadingChecklist.tsx`, `LottieVisual.tsx` | Revisión de copy + `ui:guard` |
+| **RF-04** | 3 Rutas protagonistas + banner compacto + micro-retos | `ResultsView.tsx`, `ResultsHeaderBanner.tsx`, `RouteCard.tsx`, `RouteDetailDialog.tsx`, `ResultsWhatIfBar.tsx` | QA visual `360px`/`1280px` + `vitest` + `e2e.spec.ts` |
+| **RF-05** | Comparativa clara + Modo Familia + Plan 7 días | `ResultsComparePanel.tsx`, `ResultsCharts.tsx`, `FamilySimulator.tsx`, `PostGuidanceHub.tsx` | QA móvil/desktop + `layout-audit.spec.ts` |
+| **RF-06** | Catálogo paginado + `Por curiosidad` + `/carreras/[id]` con Spider SVG y recursos | `CareerExplorerPanel.tsx`, `CuriosityExplorer.tsx`, `CareerPageClient.tsx`, `CareerSpiderChart.tsx`, `CareerResourcesPanel.tsx`, `CareerDiscoverySidebar.tsx` | QA catálogo/fichas + `e2e.spec.ts` + `ui:guard` |
+| **RF-07** | Header modular + continuidad local 24 h y borrado completo | `SiteNavbar.tsx`, `SiteNavbarMobileSheet.tsx`, `OrientadorApp.tsx`, `useRumboSession.ts` | QA móvil/desktop + `ui:guard` |
+| **RF-08** | Ruta `/demo` separada con perfiles `P01–P10` | `src/app/demo/page.tsx`, `DemoProfilesView.tsx`, `DemoProfileSummaryCard.tsx` | QA `/demo` + `layout-audit.spec.ts` |
+| **RF-09** | Chat sincronizado (`Conversar` + cajón) + Pizarra viva Estudiante/Familia + Simulador | `RumboChatProvider.tsx`, `ChatWorkspaceView.tsx`, `ChatLiveBoard.tsx`, `ChatFamilyBoard.tsx`, `ChatSimulationPanel.tsx`, `RumboAgentRail.tsx`, `src/app/api/chat/route.ts` | Vitest (`student-memory.test.ts` + `isChatReplyGrounded`) + QA |

@@ -42,9 +42,16 @@ export function jsonApiResponse<T>(
 }
 
 export function extractClientIp(req: NextRequest): string {
+  const vercelForwarded = req.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    const ip = vercelForwarded.split(",")[0]?.trim();
+    if (ip) return ip;
+  }
+  const realIp = req.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
   const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim() || "local";
-  return req.headers.get("x-real-ip")?.trim() || "local";
+  if (forwarded) return forwarded.split(",")[0]?.trim() || "local";
+  return "local";
 }
 
 function normalizeHost(value?: string | null): string | null {

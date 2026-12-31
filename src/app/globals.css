@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Superficies Papel Editorial */
-  --color-paper: #f6f3ec;
-  --color-surface: #fdfbf7;
-  --color-canvas: #f6f3ec;
-  --color-subtle: #efeae0;
-  --color-border: #e2dbd0;
-  --color-border-strong: #cbc2b3;
+  /* Superficies Blancas y Neutras Limpias */
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-canvas: #ffffff;
+  --color-subtle: #f4f4f5;
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
 
   /* Superficies Obsidian Ink & Marca */
   --color-obsidian: #0e1117;
@@ -34,10 +34,10 @@
   --color-ink: #14181f;
   --color-muted: #4e5563;
 
-  /* 3 Voces Tipográficas */
-  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  /* Una sola familia tipográfica para toda la interfaz */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   /* Radios consistentes */
   --radius-card: 20px;
@@ -50,7 +50,7 @@
 }
 
 :root {
-  --paper: #f6f3ec;
+  --paper: #ffffff;
   --obsidian: #0e1117;
   --obsidian-soft: #171c26;
   --brand-950: #090c11;
@@ -65,11 +65,11 @@
   --success-600: #157a4b;
   --success-500: #198754;
   --success-50: #eaf7f0;
-  --surface: #fdfbf7;
-  --canvas: #f6f3ec;
-  --subtle: #efeae0;
-  --border: #e2dbd0;
-  --border-strong: #cbc2b3;
+  --surface: #ffffff;
+  --canvas: #ffffff;
+  --subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
   --ink: #14181f;
   --muted: #4e5563;
 
@@ -84,6 +84,7 @@
     background-color: var(--canvas);
     color: var(--ink);
     scroll-behavior: smooth;
+    scroll-padding-block-start: 5rem;
     font-size: 16px;
   }
 
@@ -155,15 +156,15 @@
 }
 
 .btn-tactile-surface {
-  background-color: #fdfbf7;
+  background-color: #ffffff;
   color: #14181f;
-  border: 1px solid #cbc2b3;
-  border-bottom: 3px solid #aba190;
+  border: 1px solid #d4d4d8;
+  border-bottom: 3px solid #a1a1aa;
   cursor: pointer;
   transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 140ms var(--ease-out);
 }
 .btn-tactile-surface:hover:not(:disabled) {
-  background-color: #efeae0;
+  background-color: #f4f4f5;
   border-color: #0e1117;
 }
 .btn-tactile-surface:active:not(:disabled) {

@@ -4,16 +4,19 @@ import React, { useState } from "react";
 import {
   ArrowRight,
   Award,
-  Calculator,
   CheckCircle2,
   ClipboardCheck,
   ExternalLink,
   GraduationCap,
+  LayoutGrid,
+  ListChecks,
+  MessageCircle,
   Send,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RumboAtmosphere } from "@/components/rumbo/RumboAtmosphere";
-import { calculateCareerFamilyBudget } from "@/lib/family-budget";
+import { FamilyCostEstimatorCard } from "@/components/rumbo/FamilyCostEstimatorCard";
+import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
 import {
   PARENT_GRADE_CHECKLISTS,
   PERU_EDUCATION_PATHS,
@@ -25,54 +28,89 @@ import {
   getEntityScopeLabel,
 } from "@/lib/curiosity-topics";
 
+export type FamilyCatalogPreset =
+  | { type: "universitaria" | "tecnica" | "publica" }
+  | { area: string; type?: "todas" | "universitaria" | "tecnica" }
+  | { careerId: string }
+  | { tab: "curiosidad" };
+
 interface LandingFamilySectionProps {
   publicCareersCount: number;
   totalCareers: number;
+  catalogItems?: CatalogExplorerItem[];
+  hasResult?: boolean;
   onStartExploration: () => void;
+  onOpenFamilyChat?: () => void;
+  onOpenCatalogPreset?: (preset: FamilyCatalogPreset) => void;
+  onOpenResultsFamily?: () => void;
 }
 
 const GRADES: SchoolGradeId[] = ["3ro", "4to", "5to"];
 
+const PATH_TO_CATALOG_ACTION: Record<
+  string,
+  { label: string; preset: FamilyCatalogPreset }
+> = {
+  universitaria: {
+    label: "Ver carreras universitarias en el catálogo",
+    preset: { type: "universitaria" },
+  },
+  tecnica: {
+    label: "Ver técnicas de 3 años en el catálogo",
+    preset: { type: "tecnica" },
+  },
+  pedagogica: {
+    label: "Ver Educación en el catálogo",
+    preset: { careerId: "C23" },
+  },
+  "artes-emprendimiento": {
+    label: "Explorar por curiosidad en Rumbo",
+    preset: { tab: "curiosidad" },
+  },
+};
+
 export function LandingFamilySection({
   publicCareersCount,
   totalCareers,
+  catalogItems = [],
+  hasResult = false,
   onStartExploration,
+  onOpenFamilyChat,
+  onOpenCatalogPreset,
+  onOpenResultsFamily,
 }: LandingFamilySectionProps) {
   const [grade, setGrade] = useState<SchoolGradeId>("4to");
-  const [modality, setModality] = useState<"publica" | "privada">("publica");
-  const [years, setYears] = useState<3 | 5>(5);
-  const [relocation, setRelocation] = useState(false);
   const [topicId, setTopicId] = useState(CURIOSITY_TOPICS[0].id);
 
   const activeChecklist = PARENT_GRADE_CHECKLISTS[grade];
   const activeTopic =
     CURIOSITY_TOPICS.find((t) => t.id === topicId) ?? CURIOSITY_TOPICS[0];
 
-  const calc = calculateCareerFamilyBudget(
-    {
-      pension_mensual_min_soles_ref: modality === "publica" ? 0 : 650,
-      pension_mensual_max_soles_ref: modality === "publica" ? 1200 : 1400,
-      duracion_anios: years,
-    },
-    {
-      monthlyBudget: 1200,
-      usePublicOrBeca: modality === "publica",
-      hasBeca18: false,
-      requiresRelocation: relocation,
-    }
-  );
-  const tuitionTotal = calc.monthlyTuition * 10 * years;
-  const livingMonthsPerYear = relocation ? 12 : 10;
-  const livingTotal = calc.monthlyLiving * livingMonthsPerYear * years;
-
   return (
     <section
       id="para-familias"
       aria-label="Guía práctica para madres, padres y tutores"
-      className="w-full scroll-mt-24 overflow-x-hidden bg-[#F6F3EC] py-10 sm:py-14"
+      className="w-full scroll-mt-24 overflow-x-hidden bg-[#F6F3EC] py-8 sm:py-12"
     >
-      <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-8">
-        {/* Cabecera Obsidian Editorial */}
+      <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-10">
+        {hasResult && onOpenResultsFamily && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#157A4B]/30 bg-[#EAF7F0] px-5 py-3.5 text-sm text-[#0F5936]">
+            <div className="flex items-center gap-2.5 font-bold">
+              <ListChecks className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Ya tienes 3 rutas vocacionales listas en esta sesión.</span>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenResultsFamily}
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-[#157A4B] px-3.5 py-1.5 text-xs font-extrabold text-[#FDFBF7] transition-colors hover:bg-[#0F5936]"
+            >
+              <span>Ir a mi Modo Familia personalizado</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        {/* Cabecera Obsidian Editorial con puentes directos al ecosistema Rumbo */}
         <header className="relative overflow-hidden rounded-[24px] bg-[#0E1117] p-6 text-[#FDFBF7] sm:p-9">
           <RumboAtmosphere variant="obsidian" />
           <div className="relative z-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
@@ -84,9 +122,33 @@ export function LandingFamilySection({
                 Qué puedes gestionar y revisar desde hoy para acompañar su elección
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#D6D0C4] sm:text-base">
-                Hay trámites, becas y alternativas educativas que conviene conocer antes de terminar secundaria. Aquí tienes lo esencial en un solo lugar.
+                Trámites previos, becas y costos reales en soles conectados con las {totalCareers} carreras del catálogo y el asistente de Rumbo.
               </p>
+
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                <Button variant="primary" size="sm" onClick={onStartExploration}>
+                  <span>Hacer el recorrido juntos (2 min)</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                {onOpenFamilyChat && (
+                  <Button variant="outlineDark" size="sm" onClick={onOpenFamilyChat}>
+                    <MessageCircle className="h-4 w-4 text-[#8FE0B7]" aria-hidden="true" />
+                    <span>Consultar en Conversar (modo familia)</span>
+                  </Button>
+                )}
+                {onOpenCatalogPreset && (
+                  <Button
+                    variant="outlineDark"
+                    size="sm"
+                    onClick={() => onOpenCatalogPreset({ type: "publica" })}
+                  >
+                    <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+                    <span>Ver {publicCareersCount} carreras públicas</span>
+                  </Button>
+                )}
+              </div>
             </div>
+
             <div className="grid grid-cols-1 divide-y divide-white/12 border-t border-white/12 pt-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:col-span-4 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
               <div className="py-2.5 sm:px-3 lg:px-0 lg:first:pt-0">
                 <p className="font-data text-lg font-bold text-[#8FE0B7]">
@@ -106,7 +168,7 @@ export function LandingFamilySection({
           </div>
         </header>
 
-        {/* BLOQUE 1: Checklist previo por grado (hairlines sin cajas anidadas) */}
+        {/* BLOQUE 1: Checklist previo por grado */}
         <section className="rounded-[22px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-7">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -179,7 +241,7 @@ export function LandingFamilySection({
           </div>
         </section>
 
-        {/* BLOQUE 2: Mapa de 4 caminos reales */}
+        {/* BLOQUE 2: Mapa de 4 caminos reales conectados al Catálogo */}
         <section className="rounded-[22px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-7">
           <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
             <GraduationCap className="h-4 w-4" aria-hidden="true" />
@@ -190,177 +252,60 @@ export function LandingFamilySection({
           </h2>
 
           <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-[#E2DBD0] pt-5 md:grid-cols-2">
-            {PERU_EDUCATION_PATHS.map((path) => (
-              <div
-                key={path.id}
-                className="flex flex-col justify-between border-b border-[#E2DBD0] pb-4"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-display text-base font-extrabold text-[#0E1117]">
-                      {path.title}
-                    </h3>
-                    <span className="font-data rounded-full bg-[#EFEAE0] px-2.5 py-0.5 text-xs font-bold text-[#0E1117]">
-                      {path.duration}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs font-bold text-[#157A4B]">
-                    {path.degree}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4E5563]">
-                    {path.detail}
-                  </p>
-                </div>
-                <a
-                  href={path.verifyHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-[#0E1117] hover:text-[#B83B12]"
+            {PERU_EDUCATION_PATHS.map((path) => {
+              const catalogAction = PATH_TO_CATALOG_ACTION[path.id];
+              return (
+                <div
+                  key={path.id}
+                  className="flex flex-col justify-between border-b border-[#E2DBD0] pb-4"
                 >
-                  <span>Verificar en {path.verifyLabel}</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            ))}
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-display text-base font-extrabold text-[#0E1117]">
+                        {path.title}
+                      </h3>
+                      <span className="font-data rounded-full bg-[#EFEAE0] px-2.5 py-0.5 text-xs font-bold text-[#0E1117]">
+                        {path.duration}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs font-bold text-[#157A4B]">
+                      {path.degree}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#4E5563]">
+                      {path.detail}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    {catalogAction && onOpenCatalogPreset && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenCatalogPreset(catalogAction.preset)}
+                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-extrabold text-[#157A4B] hover:text-[#0F5936] hover:underline"
+                      >
+                        <span>{catalogAction.label}</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                    <a
+                      href={path.verifyHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#4E5563] hover:text-[#B83B12]"
+                    >
+                      <span>Verificar en {path.verifyLabel}</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 
-        {/* BLOQUE 3: Calculadora de costos + Becas */}
+        {/* BLOQUE 3: Simulador conectado a las 40 carreras reales + Becas */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <section className="rounded-[22px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-7 lg:col-span-7">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <p className="font-data text-xs font-bold uppercase tracking-wider text-[#4E5563]">
-                  Referencia ilustrativa en soles
-                </p>
-                <h2 className="mt-0.5 font-display text-xl font-extrabold text-[#0E1117]">
-                  Estimar gasto mensual y total
-                </h2>
-              </div>
-              <Calculator className="h-5 w-5 text-[#D94B1E]" aria-hidden="true" />
-            </div>
-
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div>
-                <p className="mb-1.5 text-xs font-bold text-[#4E5563]">Modalidad</p>
-                <div className="flex gap-1.5">
-                  {(
-                    [
-                      ["publica", "Pública"],
-                      ["privada", "Privada"],
-                    ] as const
-                  ).map(([id, label]) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setModality(id)}
-                      className={`min-h-9 flex-1 cursor-pointer rounded-lg border px-2 text-xs font-bold transition-colors ${
-                        modality === id
-                          ? "border-[#0E1117] bg-[#0E1117] text-[#FDFBF7]"
-                          : "border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F]"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <p className="mb-1.5 text-xs font-bold text-[#4E5563]">Duración</p>
-                <div className="flex gap-1.5">
-                  {([3, 5] as const).map((yr) => (
-                    <button
-                      key={yr}
-                      type="button"
-                      onClick={() => setYears(yr)}
-                      className={`font-data min-h-9 flex-1 cursor-pointer rounded-lg border px-2 text-xs font-bold transition-colors ${
-                        years === yr
-                          ? "border-[#157A4B] bg-[#157A4B] text-[#FDFBF7]"
-                          : "border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F]"
-                      }`}
-                    >
-                      {yr} años
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <p className="mb-1.5 text-xs font-bold text-[#4E5563]">Ciudad</p>
-                <div className="flex gap-1.5">
-                  {(
-                    [
-                      [false, "En casa"],
-                      [true, "Mudanza"],
-                    ] as const
-                  ).map(([val, label]) => (
-                    <button
-                      key={label}
-                      type="button"
-                      onClick={() => setRelocation(val)}
-                      className={`min-h-9 flex-1 cursor-pointer rounded-lg border px-2 text-xs font-bold transition-colors ${
-                        relocation === val
-                          ? "border-[#D94B1E] bg-[#D94B1E] text-[#FDFBF7]"
-                          : "border-[#CBC2B3] bg-[#F6F3EC] text-[#14181F]"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-5 space-y-3 border-y border-[#E2DBD0] bg-[#F6F3EC] p-4 rounded-xl">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <div>
-                  <span className="block text-xs font-bold uppercase tracking-wider text-[#4E5563]">
-                    Estimado mensual en ciclo de estudio
-                  </span>
-                  <span className="font-data text-3xl font-bold text-[#0E1117]">
-                    S/ {calc.totalMonthly.toLocaleString("es-PE")}
-                  </span>
-                  <span className="text-sm text-[#4E5563]"> / mes</span>
-                </div>
-                <div className="text-left sm:text-right">
-                  <span className="block text-xs font-semibold text-[#4E5563]">
-                    Total referencial ({years} años)
-                  </span>
-                  <span className="font-data text-lg font-bold text-[#0E1117]">
-                    S/ {calc.totalCareerEstimate.toLocaleString("es-PE")}
-                  </span>
-                </div>
-              </div>
-
-              <div className="font-data space-y-1 border-t border-[#E2DBD0] pt-2.5 text-xs text-[#4E5563]">
-                <div className="flex items-center justify-between gap-2">
-                  <span>
-                    {modality === "publica"
-                      ? "Pensión mensual (pública sin pensión):"
-                      : `Pensión privada (S/ ${calc.monthlyTuition.toLocaleString("es-PE")} × 10 meses × ${years}a):`}
-                  </span>
-                  <strong className="text-[#0E1117]">
-                    S/ {tuitionTotal.toLocaleString("es-PE")}
-                  </strong>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span>
-                    {relocation
-                      ? `Manutención mudanza (S/ ${calc.monthlyLiving.toLocaleString("es-PE")} × 12 meses × ${years}a):`
-                      : `Pasajes y materiales (S/ ${calc.monthlyLiving.toLocaleString("es-PE")} × 10 meses × ${years}a):`}
-                  </span>
-                  <strong className="text-[#0E1117]">
-                    S/ {livingTotal.toLocaleString("es-PE")}
-                  </strong>
-                </div>
-              </div>
-            </div>
-
-            <p className="mt-3 text-xs leading-relaxed text-[#4E5563]">
-              Referencia basada en 10 meses académicos por año (y 12 meses/año cuando hay mudanza). Los costos exactos varían por institución y sede; en públicas considera postulación, matrícula y materiales.
-            </p>
-          </section>
+          <FamilyCostEstimatorCard catalogItems={catalogItems} />
 
           <section className="flex flex-col justify-between rounded-[22px] border border-[#E2DBD0] bg-[#FDFBF7] p-5 sm:p-7 lg:col-span-5">
             <div>
@@ -407,6 +352,26 @@ export function LandingFamilySection({
                 ))}
               </div>
             </div>
+
+            {onOpenFamilyChat && (
+              <div className="mt-5 rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+                <p className="text-xs font-extrabold text-[#0E1117]">
+                  ¿Tienes una duda específica sobre tu hijo o hija?
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#4E5563]">
+                  Usa la pizarra familiar de Conversar para contrastar becas, mudanza o carreras paso a paso.
+                </p>
+                <button
+                  type="button"
+                  onClick={onOpenFamilyChat}
+                  className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-extrabold text-[#157A4B] hover:text-[#0F5936] hover:underline"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Abrir Conversar en modo familia</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </section>
         </div>
 

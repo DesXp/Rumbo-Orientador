@@ -1,6 +1,6 @@
 # Bases del Concurso, Evidencia e Investigación — Rumbo Vocacional IA
 
-Este archivo condensa las reglas obligatorias de `docs/reglas-y-rubrica.md`, `docs/evidencia-investigacion.md`, `docs/resumen-video-manantial.md` y la investigación educativa/psicológica de `docs/` para que se cumplan en cada decisión de producto y diseño.
+Este archivo condensa las reglas obligatorias de `docs/reglas-y-rubrica.md`, `docs/evidencia-investigacion.md`, `docs/reglas-y-rubrica.md#12-resumen-del-reto-de-manantial` y la investigación educativa/psicológica de `docs/` para que se cumplan en cada decisión de producto y diseño.
 
 ## 1. Bases Innegociables — HACK[CIS] UNI 2026 (Track IA & Educación · Manantial)
 - **Idioma:** 100% español cercano para Perú.

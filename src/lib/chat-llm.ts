@@ -1,8 +1,7 @@
-import { isNarrativeEthicallySafe, sanitizePii } from "@/lib/security";
+import { isNarrativeEthicallySafe } from "@/lib/security";
 import type { CareerCsvRow, CareerEnrichment } from "@/lib/schemas";
 import { resolveFreeOpenRouterModel } from "@/lib/openrouter-model-policy";
 import { resolveGeminiFreeModelCandidates } from "@/lib/gemini-model-policy";
-import { getCareerSalaryRange } from "@/lib/career-ui-meta";
 import {
   classifyFetchError,
   recordLlmFailure,
@@ -131,6 +130,45 @@ export function isChatReplyGrounded(
   if (!params.ciudad && !params.limaMentionedByUser && /\b(?:desde|en)\s+Lima\b/i.test(text)) {
     return false;
   }
+
+  // Validar duraciones explícitas de carrera contra los años oficiales de las rutas ancladas
+  const explicitDurationPatterns = [
+    /(?:dura(?:n|ci[oó]n(?:\s+de)?)?|toma(?:n)?|extensi[oó]n\s+de)\s+(\d{1,2})\s*a[ñn]os?\b/gi,
+    /\(\s*(\d{1,2})\s*a[ñn]os?\b/gi,
+    /(?:carrera|programa)\s+de\s+(\d{1,2})\s*a[ñn]os?\b/gi,
+  ];
+  const validCatalogDurations = new Set([3, 4, 5, 6, 7]);
+  for (const rx of explicitDurationPatterns) {
+    for (const m of text.matchAll(rx)) {
+      const y = Number(m[1]);
+      const matchIndex = m.index ?? 0;
+      const surrounding = normalizeChatText(
+        text.slice(Math.max(0, matchIndex - 36), matchIndex + m[0].length + 24)
+      );
+      const isGenericSystemContrast =
+        /\b(tecnic\w*|instituto|iest|eest|universi\w*|eesp|pedagog\w*|convalid\w*)\b/.test(
+          surrounding
+        ) &&
+        !m[0].startsWith("(") &&
+        !/^dura/i.test(m[0]);
+      const allowedSeven =
+        y === 7 &&
+        (params.allowedYears.includes(7) || normalizedReply.includes("medicina"));
+
+      if (params.routes.length > 0) {
+        const isAllowedForRoutes =
+          params.allowedYears.includes(y) ||
+          allowedSeven ||
+          (isGenericSystemContrast && validCatalogDurations.has(y));
+        if (!isAllowedForRoutes) {
+          return false;
+        }
+      } else if (!validCatalogDurations.has(y)) {
+        return false;
+      }
+    }
+  }
+
   const yearMatches = text.matchAll(/\b(\d{1,2})\s*a[ñn]os?\b/gi);
   for (const m of yearMatches) {
     const y = Number(m[1]);

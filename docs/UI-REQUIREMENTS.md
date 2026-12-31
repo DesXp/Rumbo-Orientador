@@ -2,7 +2,7 @@
 
 > **Metodología:** SDD / TSDD (*Spec-Driven & Test-Driven Development*)  
 > **Estado:** v2.0 — Fase 2 implementada y verificada · Base viva editable en GitHub  
-> **Documentos hermanos:** [`DESIGN.md`](../DESIGN.md) · [`UI-CORE.md`](./UI-CORE.md) · [`SPEC.md`](./SPEC.md)
+> **Documentos hermanos:** [`DESIGN.md`](../DESIGN.md) · [arquitectura de interfaz](SPEC.md#8-arquitectura-de-interfaz-y-trazabilidad) · [`SPEC.md`](./SPEC.md)
 
 ---
 
@@ -23,21 +23,21 @@
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** un visitante abre `/` en `360px` o `1280px`
   * **When** carga la página inicial
-  * **Then** visualiza un único `<h1>`, selector `Soy estudiante` / `Padre, madre o tutor`, CTA primario (`Empezar gratis (4–5 min)`) y CTA secundario (`Explorar 40 carreras`), seguido de 3 pasos, 3 accesos rápidos (`Catálogo`, `Conversar`, `Para familias`) y 4 preguntas frecuentes compactas.
+  * **Then** visualiza un único `<h1>`, selector `Soy estudiante` / `Padre, madre o tutor`, CTA primario (`Empezar gratis (2 min)`) y CTA secundario (`Explorar 40 carreras`), seguido del scrollytelling de 3 capítulos, accesos rápidos y 4 preguntas frecuentes compactas.
   * **And** abrir `Para familias` (`/?vista=familias`) reinicia el scroll arriba y muestra checklists por grado (`3.º`, `4.º`, `5.º`), 4 rutas educativas válidas en Perú (Universidad, IEST/EEST, EESP pedagógica y formación artística/oficios), simulador de presupuesto transparente (`10 meses` pensión vs. `12 meses` manutención) y temas de curiosidad listos para compartir por WhatsApp.
 
-### RF-02 · Flujo de Exploración en 6 Pasos Enfocados (Intereses SETPOINT + Fortalezas SCCT)
-* **Descripción:** El diagnóstico debe sentirse ligero y libre de distracciones (4–5 min), descubriendo explícitamente fortalezas aplicadas (Paso 4) e intereses modernos SETPOINT (Paso 5) además de 2 escenarios SJT de elección forzada y realidad familiar/económica.
+### RF-02 · Flujo de Exploración Exprés en 5 Pasos (~2 min) + Pulso Vivo + Afinar con Notas
+* **Descripción:** El diagnóstico debe sentirse ligero y libre de distracciones (~2 min), combinando 2 escenarios SJT de elección forzada con Pulso Vivo en vivo, intereses SETPOINT + fortalezas aplicadas compactas (Paso 4) y realidad en Perú + horizonte a 2 años (Paso 5), dejando las notas escolares y preferencias finas como diálogo opcional `"Afinar con notas"` en Resultados.
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** el estudiante inicia la exploración guiada
-  * **When** avanza por los pasos 1 a 6
-  * **Then** ve un encabezado `<h1>` por paso, barra de progreso interactiva, scroll automático al inicio de cada paso, opciones táctiles (`>= 44px`), atajos de teclado `[1]`–`[3]` y selección visible de hasta 3 fortalezas y 3 intereses.
+  * **When** avanza por los pasos 1 a 5
+  * **Then** ve un encabezado `<h1>` por paso, barra de progreso interactiva clicable, Pulso Vivo desde la primera escena, scroll automático al inicio de cada paso, opciones táctiles (`>= 44px`), atajos de teclado `[1]`–`[3]` y selección visible de intereses y fortalezas.
   * **And** si escribe texto libre en el paso 5 con un posible dato personal (correo, `@usuario`, DNI o nombre), recibe un aviso preventivo amable antes del envío.
 
 ### RF-03 · Pantalla de Carga Amigable (Cero Jerga)
 * **Descripción:** Mientras se procesan las 3 rutas, la interfaz tranquiliza al usuario con lenguaje cotidiano.
 * **Criterios de aceptación (TDD/BDD):**
-  * **Given** el usuario envía el paso 6 o selecciona un caso en `/demo`
+  * **Given** el usuario envía el paso 5 o selecciona un caso en `/demo`
   * **When** espera la respuesta de `/api/orientar`
   * **Then** visualiza una lista progresiva clara y sin términos técnicos internos (`motor determinista`, `Zero-PII`, `circuit-breaker`).
 
@@ -46,9 +46,9 @@
 * **Criterios de aceptación (TDD/BDD):**
   * **Given** el servidor devuelve 3 rutas válidas
   * **When** se renderiza la vista de Resultados
-  * **Then** se muestran 3 tarjetas con color fijo por plan (`Plan A #0B1B3A`, `Plan B #16A34A`, `Plan C #F25C1F`), ícono de área, duración, costo claro (`Pública sin pensión` + tope privado cuando aplique), sueldo referencial con nota MTPE y botón `"Ver ruta completa"`.
-  * **And** pulsar `"Ver ruta completa"` abre el diálogo con explicación, un día típico, salidas laborales, impacto de la IA y micro-reto de 7 días.
-  * **And** si el presupuesto no fue confirmado en el paso 6, el resumen muestra `"Presupuesto por definir"` sin fabricar un monto por defecto.
+  * **Then** se muestran 3 tarjetas con color fijo por plan (`Plan A #0E1117`, `Plan B #157A4B`, `Plan C #D94B1E`), ícono de área, duración, costo claro (`Pública sin pensión` + tope privado cuando aplique), sueldo referencial con nota MTPE, botón `"Ver ruta"` y botón opcional `"Afinar con notas"`.
+  * **And** pulsar `"Ver ruta"` abre el diálogo con explicación, un día típico, salidas laborales, impacto de la IA y micro-reto de 7 días.
+  * **And** si el presupuesto no fue confirmado en el paso 5, el resumen muestra `"Presupuesto por definir"` sin fabricar un monto por defecto.
 
 ### RF-05 · Comparativa Clara, Modo Familia y Plan 7 Días
 * **Descripción:** Presentar comparación directa, simulador familiar y plan accionable en pestañas separadas sin sobrecargar una sola pantalla.
@@ -97,7 +97,7 @@
 | Categoría | Requerimiento Verificable | Umbral de Aceptación |
 | :--- | :--- | :--- |
 | **Lenguaje UX (Zero Jerga)** | Prohibido mostrar en UI pública: `motor determinista`, `neuro-simbólico`, `Zero-PII`, `circuit-breaker`, `perfil demo P0X`, `100% CSV`, códigos `C01–C40` o puntajes crudos `X/5`. | `0` ocurrencias visibles en DOM. |
-| **Legibilidad y Tipografía** | Cuerpo base `>= 16px`, nada menor a `12px`. Fuente `Inter` auto-hospedada (`@fontsource/inter`, pesos `400–800`) con `tabular-nums`. | Verificado por `ui:guard` y navegador real. |
+| **Legibilidad y Tipografía** | Cuerpo base `>= 16px`, nada menor a `12px`. Fuentes auto-hospedadas Bricolage Grotesque, Plus Jakarta Sans y JetBrains Mono según DESIGN.md con `tabular-nums`. | Verificado por `ui:guard` y navegador real. |
 | **Accesibilidad (WCAG AA)** | Contraste principal `>= 7:1`, secundario `>= 4.5:1` (`#475569` mín.), foco visible, `<html lang="es">`, 1 `<h1>` por vista. | `0` violaciones críticas; `prefers-reduced-motion` respetado. |
 | **Responsive Mobile-First** | Sin desborde horizontal ni textos recortados en `360px`, `768px` y `1280px`. | `scrollWidth <= innerWidth` en todas las vistas. |
 | **Salud Técnica Next.js** | `0` Issues Next.js, `0` errores de consola, `0` HTTP `>= 400`, `0` violaciones en `npm run ui:guard`. | `ui:guard`, `next build` y Playwright 100% en verde. |

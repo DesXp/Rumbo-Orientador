@@ -21,18 +21,39 @@ export async function generateMetadata({
   if (!item) {
     return { title: "Carrera no encontrada | Rumbo Vocacional Perú" };
   }
+  const title = `${item.career.nombre} | Rumbo Vocacional Perú`;
+  const description = `${item.career.area} · ${item.career.tipo} (${item.career.duracion_anios} años). Realidad laboral, costos referenciales en soles, recursos gratuitos y becas en Perú.`;
+  const canonicalPath = `/carreras/${item.career.id}`;
   return {
-    title: `${item.career.nombre} | Rumbo Vocacional Perú`,
-    description: `${item.career.area} · ${item.career.tipo} (${item.career.duracion_anios} años). Realidad laboral, costos referenciales en soles, recursos gratuitos y becas en Perú.`,
+    title,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalPath,
+      siteName: "Rumbo Perú",
+      locale: "es_PE",
+      type: "article",
+    },
   };
 }
 
 export default async function CareerDetailPage({ params }: CareerPageProps) {
   const { id } = await params;
+  const officialCareers = loadOfficialCareers();
   const item = loadCatalogItemById(id);
   if (!item) notFound();
 
-  const related = getRelatedCareers(item.career, loadOfficialCareers(), 4);
+  const related = getRelatedCareers(item.career, officialCareers, 4);
 
-  return <CareerPageClient item={item} related={related} />;
+  return (
+    <CareerPageClient
+      item={item}
+      related={related}
+      totalCareers={officialCareers.length}
+    />
+  );
 }

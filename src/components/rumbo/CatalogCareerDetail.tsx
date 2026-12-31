@@ -114,7 +114,7 @@ export function CatalogCareerDetail({
   return (
     <div
       aria-label={`Detalle completo de ${c.nombre}`}
-      className="overflow-hidden rounded-[20px] bg-[#FDFBF7]"
+      className="overflow-hidden rounded-[20px] border border-[#E4E4E7] bg-white"
     >
       {/* Cabecera compacta coloreada edge-to-edge */}
       <div className={`${theme.headerBg} px-5 py-4 text-white sm:px-6`}>
@@ -160,7 +160,9 @@ export function CatalogCareerDetail({
               <span>Pensión</span>
             </span>
             <p className="mt-0.5 text-sm font-extrabold tabular-nums text-white">
-              {cost.hasPublic ? "Pública sin pensión*" : cost.chipText}
+              {cost.hasPublic
+                ? `Estatal o priv. hasta S/ ${c.pension_mensual_max_soles_ref.toLocaleString("es-PE")}*`
+                : cost.chipText}
             </p>
           </div>
           <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">
@@ -184,11 +186,11 @@ export function CatalogCareerDetail({
         </div>
       </div>
 
-      <div className="bg-[#FDFBF7] p-4 sm:p-5">
+      <div className="bg-white p-4 sm:p-5">
         <div
           role="tablist"
           aria-label="Secciones de la ficha"
-          className="flex flex-wrap gap-1 rounded-xl border border-[#E2DBD0] bg-[#EFEAE0]/80 p-1"
+          className="flex flex-wrap gap-1 rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] p-1"
         >
           {(
             [
@@ -206,7 +208,7 @@ export function CatalogCareerDetail({
               onClick={() => setTab(id)}
               className={`min-h-10 cursor-pointer rounded-lg px-3.5 py-1.5 text-sm font-bold transition-colors ${
                 tab === id
-                  ? "bg-[#0E1117] text-[#FDFBF7]"
+                  ? "bg-[#0E1117] text-white"
                   : "text-[#4E5563] hover:text-[#0E1117]"
               }`}
             >
@@ -217,7 +219,7 @@ export function CatalogCareerDetail({
 
         {tab === "resumen" && (
           <div className="mt-4 space-y-4">
-            <section className="border-b border-[#E2DBD0] pb-4">
+            <section className="border-b border-[#E4E4E7] pb-4">
               <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                 Un día real
               </h4>
@@ -229,13 +231,16 @@ export function CatalogCareerDetail({
                 {market.oportunidadesEstudiando}
               </p>
             </section>
-            <section className="border-b border-[#E2DBD0] pb-4">
+            <section className="border-b border-[#E4E4E7] pb-4">
               <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                 Dónde podrías trabajar
               </h4>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {c.salidas_laborales.map((s) => (
-                  <span key={s} className={`rounded-full px-3 py-1 text-xs font-bold ${theme.badgeSoft}`}>
+                  <span
+                    key={s}
+                    className="rounded-full border border-[#E4E4E7] bg-[#F4F4F5] px-3 py-1 text-xs font-bold text-[#14181F]"
+                  >
                     {s}
                   </span>
                 ))}
@@ -269,8 +274,12 @@ export function CatalogCareerDetail({
 
         {tab === "mapa" && (
           <div className="mt-4 space-y-3.5">
-            <CareerSpiderChart item={item} accentHex={theme.hex} />
-            <section className="rounded-2xl border border-[#E2DBD0] bg-[#F6F3EC] p-4">
+            <CareerSpiderChart
+              item={item}
+              accentHex={theme.hex}
+              layout="split"
+            />
+            <section className="rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5]/75 p-4">
               <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0E1117]">
                 Competencias y cursos base
               </h4>
@@ -282,7 +291,7 @@ export function CatalogCareerDetail({
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 border-t border-[#E2DBD0] pt-2.5 text-xs text-[#4E5563]">
+              <p className="mt-3 border-t border-[#E4E4E7] pt-2.5 text-xs text-[#4E5563]">
                 <strong className="text-[#14181F]">Colegio:</strong>{" "}
                 {c.cursos_relacionados.join(", ")} ·{" "}
                 <strong className="text-[#14181F]">Requisitos:</strong> {c.requisitos}
@@ -320,7 +329,7 @@ export function CatalogCareerDetail({
             <button
               type="button"
               onClick={handleCopyText}
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#CBC2B3] bg-[#FDFBF7] px-4 py-2 text-sm font-extrabold text-[#0E1117] transition-colors hover:border-[#0E1117]"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#D4D4D8] bg-white px-4 py-2 text-sm font-extrabold text-[#0E1117] transition-colors hover:border-[#0E1117] hover:bg-[#F4F4F5]"
             >
               <Copy className="h-4 w-4" aria-hidden="true" />
               <span>Copiar resumen</span>
@@ -329,7 +338,7 @@ export function CatalogCareerDetail({
               type="button"
               onClick={handleDownloadPdf}
               disabled={exportingPdf}
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#CBC2B3] bg-[#FDFBF7] px-4 py-2 text-sm font-extrabold text-[#0E1117] transition-colors hover:border-[#0E1117] disabled:opacity-60 sm:col-span-2"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#D4D4D8] bg-white px-4 py-2 text-sm font-extrabold text-[#0E1117] transition-colors hover:border-[#0E1117] hover:bg-[#F4F4F5] disabled:opacity-60 sm:col-span-2"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>{exportingPdf ? "Generando..." : "Descargar PDF"}</span>
@@ -337,30 +346,30 @@ export function CatalogCareerDetail({
           </div>
         )}
 
-        <div className="mt-5 flex flex-col gap-2 border-t border-[#E2DBD0] pt-4 sm:flex-row">
+        <div className="mt-5 flex flex-col gap-2 border-t border-[#E4E4E7] pt-4 sm:flex-row">
           <button
             type="button"
             onClick={handleAskRumbo}
-            className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#090C11] bg-[#0E1117] px-4 py-2 text-sm font-extrabold text-[#FDFBF7] transition-all hover:bg-[#1F2937] active:translate-y-[1px]"
+            className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#090C11] bg-[#0E1117] px-4 py-2 text-sm font-extrabold text-white transition-[background-color,transform] duration-150 hover:bg-[#1F2937] active:translate-y-[1px]"
           >
             <MessageCircle className="h-4 w-4 text-[#F28C63]" aria-hidden="true" />
-            <span>Preguntar a Rumbo IA</span>
+            <span>Preguntar al Asistente IA</span>
           </button>
           <button
             type="button"
             aria-pressed={isComparing}
             onClick={() => onToggleCompare(c.id)}
-            className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border-2 px-4 py-2 text-sm font-extrabold transition-colors ${
+            className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-extrabold transition-colors ${
               isComparing
                 ? "border-[#157A4B] bg-[#157A4B] text-white"
-                : "border-[#CBC2B3] bg-[#FDFBF7] text-[#0E1117] hover:border-[#0E1117]"
+                : "border-[#D4D4D8] bg-white text-[#0E1117] hover:border-[#0E1117] hover:bg-[#F4F4F5]"
             }`}
           >
             {isComparing ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
             <span>{isComparing ? "En comparador" : "Comparar"}</span>
           </button>
           <Button variant="primary" size="default" onClick={onStartGuided}>
-            <span>Ver mis 3 rutas</span>
+            <span>Test vocacional</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>

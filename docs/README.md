@@ -6,10 +6,10 @@ Este índice reúne los documentos técnicos y de contexto del proyecto.
 
 | Revisión | Documento |
 | --- | --- |
-| Qué pide el track y cómo responde Rumbo | [Resumen del reto de Manantial](resumen-video-manantial.md) |
+| Qué pide el track y cómo responde Rumbo | [Resumen del reto de Manantial](reglas-y-rubrica.md#12-resumen-del-reto-de-manantial) |
 | Bases oficiales, fechas y rúbrica | [Reglas y rúbrica](reglas-y-rubrica.md) |
 | Fuentes resumidas para afirmaciones públicas | [Evidencia de investigación](evidencia-investigacion.md) |
-| Criterio de veracidad, fuentes primarias y auditoría de enlaces | [Calidad y veracidad](CALIDAD-Y-VERACIDAD.md) |
+| Criterio de veracidad, fuentes primarias y auditoría de enlaces | [Calidad y revisión de fuentes](evidencia-investigacion.md#6-calidad-y-revisión-de-fuentes) |
 | Modelo de impacto, piloto escolar y cadencia de datos | [Modelo de impacto y piloto](MODELO-IMPACTO-Y-PILOTO.md) |
 
 ## Documentación técnica
@@ -19,8 +19,8 @@ Este índice reúne los documentos técnicos y de contexto del proyecto.
 | Arquitectura, motor de rutas, IA y contratos | [SPEC.md](SPEC.md) |
 | Seguridad, privacidad y límites conocidos | [SEGURIDAD.md](SEGURIDAD.md) |
 | Requisitos y comportamiento de la interfaz | [UI-REQUIREMENTS.md](UI-REQUIREMENTS.md) |
-| Organización técnica de la interfaz | [UI-CORE.md](UI-CORE.md) |
-| Gobernanza visual y accesibilidad | [UI-GOVERNANCE.md](UI-GOVERNANCE.md) |
+| Organización técnica de la interfaz | [Arquitectura y trazabilidad](SPEC.md#8-arquitectura-de-interfaz-y-trazabilidad) |
+| Gobernanza visual y accesibilidad | [Gobernanza visual](../DESIGN.md#7-reglas-de-gobernanza-visual) |
 | Diseño visual | [DESIGN.md](../DESIGN.md) |
 | Arquitectura AWS futura y costos referenciales | [AWS-ARQUITECTURA-Y-COSTOS.md](AWS-ARQUITECTURA-Y-COSTOS.md) |
 

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { isTrustedOrigin } from "@/lib/api-security";
+import { extractClientIp, isTrustedOrigin } from "@/lib/api-security";
+import { isChatReplyGrounded } from "@/lib/chat-llm";
 import {
   checkRateLimit,
   detectEmotionalCrisis,
@@ -218,6 +219,63 @@ describe("REM-28 · Hardening de red, cotas LRU, anti-evasión de turnos y crisi
       },
     });
     expect(isTrustedOrigin(forgedHostReq)).toBe(false);
+  });
+
+  it("extractClientIp prioriza x-vercel-forwarded-for y x-real-ip antes que x-forwarded-for", () => {
+    const reqVercel = new NextRequest("https://rumbo-vocacional.vercel.app/api/chat", {
+      method: "POST",
+      headers: {
+        "x-forwarded-for": "1.2.3.4",
+        "x-real-ip": "5.6.7.8",
+        "x-vercel-forwarded-for": "9.10.11.12, 13.14.15.16",
+      },
+    });
+    expect(extractClientIp(reqVercel)).toBe("9.10.11.12");
+
+    const reqRealIp = new NextRequest("https://rumbo-vocacional.vercel.app/api/chat", {
+      method: "POST",
+      headers: {
+        "x-forwarded-for": "1.2.3.4",
+        "x-real-ip": "5.6.7.8",
+      },
+    });
+    expect(extractClientIp(reqRealIp)).toBe("5.6.7.8");
+  });
+
+  it("isChatReplyGrounded rechaza duraciones inventadas para carreras ancladas pero acepta edades y duraciones válidas", () => {
+    const allCareers = loadOfficialCareers();
+    const softwareTech = allCareers.find((c) => c.id === "C27")!; // Desarrollo de Software (3 años)
+    const baseParams = {
+      intent: "career_request" as const,
+      catalogMatchStatus: "matched" as const,
+      allCareers,
+      allowOutsideCatalogIdeas: false,
+      routes: [softwareTech],
+      allowedAmounts: [0, 900, 1260],
+      allowedYears: [softwareTech.duracion_anios],
+      limaMentionedByUser: false,
+    };
+
+    expect(
+      isChatReplyGrounded(
+        "• **Desarrollo de Software** (4 años · S/ 0–900/mes) — Buena opción técnica.",
+        baseParams
+      )
+    ).toBe(false);
+
+    expect(
+      isChatReplyGrounded(
+        "Desarrollo de Software dura 6 años en promedio y tiene alta demanda.",
+        baseParams
+      )
+    ).toBe(false);
+
+    expect(
+      isChatReplyGrounded(
+        "Como tienes 16 años, Desarrollo de Software dura 3 años y en 2 años ya verás proyectos prácticos.",
+        baseParams
+      )
+    ).toBe(true);
   });
 
   it("RATE_STORE respeta su cota máxima MAX_RATE_STORE_ENTRIES", () => {

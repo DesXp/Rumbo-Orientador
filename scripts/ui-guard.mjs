@@ -61,8 +61,12 @@ const FORBIDDEN_PATTERNS = [
 
 const PUBLIC_UI_ONLY_PATTERNS = [
   {
-    name: "Accesibilidad WCAG AA: prohibido text-[#64748B] en superficies claras (usar #475569)",
+    name: "Accesibilidad WCAG AA: prohibido text-[#64748B] en superficies claras (usar #4E5563)",
     regex: /\b(?:placeholder:)?text-\[#64748B\]/i,
+  },
+  {
+    name: "Sistema de Diseño v4.0 (DESIGN.md): evitar regresión a paleta v3 (#0B1B3A, #F8FAFC, #F25C1F o slate-*)",
+    regex: /#(?:0B1B3A|F8FAFC|F25C1F)\b|\b(?:bg|text|border)-slate-\d{2,3}\b/i,
   },
   {
     name: "Legibilidad (DESIGN.md): prohibido tamaño de texto menor a 12px (usar mínimo text-xs)",
@@ -152,7 +156,7 @@ for (const file of files) {
           }
         }
       } else if (isApiRoute) {
-        const jargonRule = PUBLIC_UI_ONLY_PATTERNS[2];
+        const jargonRule = PUBLIC_UI_ONLY_PATTERNS[3];
         if (jargonRule.regex.test(line)) {
           violations.push(`[API] ${rel}:${idx + 1} -> ${jargonRule.name}`);
         }
@@ -184,7 +188,7 @@ for (const file of libFiles) {
     }
     if (isVisibleLib) {
       const contrastRule = PUBLIC_UI_ONLY_PATTERNS[0];
-      const jargonRule = PUBLIC_UI_ONLY_PATTERNS[2];
+      const jargonRule = PUBLIC_UI_ONLY_PATTERNS[3];
       if (contrastRule.regex.test(line) || /#64748B/i.test(line)) {
         violations.push(`[LIB/UI] ${rel}:${idx + 1} -> ${contrastRule.name}`);
       }

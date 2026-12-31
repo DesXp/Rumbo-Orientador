@@ -5,8 +5,6 @@ import {
   BookOpenCheck,
   ChevronDown,
   ChevronUp,
-  ExternalLink,
-  GraduationCap,
   Layers,
 } from "lucide-react";
 import type { ComplementaryCareer } from "@/lib/complementary-careers";

@@ -602,4 +602,32 @@ describe("4. Variables Psicométricas Opcionales (SCCT + Valores) y Perfiles Sin
     expect(wideSweep.top1.size).toBeGreaterThanOrEqual(19);
     expect(wideSweep.top3.size).toBeGreaterThanOrEqual(36);
   });
+
+  it("10. Presupuesto no confirmado se trata como desconocido sin sesgar contra carreras > S/ 800 ni fabricar razones de presupuesto", () => {
+    const res = runDeterministicCounselor(
+      OrientarInputSchema.parse({
+        modo: "conversacional",
+        sjt1: { best: "C", worst: "S" },
+        sjt2: { best: "I", worst: "A" },
+        interesesLibres: ["programar", "crear aplicaciones"],
+        contexto: {
+          preferencia: "universidad",
+        },
+      })
+    ).response;
+
+    expect(res.resumenPerfil.presupuestoConfirmado).toBe(false);
+    expect(res.resumenPerfil.presupuestoMensual).toBe(0);
+    expect(res.modoFamilia?.mensajeWhatsapp).toContain("presupuesto por definir");
+
+    for (const r of res.rutas) {
+      const joinedTrace = r.trazabilidad.join(" ");
+      expect(joinedTrace).not.toMatch(/encaja en tu presupuesto|ajustado a tu presupuesto|dentro de tu presupuesto/i);
+      if (r.datosOficialesCsv.pension_mensual_min_soles_ref > 0) {
+        expect(r.factibilidadEconomica).toBe("por_definir");
+      } else {
+        expect(r.factibilidadEconomica).toBe("publica_disponible");
+      }
+    }
+  });
 });

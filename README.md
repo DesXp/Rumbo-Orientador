@@ -6,7 +6,7 @@ Orientador vocacional para estudiantes peruanos de 4.º y 5.º de secundaria y s
 
 ## El reto
 
-Manantial Tecnológico planteó un orientador que converse con jóvenes, identifique sus intereses y fortalezas, y proponga al menos tres caminos de estudio con información comprensible sobre requisitos, duración y salidas laborales. La brecha que aborda es la dificultad de decidir con información parcial sobre afinidad, mercado de trabajo y costos. [Resumen del reto](docs/resumen-video-manantial.md)
+Manantial Tecnológico planteó un orientador que converse con jóvenes, identifique sus intereses y fortalezas, y proponga al menos tres caminos de estudio con información comprensible sobre requisitos, duración y salidas laborales. La brecha que aborda es la dificultad de decidir con información parcial sobre afinidad, mercado de trabajo y costos. [Resumen del reto](docs/reglas-y-rubrica.md#12-resumen-del-reto-de-manantial)
 
 ## Cómo funciona Rumbo
 

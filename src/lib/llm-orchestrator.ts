@@ -328,7 +328,9 @@ function mergeValidatedLlmNarrative(
     0,
     1130,
     1260,
-    base.resumenPerfil.presupuestoMensual,
+    ...(base.resumenPerfil.presupuestoConfirmado === false
+      ? []
+      : [base.resumenPerfil.presupuestoMensual]),
     ...base.rutas.flatMap((r) => [
       r.datosOficialesCsv.pension_mensual_min_soles_ref,
       r.datosOficialesCsv.pension_mensual_max_soles_ref,

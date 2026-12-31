@@ -1,3 +1,4 @@
+import path from "path";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -16,15 +17,13 @@ const cspValue = [
   "form-action 'self'",
 ].join("; ");
 
-const securityHeaders = [
+const commonSecurityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "no-referrer" },
-  // Dictado activado por el estudiante; solo se permite al mismo origen.
-  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
   {
     key: "Strict-Transport-Security",
-    value: "max-age=31536000; includeSubDomains",
+    value: "max-age=63072000; includeSubDomains; preload",
   },
   {
     key: "Content-Security-Policy",
@@ -32,22 +31,32 @@ const securityHeaders = [
   },
 ];
 
+const pageSecurityHeaders = [
+  ...commonSecurityHeaders,
+  // Dictado activado por el estudiante; solo se permite al mismo origen.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
+];
+
+const apiSecurityHeaders = [
+  ...commonSecurityHeaders,
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Cache-Control", value: "no-store, max-age=0" },
+];
+
 const nextConfig: NextConfig = {
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
+  outputFileTracingRoot: path.join(__dirname),
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   poweredByHeader: false,
   async headers() {
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders,
+        headers: pageSecurityHeaders,
       },
       {
         source: "/api/(.*)",
-        headers: [
-          ...securityHeaders,
-          { key: "Cache-Control", value: "no-store, max-age=0" },
-        ],
+        headers: apiSecurityHeaders,
       },
     ];
   },

@@ -15,7 +15,6 @@ import {
   Trash2,
   Upload,
   Users,
-  Waypoints,
 } from "lucide-react";
 import {
   Sheet,
@@ -25,29 +24,22 @@ import {
 } from "@/components/ui/sheet";
 import type { LandingSectionId, ViewMode } from "@/components/rumbo/SiteNavbar";
 
-const LANDING_MOBILE_ITEMS: ReadonlyArray<{
-  id: Exclude<LandingSectionId, "preguntas-frecuentes">;
-  label: string;
-  Icon: typeof Home;
-}> = [
-  { id: "inicio", label: "Inicio", Icon: Home },
-  { id: "como-funciona", label: "Cómo funciona", Icon: Waypoints },
-  { id: "para-familias", label: "Para familias", Icon: Users },
-];
-
 const MOBILE_ACTION_BASE =
-  "flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-[background-color,transform] duration-150 ease-out active:scale-[0.97] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E]";
+  "flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-[background-color,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E]";
 
-function mobileNavItemClass(active: boolean, tone: "obsidian" | "green" = "obsidian") {
+function mobileNavItemClass(
+  active: boolean,
+  tone: "obsidian" | "green" = "obsidian"
+) {
   const base =
-    "flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E]";
+    "flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E]";
   if (tone === "green") {
     return active
-      ? `${base} bg-[#157A4B] font-bold text-white shadow-[0_2px_8px_-2px_rgba(21,122,75,0.35)]`
+      ? `${base} bg-[#157A4B] font-bold text-[#FDFBF7]`
       : `${base} bg-[#EAF7F0] text-[#0F5936] hover:bg-[#D7EFE2]`;
   }
   return active
-    ? `${base} bg-[#0E1117] font-bold text-[#FDFBF7] shadow-[0_2px_8px_-2px_rgba(14,17,23,0.28)]`
+    ? `${base} bg-[#0E1117] font-bold text-[#FDFBF7]`
     : `${base} text-[#14181F] hover:bg-[#EFEAE0] hover:text-[#0E1117]`;
 }
 
@@ -70,7 +62,6 @@ export function SiteNavbarMobileSheet({
   open,
   onOpenChange,
   viewMode,
-  activeSection,
   totalCareers,
   hasResult,
   onNavigate,
@@ -96,70 +87,43 @@ export function SiteNavbarMobileSheet({
         <button
           type="button"
           aria-label="Abrir menú de navegación"
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#CBC2B3] bg-[#FDFBF7] text-[#0E1117] transition-[background-color,border-color,transform] duration-150 ease-out hover:border-[#0E1117] hover:bg-[#F6F3EC] active:scale-[0.97] active:duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E] lg:hidden"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/8 text-white transition-[background-color,border-color,transform] duration-150 ease-out hover:border-white/30 hover:bg-white/15 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94B1E] lg:hidden"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
       </SheetTrigger>
       <SheetContent side="right" className="overflow-y-auto">
         <SheetTitle className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0E1117] text-[#D94B1E]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0E1117] text-[#F28C63]">
             <Compass className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>Rumbo Perú</span>
         </SheetTitle>
 
         <div className="mt-6 flex flex-col gap-4">
-          {/* Grupo 1: Secciones */}
+          {/* Grupo 1: Destinos de Rumbo */}
           <div className="space-y-1">
-            <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4E5563]">
-              Secciones
+            <p className="px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
+              Explorar Rumbo
             </p>
-            {LANDING_MOBILE_ITEMS.map(({ id, label, Icon }) => {
-              const isActive =
-                id === "para-familias"
-                  ? viewMode === "families"
-                  : viewMode === "landing" && activeSection === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-current={isActive ? "location" : undefined}
-                  onClick={() => handleMobileSection(id)}
-                  className={mobileNavItemClass(isActive)}
-                >
-                  <span className="inline-flex items-center gap-2.5">
-                    <Icon
-                      className={`h-4 w-4 ${
-                        isActive ? "text-[#F28C63]" : "text-[#4E5563]"
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <span>{label}</span>
-                  </span>
-                  {isActive && (
-                    <span className="h-2 w-2 rounded-full bg-[#D94B1E]" aria-hidden="true" />
-                  )}
-                </button>
-              );
-            })}
+
             <button
               type="button"
-              onClick={() => handleMobileSection("preguntas-frecuentes")}
-              className={mobileNavItemClass(false)}
+              aria-current={viewMode === "landing" ? "page" : undefined}
+              onClick={() => handleMobileSection("inicio")}
+              className={mobileNavItemClass(viewMode === "landing")}
             >
               <span className="inline-flex items-center gap-2.5">
-                <HelpCircle className="h-4 w-4 text-[#4E5563]" aria-hidden="true" />
-                <span>Preguntas frecuentes</span>
+                <Home
+                  className={`h-4 w-4 ${
+                    viewMode === "landing" ? "text-[#F28C63]" : "text-[#4E5563]"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>Inicio</span>
               </span>
             </button>
-          </div>
 
-          {/* Grupo 2: Herramientas interactivas */}
-          <div className="space-y-1 border-t border-[#E2DBD0] pt-3">
-            <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4E5563]">
-              Herramientas
-            </p>
             <button
               type="button"
               aria-current={viewMode === "catalog" ? "page" : undefined}
@@ -175,10 +139,8 @@ export function SiteNavbarMobileSheet({
                 />
                 <span>Catálogo ({totalCareers} carreras)</span>
               </span>
-              {viewMode === "catalog" && (
-                <span className="h-2 w-2 rounded-full bg-[#D94B1E]" aria-hidden="true" />
-              )}
             </button>
+
             <button
               type="button"
               aria-current={viewMode === "chat" ? "page" : undefined}
@@ -192,11 +154,25 @@ export function SiteNavbarMobileSheet({
                   }`}
                   aria-hidden="true"
                 />
-                <span>Conversar con Rumbo</span>
+                <span>Asistente IA</span>
               </span>
-              {viewMode === "chat" && (
-                <span className="h-2 w-2 rounded-full bg-[#D94B1E]" aria-hidden="true" />
-              )}
+            </button>
+
+            <button
+              type="button"
+              aria-current={viewMode === "families" ? "page" : undefined}
+              onClick={() => handleMobileSection("para-familias")}
+              className={mobileNavItemClass(viewMode === "families")}
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <Users
+                  className={`h-4 w-4 ${
+                    viewMode === "families" ? "text-[#8FE0B7]" : "text-[#157A4B]"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>Para familias</span>
+              </span>
             </button>
 
             {hasResult && (
@@ -227,16 +203,29 @@ export function SiteNavbarMobileSheet({
               <span className="inline-flex items-center gap-2.5">
                 <Compass className="h-4 w-4 text-[#D94B1E]" aria-hidden="true" />
                 <span>
-                  {viewMode === "focus" ? "Recorrido en curso" : "Empezar exploración (2 min)"}
+                  {viewMode === "focus"
+                    ? "Test en curso"
+                    : "Test vocacional"}
                 </span>
               </span>
               <ArrowRight className="h-4 w-4 text-[#D94B1E]" aria-hidden="true" />
             </button>
+
+            <button
+              type="button"
+              onClick={() => handleMobileSection("preguntas-frecuentes")}
+              className={mobileNavItemClass(false)}
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <HelpCircle className="h-4 w-4 text-[#4E5563]" aria-hidden="true" />
+                <span>Preguntas frecuentes</span>
+              </span>
+            </button>
           </div>
 
-          {/* Grupo 3: Sesión y privacidad */}
+          {/* Grupo 2: Sesión y privacidad */}
           <div className="space-y-1 border-t border-[#E2DBD0] pt-3">
-            <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4E5563]">
+            <p className="px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#4E5563]">
               Mi sesión y privacidad
             </p>
             <button
@@ -280,13 +269,13 @@ export function SiteNavbarMobileSheet({
                 onOpenChange(false);
                 onClearSession();
               }}
-              className={`${MOBILE_ACTION_BASE} text-[#B83B12] hover:bg-[#FFF1EB]`}
+              className={`${MOBILE_ACTION_BASE} text-[#8F2A09] hover:bg-[#FFF1EB]`}
             >
               <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Salir y borrar de esta PC</span>
             </button>
             <p className="px-3.5 pt-1 text-xs text-[#4E5563]">
-              En PC compartida, pulsa salir al terminar. Tu avance local caduca en 24 h.
+              En PC compartida, borra al terminar. El avance local caduca en 24 h.
             </p>
           </div>
         </div>

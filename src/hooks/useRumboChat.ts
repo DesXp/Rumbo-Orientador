@@ -345,6 +345,7 @@ export function useRumboChat(_params?: {
   audience: AudienceMode;
   result: OrientarResponse | null;
 }): RumboChatApi {
+  void _params;
   const ctx = useContext(RumboChatContext);
   if (!ctx) throw new Error("useRumboChat requiere <RumboChatProvider>.");
   return ctx;

@@ -43,15 +43,15 @@ export function CareerResourcesPanel({
   return (
     <section
       aria-label="Recursos, instituciones, becas y eventos"
-      className="rounded-2xl border border-[#E2DBD0] bg-[#FDFBF7] p-4 sm:p-5"
+      className="rounded-2xl border border-[#E4E4E7] bg-white p-5 sm:p-7"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#0E1117]">
+          <h3 className="text-xl font-extrabold tracking-tight text-[#0E1117]">
             Recursos para explorar hoy
           </h3>
-          <p className="mt-0.5 text-xs text-[#4E5563]">
-            Enlaces verificados para probar el área, revisar licenciamiento y ver becas.
+          <p className="mt-1 text-sm text-[#4E5563]">
+            Enlaces verificados para probar el área, revisar licenciamiento y consultar becas.
           </p>
         </div>
       </div>
@@ -59,7 +59,7 @@ export function CareerResourcesPanel({
       <div
         role="tablist"
         aria-label="Categorías de recursos"
-        className="mt-3 flex flex-wrap gap-1.5"
+        className="mt-4 flex flex-wrap gap-2"
       >
         {TABS.map(({ id, label, Icon }) => {
           const active = tab === id;
@@ -70,45 +70,45 @@ export function CareerResourcesPanel({
               role="tab"
               aria-selected={active}
               onClick={() => setTab(id)}
-              className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
+              className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-bold transition-[background-color,color,border-color] duration-150 ${
                 active
                   ? "border-[#0E1117] bg-[#0E1117] text-white"
-                  : "border-[#E2DBD0] bg-[#F6F3EC] text-[#4E5563] hover:border-[#0E1117] hover:text-[#0E1117]"
+                  : "border-[#D4D4D8] bg-white text-[#4E5563] hover:border-[#0E1117] hover:text-[#0E1117]"
               }`}
             >
-              <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+              <Icon className="h-4 w-4" aria-hidden="true" />
               <span>{label}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
         {links.map((item) => (
           <a
             key={item.title}
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col justify-between rounded-xl border border-[#E2DBD0] bg-[#F6F3EC] p-3.5 transition-colors hover:border-[#0E1117] hover:bg-[#FDFBF7]"
+            className="group flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5]/45 p-4 transition-[border-color,background-color] duration-150 hover:border-[#0E1117] hover:bg-white"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
-                <span className="text-sm font-extrabold text-[#0E1117] group-hover:text-[#D94B1E]">
+                <span className="text-[15px] font-extrabold text-[#0E1117] transition-colors group-hover:text-[#D94B1E]">
                   {item.title}
                 </span>
                 <ExternalLink
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4E5563] group-hover:text-[#D94B1E]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#71717A] transition-colors group-hover:text-[#D94B1E]"
                   aria-hidden="true"
                 />
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-[#4E5563]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#4E5563]">
                 {item.description}
               </p>
             </div>
-            <div className="mt-2.5 flex items-center justify-between gap-2 text-xs">
+            <div className="mt-3.5 flex items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-[#4E5563]">{item.provider}</span>
-              <span className="rounded-full bg-[#EFEAE0] px-2 py-0.5 font-bold text-[#0E1117]">
+              <span className="rounded-full border border-[#E4E4E7] bg-white px-2.5 py-0.5 font-bold text-[#0E1117]">
                 {item.tag}
               </span>
             </div>
@@ -117,7 +117,7 @@ export function CareerResourcesPanel({
       </div>
 
       {tab === "plataformas" && microRetoTitulo && (
-        <div className="mt-3.5 rounded-xl border border-[#157A4B]/25 bg-[#EAF7F0] p-3.5 text-xs text-[#0F5936]">
+        <div className="mt-5 rounded-2xl border border-[#157A4B]/25 bg-[#EAF7F0] p-4 text-sm text-[#0F5936]">
           <p className="font-extrabold">
             Actividad práctica sugerida ({microRetoDuracion || "7 días"}):
           </p>

@@ -1,6 +1,6 @@
 # Seguridad y operación — Rumbo Vocacional IA
 
-**Revisión del código:** 25 de diciembre de 2026
+**Revisión del código:** 29 de diciembre de 2026
 
 **Alcance:** prototipo web desplegable con Next.js, endpoints `/api/*`, proveedores Gemini/OpenRouter y fallback determinista. Este documento describe controles encontrados y brechas conocidas; no es una certificación de seguridad ni una garantía de cumplimiento legal.
 
@@ -23,18 +23,18 @@ Este archivo es una referencia para el equipo, mantenimiento y revisión del pro
 - **PII y texto no confiable:** `sanitizePii` (tope `640` chars) cubre correos, URLs (`http`/`www.`), celulares peruanos con/sin espacios/guiones/`+51`, DNIs de 8 dígitos o con puntos/guiones/espacios, nombres/colegios declarados (incluyendo minúsculas con autorreferencia), usuarios `@` y direcciones. En `/api/orientar` también se incluye `contexto.ciudad`. La sanitización cubre patrones comunes, no cualquier forma de dato personal.
 - **Crisis:** `detectEmotionalCrisis` opera en 2 niveles (riesgo directo/primera persona/violencia de familia, pareja o docente vs. términos temáticos con exclusión de objetivos vocacionales preventivos) y revisa también `guidanceContext` en `/api/chat` y `contexto.ciudad` en `/api/orientar`.
 - **Alcance del chat:** `getChatScopeRefusal` rechaza pedidos reconocibles de generación de código y extracción de prompt/secretos antes de invocar IA.
-- **Respuestas del LLM:** `isNarrativeEthicallySafe` bloquea prescripciones y paráfrasis (*"debes/deberías estudiar"*, *"la carrera perfecta"*, *"tu mejor opción definitiva"*), porcentajes con `"compatibilidad"`/`"afinidad"`/`"coincidencia"`, enlaces `http`/`www.` y montos tanto en `"S/"` como en `"soles"` no autorizados.
-- **Resiliencia:** `/api/chat` usa Gemini y luego OpenRouter (tope `520` tokens de salida); la orientación usa Gemini/OpenRouter (`900` tokens) y cae al motor determinista. Timeouts de `~6–6.5 s`.
-- **Límites locales acotados en memoria:** `RATE_STORE` (`25 req/min`, máx. `2,000` entradas LRU), `serverTurnTracker` (`15` turnos / `30 min`, máx. `2,000` entradas LRU, **clave basada solo en IP** para evitar evasión cambiando vistas o `careerIds`), y `RESPONSE_CACHE` (`30 min`, máx. `200` entradas LRU).
-- **Origen y cabeceras:** `isTrustedOrigin` restringe `localhost`/`127.0.0.1` exclusivamente a `NODE_ENV !== "production"`, ignora `x-forwarded-host` forjable por cliente, y añade `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `HSTS` y `Cache-Control: no-store`.
-- **WhatsApp sin teléfono:** los enlaces de compartir usan siempre `https://wa.me/?text=...` sin pedir ni embeber números telefónicos personales en la URL ni en el historial del navegador.
+- **Respuestas del LLM:** `isNarrativeEthicallySafe` bloquea prescripciones y paráfrasis (*"debes/deberías estudiar"*, *"la carrera perfecta"*, *"tu mejor opción definitiva"*), porcentajes con `"compatibilidad"`/`"afinidad"`/`"coincidencia"`, enlaces `http`/`www.` y montos tanto en `"S/"` como en `"soles"` no autorizados. Además, `isChatReplyGrounded` valida las duraciones explícitas de carrera en años contra las rutas ancladas sin bloquear menciones de edad u horizonte.
+- **Resiliencia:** `/api/chat` usa Gemini (`maxOutputTokens: 1400`) y luego OpenRouter (`max_tokens: 900`) con timeout de `9.5 s`; `/api/orientar` usa Gemini/OpenRouter (`900` tokens, timeout `6 s`) y ambos caen al motor determinista local.
+- **Límites locales acotados en memoria:** `RATE_STORE` (`25 req/min`, máx. `2,000` entradas LRU), `chat-turn-tracker` (`15` turnos por sesión cliente + `180` turnos por IP cada `30 min`, máx. `2,000` entradas LRU por mapa, diseñado para no bloquear aulas escolares tras NAT), y `RESPONSE_CACHE` (`30 min`, máx. `200` entradas LRU).
+- **Origen, IP y cabeceras:** `isTrustedOrigin` restringe `localhost`/`127.0.0.1` exclusivamente a `NODE_ENV !== "production"` e ignora `x-forwarded-host` forjable; `extractClientIp` prioriza `x-vercel-forwarded-for` y `x-real-ip` antes que `x-forwarded-for`; `next.config.ts` y `api-security.ts` unifican `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `HSTS (max-age=63072000; includeSubDomains; preload)`, `Permissions-Policy` estricto en `/api/*` y `Cache-Control: no-store`.
+- **Importación local validada y WhatsApp sin teléfono:** `importSessionJson` exige máximo `64 KB`, validación estricta con `OrientarResponseSchema`, bloqueo de tarjetas de crisis y filtro PII antes de restaurar estado local; los enlaces de compartir usan siempre `https://wa.me/?text=...` sin pedir ni embeber números telefónicos.
 
 ## Brechas y límites que no se deben ocultar
 
 1. **Limitación por instancia:** los contadores, la caché y los códigos temporales viven en memoria RAM. En funciones serverless pueden reiniciarse y no coordinarse entre instancias; no equivalen a un límite global anti-bot ni a una BD persistente.
 2. **`Origin` ausente:** `isTrustedOrigin` acepta solicitudes sin `Origin` por compatibilidad con server-to-server/CLI. No es autenticación ni protección suficiente contra bots.
 3. **Campos controlados por cliente en el prompt:** `ejesEtiquetas`, `routeReasons` e `history` se sanitizan con PII Shield, pero deben seguir tratándose como datos manipulables por el usuario.
-4. **Verificación de salida parcial:** en `/api/chat`, años `2`, `3`, `5` y `7` se aceptan como excepciones aun si no coinciden con las rutas seleccionadas.
+4. **Verificación de salida parcial:** en `/api/chat`, las duraciones explícitas de carrera se contrastan contra las rutas ancladas, pero referencias numéricas generales fuera de frases de duración (edades, horizontes, comparaciones del sistema educativo) siguen admitiendo valores comunes.
 5. **Detector de alcance y crisis por patrones:** aunque ampliados y probados con batería adversarial, los regex pueden pasar por alto paráfrasis/obfuscación inusuales o jerga nueva.
 6. **Sin tope global de gasto ni CAPTCHA:** el rate limit actual no es un límite diario/global de consumo ni un servicio de mitigación de bots distribuidos.
 7. **Cuotas y facturación no verificadas por `/api/health`:** confirmar uso, cuotas y facturación en los paneles de cada proveedor.
