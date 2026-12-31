@@ -1,5 +1,5 @@
 import enrichmentData from "../../data/processed/carreras-enriquecimiento.json";
-import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 import type { CareerCsvRow, CareerId, RiasecKey } from "@/lib/schemas";
 import { getCareerMarketContext } from "@/lib/career-market-meta";
 import { getCareerSalaryRange } from "@/lib/career-ui-meta";

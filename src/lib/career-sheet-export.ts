@@ -1,4 +1,4 @@
-import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 import { getAreaVisualTheme } from "@/lib/career-area-theme";
 import { getCareerMarketContext } from "@/lib/career-market-meta";
 import {

@@ -1,0 +1,210 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { LottieVisual } from "@/features/shared/LottieVisual";
+import {
+  CheckCircle2,
+  HeartHandshake,
+  Lock,
+  RefreshCw,
+  Send,
+  Waypoints,
+} from "lucide-react";
+
+interface LoadingChecklistProps {
+  totalCareers: number;
+}
+
+const STEPS = [
+  {
+    id: "interests",
+    title: "Analizando tus respuestas",
+    detail: "Identificando qué tipo de retos te dan más energía en el día a día.",
+  },
+  {
+    id: "catalog",
+    title: "Cruzando con 40 carreras oficiales",
+    detail: "Revisando duración, salida laboral y sueldos iniciales referenciales.",
+  },
+  {
+    id: "budget",
+    title: "Verificando opciones públicas sin pensión y técnicas de 3 años",
+    detail: "Cuidando el presupuesto familiar y posibles costos de mudanza.",
+  },
+  {
+    id: "routes",
+    title: "Generando 3 rutas reversibles",
+    detail: "Preparando la ficha clara para conversar con calma en casa.",
+  },
+];
+
+export function LoadingChecklist({ totalCareers }: LoadingChecklistProps) {
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setActiveIdx(1), 350);
+    const t2 = setTimeout(() => setActiveIdx(2), 850);
+    const t3 = setTimeout(() => setActiveIdx(3), 1350);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, []);
+
+  const percent = activeIdx === 0 ? 28 : activeIdx === 1 ? 62 : activeIdx === 2 ? 86 : 96;
+
+  return (
+    <div className="mx-auto max-w-4xl space-y-6">
+      {/* Tarjeta principal de progreso fluido */}
+      <section
+        role="status"
+        aria-live="polite"
+        aria-label="Preparando tus 3 caminos vocacionales"
+        className="rounded-[20px] border border-[#E2DBD0] bg-[#FDFBF7] p-6 shadow-[0_6px_24px_-8px_rgba(14,17,23,0.08)] sm:p-8"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <LottieVisual
+              src="/lottie/mapping-ml.lottie"
+              className="h-16 w-16 shrink-0"
+            />
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0F5936]">
+                Preparando tu resultado
+              </p>
+              <h2 className="text-xl font-extrabold text-[#0E1117] sm:text-2xl">
+                Contrastando tus respuestas con {totalCareers} carreras en Perú
+              </h2>
+            </div>
+          </div>
+          <span className="rounded-full bg-[#EAF7F0] px-3.5 py-1.5 text-sm font-extrabold tabular-nums text-[#0F5936]">
+            {percent}%
+          </span>
+        </div>
+
+        {/* Barra de progreso verde estilo Duolingo */}
+        <div className="mt-5 h-3.5 w-full overflow-hidden rounded-full bg-[#E2DBD0]">
+          <motion.div
+            className="h-full rounded-full bg-[#157A4B]"
+            initial={{ width: "18%" }}
+            animate={{ width: `${percent}%` }}
+            transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
+          />
+        </div>
+
+        <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {STEPS.map((st, idx) => {
+            const isDone = idx < activeIdx;
+            const isCurrent = idx === activeIdx;
+            return (
+              <motion.li
+                key={st.id}
+                initial={{ opacity: 0.7, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+                className={`flex items-start gap-3 rounded-2xl border p-4 ${
+                  isDone
+                    ? "border-[#157A4B]/30 bg-[#EAF7F0]/70"
+                    : isCurrent
+                      ? "border-[#0E1117]/25 bg-[#EFEAE0]/80"
+                      : "border-[#E2DBD0] bg-[#F6F3EC]"
+                }`}
+              >
+                <span className="mt-0.5 shrink-0">
+                  {isDone ? (
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#157A4B] text-white">
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  ) : isCurrent ? (
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0E1117] text-white">
+                      <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    </span>
+                  ) : (
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#CBC2B3] bg-[#FDFBF7] text-xs font-bold text-[#4E5563]">
+                      {idx + 1}
+                    </span>
+                  )}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-bold text-[#14181F]">{st.title}</p>
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${
+                        isDone
+                          ? "bg-[#157A4B]/15 text-[#0F5936]"
+                          : isCurrent
+                            ? "bg-[#FFF1EB] text-[#B83B12]"
+                            : "text-[#4E5563]"
+                      }`}
+                    >
+                      {isDone ? "Listo" : isCurrent ? "En curso" : "Siguiente"}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-[#4E5563]">{st.detail}</p>
+                </div>
+              </motion.li>
+            );
+          })}
+        </ol>
+
+        <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E2DBD0] bg-[#F6F3EC] px-4 py-1.5 text-sm font-medium text-[#4E5563]">
+          <Lock className="h-4 w-4 text-[#157A4B]" aria-hidden="true" />
+          100% privado · Sin registro ni solicitud de datos personales.
+        </p>
+      </section>
+
+      {/* Espacio para la familia estilo Stitch (#28) */}
+      <section className="overflow-hidden rounded-[20px] bg-[#0E1117] text-white shadow-lg">
+        <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
+          <div className="relative min-h-[220px] overflow-hidden lg:col-span-5">
+            <img
+              src="/images/stitch/family-table.png"
+              alt="Familia peruana conversando con calma sobre opciones de carrera"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#0E1117]/85 via-[#0E1117]/20 to-transparent lg:bg-gradient-to-r"
+            />
+            <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0E1117]/90 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
+              <HeartHandshake className="h-4 w-4 text-[#4ADE80]" aria-hidden="true" />
+              Decisión en equipo y sin presión
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-center gap-4 p-6 lg:col-span-7 lg:p-8">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#D94B1E]">
+              Espacio para la familia
+            </span>
+            <h3 className="text-xl font-extrabold text-white sm:text-2xl">
+              Un mensaje para papá, mamá o tutor en casa
+            </h3>
+            <p className="text-base leading-relaxed text-[#D6D0C4]">
+              Elegir qué estudiar no es una decisión irreversible ni tiene que ser
+              una carga económica. En los resultados verán juntos opciones públicas
+              sin pensión y rutas técnicas de 3 años para empezar pronto.
+            </p>
+            <ul className="space-y-2.5 text-sm text-[#D6D0C4]">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
+                <span>Costos reales en soles y opciones públicas sin pensión mensual.</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Waypoints className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
+                <span>Rutas reversibles: carrera técnica corta con opción a convalidar después.</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Send className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
+                <span>Ficha resumen lista para compartir por WhatsApp o PDF.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

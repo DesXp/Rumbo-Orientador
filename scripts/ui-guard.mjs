@@ -2,7 +2,11 @@ import fs from "fs";
 import path from "path";
 
 const ROOT = process.cwd();
-const UI_DIRS = [path.join(ROOT, "src", "app"), path.join(ROOT, "src", "components")];
+const UI_DIRS = [
+  path.join(ROOT, "src", "app"),
+  path.join(ROOT, "src", "components"),
+  path.join(ROOT, "src", "features"),
+];
 const MAX_LINES_PER_UI_FILE = 620;
 
 const BANNED_PACKAGES = [
@@ -75,7 +79,7 @@ const PUBLIC_UI_ONLY_PATTERNS = [
   {
     name: "Zero Jerga (UI-REQUIREMENTS): no exponer términos internos ni rutas de repo en UI pública",
     regex: /\bZero-PII\b|\bMotor determinista\b|\bCatálogo CSV\b|\bcircuit-breaker\b|\bHMAC-SHA256\b|\bAWS DynamoDB\b|docs\/evidencia-investigacion\.md/i,
-    ignoreFiles: ["src/components/rumbo/MethodologyDialog.tsx"],
+    ignoreFiles: ["src/features/results/MethodologyDialog.tsx"],
   },
 ];
 

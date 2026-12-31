@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 import { loadCareerEnrichment, loadOfficialCareers } from "@/lib/data-loader";
 import {
   buildAreaSummaries,

@@ -11,7 +11,7 @@ import {
 } from "@/lib/local-storage-ttl";
 
 import { sanitizePii } from "@/lib/security";
-import type { ProfileRefinePatch } from "@/components/rumbo/RefineProfileDialog";
+import type { ProfileRefinePatch } from "@/features/results/RefineProfileDialog";
 
 const STORAGE_KEY = "rumbo_sesion_local_v2";
 const LAST_INPUT_KEY = "rumbo_last_input_v1";

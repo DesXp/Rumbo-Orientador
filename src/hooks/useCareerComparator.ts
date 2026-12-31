@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
-import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
+import type { CatalogExplorerItem } from "@/types/catalog";
 
 interface RecordExploredCareerFn {
   (career: { id: string; nombre: string; area: string }): void;

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { loadOfficialCareers } from "@/lib/data-loader";
 import { loadCatalogItemById } from "@/lib/catalog-items";
 import { getRelatedCareers } from "@/lib/related-careers";
-import { CareerPageClient } from "@/components/rumbo/CareerPageClient";
+import { CareerPageClient } from "@/features/catalog/CareerPageClient";
 
 interface CareerPageProps {
   params: Promise<{ id: string }>;

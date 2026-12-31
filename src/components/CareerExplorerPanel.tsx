@@ -11,32 +11,23 @@ import {
   Table2,
   X,
 } from "lucide-react";
-import type { CareerCsvRow } from "@/lib/schemas";
+import type { CatalogExplorerItem } from "@/types/catalog";
+export type { CatalogExplorerItem } from "@/types/catalog";
 import { getAreaVisualTheme } from "@/lib/career-area-theme";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { CatalogCareerCard } from "@/components/rumbo/CatalogCareerCard";
-import { CatalogCareerDetail } from "@/components/rumbo/CatalogCareerDetail";
-import { CatalogCompareGrid } from "@/components/rumbo/CatalogCompareGrid";
-import { CatalogQuickTable } from "@/components/rumbo/CatalogQuickTable";
-import { CatalogQuickInspector } from "@/components/rumbo/CatalogQuickInspector";
-import { CuriosityExplorer } from "@/components/rumbo/CuriosityExplorer";
+import { CatalogCareerCard } from "@/features/catalog/CatalogCareerCard";
+import { CatalogCareerDetail } from "@/features/catalog/CatalogCareerDetail";
+import { CatalogCompareGrid } from "@/features/catalog/CatalogCompareGrid";
+import { CatalogQuickTable } from "@/features/catalog/CatalogQuickTable";
+import { CatalogQuickInspector } from "@/features/catalog/CatalogQuickInspector";
+import { CuriosityExplorer } from "@/features/catalog/CuriosityExplorer";
 import { SETPOINT_INTERESTS } from "@/lib/sjt-content";
 import { getStudentMemoryChips, hasStudentMemorySignals } from "@/lib/student-memory";
 import { normalizeText } from "@/lib/utils";
 import { useStudentMemory } from "@/hooks/useStudentMemory";
 import { useCareerComparator } from "@/hooks/useCareerComparator";
-import type { FamilyCatalogPreset } from "@/components/rumbo/LandingFamilySection";
-
-export interface CatalogExplorerItem {
-  career: CareerCsvRow;
-  diaReal: string;
-  nivelTransformacion: "alta" | "media-alta" | "media" | "baja-media";
-  automatiza: string[];
-  habilidadesHumanas: string[];
-  microRetoTitulo: string;
-  microRetoDuracion: string;
-}
+import type { FamilyCatalogPreset } from "@/features/family/LandingFamilySection";
 
 interface CareerExplorerPanelProps {
   items: CatalogExplorerItem[];

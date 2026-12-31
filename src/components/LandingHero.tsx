@@ -13,25 +13,25 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { HeroVisualShowcase } from "@/components/rumbo/HeroVisualShowcase";
-import { RumboAtmosphere } from "@/components/rumbo/RumboAtmosphere";
-import { SectorShowcaseRail } from "@/components/rumbo/SectorShowcaseRail";
-import { HomeValueShowcase } from "@/components/rumbo/HomeValueShowcase";
-import { LandingFaqCompact } from "@/components/rumbo/LandingFaqCompact";
-import type { CatalogExplorerItem } from "@/components/CareerExplorerPanel";
-import type { FamilyCatalogPreset } from "@/components/rumbo/LandingFamilySection";
+import { HeroVisualShowcase } from "@/features/landing/HeroVisualShowcase";
+import { RumboAtmosphere } from "@/features/shared/RumboAtmosphere";
+import { SectorShowcaseRail } from "@/features/landing/SectorShowcaseRail";
+import { HomeValueShowcase } from "@/features/landing/HomeValueShowcase";
+import { LandingFaqCompact } from "@/features/landing/LandingFaqCompact";
+import type { CatalogExplorerItem } from "@/types/catalog";
+import type { AudienceMode } from "@/types/audience";
+export type { AudienceMode } from "@/types/audience";
+import type { FamilyCatalogPreset } from "@/features/family/LandingFamilySection";
 import { useStudentMemory } from "@/hooks/useStudentMemory";
 import { useCareerComparator } from "@/hooks/useCareerComparator";
 
 const CatalogCareerDetail = dynamic(
   () =>
-    import("@/components/rumbo/CatalogCareerDetail").then(
+    import("@/features/catalog/CatalogCareerDetail").then(
       (mod) => mod.CatalogCareerDetail
     ),
   { ssr: false }
 );
-
-export type AudienceMode = "estudiante" | "familia";
 
 interface LandingHeroProps {
   audience: AudienceMode;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { loadDemoProfiles } from "@/lib/data-loader";
-import { DemoProfilesView } from "@/components/DemoProfilesView";
+import { DemoProfilesView } from "@/features/demo/DemoProfilesView";
 
 export const metadata: Metadata = {
   title: "Casos de ejemplo para evaluación | Rumbo Perú",

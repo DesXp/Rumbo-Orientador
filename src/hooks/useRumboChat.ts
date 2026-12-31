@@ -4,8 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useReducedMotion } from "motion/react";
 import { toast } from "sonner";
 import type { OrientarResponse } from "@/lib/schemas";
-import type { AudienceMode } from "@/components/LandingHero";
-import type { ViewMode } from "@/components/rumbo/SiteNavbar";
+import type { AudienceMode } from "@/types/audience";
+import type { ViewMode } from "@/features/shell/SiteNavbar";
 import { sanitizePii } from "@/lib/security";
 import { readLocalWithTtl, writeLocalWithTtl } from "@/lib/local-storage-ttl";
 import {
@@ -18,8 +18,8 @@ import { useSpeechDictation } from "@/hooks/useSpeechDictation";
 import {
   getProactiveGreeting,
   getSuggestedQuestions,
-} from "@/components/rumbo/ChatStarterPrompts";
-import type { ChatMessage } from "@/components/rumbo/ChatMessageList";
+} from "@/features/chat/ChatStarterPrompts";
+import type { ChatMessage } from "@/features/chat/ChatMessageList";
 
 export const MAX_CHAT_TURNS = 15;
 const CHAT_STORAGE_KEY = "rumbo_chat_local_v1";
